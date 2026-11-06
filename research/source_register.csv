@@ -1,0 +1,8 @@
+source_id,name,institution,url,type,variables,geo_level,period_covered,update_frequency,access_date,used_for,caveats,status
+S-001,BNDES open data - disbursements,BNDES,TODO,dataset,disbursements by UF/municipality/sector,TODO,TODO,TODO,,treatment,TODO,to_verify
+S-002,RAIS,MTE,TODO,dataset,formal employment stock,municipality,TODO,annual,,outcome,TODO,to_verify
+S-003,Novo CAGED,MTE,TODO,dataset,formal job flows,municipality,2020-,monthly,,outcome,break with old CAGED in 2020,to_verify
+S-004,PIB dos Municipios,IBGE,TODO,dataset,municipal GDP,municipality,TODO,annual,,outcome,TODO,to_verify
+S-005,Contas Regionais,IBGE,TODO,dataset,state GDP,UF,TODO,annual,,outcome,TODO,to_verify
+S-006,Selic / TJLP / TLP series,BCB,TODO,dataset,interest rates,national,TODO,monthly,,fiscal cost,TODO,to_verify
+S-007,Subsidy reports (Boletim de Subsidios),Tesouro Nacional / ME,TODO,report,implicit/explicit subsidies BNDES,national,TODO,annual,,fiscal cost,TODO,to_verify
