@@ -1,2 +1,2 @@
-# Tests
-Run `pytest`. Check merges, units, totals vs official aggregates.
+# Testes
+Rode `pytest`. Confere merges, unidades e totais contra agregados oficiais.

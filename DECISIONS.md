@@ -1,34 +1,50 @@
-# Decision Log
-> **Single source of truth** for every methodological and technical choice. Decisions that appear anywhere else (chats, the planning doc, slides) are not valid until they are here.
-> Only Leonardo moves a decision to **APPROVED**. Agents may propose, never decide.
-> Status: OPEN → PROPOSED → APPROVED (or REJECTED). Never delete; supersede.
+# Registro de Decisões
+> **Fonte única** de todas as escolhas metodológicas e técnicas. Uma decisão que aparece em outro lugar (chats, plano mestre, slides) só vale depois de registrada aqui.
+> Só o Leonardo move uma decisão para **APROVADA**. Os agentes podem propor, nunca decidir.
+> Status: ABERTA → PROPOSTA → APROVADA (ou REJEITADA). Nunca apague; substitua por uma nova entrada.
 
-| ID | Decision | Status | Choice | Rationale | Alternatives | Date |
+| ID | Decisão | Status | Escolha | Justificativa | Alternativas | Data |
 |---|---|---|---|---|---|---|
-| D-001 | Fiscal-cost definition | PROPOSED | Implicit subsidy per operation = (opportunity cost − contract rate) × amount × term, in present value; calibrated against the official *Orçamento de Subsídios da União* | Only definition that can be built by UF/sector from BNDES operation-level data | Explicit (Treasury equalization) only; total (implicit + explicit) at national level only | 2026-11-06 |
-| D-001a | Opportunity-cost benchmark for D-001 | OPEN | | Result is sensitive to it; report both either way | Selic; NTN-B (Treasury funding cost) | |
-| D-002 | Geographic unit | PROPOSED | UF as main unit; municipality as robustness check | UF matches state GDP and keeps the panel tractable; municipality adds variation and reduces head-office attribution bias | UF only; municipality as main; microregion | 2026-11-06 |
-| D-003 | Time period | PROPOSED | 2002–2023 (state GDP); employment to 2024 | Limited by IBGE Contas Regionais release lag; BNDES and RAIS cover longer | 2002–2021 (Insper Dataverse base); 2008+ if rate fields are poor before 2008 | 2026-11-06 |
-| D-004 | BNDES operations in scope | OPEN | | Affects totals and comparability with official figures | All; reimbursable domestic only (exclude non-reimbursable and export); direct only; by sector | |
-| D-005 | Causal vs descriptive scope | PROPOSED | Panel FE (UF + year) with lags 0–4 as baseline, labelled associational; TJLP→TLP (2018) event study as the closest-to-causal design | Feasible in 4 weeks; event study uses a policy shock | Descriptive only; IV (shift-share); synthetic control | 2026-11-06 |
-| D-006 | Employment source | PROPOSED | RAIS stock (active links on 31/12) | Annual, long series, municipality × CNAE; Novo CAGED breaks in 2020 | Novo CAGED flows; both | 2026-11-06 |
-| D-007 | Price deflator | PROPOSED | IPCA, constant 2024 R$ | Standard for financial values; GDP deflator for GDP only if needed | GDP deflator | 2026-11-06 |
-| D-008 | Tech stack | APPROVED | Google Colab + pandas/statsmodels/linearmodels for code (as in `requirements.txt`); Quarto added only to build the HTML site and slides, published via GitHub Pages | Keeps the repo's existing Colab workflow; Quarto gives the HTML presentation the project needs | uv + polars + DuckDB + Quarto (original planning doc) | 2026-11-06 |
+| D-001 | Definição de custo fiscal | PROPOSTA | Subsídio implícito por operação = (custo de oportunidade − taxa do contrato) × valor × prazo, em valor presente; calibrado contra o *Orçamento de Subsídios da União* | Única definição que pode ser construída por UF e setor a partir dos dados de operação do BNDES | Só explícito (equalização do Tesouro); total (implícito + explícito) só em nível nacional | 2026-11-06 |
+| D-001a | Benchmark de custo de oportunidade da D-001 | PROPOSTA | Custo médio de emissão da DPMFi (Tesouro); Selic como teste de sensibilidade | É o "Custo TN" que o próprio Tesouro usa para calcular o subsídio creditício ao BNDES, o que permite calibrar nossa estimativa contra os números oficiais | Selic; NTN-B | 2026-11-06 |
+| D-002 | Unidade geográfica | APROVADA | UF como unidade principal; município como teste de robustez | UF casa com o PIB estadual e mantém o painel tratável; município dá mais variação e reduz o viés de atribuição pela sede | Só UF; município como principal; microrregião | 2026-11-06 |
+| D-003 | Período | APROVADA | 2002–2023 (PIB estadual); emprego até 2024 | Limitado pela defasagem de divulgação das Contas Regionais do IBGE; BNDES e RAIS cobrem mais anos | 2002–2021 (base do Dataverse Insper); 2008+ se os campos de taxa forem ruins antes de 2008 | 2026-11-06 |
+| D-004 | Operações do BNDES no escopo | ABERTA — em discussão | | Afeta os totais e a comparação com os números oficiais | Todas; só reembolsáveis domésticas (excluir não reembolsáveis e exportação); só diretas; por setor | |
+| D-005 | Escopo causal vs descritivo | PROPOSTA | Painel com efeitos fixos (UF + ano) e defasagens 0–4 como baseline, rotulado como associação; event study da troca TJLP→TLP (2018) como desenho mais próximo de causal | Viável em 4 semanas; o event study usa um choque de política | Só descritivo; variável instrumental (shift-share); controle sintético | 2026-11-06 |
+| D-006 | Fonte de emprego | PROPOSTA | Estoque da RAIS (vínculos ativos em 31/12) | Anual, série longa, município × CNAE; o Novo CAGED tem quebra em 2020 | Fluxos do Novo CAGED; ambos | 2026-11-06 |
+| D-007 | Deflator | APROVADA | IPCA, R$ constantes de 2024 | Padrão para valores financeiros; deflator do PIB só para PIB, se necessário | Deflator do PIB | 2026-11-06 |
+| D-008 | Stack técnica | APROVADA | Google Colab + pandas/statsmodels/linearmodels para o código (como no `requirements.txt`); Quarto só para gerar o site e os slides em HTML, publicados no GitHub Pages | Mantém o fluxo em Colab já previsto; o Quarto dá a apresentação em HTML que o projeto precisa | uv + polars + DuckDB + Quarto (plano mestre original) | 2026-11-06 |
+| D-009 | Idioma | APROVADA | Português em toda a documentação, nos resultados, no relatório e na apresentação; nomes de variáveis e funções no código podem ficar em inglês | Entrega e apresentação são em português | Inglês | 2026-11-06 |
 
-## Detail entries
+## Detalhamento
 
-### D-008 — Tech stack
-- **Status:** APPROVED
-- **Choice:** Exploration and pipeline in Python with pandas, statsmodels and linearmodels, runnable in Google Colab from the repo root with `requirements.txt`. Quarto (`.qmd` → HTML) only for the final site and reveal.js slides, published to GitHub Pages.
-- **Why:** The repository structure and `CLAUDE.md` already assume Colab + pandas; switching to uv/polars would add setup cost with no analytical gain at this data size (aggregated UF × year panels). The HTML deliverable still needs a site generator.
-- **Evidence:** Planning doc "Stack e arquitetura" vs repository `README.md` / `CLAUDE.md`.
-- **Consequences:** No polars, DuckDB, uv or pre-commit in the pipeline. Heavy RAIS aggregation runs in BigQuery (Base dos Dados) and only aggregated tables are downloaded. A `site/` folder with Quarto files is added when the site work starts (T-14/T-15). GitHub Pages on a private repository requires a paid GitHub plan; otherwise the repo or a copy of `site/` must be public.
-- **Approved by Leonardo on:** 2026-11-06 (in chat with Claude)
+### D-001a — Benchmark de custo de oportunidade
+- **Status:** PROPOSTA (preferência do Leonardo; falta confirmar como APROVADA)
+- **Escolha:** custo médio de emissão dos títulos da Dívida Pública Mobiliária Federal interna (DPMFi), série do Tesouro Nacional. Selic entra como sensibilidade.
+- **Por quê:** o Boletim de Subsídios do Tesouro ao BNDES define o custo de captação do Tesouro ("Custo TN") como o custo médio de emissão da DPMFi. Usar o mesmo benchmark deixa nossa estimativa comparável ao subsídio oficial.
+- **Evidência:** [Boletim de Subsídios do Tesouro Nacional ao BNDES e à FINEP, 3º bimestre de 2026](https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/55183_1737678/Boletim%20de%20Subs%C3%ADdios%20do%20Tesouro%20Nacional%20ao%20BNDES%20e%20a%20FINEP%20-%203%C2%BA%20Bimestre%202026.pdf).
+- **Consequências:** precisamos da série mensal do custo médio de emissão da DPMFi (Relatório Mensal da Dívida). Atenção: esse benchmark mede bem o custo dos recursos que o Tesouro emprestou ao BNDES; para operações financiadas com FAT ou recursos próprios, o custo de oportunidade é discutível e precisa ser declarado como premissa.
+- **Aprovada por Leonardo em:** 
 
-### D-000 — Title (template)
+### D-008 — Stack técnica
+- **Status:** APROVADA
+- **Escolha:** exploração e pipeline em Python com pandas, statsmodels e linearmodels, rodando no Google Colab a partir da raiz do repositório com `requirements.txt`. Quarto (`.qmd` → HTML) só para o site final e os slides reveal.js, publicados no GitHub Pages.
+- **Por quê:** a estrutura do repositório e o `CLAUDE.md` já assumem Colab + pandas; trocar por uv/polars adicionaria custo de configuração sem ganho analítico neste tamanho de dados (painéis agregados UF × ano). A entrega em HTML ainda precisa de um gerador de site.
+- **Evidência:** seção "Stack e arquitetura" do plano mestre vs `README.md` / `CLAUDE.md` do repositório.
+- **Consequências:** sem polars, DuckDB, uv ou pre-commit no pipeline. A agregação pesada da RAIS roda no BigQuery (Base dos Dados) e só as tabelas agregadas são baixadas. Uma pasta `site/` com os arquivos do Quarto entra quando começar o trabalho do site (T-14/T-15). GitHub Pages em repositório privado exige plano pago do GitHub; sem ele, o repositório ou uma cópia de `site/` precisa ser pública.
+- **Aprovada por Leonardo em:** 2026-11-06 (no chat com o Claude)
+
+### D-009 — Idioma
+- **Status:** APROVADA
+- **Escolha:** português em toda a documentação do repositório, nos arquivos de `outputs/`, no relatório e na apresentação. Nomes de variáveis, funções e arquivos de código podem ficar em inglês, por convenção.
+- **Por quê:** a entrega e a apresentação do Capstone são em português.
+- **Consequências:** substitui a regra "Write in English" do antigo `CLAUDE.md`. Nomes dos arquivos de controle (`DECISIONS.md`, `TASKS.md` etc.) continuam iguais para não quebrar referências.
+- **Aprovada por Leonardo em:** 2026-11-06 (no chat com o Claude)
+
+### D-000 — Título (modelo)
 - **Status:** 
-- **Choice:** 
-- **Why:** 
-- **Evidence:** (link to `research/` file or source ID S-xxx)
-- **Consequences:** what changes in the code/report
-- **Approved by Leonardo on:** 
+- **Escolha:** 
+- **Por quê:** 
+- **Evidência:** (link para arquivo em `research/` ou ID de fonte S-xxx)
+- **Consequências:** o que muda no código ou no relatório
+- **Aprovada por Leonardo em:** 

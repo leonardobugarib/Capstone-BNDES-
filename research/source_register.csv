@@ -1,8 +1,9 @@
-source_id,name,institution,url,type,variables,geo_level,period_covered,update_frequency,access_date,used_for,caveats,status
-S-001,BNDES open data - disbursements,BNDES,TODO,dataset,disbursements by UF/municipality/sector,TODO,TODO,TODO,,treatment,TODO,to_verify
-S-002,RAIS,MTE,TODO,dataset,formal employment stock,municipality,TODO,annual,,outcome,TODO,to_verify
-S-003,Novo CAGED,MTE,TODO,dataset,formal job flows,municipality,2020-,monthly,,outcome,break with old CAGED in 2020,to_verify
-S-004,PIB dos Municipios,IBGE,TODO,dataset,municipal GDP,municipality,TODO,annual,,outcome,TODO,to_verify
-S-005,Contas Regionais,IBGE,TODO,dataset,state GDP,UF,TODO,annual,,outcome,TODO,to_verify
-S-006,Selic / TJLP / TLP series,BCB,TODO,dataset,interest rates,national,TODO,monthly,,fiscal cost,TODO,to_verify
-S-007,Subsidy reports (Boletim de Subsidios),Tesouro Nacional / ME,TODO,report,implicit/explicit subsidies BNDES,national,TODO,annual,,fiscal cost,TODO,to_verify
+id_fonte,nome,instituicao,url,tipo,variaveis,nivel_geografico,periodo_coberto,frequencia_atualizacao,data_acesso,uso,ressalvas,status
+S-001,Dados abertos do BNDES - desembolsos,BNDES,A DEFINIR,base de dados,desembolsos por UF/município/setor,A DEFINIR,A DEFINIR,A DEFINIR,,tratamento,A DEFINIR,a_verificar
+S-002,RAIS,MTE,A DEFINIR,base de dados,estoque de emprego formal,município,A DEFINIR,anual,,resultado,A DEFINIR,a_verificar
+S-003,Novo CAGED,MTE,A DEFINIR,base de dados,fluxos de emprego formal,município,2020-,mensal,,resultado,quebra com o CAGED antigo em 2020,a_verificar
+S-004,PIB dos Municípios,IBGE,A DEFINIR,base de dados,PIB municipal,município,A DEFINIR,anual,,resultado,A DEFINIR,a_verificar
+S-005,Contas Regionais,IBGE,A DEFINIR,base de dados,PIB estadual,UF,A DEFINIR,anual,,resultado,A DEFINIR,a_verificar
+S-006,Séries de Selic / TJLP / TLP,BCB,A DEFINIR,base de dados,taxas de juros,nacional,A DEFINIR,mensal,,custo fiscal,A DEFINIR,a_verificar
+S-007,Boletim de Subsídios do Tesouro ao BNDES e à FINEP,Tesouro Nacional,https://www.tesourotransparente.gov.br/ckan/dataset/6d99f766-54ec-4dcf-9376-0b297df3ab17,relatório,subsídios implícitos/explícitos ao BNDES,nacional,2008-,bimestral,2026-11-06,custo fiscal,define o Custo TN como custo médio de emissão da DPMFi,a_verificar
+S-008,Custo médio de emissão da DPMFi (Relatório Mensal da Dívida),Tesouro Nacional,A DEFINIR,base de dados,custo médio de emissão dos títulos da DPMFi,nacional,A DEFINIR,mensal,,custo fiscal (benchmark da D-001a),A DEFINIR,a_verificar

@@ -1,17 +1,17 @@
-# Literature Review
-> Owner: Perplexity. Every claim needs a source ID from `source_register.csv` or a full citation with URL.
-> Separate: **Fact** (what the source says) / **Interpretation** / **Relevance to us**.
+# Revisão de Literatura
+> Responsável: Perplexity. Toda afirmação precisa de um ID de fonte do `source_register.csv` ou de citação completa com URL.
+> Separe: **Fato** (o que a fonte diz) / **Interpretação** / **Relevância para nós**.
 
-## 1. BNDES effects on employment
-| Paper | Method | Data / period | Main finding | Relevance |
+## 1. Efeitos do BNDES sobre o emprego
+| Artigo | Método | Dados / período | Principal resultado | Relevância |
 |---|---|---|---|---|
 
-## 2. BNDES effects on GDP / productivity / investment
+## 2. Efeitos do BNDES sobre PIB / produtividade / investimento
 
-## 3. Fiscal cost of BNDES (subsidies, Treasury loans)
+## 3. Custo fiscal do BNDES (subsídios, empréstimos do Tesouro)
 
-## 4. Methods for regional effects of credit policy
+## 4. Métodos para efeitos regionais de política de crédito
 
-## 5. Gaps our capstone can fill
+## 5. Lacunas que nosso Capstone pode preencher
 
-## Open questions for Leonardo
+## Perguntas em aberto para o Leonardo

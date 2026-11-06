@@ -1,21 +1,21 @@
-# Methodology Review
-> Owner: Perplexity. Critiques and proposals only — decisions go to `DECISIONS.md`.
+# Revisão Metodológica
+> Responsável: Perplexity. Só críticas e propostas — decisões vão para o `DECISIONS.md`.
 
-## 1. Fiscal-cost conventions (feeds D-001)
-| Method | Formula | Who uses it (source) | Pros | Cons | Data needed |
+## 1. Convenções de custo fiscal (alimenta D-001 e D-001a)
+| Método | Fórmula | Quem usa (fonte) | Prós | Contras | Dados necessários |
 |---|---|---|---|---|---|
 
-## 2. Geographic unit (feeds D-002)
+## 2. Unidade geográfica (D-002, aprovada: UF principal, município como robustez)
 
-## 3. Identification strategy (feeds D-005)
-Threats to consider: reverse causality (BNDES lends where growth is expected), selection of firms, spillovers between regions, contemporaneous shocks, CAGED 2020 methodology break.
+## 3. Estratégia de identificação (alimenta D-005)
+Ameaças a considerar: causalidade reversa (o BNDES empresta onde se espera crescimento), seleção de empresas, transbordamentos entre regiões, choques simultâneos, quebra metodológica do CAGED em 2020.
 
-## 4. Robustness checks to plan
+## 4. Testes de robustez a planejar
 
-## 5. Assumptions needing Leonardo's approval
-| # | Assumption | Why needed | Proposed default |
+## 5. Premissas que precisam de aprovação do Leonardo
+| # | Premissa | Por que é necessária | Padrão proposto |
 |---|---|---|---|
 
-## Review log (after Claude's analysis)
-| Issue | Evidence | Severity (H/M/L) | Required correction | Acceptance test | Status |
+## Registro de revisão (depois da análise do Claude)
+| Problema | Evidência | Gravidade (A/M/B) | Correção exigida | Teste de aceitação | Status |
 |---|---|---|---|---|---|

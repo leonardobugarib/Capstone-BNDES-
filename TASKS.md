@@ -1,37 +1,38 @@
-# Tasks
-> Rule: max **3 items in NOW**. Finish before pulling more.
-> Owner: L = Leonardo, P = Perplexity, C = Claude.
+# Tarefas
+> Regra: no máximo **3 itens em AGORA**. Termine antes de puxar mais.
+> Responsável: L = Leonardo, P = Perplexity, C = Claude.
 
-## NOW — Sprint 0: Feasibility
-| ID | Task | Owner | Input | Done when | Status |
+## AGORA — Sprint 0: Viabilidade
+| ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
-| T-01 | Map data sources: URL, coverage, granularity, limitations | P | PROJECT_BRIEF | `source_register.csv` has every candidate source filled | TODO |
-| T-02 | Fiscal-cost conventions in literature + official reports | P | D-001 | `methodology_review.md` section 1 with ≥3 sourced methods | TODO |
-| T-03 | Fill TODOs in PROJECT_BRIEF (deadlines, advisor, question) | L | — | No TODO left in Scope and Deadlines | TODO |
+| T-01 | Mapear fontes de dados: URL, cobertura, granularidade, limitações | P | PROJECT_BRIEF | `source_register.csv` com todas as fontes candidatas preenchidas | A FAZER |
+| T-02 | Convenções de custo fiscal na literatura e em relatórios oficiais | P | D-001 | Seção 1 do `methodology_review.md` com ≥3 métodos com fonte | A FAZER |
+| T-03 | Preencher os A DEFINIR do PROJECT_BRIEF (prazos, orientador, pergunta) | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 
-## NEXT
-| ID | Task | Owner | Done when |
+## PRÓXIMAS
+| ID | Tarefa | Resp. | Pronta quando |
 |---|---|---|---|
-| T-04 | Download raw data, report schemas, coverage, missingness | C | `outputs/tables/data_profile.md` exists |
-| T-05 | Test merges BNDES × RAIS × IBGE at UF and municipality | C | Merge-rate report per level |
-| T-06 | Approve or reject PROPOSED decisions D-001–D-007; close OPEN D-001a and D-004 | L | No PROPOSED or OPEN left in DECISIONS |
-| T-16 | Validate scope and deliverable (HTML site + simulator) with Prof. Michel | L | Advisor feedback logged in DECISIONS |
-| T-07 | Write feasibility memo | C draft, P review, L approve | `outputs/feasibility_memo.md` |
+| T-04 | Baixar dados brutos, reportar esquemas, cobertura e dados faltantes | C | `outputs/tables/data_profile.md` existe |
+| T-05 | Testar merges BNDES × RAIS × IBGE por UF e por município | C | Relatório de taxa de match por nível |
+| T-06 | Aprovar ou rejeitar as decisões PROPOSTAS (D-001, D-001a, D-005, D-006) e fechar a D-004 | L | Nenhuma PROPOSTA ou ABERTA no DECISIONS |
+| T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
+| T-07 | Escrever o memorando de viabilidade | C rascunha, P revisa, L aprova | `outputs/feasibility_memo.md` |
 
-## LATER
-- T-08 Build analytical panel (`src/build_panel.py`)
-- T-09 Descriptive analysis
-- T-10 Main model + diagnostics
-- T-11 Robustness checks
-- T-12 Fiscal cost per job / per GDP real
-- T-13 Independent review round (P)
-- T-14 Report writing
-- T-15 Presentation
+## DEPOIS
+- T-08 Construir o painel analítico (`src/build_panel.py`)
+- T-09 Análise descritiva
+- T-10 Modelo principal + diagnósticos
+- T-11 Testes de robustez
+- T-12 Custo fiscal por emprego / por PIB real
+- T-13 Rodada de revisão independente (P)
+- T-14 Redação do relatório
+- T-15 Apresentação
 
-## DONE
-| ID | Task | Date |
+## FEITAS
+| ID | Tarefa | Data |
 |---|---|---|
-| T-00 | Create repository and structure | 2026-11-06 |
+| T-00 | Criar repositório e estrutura | 2026-11-06 |
+| — | Aprovadas D-002, D-003, D-007, D-008, D-009 | 2026-11-06 |
 
-## Blockers
-- (none)
+## Bloqueios
+- D-004 (operações no escopo) em discussão; bloqueia T-04 só na parte de filtros, não o download.

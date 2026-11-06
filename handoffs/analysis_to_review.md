@@ -1,29 +1,29 @@
-# Handoff: Analysis → Review (Claude → Perplexity)
-> Newest handoff on top. Send the evidence, not just a summary.
+# Handoff: Análise → Revisão (Claude → Perplexity)
+> Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
-## Template
-**Date:** 
-**Task IDs:** 
+## Modelo
+**Data:** 
+**IDs das tarefas:** 
 **Commit / branch:** 
-**What was done:** 
+**O que foi feito:** 
 
-**Files produced** (paths in `outputs/`, `src/`)
+**Arquivos produzidos** (caminhos em `outputs/`, `src/`)
 
-**Data checks**
-| Check | Result |
+**Checagens de dados**
+| Checagem | Resultado |
 |---|---|
-| Rows before/after merges | |
-| Unmatched keys | |
-| Missingness | |
-| Units / deflation | |
+| Linhas antes/depois dos merges | |
+| Chaves sem correspondência | |
+| Dados faltantes | |
+| Unidades / deflação | |
 
-**Specifications run** (equation, sample, estimator, SEs)
+**Especificações rodadas** (equação, amostra, estimador, erros-padrão)
 
-**Key results** — label each DESCRIPTIVE or CAUSAL
+**Principais resultados** — rotule cada um como DESCRITIVO ou CAUSAL
 
-**Assumptions made**
+**Premissas adotadas**
 
-**Failures / things that did not work**
+**Falhas / o que não funcionou**
 
-**Questions for the reviewer**
+**Perguntas para o revisor**

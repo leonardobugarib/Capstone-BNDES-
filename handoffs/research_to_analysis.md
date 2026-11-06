@@ -1,23 +1,23 @@
-# Handoff: Research → Analysis (Perplexity → Claude)
-> Newest handoff on top. Copy the template for each new one.
+# Handoff: Pesquisa → Análise (Perplexity → Claude)
+> Handoff mais recente no topo. Copie o modelo para cada novo handoff.
 
 ---
-## Template
-**Date:** 
-**Task IDs:** 
-**Approved decisions used:** D-...
-**What was researched:** 
+## Modelo
+**Data:** 
+**IDs das tarefas:** 
+**Decisões aprovadas usadas:** D-...
+**O que foi pesquisado:** 
 
-**Data to fetch**
-| Source ID | Exact URL / file | Variables | Filters | Notes |
+**Dados a buscar**
+| ID da fonte | URL / arquivo exato | Variáveis | Filtros | Observações |
 |---|---|---|---|---|
 
-**Definitions and formulas to implement**
+**Definições e fórmulas a implementar**
 
-**Known limitations / traps**
+**Limitações conhecidas / armadilhas**
 
-**What Claude must NOT assume**
+**O que o Claude NÃO deve presumir**
 
-**Open questions (need Leonardo)**
+**Perguntas em aberto (precisam do Leonardo)**
 
-**Acceptance criteria for Claude's work**
+**Critérios de aceitação do trabalho do Claude**

@@ -1,2 +1,2 @@
-# Processed data
-Generated only by scripts in `src/`. Safe to delete and rebuild.
+# Dados processados
+Gerados apenas pelos scripts em `src/`. Podem ser apagados e reconstruídos.

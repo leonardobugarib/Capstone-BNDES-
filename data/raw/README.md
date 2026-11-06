@@ -1,2 +1,2 @@
-# Raw data (read-only)
-Original downloads. Never edit. Name as `source_YYYY-MM-DD.ext`. Large files stay on Google Drive (ignored by git); record origin in `research/source_register.csv`.
+# Dados brutos (somente leitura)
+Downloads originais. Nunca edite. Nomeie como `fonte_AAAA-MM-DD.ext`. Arquivos grandes ficam no Google Drive (ignorados pelo git); registre a origem em `research/source_register.csv`.
