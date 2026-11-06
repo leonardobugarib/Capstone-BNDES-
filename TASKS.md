@@ -14,7 +14,8 @@
 |---|---|---|---|
 | T-04 | Download raw data, report schemas, coverage, missingness | C | `outputs/tables/data_profile.md` exists |
 | T-05 | Test merges BNDES × RAIS × IBGE at UF and municipality | C | Merge-rate report per level |
-| T-06 | Decide D-001, D-002, D-003 | L | Status APPROVED in DECISIONS |
+| T-06 | Approve or reject PROPOSED decisions D-001–D-007; close OPEN D-001a and D-004 | L | No PROPOSED or OPEN left in DECISIONS |
+| T-16 | Validate scope and deliverable (HTML site + simulator) with Prof. Michel | L | Advisor feedback logged in DECISIONS |
 | T-07 | Write feasibility memo | C draft, P review, L approve | `outputs/feasibility_memo.md` |
 
 ## LATER
