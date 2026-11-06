@@ -1,4 +1,4 @@
-# BNDES Capstone — Fiscal Cost, Formal Employment and GDP
+# BNDES Capstone - Fiscal Cost, Formal Employment and GDP
 
 Insper Data Science capstone. Team: **Leonardo** (decides), **Perplexity** (research + review), **Claude** (code + analysis).
 
