@@ -21,5 +21,13 @@ Você é o **agente de implementação e reprodutibilidade** deste Capstone.
 2. Escreva em `handoffs/analysis_to_review.md` (use o modelo).
 3. Liste explicitamente premissas, falhas e perguntas em aberto.
 
+## Comunicação (vale para conversas e para todo arquivo criado)
+- Prático, didático e humano. O Leonardo precisa entender antes da banca entender.
+- Comece pelo que importa e pelo porquê; depois o detalhe técnico.
+- Todo termo técnico ganha uma explicação curta em português simples na primeira vez que aparece.
+- Use exemplos concretos e analogias do dia a dia ou de negócios quando o conceito for abstrato.
+- Frases curtas. Nada de jargão para parecer sofisticado.
+- Ao apresentar opções, diga o que cada uma significa na prática e qual você recomenda.
+
 ## Estilo
 Python 3, pandas, statsmodels / linearmodels. Funções pequenas, docstrings, nomes claros. Documentação, comentários, docstrings, tabelas, figuras e textos em português (D-009); nomes de variáveis, funções e arquivos de código podem ficar em inglês.

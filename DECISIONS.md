@@ -6,7 +6,7 @@
 | ID | Decisão | Status | Escolha | Justificativa | Alternativas | Data |
 |---|---|---|---|---|---|---|
 | D-001 | Definição de custo fiscal | PROPOSTA | Subsídio implícito por operação = (custo de oportunidade − taxa do contrato) × valor × prazo, em valor presente; calibrado contra o *Orçamento de Subsídios da União* | Única definição que pode ser construída por UF e setor a partir dos dados de operação do BNDES | Só explícito (equalização do Tesouro); total (implícito + explícito) só em nível nacional | 2026-11-06 |
-| D-001a | Benchmark de custo de oportunidade da D-001 | PROPOSTA | Três cenários calculados sempre juntos: (1) custo médio de emissão da DPMFi = cenário principal; (2) Selic; (3) NTN-B | DPMFi é o "Custo TN" do Tesouro e permite calibrar contra o número oficial; Selic e NTN-B mostram o intervalo de sensibilidade | Benchmark único | 2026-11-06 |
+| D-001a | Benchmark de custo de oportunidade da D-001 | APROVADA | Três cenários calculados sempre juntos: (1) custo médio de emissão da DPMFi = cenário principal; (2) Selic; (3) NTN-B | DPMFi é o "Custo TN" do Tesouro e permite calibrar contra o número oficial; Selic e NTN-B mostram o intervalo de sensibilidade | Benchmark único | 2026-11-06 |
 | D-002 | Unidade geográfica | APROVADA | UF como unidade principal; município como teste de robustez | UF casa com o PIB estadual e mantém o painel tratável; município dá mais variação e reduz o viés de atribuição pela sede | Só UF; município como principal; microrregião | 2026-11-06 |
 | D-003 | Período | APROVADA | 2002–2023 (PIB estadual); emprego até 2024 | Limitado pela defasagem de divulgação das Contas Regionais do IBGE; BNDES e RAIS cobrem mais anos | 2002–2021 (base do Dataverse Insper); 2008+ se os campos de taxa forem ruins antes de 2008 | 2026-11-06 |
 | D-004 | Operações do BNDES no escopo | ABERTA — em discussão | | Afeta os totais e a comparação com os números oficiais | Todas; só reembolsáveis domésticas (excluir não reembolsáveis e exportação); só diretas; por setor | |
@@ -19,7 +19,7 @@
 ## Detalhamento
 
 ### D-001a — Benchmark de custo de oportunidade
-- **Status:** PROPOSTA (falta o Leonardo confirmar como APROVADA)
+- **Status:** APROVADA
 - **Escolha:** o subsídio é calculado em três cenários de custo de oportunidade, sempre os três juntos:
     1. **Principal:** custo médio de emissão dos títulos da Dívida Pública Mobiliária Federal interna (DPMFi), série do Tesouro Nacional. É o único usado na manchete e na calibração contra o número oficial.
     2. **Selic:** custo de oportunidade de curto prazo; tende a ser o teto, porque os contratos do BNDES são longos.
@@ -28,7 +28,7 @@
 - **Por quê:** o Boletim de Subsídios do Tesouro ao BNDES define o custo de captação do Tesouro ("Custo TN") como o custo médio de emissão da DPMFi. Usar o mesmo benchmark deixa nossa estimativa comparável ao subsídio oficial.
 - **Evidência:** [Boletim de Subsídios do Tesouro Nacional ao BNDES e à FINEP, 3º bimestre de 2026](https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/55183_1737678/Boletim%20de%20Subs%C3%ADdios%20do%20Tesouro%20Nacional%20ao%20BNDES%20e%20a%20FINEP%20-%203%C2%BA%20Bimestre%202026.pdf).
 - **Consequências:** precisamos da série mensal do custo médio de emissão da DPMFi (Relatório Mensal da Dívida). Atenção: esse benchmark mede bem o custo dos recursos que o Tesouro emprestou ao BNDES; para operações financiadas com FAT ou recursos próprios, o custo de oportunidade é discutível e precisa ser declarado como premissa.
-- **Aprovada por Leonardo em:** 
+- **Aprovada por Leonardo em:** 2026-11-06 (no chat com o Claude)
 
 ### D-008 — Stack técnica
 - **Status:** APROVADA
