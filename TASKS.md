@@ -14,7 +14,7 @@
 |---|---|---|---|
 | T-04 | Baixar dados brutos, reportar esquemas, cobertura e dados faltantes | C | `outputs/tables/data_profile.md` existe |
 | T-05 | Testar merges BNDES × RAIS × IBGE por UF e por município | C | Relatório de taxa de match por nível |
-| T-06 | Aprovar ou rejeitar as decisões PROPOSTAS (D-001, D-005, D-006) | L | Nenhuma PROPOSTA ou ABERTA no DECISIONS |
+| T-06 | Avaliar D-005 (desenho do modelo) e D-006 (fonte de emprego) conforme o projeto andar | L | D-005 e D-006 APROVADAS ou REJEITADAS antes da T-10 |
 | T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
 | T-07 | Escrever o memorando de viabilidade | C rascunha, P revisa, L aprova | `outputs/feasibility_memo.md` |
 
@@ -34,6 +34,7 @@
 | T-00 | Criar repositório e estrutura | 2026-11-06 |
 | — | Aprovadas D-001a, D-002, D-003, D-007, D-008, D-009 | 2026-11-06 |
 | — | Aprovada D-004 (opção C) | 2026-11-07 |
+| — | Aprovadas D-001 e D-010 (gráficos: Seaborn + HoloViz) | 2026-11-07 |
 
 ## Bloqueios
 - Nenhum no momento. D-001, D-005 e D-006 seguem PROPOSTAS, mas não bloqueiam a T-04.

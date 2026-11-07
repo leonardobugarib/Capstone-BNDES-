@@ -7,3 +7,9 @@ linearmodels
 matplotlib
 seaborn
 pytest
+hvplot
+holoviews
+panel
+bokeh
+geopandas
+geobr

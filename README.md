@@ -33,6 +33,18 @@ Capstone da pós-graduação em Data Science e Decisão do Insper. Equipe: **Leo
 
 Os agentes se comunicam só pelos arquivos em `handoffs/`. O Leonardo leva os handoffs entre eles e aprova as decisões.
 
+## Divisão de trabalho entre os agentes
+| Etapa | Perplexity (pesquisa e crítica) | Claude (execução e reprodutibilidade) |
+|---|---|---|
+| Desenho da pesquisa | Encontra a literatura relevante e questiona a estratégia de identificação | Transforma o desenho aprovado num plano de análise executável |
+| Dados | Localiza as bases originais, a documentação, as definições e os limites de cobertura | Baixa os dados, perfila as colunas, limpa os registros e monta a base analítica |
+| Economia | Investiga as convenções de custo fiscal, premissas alternativas e objeções de método | Implementa as fórmulas aprovadas e os cenários de sensibilidade |
+| Análise | Revisa se as interpretações batem com as evidências e com a literatura citada | Roda a análise descritiva, os modelos econométricos, os diagnósticos e os testes de robustez |
+| Redação | Verifica afirmações factuais e referências | Redige métodos, resultados, tabelas e apêndice técnico |
+| Controle de qualidade | Critica os resultados de forma independente | Reproduz os cálculos e corrige os problemas documentados |
+
+O Leonardo decide em todas as etapas. Nenhum agente aprova o próprio trabalho.
+
 ## O ciclo
 ```
 Leonardo aprova → Perplexity pesquisa → handoffs/research_to_analysis.md
