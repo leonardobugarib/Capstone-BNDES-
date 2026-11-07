@@ -15,7 +15,7 @@ Os desembolsos do BNDES geram efeitos em emprego formal e PIB que justifiquem se
 |---|---|
 | Unidade de análise | UF como principal; município como robustez (D-002, aprovada) |
 | Período | 2002–2023; emprego até 2024 (D-003, aprovada) |
-| Operações do BNDES incluídas | A DEFINIR: diretas / indiretas / automáticas, setores (ver D-004) |
+| Operações do BNDES incluídas | Crédito reembolsável para empresas (diretas + indiretas); setor público como robustez; não reembolsáveis e exportação fora (D-004, aprovada) |
 | Variáveis de resultado | Emprego formal (RAIS/CAGED), PIB (contas regionais/municipais do IBGE) |
 | Tratamento / exposição | Desembolsos do BNDES (dados abertos do BNDES) |
 | Definição de custo fiscal | A DEFINIR (ver D-001 e D-001a): subsídio implícito = (custo médio de emissão da DPMFi − TJLP/TLP do contrato) × saldo |

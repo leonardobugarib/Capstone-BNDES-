@@ -9,7 +9,7 @@
 | D-001a | Benchmark de custo de oportunidade da D-001 | APROVADA | Três cenários calculados sempre juntos: (1) custo médio de emissão da DPMFi = cenário principal; (2) Selic; (3) NTN-B | DPMFi é o "Custo TN" do Tesouro e permite calibrar contra o número oficial; Selic e NTN-B mostram o intervalo de sensibilidade | Benchmark único | 2026-11-06 |
 | D-002 | Unidade geográfica | APROVADA | UF como unidade principal; município como teste de robustez | UF casa com o PIB estadual e mantém o painel tratável; município dá mais variação e reduz o viés de atribuição pela sede | Só UF; município como principal; microrregião | 2026-11-06 |
 | D-003 | Período | APROVADA | 2002–2023 (PIB estadual); emprego até 2024 | Limitado pela defasagem de divulgação das Contas Regionais do IBGE; BNDES e RAIS cobrem mais anos | 2002–2021 (base do Dataverse Insper); 2008+ se os campos de taxa forem ruins antes de 2008 | 2026-11-06 |
-| D-004 | Operações do BNDES no escopo | ABERTA — em discussão | | Afeta os totais e a comparação com os números oficiais | Todas; só reembolsáveis domésticas (excluir não reembolsáveis e exportação); só diretas; por setor | |
+| D-004 | Operações do BNDES no escopo | APROVADA | Principal: crédito reembolsável para empresas (diretas + indiretas). Robustez: incluir setor público (estados e municípios) como categoria separada. Fora da análise, mas na tabela de conciliação: não reembolsáveis e exportação | Mantém uma cadeia única (crédito com taxa → investimento local → emprego local) e permite explicar a diferença em relação ao total oficial | Todas; só empresas sem teste com setor público; só diretas | 2026-11-07 |
 | D-005 | Escopo causal vs descritivo | PROPOSTA | Painel com efeitos fixos (UF + ano) e defasagens 0–4 como baseline, rotulado como associação; event study da troca TJLP→TLP (2018) como desenho mais próximo de causal | Viável em 4 semanas; o event study usa um choque de política | Só descritivo; variável instrumental (shift-share); controle sintético | 2026-11-06 |
 | D-006 | Fonte de emprego | PROPOSTA | Estoque da RAIS (vínculos ativos em 31/12) | Anual, série longa, município × CNAE; o Novo CAGED tem quebra em 2020 | Fluxos do Novo CAGED; ambos | 2026-11-06 |
 | D-007 | Deflator | APROVADA | IPCA, R$ constantes de 2024 | Padrão para valores financeiros; deflator do PIB só para PIB, se necessário | Deflator do PIB | 2026-11-06 |
@@ -29,6 +29,17 @@
 - **Evidência:** [Boletim de Subsídios do Tesouro Nacional ao BNDES e à FINEP, 3º bimestre de 2026](https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/55183_1737678/Boletim%20de%20Subs%C3%ADdios%20do%20Tesouro%20Nacional%20ao%20BNDES%20e%20a%20FINEP%20-%203%C2%BA%20Bimestre%202026.pdf).
 - **Consequências:** precisamos da série mensal do custo médio de emissão da DPMFi (Relatório Mensal da Dívida). Atenção: esse benchmark mede bem o custo dos recursos que o Tesouro emprestou ao BNDES; para operações financiadas com FAT ou recursos próprios, o custo de oportunidade é discutível e precisa ser declarado como premissa.
 - **Aprovada por Leonardo em:** 2026-11-06 (no chat com o Claude)
+
+### D-004 — Operações do BNDES no escopo
+- **Status:** APROVADA
+- **Em uma frase:** entra o crédito que tem taxa de juros e vira investimento dentro da UF.
+- **Escolha (opção C):**
+    1. **Modelo principal:** operações reembolsáveis para empresas, diretas e indiretas (inclui FINAME e repasses por bancos).
+    2. **Teste de robustez:** o mesmo modelo incluindo os empréstimos a estados e municípios, marcados como categoria separada.
+    3. **Fora da análise:** operações não reembolsáveis (não têm taxa; funcionam como doação) e exportação (a demanda vem de fora e o efeito pode não ocorrer na UF). Elas aparecem numa tabela de conciliação que mostra quanto do total desembolsado ficou fora e por quê.
+- **Por quê:** misturar doação ou exportação com crédito para investimento local distorce o custo fiscal por emprego. Manter as indiretas é obrigatório para a H2 (efeito por porte), porque as empresas menores entram quase todas por elas.
+- **Consequências:** a T-04 precisa conferir se os campos do BNDES (tipo de cliente, produto, forma de apoio, natureza pública/privada) separam bem essas categorias. Se o setor público não puder ser identificado com segurança, o teste de robustez cai e fica só o modelo principal (opção B), registrado aqui.
+- **Aprovada por Leonardo em:** 2026-11-07 (no chat com o Claude)
 
 ### D-008 — Stack técnica
 - **Status:** APROVADA
