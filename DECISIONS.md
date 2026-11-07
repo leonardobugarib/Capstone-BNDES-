@@ -18,7 +18,7 @@
 
 ## Detalhamento
 
-### D-001a — Benchmark de custo de oportunidade
+### D-001a - Benchmark de custo de oportunidade
 - **Status:** APROVADA
 - **Escolha:** o subsídio é calculado em três cenários de custo de oportunidade, sempre os três juntos:
     1. **Principal:** custo médio de emissão dos títulos da Dívida Pública Mobiliária Federal interna (DPMFi), série do Tesouro Nacional. É o único usado na manchete e na calibração contra o número oficial.
@@ -30,7 +30,7 @@
 - **Consequências:** precisamos da série mensal do custo médio de emissão da DPMFi (Relatório Mensal da Dívida). Atenção: esse benchmark mede bem o custo dos recursos que o Tesouro emprestou ao BNDES; para operações financiadas com FAT ou recursos próprios, o custo de oportunidade é discutível e precisa ser declarado como premissa.
 - **Aprovada por Leonardo em:** 2026-11-06 (no chat com o Claude)
 
-### D-004 — Operações do BNDES no escopo
+### D-004 - Operações do BNDES no escopo
 - **Status:** APROVADA
 - **Em uma frase:** entra o crédito que tem taxa de juros e vira investimento dentro da UF.
 - **Escolha (opção C):**
@@ -41,7 +41,7 @@
 - **Consequências:** a T-04 precisa conferir se os campos do BNDES (tipo de cliente, produto, forma de apoio, natureza pública/privada) separam bem essas categorias. Se o setor público não puder ser identificado com segurança, o teste de robustez cai e fica só o modelo principal (opção B), registrado aqui.
 - **Aprovada por Leonardo em:** 2026-11-07 (no chat com o Claude)
 
-### D-008 — Stack técnica
+### D-008 - Stack técnica
 - **Status:** APROVADA
 - **Escolha:** exploração e pipeline em Python com pandas, statsmodels e linearmodels, rodando no Google Colab a partir da raiz do repositório com `requirements.txt`. Quarto (`.qmd` → HTML) só para o site final e os slides reveal.js, publicados no GitHub Pages.
 - **Por quê:** a estrutura do repositório e o `CLAUDE.md` já assumem Colab + pandas; trocar por uv/polars adicionaria custo de configuração sem ganho analítico neste tamanho de dados (painéis agregados UF × ano). A entrega em HTML ainda precisa de um gerador de site.
@@ -49,7 +49,7 @@
 - **Consequências:** sem polars, DuckDB, uv ou pre-commit no pipeline. A agregação pesada da RAIS roda no BigQuery (Base dos Dados) e só as tabelas agregadas são baixadas. Uma pasta `site/` com os arquivos do Quarto entra quando começar o trabalho do site (T-14/T-15). GitHub Pages em repositório privado exige plano pago do GitHub; sem ele, o repositório ou uma cópia de `site/` precisa ser pública.
 - **Aprovada por Leonardo em:** 2026-11-06 (no chat com o Claude)
 
-### D-009 — Idioma
+### D-009 - Idioma
 - **Status:** APROVADA
 - **Escolha:** português em toda a documentação do repositório, nos arquivos de `outputs/`, no relatório e na apresentação. Nomes de variáveis, funções e arquivos de código podem ficar em inglês, por convenção.
 - **Por quê:** a entrega e a apresentação do Capstone são em português.
