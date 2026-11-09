@@ -1,0 +1,10 @@
+modalidade,forma,natureza,n_operacoes,valor_contratado
+NÃO REEMBOLSÁVEL,DIRETA,administração pública direta,144,2258825504.4
+NÃO REEMBOLSÁVEL,DIRETA,privada,1385,8023687885.39
+NÃO REEMBOLSÁVEL,DIRETA,pública (indireta/empresas públicas),83,1757404379.71
+REEMBOLSÁVEL,DIRETA,administração pública direta,920,113984343261.85
+REEMBOLSÁVEL,DIRETA,privada,16592,876514431049.77
+REEMBOLSÁVEL,DIRETA,pública (indireta/empresas públicas),702,131620679618.75
+REEMBOLSÁVEL,INDIRETA,administração pública direta,50,4252082259.7
+REEMBOLSÁVEL,INDIRETA,privada,3927,97212846724.51
+REEMBOLSÁVEL,INDIRETA,pública (indireta/empresas públicas),93,1094326513.16

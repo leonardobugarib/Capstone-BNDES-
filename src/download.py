@@ -1,0 +1,239 @@
+"""Baixa os dados brutos do projeto para `data/raw/`.
+
+Por que existe: toda análise precisa partir dos arquivos originais, sem edição
+manual. Este script baixa cada fonte, salva com a data do download no nome
+(`fonte_AAAA-MM-DD.ext`, regra do `data/raw/README.md`) e registra num
+manifesto a URL, o tamanho e o hash SHA-256 de cada arquivo. O hash é uma
+"impressão digital": se alguém baixar de novo e o hash mudar, a fonte mudou.
+
+Uso (a partir da raiz do repositório):
+    python -m src.download                 # baixa tudo que ainda não existe
+    python -m src.download --only bndes    # só as fontes cujo id começa com "bndes"
+    python -m src.download --skip-large    # pula arquivos acima de 500 MB
+
+Nunca sobrescreve um arquivo que já existe em `data/raw/`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import hashlib
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data" / "raw"
+MANIFEST = ROOT / "outputs" / "tables" / "download_manifest.csv"
+
+BNDES = "https://dadosabertos.bndes.gov.br/dataset"
+SGS = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json&dataInicial={ini}&dataFinal={fim}"
+SIDRA = "https://apisidra.ibge.gov.br/values"
+
+
+@dataclass(frozen=True)
+class Source:
+    """Uma fonte a baixar.
+
+    id: nome curto, vira o prefixo do arquivo.
+    url: endereço exato (ou lista de URLs, no caso de séries do BCB em blocos).
+    ext: extensão do arquivo salvo.
+    approx_mb: tamanho aproximado, para o filtro --skip-large.
+    note: para que serve no projeto.
+    """
+
+    id: str
+    url: str | list[str]
+    ext: str
+    approx_mb: float
+    note: str
+
+
+def _sgs_urls(code: int, start_year: int = 2000, end_year: int = 2026) -> list[str]:
+    """A API do BCB limita cada consulta a 10 anos; quebra o período em blocos."""
+    urls = []
+    for ini in range(start_year, end_year + 1, 10):
+        fim = min(ini + 9, end_year)
+        urls.append(SGS.format(code=code, ini=f"01/01/{ini}", fim=f"31/12/{fim}"))
+    return urls
+
+
+SOURCES: list[Source] = [
+    # --- BNDES: operações contratadas (base do subsídio por operação, gate de 11/11)
+    Source(
+        "bndes_operacoes_nao_automaticas",
+        f"{BNDES}/10e21ad1-568e-45e5-a8af-43f2c05ef1a2/resource/6f56b78c-510f-44b6-8274-78a5b7e931f4/download/operacoes-financiamento-operacoes-nao-automaticas.csv",
+        "csv", 20, "Operações diretas e indiretas não automáticas, com taxa, prazo e UF",
+    ),
+    Source(
+        "bndes_operacoes_indiretas_automaticas",
+        f"{BNDES}/10e21ad1-568e-45e5-a8af-43f2c05ef1a2/resource/612faa0b-b6be-4b2c-9317-da5dc2c0b901/download/operacoes-financiamento-operacoes-indiretas-automaticas.csv",
+        "csv", 1210, "Operações indiretas automáticas (FINAME, repasses por bancos)",
+    ),
+    Source(
+        "bndes_dicionario_nao_automaticas",
+        f"{BNDES}/10e21ad1-568e-45e5-a8af-43f2c05ef1a2/resource/9dcdee83-de84-4547-946b-bff5335428db/download/dicionario-de-dados-operacoes-contratadas-na-forma-indireta-direta-nao-automatica.pdf",
+        "pdf", 0.1, "Dicionário de dados das operações não automáticas",
+    ),
+    Source(
+        "bndes_dicionario_indiretas_automaticas",
+        f"{BNDES}/10e21ad1-568e-45e5-a8af-43f2c05ef1a2/resource/e713bb2d-427c-43a3-b2a9-9e29ea6e57bf/download/dicionario-de-dados-operacoes-contratadas-na-forma-indireta-automatica.pdf",
+        "pdf", 0.1, "Dicionário de dados das operações indiretas automáticas",
+    ),
+    # --- BNDES: desembolsos (o dinheiro que efetivamente saiu, por mês)
+    Source(
+        "bndes_desembolsos_mensais",
+        f"{BNDES}/102e89ec-836a-4ae0-acc7-74ac2a804c1c/resource/179950b8-b504-4cc7-b0db-9c9eed99e9ba/download/desembolsos-mensais.csv",
+        "csv", 755, "Desembolsos mensais por cliente, UF, município, setor e produto",
+    ),
+    Source(
+        "bndes_dicionario_desembolsos_mensais",
+        f"{BNDES}/102e89ec-836a-4ae0-acc7-74ac2a804c1c/resource/d11d3295-abb5-438d-8a1d-847b0a135eff/download/dicionario-de-dados-desembolsos-mensais-do-sistema-bndes.pdf",
+        "pdf", 0.1, "Dicionário de dados dos desembolsos mensais",
+    ),
+    Source(
+        "bndes_mapeamento_cnae",
+        f"{BNDES}/102e89ec-836a-4ae0-acc7-74ac2a804c1c/resource/94ca01fe-7554-49a2-9200-e9625a304b88/download/desembolsos-mensais-mapeamento-de-bndes-para-cnae.csv",
+        "csv", 0.1, "De-para entre setor BNDES e CNAE",
+    ),
+    Source(
+        "bndes_desembolsos_por_uf",
+        f"{BNDES}/e8af6ed2-c028-4e63-bd28-dff6c31e42d5/resource/51094971-4f4f-4c43-9912-3b2f1c9c60ed/download/desembolsos-por-uf-desembolsos.csv",
+        "csv", 0.2, "Total oficial de desembolsos por UF (para conciliação)",
+    ),
+    # --- BCB (SGS): juros e inflação, séries mensais
+    Source("bcb_selic_mensal", _sgs_urls(4390), "json", 0.1, "SGS 4390: Selic acumulada no mês (% a.m.)"),
+    Source("bcb_tjlp", _sgs_urls(256), "json", 0.1, "SGS 256: TJLP (% a.a.)"),
+    Source("bcb_ipca_mensal", _sgs_urls(433), "json", 0.1, "SGS 433: IPCA, variação mensal (%)"),
+    # --- IBGE (SIDRA): PIB por UF e população
+    Source(
+        "ibge_pib_uf",
+        f"{SIDRA}/t/5938/n3/all/v/37/p/all?formato=json",
+        "json", 0.5, "SIDRA 5938, v37: PIB a preços correntes (R$ mil), por UF",
+    ),
+    Source(
+        "ibge_populacao_uf",
+        f"{SIDRA}/t/6579/n3/all/v/9324/p/all?formato=json",
+        "json", 0.2, "SIDRA 6579, v9324: população residente estimada, por UF",
+    ),
+]
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _download_stream(url: str, dest: Path, retries: int = 8) -> None:
+    """Baixa em pedaços (arquivos de 1 GB não cabem bem na memória).
+
+    Se a conexão cair no meio, retoma de onde parou (cabeçalho HTTP Range),
+    em vez de recomeçar do zero.
+    """
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    for attempt in range(1, retries + 1):
+        done = tmp.stat().st_size if tmp.exists() else 0
+        headers = {"Range": f"bytes={done}-"} if done else {}
+        try:
+            with requests.get(url, stream=True, timeout=120, headers=headers) as r:
+                if r.status_code == 416:  # nada mais a baixar
+                    break
+                r.raise_for_status()
+                if done and r.status_code != 206:  # servidor ignorou o Range: recomeça
+                    done = 0
+                with tmp.open("ab" if done else "wb") as f:
+                    for chunk in r.iter_content(chunk_size=1 << 20):
+                        f.write(chunk)
+            break
+        except (requests.ConnectionError, requests.exceptions.ChunkedEncodingError) as e:
+            print(f"  conexão caiu (tentativa {attempt}/{retries}), retomando: {e}", file=sys.stderr)
+            if attempt == retries:
+                raise
+    tmp.rename(dest)
+
+
+def _download_json_blocks(urls: list[str], dest: Path) -> None:
+    """Junta as respostas em blocos do BCB num único JSON (lista de registros)."""
+    records: list[dict] = []
+    for url in urls:
+        r = requests.get(url, timeout=120)
+        r.raise_for_status()
+        records.extend(r.json())
+    dest.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+
+
+def _append_manifest(row: dict) -> None:
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    new = not MANIFEST.exists()
+    with MANIFEST.open("a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(row))
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+def existing_file(source: Source) -> Path | None:
+    """Devolve o download mais recente desta fonte, se houver."""
+    files = sorted(RAW_DIR.glob(f"{source.id}_????-??-??.{source.ext}"))
+    return files[-1] if files else None
+
+
+def download(source: Source, today: str) -> Path:
+    """Baixa uma fonte, se ainda não existir, e registra no manifesto."""
+    found = existing_file(source)
+    if found:
+        print(f"[já existe] {found.name}")
+        return found
+    dest = RAW_DIR / f"{source.id}_{today}.{source.ext}"
+    print(f"[baixando] {source.id} -> {dest.name}")
+    if isinstance(source.url, list):
+        _download_json_blocks(source.url, dest)
+    else:
+        _download_stream(source.url, dest)
+    _append_manifest({
+        "id": source.id,
+        "arquivo": dest.name,
+        "url": source.url if isinstance(source.url, str) else " | ".join(source.url),
+        "data_download": today,
+        "bytes": dest.stat().st_size,
+        "sha256": _sha256(dest),
+        "nota": source.note,
+    })
+    return dest
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--only", help="baixa só as fontes cujo id começa com este prefixo")
+    p.add_argument("--skip-large", action="store_true", help="pula arquivos acima de 500 MB")
+    args = p.parse_args(argv)
+
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    today = dt.date.today().isoformat()
+    failures = []
+    for s in SOURCES:
+        if args.only and not s.id.startswith(args.only):
+            continue
+        if args.skip_large and s.approx_mb > 500:
+            print(f"[pulado, grande] {s.id} (~{s.approx_mb:.0f} MB)")
+            continue
+        try:
+            download(s, today)
+        except Exception as e:  # registra e segue para a próxima fonte
+            print(f"[FALHOU] {s.id}: {e}", file=sys.stderr)
+            failures.append(s.id)
+    if failures:
+        print(f"Falharam: {', '.join(failures)}", file=sys.stderr)
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
