@@ -16,8 +16,8 @@
 | D-008 | Stack técnica | APROVADA | Google Colab + pandas/statsmodels/linearmodels para o código (como no `requirements.txt`); Quarto só para gerar o site e os slides em HTML, publicados no GitHub Pages | Mantém o fluxo em Colab já previsto; o Quarto dá a apresentação em HTML que o projeto precisa | uv + polars + DuckDB + Quarto (plano mestre original) | 2026-11-06 |
 | D-009 | Idioma | APROVADA | Português em toda a documentação, nos resultados, no relatório e na apresentação; nomes de variáveis e funções no código podem ficar em inglês | Entrega e apresentação são em português | Inglês | 2026-11-06 |
 | D-010 | Gráficos e visualização | APROVADA | Seaborn para gráficos estáticos (relatório, apêndice, slides); HoloViz (hvPlot + Panel) para gráficos e painéis interativos; mapas por UF com geopandas + geobr em hvPlot. Interativos exportados em HTML e embutidos no site Quarto | Apresentação mais visual e interativa, mantendo gráficos estáticos limpos para o relatório | Plotly; só matplotlib | 2026-11-07 |
-| D-011 | Unidade da exposição por UF; tratamento de `uf = IE` e do Mercado de Capitais | PROPOSTA (Claude, 2026-11-12) | Tratamento = desembolso observado por UF (base mensal, só crédito elegível); subsídio calculado por contrato e apresentado em análise separada, sem razão direta custo/emprego até alinhar as unidades; `IE` = categoria "não atribuível"; Mercado de Capitais fora do principal e do subsídio, dentro da conciliação | A base mensal tem geografia limpa e bate com o total oficial; a de operações tem taxa e prazo, mas 11% do valor sem UF. A revisão do Perplexity (12/11) classificou como gravidade A misturar as duas sem decisão explícita | Exposição por contratação (perde 11% do valor); rateio de `IE` por suposição (proibido pela revisão); incluir Mercado de Capitais no subsídio (sem taxa, não há fórmula) | 2026-11-12 |
-| D-012 | Caminho de acesso à RAIS | PROPOSTA (Claude, 2026-11-12) | FTP público do MTE (`ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/`), arquivo de estabelecimentos por ano (`RAIS_ESTAB_PUB.7z`), agregado por UF e CNAE em `src/` | Não precisa de projeto no Google Cloud nem de cartão; cobre 1985–2023; o arquivo de estabelecimentos já traz o estoque de vínculos em 31/12 | Base dos Dados no BigQuery (exige Google Cloud); tabelas do IPEADATA (granularidade não confirmada) | 2026-11-12 |
+| D-011 | Unidade da exposição por UF; tratamento de `uf = IE` e do Mercado de Capitais | APROVADA | Tratamento = desembolso observado por UF (base mensal, só crédito elegível); subsídio calculado por contrato e apresentado em análise separada, sem razão direta custo/emprego até alinhar as unidades; `IE` = categoria "não atribuível"; Mercado de Capitais fora do principal e do subsídio, dentro da conciliação | A base mensal tem geografia limpa e bate com o total oficial; a de operações tem taxa e prazo, mas 11% do valor sem UF. A revisão do Perplexity (12/11) classificou como gravidade A misturar as duas sem decisão explícita | Exposição por contratação (perde 11% do valor); rateio de `IE` por suposição (proibido pela revisão); incluir Mercado de Capitais no subsídio (sem taxa, não há fórmula) | 2026-11-12 |
+| D-012 | Caminho de acesso à RAIS | APROVADA | FTP público do MTE (`ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/`), arquivo de estabelecimentos por ano (`RAIS_ESTAB_PUB.7z`), agregado por UF e CNAE em `src/` | Não precisa de projeto no Google Cloud nem de cartão; cobre 1985–2023; o arquivo de estabelecimentos já traz o estoque de vínculos em 31/12 | Base dos Dados no BigQuery (exige Google Cloud); tabelas do IPEADATA (granularidade não confirmada) | 2026-11-12 |
 
 ## Detalhamento
 
@@ -60,7 +60,7 @@
 - **Aprovada por Leonardo em:** 2026-11-06 (no chat com o Claude)
 
 ### D-011 - Unidade da exposição por UF, `IE` e Mercado de Capitais
-- **Status:** PROPOSTA pelo Claude em 2026-11-12, a partir da revisão do Perplexity (gravidade A).
+- **Status:** APROVADA (proposta pelo Claude em 2026-11-12, a partir da revisão do Perplexity).
 - **Em uma frase:** o modelo mede "quanto dinheiro saiu em cada estado"; o custo fiscal mede "quanto o contrato custa ao Tesouro". São duas réguas diferentes e o relatório precisa dizer isso.
 - **Escolha proposta:**
     1. **Tratamento (exposição):** desembolsos mensais por UF, só os produtos de crédito elegível (FINEM, FINAME, Automático, Cartão etc.). Rotulado como "desembolso observado por UF", não como "UF do projeto".
@@ -69,15 +69,15 @@
     4. **Mercado de Capitais** (R$ 114 bi, 5% do desembolsado): fora do tratamento principal e do subsídio; dentro da tabela de conciliação e de uma análise descritiva com e sem ele.
 - **Por quê:** evidência em `outputs/tables/conciliacao_bndes.md`. Contratado e desembolsado elegível ficam próximos no acumulado (95%), mas descasam ano a ano.
 - **Consequências:** `src/build_panel.py` usa a base mensal para a exposição; `src/fiscal_cost.py` usa as bases de operações; H3 passa a ser respondida em duas etapas.
-- **Aprovada por Leonardo em:**
+- **Aprovada por Leonardo em:** 2026-11-12 (no chat com o Claude)
 
 ### D-012 - Caminho de acesso à RAIS
-- **Status:** PROPOSTA pelo Claude em 2026-11-12.
+- **Status:** APROVADA (proposta pelo Claude em 2026-11-12).
 - **Escolha proposta:** FTP público do Ministério do Trabalho, arquivo `RAIS_ESTAB_PUB.7z` de cada ano (estabelecimentos, com município, CNAE e estoque de vínculos ativos em 31/12). O Claude baixa e agrega por UF e CNAE em `src/download_rais.py`; só o agregado vai para `data/processed/`.
 - **Por quê:** o Claude conferiu a listagem do FTP em 2026-11-12 (anos de 1985 a 2023). Não exige Google Cloud nem cartão de crédito, que era o bloqueio da T-04.
 - **Riscos:** arquivos 7z grandes (centenas de MB por ano); layout pode mudar entre anos; 2024 ainda não publicada no FTP em 12/11.
 - **Alternativas:** Base dos Dados (BigQuery, exige Google Cloud); IPEADATA (não confirmado se tem UF por CNAE).
-- **Aprovada por Leonardo em:**
+- **Aprovada por Leonardo em:** 2026-11-12 (no chat com o Claude)
 
 ### D-000 — Título (modelo)
 - **Status:** 
