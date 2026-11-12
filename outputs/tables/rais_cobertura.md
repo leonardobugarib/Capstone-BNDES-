@@ -6,13 +6,14 @@ Vínculo ativo = um emprego formal existente em 31 de dezembro. Somamos os vínc
 
 | Ano | Estabelecimentos | Vínculos ativos | dos quais setor público | UFs | Versão da CNAE |
 |---|---|---|---|---|---|
+| 2002 | 5.898.612 | 28.683.913 | 6.998.140 | 27.0 | 1.0 |
 | 2023 | 11.768.420 | 55.316.614 | 11.436.397 | 27.0 | 2.0 |
 
 ## Colunas encontradas em cada ano
 
 | Ano | Separador | Vínculos | CNAE | Município | Natureza | Linhas sem UF (vínculos) |
 |---|---|---|---|---|---|---|
-| 2023 | `,` | Qtd Vínculos Ativos | CNAE 2.0 Classe - Código | Município - Código | Natureza Jurídica - Código | 711 |
+| 2002 | `;` | Qtd Vínculos Ativos | CNAE 95 Classe | Município | Natureza Jurídica | 0 |
 
 ## Armadilhas conhecidas
 
