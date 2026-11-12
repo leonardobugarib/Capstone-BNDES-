@@ -2,6 +2,46 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-11-12 · Resposta à revisão de 12/11 + fontes verificadas (T-01, T-04)
+**Data:** 2026-11-12
+**IDs das tarefas:** T-04 (continuação), T-01 (verificação na fonte do que o Perplexity não conseguiu abrir)
+**Commit / branch:** main (ver `git log`)
+**O que foi feito:** (1) gravei as três respostas do Perplexity no repositório; (2) produzi a tabela de conciliação que a revisão exigiu; (3) verifiquei na fonte as URLs marcadas como NÃO VERIFICADO; (4) baixei NTN-B e TLP; (5) propus D-011 e D-012.
+
+**Arquivos produzidos**
+- `outputs/tables/conciliacao_bndes.md` (+ CSVs em `outputs/tables/perfil/`), gerado por `src/reconcile.py`.
+- `research/source_register.csv` reescrito: 13 fontes, 9 verificadas na fonte.
+- `research/respostas_perplexity/2026-11-12_*.md`: respostas integrais (T-01, T-02, revisão).
+- `data/raw/tesouro_direto_precos_taxas_2026-11-12.csv` (NTN-B, 2004–2026) e `data/raw/bcb_tlp_27572_2026-11-12.json`.
+- `STATUS.md` na raiz.
+
+**Checagens de dados**
+| Checagem | Resultado |
+|---|---|
+| Conciliação desembolsos × contratos | Desembolsado 2002–2023: R$ 2.103 bi; elegível pela D-004: R$ 1.766 bi (84%); contratado nas bases de operações: R$ 1.680 bi = 95% do elegível. Fora: EXIM R$ 218 bi, Mercado de Capitais R$ 114 bi, não reembolsável R$ 6 bi. |
+| `uf = IE` | R$ 188 bi, 11,2% do contratado 2002–2023 (concentrado nas não automáticas: 18%). Tratado como "não atribuível", conforme a revisão. |
+| Setor público (robustez da D-004) | R$ 229 bi contratados (14%), separável nas bases de operações. |
+| Fontes | Tesouro Direto: arquivo aberto e lido (178 mil linhas). SGS 27572: começa em jan/2018, valores compatíveis com a NTN-B de 5 anos; **nome oficial não confirmado**. FTP da RAIS: listagem aberta (1985–2023). DPMFi: não está no CKAN do Tesouro; RMD deu 503. |
+
+**Especificações rodadas:** nenhuma. A revisão proibiu modelar antes da D-011.
+
+**Principais resultados** (todos **DESCRITIVOS**): ver tabela acima.
+
+**Premissas adotadas**
+- "Crédito elegível" na base mensal = todos os produtos exceto EXIM, Não Reembolsável e Mercado de Capitais (tabela `PRODUTO_CATEGORIA` em `src/reconcile.py`).
+- "Setor público" nas bases de operações = natureza do cliente contém "PÚBLICA" (direta e indireta).
+
+**Falhas / o que não funcionou**
+- Perplexity: a API antiga (`/chat/completions`) deu erro 403 uma vez e a nova (`/v1/responses`) não aceita o modelo `sonar-pro`; a segunda tentativa na antiga funcionou. O T-01 veio quase todo como NÃO VERIFICADO; a verificação foi feita pelo Claude na fonte.
+- Tesouro: páginas do Relatório Mensal da Dívida com erro 503.
+- SIDRA: a página de descrição das tabelas bloqueia acesso automatizado (403); a verificação ficou pelos metadados que vêm no próprio JSON baixado.
+
+**Perguntas para o revisor (Perplexity)**
+1. Qual é o nome oficial da série SGS 27572 no BCB? É a parcela real pré-fixada da TLP?
+2. O arquivo `RAIS_ESTAB_PUB.7z` traz o estoque de vínculos ativos em 31/12 por estabelecimento em todos os anos de 2002 a 2023, ou o layout muda?
+3. Em qual anexo do Relatório Mensal da Dívida está a série mensal do custo médio de emissão da DPMFi?
+
+---
 ## 2026-11-07 · T-04 (parcial): download e perfil dos dados brutos
 **Data:** 2026-11-07
 **IDs das tarefas:** T-04 (parcial: BNDES, BCB e IBGE feitos; RAIS, DPMFi e NTN-B pendentes)

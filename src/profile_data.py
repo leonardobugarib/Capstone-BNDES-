@@ -27,6 +27,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "outputs" / "tables"
+PERFIL = OUT / "perfil"  # tabelas intermediárias do raio-X
 
 MISSING_MARKERS = {"", "----------", "-", "NAN", "NONE", "NULL"}
 SENSITIVE = {"cliente", "cnpj", "descricao_do_projeto", "numero_do_contrato",
@@ -387,9 +388,9 @@ def build_report() -> str:
             continue
         print(f"perfilando {path.name}...")
         p = profile_operations(path)
-        p["gate"].to_csv(OUT / f"gate_{prefix}.csv")
-        p["d004"].to_csv(OUT / f"d004_{prefix}.csv")
-        p["custo"].to_csv(OUT / f"custo_financeiro_{prefix}.csv")
+        p["gate"].to_csv(PERFIL / f"gate_{prefix}.csv")
+        p["d004"].to_csv(PERFIL / f"d004_{prefix}.csv")
+        p["custo"].to_csv(PERFIL / f"custo_financeiro_{prefix}.csv")
         L += section_operations(title, p)
 
     path = latest("bndes_desembolsos_por_uf", "csv")
@@ -399,7 +400,7 @@ def build_report() -> str:
     if dpath:
         print(f"perfilando {dpath.name}...")
         dp = profile_desembolsos(dpath)
-        dp["ano"].to_csv(OUT / "desembolsos_mensais_por_ano.csv")
+        dp["ano"].to_csv(PERFIL / "desembolsos_mensais_por_ano.csv")
         L += section_desembolsos(dp, b["anual"] if b else None)
     else:
         L += ["## BNDES: desembolsos mensais", "", "**Arquivo ainda não baixado.**", ""]
@@ -439,7 +440,7 @@ def build_report() -> str:
 
 
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+    PERFIL.mkdir(parents=True, exist_ok=True)
     report = build_report()
     (OUT / "data_profile.md").write_text(report, encoding="utf-8")
     print(f"salvo em {OUT / 'data_profile.md'}")

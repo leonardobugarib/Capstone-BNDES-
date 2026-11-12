@@ -1,18 +1,20 @@
 # Tarefas
 > Regra: no máximo **3 itens em AGORA**. Termine antes de puxar mais.
 > Responsável: L = Leonardo, P = Perplexity, C = Claude.
+> Visão de uma página: `STATUS.md`.
 
 ## AGORA — Sprint 0: Viabilidade
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
-| T-01 | Mapear fontes de dados: URL, cobertura, granularidade, limitações | P | PROJECT_BRIEF | `source_register.csv` com todas as fontes candidatas preenchidas | A FAZER |
-| T-02 | Convenções de custo fiscal na literatura e em relatórios oficiais | P | D-001 | Seção 1 do `methodology_review.md` com ≥3 métodos com fonte | A FAZER |
 | T-03 | Preencher os A DEFINIR do PROJECT_BRIEF (prazos, orientador, pergunta) | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
+| T-04 | Baixar dados brutos, reportar esquemas, cobertura e dados faltantes | C | handoff 2026-11-12 | `outputs/tables/data_profile.md` existe | EM ANDAMENTO: BNDES, BCB, IBGE, NTN-B e TLP feitos. Faltam custo médio da DPMFi (site do Tesouro instável) e RAIS (espera D-012) |
+| T-17 | Aprovar ou rejeitar D-011 (unidade da exposição, `IE`, Mercado de Capitais) e D-012 (caminho da RAIS) | L | DECISIONS.md, `outputs/tables/conciliacao_bndes.md` | D-011 e D-012 com status final | A FAZER |
 
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |
 |---|---|---|---|
-| T-04 | Baixar dados brutos, reportar esquemas, cobertura e dados faltantes — **EM ANDAMENTO (parcial, 2026-11-07):** BNDES, BCB e IBGE feitos e perfilados; gate de taxa e prazo passa. Faltam RAIS, DPMFi, NTN-B e TLP. Ver `handoffs/analysis_to_review.md` | C | `outputs/tables/data_profile.md` existe |
+| T-18 | Baixar e agregar a RAIS por UF e CNAE (`src/download_rais.py`) | C | `data/processed/rais_uf_cnae_ano.csv` + relatório de cobertura |
+| T-19 | Montar a série NTN-B de 5 anos e a série da TLP (`src/rates.py`) | C | `data/processed/taxas_mensais.csv` com DPMFi, Selic, NTN-B 5a, TJLP, TLP |
 | T-05 | Testar merges BNDES × RAIS × IBGE por UF e por município | C | Relatório de taxa de match por nível |
 | T-06 | Avaliar D-005 (desenho do modelo) e D-006 (fonte de emprego) conforme o projeto andar | L | D-005 e D-006 APROVADAS ou REJEITADAS antes da T-10 |
 | T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
@@ -35,8 +37,11 @@
 | — | Aprovadas D-001a, D-002, D-003, D-007, D-008, D-009 | 2026-11-06 |
 | — | Aprovada D-004 (opção C) | 2026-11-07 |
 | — | Aprovadas D-001 e D-010 (gráficos: Seaborn + HoloViz) | 2026-11-07 |
+| T-01 | Mapear fontes de dados (Perplexity via API + verificação do Claude na fonte). `source_register.csv` com 13 fontes, 9 verificadas. **Aguarda conferência do Leonardo** | 2026-11-12 |
+| T-02 | Convenções de custo fiscal: Seção 1 do `methodology_review.md` com 4 métodos e fontes (Perplexity via API). **Aguarda conferência do Leonardo** | 2026-11-12 |
+| — | Revisão do Perplexity sobre o handoff de 07/11 (6 problemas: 3 A, 3 M) e resposta do Claude (conciliação, D-011, D-012) | 2026-11-12 |
 
 ## Bloqueios
-- T-04 (RAIS): precisa de um projeto no Google Cloud para consultar a Base dos Dados no BigQuery (decisão do Leonardo).
-- T-04 (DPMFi, NTN-B, TLP): precisa das URLs da T-01 (Perplexity).
-- Perguntas abertas para o Leonardo: tratamento do BNDES Mercado de Capitais e base de exposição por UF (ver handoff de 2026-11-07).
+- T-04 (RAIS): espera a D-012. Sem ela, o Claude não baixa os arquivos do FTP.
+- T-04 (DPMFi): o anexo do Relatório Mensal da Dívida deu erro 503 em 12/11; o Claude tenta de novo. Enquanto isso, o cenário principal da D-001a não pode ser fechado.
+- Modelagem (T-08 em diante): espera a D-011. A revisão proibiu rodar especificação causal antes de definir a unidade do tratamento.

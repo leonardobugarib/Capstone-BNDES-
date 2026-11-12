@@ -1,0 +1,238 @@
+# T02_custo_fiscal — resposta do Perplexity (sonar-pro, 2026-11-12)
+
+## Seção 1 — Convenções para medir o custo fiscal do crédito subsidiado do BNDES
+
+**Data de acesso das fontes:** 7 de novembro de 2026.
+
+### 1.1. Por que há mais de uma medida
+
+“Custo fiscal” não é uma única coisa. Ele pode significar:
+
+- o pagamento efetivo do Tesouro ao BNDES;
+- o custo econômico de o Tesouro captar recursos a uma taxa e emprestá-los ao BNDES a outra;
+- o valor presente das perdas esperadas em uma operação de crédito;
+- ou a soma de subsídios explícitos e implícitos.
+
+A diferença é semelhante à de um empréstimo familiar: o custo pode ser medido pelo dinheiro efetivamente transferido, pela renda que deixou de ser obtida ao emprestar a juros baixos ou pelo risco de inadimplência. Para evitar resultados incompatíveis, cada medida precisa ser nomeada e não deve ser somada a outra sem verificar se representa o mesmo fluxo.
+
+### 1.2. Método 1 — Equalização explícita de taxas
+
+A equalização explícita mede o pagamento que o Tesouro deve fazer para compensar o BNDES ou a FINEP por cobrar do mutuário uma taxa inferior ao custo da fonte de recursos, acrescido das remunerações previstas para o financiador e, nas operações indiretas, para o agente financeiro.
+
+Em palavras simples:
+
+> o Tesouro cobre a diferença entre o que o financiamento deveria render e o que o tomador efetivamente paga.
+
+Uma representação simplificada é:
+
+\[
+\text{Equalização}_t =
+\text{saldo médio da operação}_t
+\times
+(\text{custo da fonte}+\text{remunerações}-\text{taxa paga pelo mutuário})
+\]
+
+A apuração oficial considera os Saldos Médios Diários das Aplicações e pode continuar até a extinção do financiamento. Portanto, não se deve calcular a equalização apenas sobre o desembolso inicial.[5]
+
+O Tesouro classifica esse subsídio como **financeiro ou explícito**, porque existe uma rubrica orçamentária específica para o pagamento ao BNDES e à FINEP.[5][6] O PSI foi criado pela Lei nº 12.096/2009, que autorizou a União a conceder subvenção econômica na forma de equalização de taxas de juros.[5]
+
+**Vantagem:** mede uma despesa fiscal efetivamente reconhecida ou devida pelo Tesouro.
+
+**Limitação:** não mede necessariamente todo o custo econômico do financiamento. Além disso, depende das regras de apuração, dos saldos médios e do calendário de reconhecimento.
+
+### 1.3. Método 2 — Subsídio creditício ou implícito pela diferença entre custo do Tesouro e taxa contratual
+
+O subsídio implícito mede a vantagem econômica concedida quando o Tesouro capta recursos a um custo superior à remuneração recebida nos empréstimos ao BNDES.
+
+O Boletim de Subsídios define o **Custo TN** como o custo médio de emissão dos títulos da Dívida Pública Mobiliária Federal interna (DPMFi). O subsídio creditício é calculado pela diferença entre esse custo de captação e o custo contratual dos empréstimos concedidos ao BNDES.[6]
+
+Em palavras simples:
+
+> se o Tesouro paga 10% para captar e recebe 6% do BNDES, há uma diferença de 4 pontos percentuais, que representa o subsídio implícito antes de considerar o prazo e o saldo da operação.
+
+Para uma operação ou carteira, a forma adequada é calcular o valor presente dessa diferença ao longo da vida do empréstimo:
+
+\[
+\text{Subsídio implícito}
+=
+\sum_t
+\frac{
+\text{saldo}_t
+\times
+(\text{custo de oportunidade}_t-\text{taxa contratual}_t)
+}{
+(1+\text{taxa de desconto}_t)^t
+}
+\]
+
+Na implementação deste projeto, a fórmula deverá ser aplicada por operação ou grupo homogêneo, usando o prazo, o saldo ou fluxo de desembolso disponível e um dos três cenários aprovados na D-001a:
+
+1. custo médio de emissão da DPMFi, como cenário principal;
+2. Selic;
+3. NTN-B.
+
+A escolha do custo médio da DPMFi é a mais comparável ao Boletim, mas não elimina uma ressalva: muitas operações do BNDES foram financiadas com FAT, recursos próprios, organismos internacionais ou outras fontes. Portanto, o custo da DPMFi é uma **premissa de custo de oportunidade**, não uma observação direta do custo de cada fonte.
+
+**Vantagem:** permite estimar o custo por UF, setor e operação, inclusive quando não há pagamento explícito individualizado.
+
+**Limitação:** o resultado depende do benchmark, do tratamento dos saldos e do prazo. Uma operação com taxa fixa ou exposição cambial não pode ser tratada automaticamente como se tivesse uma taxa doméstica variável.
+
+### 1.4. Método 3 — Custo de oportunidade do Tesouro
+
+O custo de oportunidade é uma variação conceitual do método anterior. Em vez de perguntar apenas quanto foi pago pelo Tesouro, pergunta-se:
+
+> quanto o governo teria obtido se mantivesse os recursos aplicados em uma alternativa de referência?
+
+A fórmula em palavras simples é:
+
+\[
+\text{Custo de oportunidade}
+=
+\text{valor financiado}
+\times
+(\text{retorno de referência}-\text{retorno recebido})
+\]
+
+O retorno de referência pode ser:
+
+- custo médio de emissão da DPMFi;
+- Selic;
+- rendimento real de uma NTN-B;
+- ou outro benchmark definido antes da análise.
+
+Essas escolhas não são equivalentes:
+
+- **DPMFi:** aproxima o custo médio de captação do Tesouro e é o benchmark oficial do Boletim;
+- **Selic:** representa uma alternativa de curto prazo e pode produzir um custo maior para empréstimos longos;
+- **NTN-B:** representa uma referência real de prazo mais longo e exige cuidado para não misturar taxas nominais e reais.
+
+O método deve ser calculado em valor presente e sempre com a mesma convenção de inflação. Como o projeto aprovou valores financeiros em reais de 2024 pelo IPCA, a taxa e o fluxo precisam ser transformados de modo consistente. Não se deve comparar uma taxa nominal com um fluxo real sem conversão.
+
+**Vantagem:** deixa explícita a premissa econômica e permite análise de sensibilidade.
+
+**Limitação:** não é, por si só, uma despesa orçamentária observada. Deve ser rotulado como **estimativa econômica de custo fiscal**, e não como gasto efetivamente pago.
+
+### 1.5. Método 4 — Abordagem integrada do Boletim de Subsídios
+
+O Boletim combina duas categorias:
+
+- **subsídios financeiros explícitos**, associados à equalização de taxas no PSI;
+- **subsídios creditícios implícitos**, associados à diferença entre o custo de captação do Tesouro e a remuneração dos empréstimos ao BNDES.[5][6]
+
+A estrutura do Boletim é útil porque separa dois mecanismos fiscais diferentes:
+
+| Componente | O que mede | Natureza |
+|---|---|---|
+| Equalização do PSI | Diferença entre o encargo do mutuário e o custo da fonte, incluindo remunerações previstas | Explícita ou financeira |
+| Empréstimo do Tesouro ao BNDES | Diferença entre o Custo TN e o custo contratual do empréstimo | Implícita ou creditícia |
+
+Para este projeto, a abordagem integrada deve ser usada como referência institucional, mas não como uma soma automática dos dados disponíveis. A estimativa principal seguirá a D-001: subsídio implícito por operação, calculado em valor presente e calibrado contra o Orçamento de Subsídios da União. A equalização explícita será apresentada separadamente quando houver informação identificável.
+
+### 1.6. Como tratar TAXA FIXA e US$/cesta de moedas
+
+Os dados abertos do BNDES registram operações em **TAXA FIXA** e em **US$/CESTA**, mas a evidência consultada não fornece uma regra suficientemente detalhada para reconstruir, apenas com esses campos, o tratamento individual adotado pelo Boletim para cada contrato.
+
+Assim:
+
+- a afirmação sobre uma fórmula específica do Boletim para TAXA FIXA e US$/cesta permanece **NÃO VERIFICADA**;
+- não se deve substituir automaticamente TAXA FIXA por Selic, TJLP ou TLP;
+- não se deve tratar US$/CESTA como uma taxa doméstica sem incorporar o componente cambial;
+- a taxa registrada na coluna `juros` deve ser interpretada como a remuneração contratual observada, mas isso não basta para reconstruir o custo econômico de uma operação em moeda estrangeira.
+
+A recomendação metodológica é separar esses grupos:
+
+1. **TAXA FIXA:** calcular o diferencial contra o benchmark escolhido, desde que a taxa esteja expressa na mesma base nominal e unidade do benchmark;
+2. **US$/CESTA:** apresentar separadamente ou excluir da estimativa principal até que sejam confirmadas a composição da cesta, a convenção cambial, a forma de atualização do saldo e a taxa efetiva aplicável;
+3. **taxas em moeda estrangeira:** não converter para uma taxa doméstica por aproximação simples.
+
+O Boletim de 2018 informa que o subsídio implícito decorre da diferença entre o Custo TN e o custo contratual dos empréstimos do Tesouro ao BNDES, mas o trecho consultado não detalha a regra operacional para cada indexador registrado nos dados abertos do BNDES.[6] Essa lacuna deve ser registrada como limitação, e não preenchida por uma suposição.
+
+### 1.7. PSI: subsídio explícito ou implícito?
+
+No PSI, o subsídio é principalmente **explícito**, porque decorre da equalização de taxas autorizada em lei e paga pelo Tesouro ao BNDES e à FINEP.[5][6]
+
+Isso não impede que uma mesma operação esteja associada a um subsídio implícito em outro nível. Há duas camadas possíveis:
+
+- **camada da operação ao tomador:** o Tesouro paga equalização para cobrir a diferença entre a taxa favorecida e o custo da fonte;
+- **camada do empréstimo do Tesouro ao BNDES:** pode existir uma diferença entre o custo de captação do Tesouro e a remuneração recebida pelo Tesouro.
+
+O risco é contar duas vezes o mesmo benefício. Para evitar isso:
+
+1. identificar se a base contém a equalização efetivamente paga ou apenas a taxa favorecida ao tomador;
+2. calcular a equalização do PSI separadamente do subsídio implícito do empréstimo do Tesouro;
+3. não somar os dois componentes quando o valor implícito já tiver sido calculado sobre um fluxo que incorpora a equalização;
+4. comparar a soma apenas com uma referência oficial que também contenha os dois componentes;
+5. rotular tabelas e gráficos como “explícito”, “implícito” ou “total”, nunca apenas como “subsídio”.
+
+A regra prática é:
+
+> se o valor representa uma transferência orçamentária de equalização, ele entra no componente explícito; se representa a diferença entre o custo de captação do Tesouro e a remuneração do empréstimo ao BNDES, entra no componente implícito. Só se soma depois de confirmar que as bases não descrevem o mesmo fluxo.
+
+### 1.8. O que significam TJ462, TJ453 e TJ6?
+
+Os dados abertos do BNDES apresentam `TJ462`, `TJ453` e `TJ6` como valores do campo `custo_financeiro`. A documentação consultada não identificou, de forma verificável, o significado dessas siglas nem confirmou se são variantes históricas da TJLP, códigos internos de contrato ou outra forma de indexação.
+
+Portanto, a definição desses três códigos permanece:
+
+- `TJ462`: **NÃO VERIFICADO**;
+- `TJ453`: **NÃO VERIFICADO**;
+- `TJ6`: **NÃO VERIFICADO**.
+
+Eles não devem ser recodificados automaticamente como TJLP. A semelhança textual não prova equivalência econômica. Até obter documentação do BNDES, o pipeline deve:
+
+- preservar os códigos originais;
+- contabilizar o valor contratado e desembolsado por código;
+- marcar essas operações como “indexador não documentado”;
+- excluí-las do cálculo principal do subsídio se não houver série de referência compatível;
+- incluí-las em uma análise de sensibilidade ou em uma tabela de cobertura perdida.
+
+A documentação necessária é uma fonte primária do BNDES que informe, para cada código, a fórmula de atualização, a periodicidade, a unidade da taxa e a relação com TJLP, TLP, Selic ou outra referência.
+
+### 1.9. Convenção recomendada para este projeto
+
+A convenção aprovada na D-001 deve ser mantida:
+
+> **subsídio implícito por operação = valor presente da diferença entre o custo de oportunidade e a taxa contratual, aplicada ao saldo ou fluxo da operação e calibrada contra o Boletim de Subsídios do Tesouro.**
+
+A análise deve apresentar sempre os três cenários da D-001a:
+
+- DPMFi, como cenário principal;
+- Selic;
+- NTN-B.
+
+A equalização explícita do PSI deve aparecer separadamente. Operações em TAXA FIXA, US$/CESTA, TJ462, TJ453 e TJ6 devem ser identificadas em tabelas próprias, com cobertura, valor financeiro e decisão de inclusão ou exclusão documentadas. Nenhum resultado agregado deve esconder a parcela cujo indexador não pôde ser verificado.
+
+### Fontes
+
+- **S-007 — Tesouro Nacional.** *Boletim de Subsídios do Tesouro Nacional no âmbito do PSI e nos empréstimos ao BNDES — 4º Bimestre de 2026.* URL consultada: https://www.tesourotransparente.gov.br/publicacoes/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes/2026/16. Acesso em 7 nov. 2026.
+- **Tesouro Nacional.** *Relatório de Subsídios — 6º Bimestre de 2015.* URL consultada: https://www.tesourotransparente.gov.br/ckan/dataset/6d99f766-54ec-4dcf-9376-0b297df3ab17/resource/09f0cffb-4e1b-4305-9b81-5363cdf4ee9b/download/relatorio-de-subsidios-6o-bimestre-de-2015.pdf. Acesso em 7 nov. 2026.
+- **Tesouro Nacional.** *Boletim de Subsídios do Tesouro Nacional no âmbito do PSI e nos empréstimos ao BNDES — 3º Bimestre de 2018.* URL consultada: https://www.tesourotransparente.gov.br/ckan/dataset/6d99f766-54ec-4dcf-9376-0b297df3ab17/resource/94d89ef5-a39a-4570-b40c-4b005bc7d2a5/download/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes3bim-2018v4.pdf. Acesso em 7 nov. 2026.
+
+## Entrega da tarefa T-02
+
+**O que foi feito:** redigida a Seção 1 com quatro convenções de mensuração, fórmulas em linguagem simples, distinção entre subsídio explícito e implícito, tratamento do PSI, ressalvas para TAXA FIXA e US$/CESTA e classificação provisória dos códigos TJ462, TJ453 e TJ6 como não verificados.
+
+**Arquivo a atualizar:** `research/methodology_review.md`.
+
+**Texto para colar:** todo o conteúdo acima da seção “Entrega da tarefa T-02”.
+
+**Perguntas em aberto para Leonardo:**
+
+- Aprovar a exclusão provisória de US$/CESTA, TJ462, TJ453 e TJ6 do cálculo principal até existir documentação primária.
+- Decidir se a equalização explícita do PSI será apenas comparada ao subsídio implícito ou se haverá tentativa de construir uma medida total.
+- Solicitar ao BNDES a documentação dos códigos TJ462, TJ453 e TJ6.
+- Confirmar a data de acesso e a vigência das páginas do Tesouro antes da publicação final.
+
+**Próxima tarefa:** T-04, especialmente localizar e verificar as séries de DPMFi, NTN-B e TLP.
+
+## Fontes citadas
+[1] https://www.tesourotransparente.gov.br/publicacoes/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes/2026/16
+[2] https://www.tesourotransparente.gov.br/temas/execucao-orcamentaria-e-financeira/gastos-com-subsidios-subvencoes-e-incentivos-fiscais
+[3] https://www.tesourotransparente.gov.br/publicacoes/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes/2026/13/sendto_form
+[4] https://www.tesourotransparente.gov.br/publicacoes/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes/2024/15
+[5] https://www.tesourotransparente.gov.br/ckan/dataset/6d99f766-54ec-4dcf-9376-0b297df3ab17/resource/09f0cffb-4e1b-4305-9b81-5363cdf4ee9b/download/relatorio-de-subsidios-6o-bimestre-de-2015.pdf
+[6] https://www.tesourotransparente.gov.br/ckan/dataset/6d99f766-54ec-4dcf-9376-0b297df3ab17/resource/94d89ef5-a39a-4570-b40c-4b005bc7d2a5/download/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes3bim-2018v4.pdf
+[7] https://www.tesourotransparente.gov.br/publicacoes/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes/2021/18
+[8] https://www.tesourotransparente.gov.br/publicacoes/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes/2024/18/sendto_form
+[9] https://www.tesourotransparente.gov.br/publicacoes/boletim-de-subsidios-do-tesouro-nacional-no-ambito-do-psi-e-nos-emprestimos-ao-bndes/2023/16
+[10] https://www.tesourotransparente.gov.br/ckan/dataset/6d99f766-54ec-4dcf-9376-0b297df3ab17/resource/7c81359e-c611-4f2a-adc3-6cd5c75d2ca4/download/boletim-de-subsidios---3o-bimestre-2017-versao-final.pdf

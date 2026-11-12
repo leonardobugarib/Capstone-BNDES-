@@ -110,6 +110,14 @@ SOURCES: list[Source] = [
     Source("bcb_selic_mensal", _sgs_urls(4390), "json", 0.1, "SGS 4390: Selic acumulada no mês (% a.m.)"),
     Source("bcb_tjlp", _sgs_urls(256), "json", 0.1, "SGS 256: TJLP (% a.a.)"),
     Source("bcb_ipca_mensal", _sgs_urls(433), "json", 0.1, "SGS 433: IPCA, variação mensal (%)"),
+    Source("bcb_tlp_27572", _sgs_urls(27572, 2018), "json", 0.1,
+           "SGS 27572: série mensal que começa em jan/2018, compatível com a parcela real pré-fixada da TLP (nome oficial a confirmar)"),
+    # --- Tesouro Direto: preços e taxas diários de todos os títulos (NTN-B para o cenário 3 da D-001a)
+    Source(
+        "tesouro_direto_precos_taxas",
+        "https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv",
+        "csv", 80, "Taxas dos títulos ofertados pelo Tesouro Direto (diário, por título e vencimento)",
+    ),
     # --- IBGE (SIDRA): PIB por UF e população
     Source(
         "ibge_pib_uf",
