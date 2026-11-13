@@ -23,6 +23,7 @@ Uso: python -m src.download_rais [--anos 2002-2023] [--so-agregar]
 from __future__ import annotations
 
 import argparse
+import json
 import datetime as dt
 import shutil
 import subprocess
@@ -47,12 +48,13 @@ UF_IBGE = {11: "RO", 12: "AC", 13: "AM", 14: "RR", 15: "PA", 16: "AP", 17: "TO",
 
 
 def remote_name(ano: int) -> str:
-    """Nome do arquivo de estabelecimentos no FTP, que muda ao longo dos anos."""
-    if ano >= 2018:
-        return f"{ano}/RAIS_ESTAB_PUB.7z"
-    if ano >= 2010:
-        return f"{ano}/ESTB{ano}.7z"
-    return f"{ano}/Estb{ano}.zip"
+    """Nome do arquivo de estabelecimentos no FTP, lido da listagem (o nome muda entre anos)."""
+    r = subprocess.run(["curl", "-s", "-m", "120", "--list-only", f"{FTP}/{ano}/"], capture_output=True, text=True)
+    nomes = [n.strip() for n in r.stdout.splitlines() if n.strip()]
+    cands = [n for n in nomes if n.lower().startswith(("estb", "rais_estab"))]
+    if not cands:
+        raise RuntimeError(f"{ano}: nenhum arquivo de estabelecimentos na listagem {nomes[:5]}...")
+    return f"{ano}/{cands[0]}"
 
 
 def download(ano: int) -> Path:
@@ -162,6 +164,7 @@ def run_year(ano: int) -> dict:
     print(f"[{ano}] agregando {txt.name} ({txt.stat().st_size / 1e9:.2f} GB)...", flush=True)
     agg, info = aggregate(txt, ano)
     agg.to_csv(out, index=False, encoding="utf-8")
+    out.with_suffix(".info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     shutil.rmtree(TMP, ignore_errors=True)
     print(f"[{ano}] ok: {info['linhas']:,} estabelecimentos, {info['vinculos_total']:,} vínculos ativos", flush=True)
     return info
@@ -169,6 +172,7 @@ def run_year(ano: int) -> dict:
 
 def build_panel_and_report(infos: list[dict]) -> None:
     files = sorted(PROC.glob("rais_*.csv"))
+    infos = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(PROC.glob("rais_*.info.json"))]
     panel = pd.concat([pd.read_csv(f, dtype={"cnae_divisao": str}) for f in files])
     panel.to_csv(OUT_PANEL, index=False, encoding="utf-8")
     por_ano = panel.groupby("ano").agg(vinculos=("vinculos_ativos", "sum"), estab=("estabelecimentos", "sum"),
@@ -179,7 +183,7 @@ def build_panel_and_report(infos: list[dict]) -> None:
          "Vínculo ativo = um emprego formal existente em 31 de dezembro. Somamos os vínculos de todos os estabelecimentos por UF, divisão da CNAE (2 dígitos) e natureza jurídica (pública = código começa com 1).", "",
          "| Ano | Estabelecimentos | Vínculos ativos | dos quais setor público | UFs | Versão da CNAE |", "|---|---|---|---|---|---|"]
     for ano, r in por_ano.iterrows():
-        L.append(f"| {ano} | {_br(r['estab'])} | {_br(r['vinculos'])} | {_br(publico.get(ano, 0))} | {r['ufs']} | {r['cnae']} |")
+        L.append(f"| {ano} | {_br(r['estab'])} | {_br(r['vinculos'])} | {_br(publico.get(ano, 0))} | {int(r['ufs'])} | {r['cnae']} |")
     L += ["", "## Colunas encontradas em cada ano", "", "| Ano | Separador | Vínculos | CNAE | Município | Natureza | Linhas sem UF (vínculos) |", "|---|---|---|---|---|---|---|"]
     for i in infos:
         if "colunas" not in i:
@@ -189,6 +193,7 @@ def build_panel_and_report(infos: list[dict]) -> None:
     L += ["", "## Armadilhas conhecidas", "",
           "- **Quebra da CNAE em 2006:** até 2005 a RAIS usa a CNAE 1.0 (95); de 2006 em diante, a CNAE 2.0. As divisões de 2 dígitos **não** são comparáveis entre as duas versões sem uma tabela de conversão (tarefa da T-05).",
           "- O total nacional deve ser conferido contra o número oficial do MTE de cada ano antes de ir para o relatório.",
+          "- **2023 tem um salto** de estabelecimentos (8,5 para 11,8 milhões) e de vínculos no setor público (9,8 para 11,4 milhões) que não aparece nos anos anteriores. Pode ser mudança no arquivo público (inclusão de MEI/CEI ou recodificação da natureza jurídica). **Conferir contra o total oficial do MTE antes de usar 2023.**",
           "- Estabelecimentos com RAIS negativa (sem empregados) entram com zero vínculos; não distorcem a soma.", ""]
     OUT_REPORT.write_text("\n".join(L), encoding="utf-8")
     print(f"painel: {OUT_PANEL} ({len(panel):,} linhas); relatório: {OUT_REPORT}")
