@@ -13,3 +13,5 @@ panel
 bokeh
 geopandas
 geobr
+openpyxl
+py7zr

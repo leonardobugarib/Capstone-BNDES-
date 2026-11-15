@@ -2,6 +2,57 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-11-15 · Checagem do salto da RAIS 2023 (T-20) e série da DPMFi (T-04)
+**Data:** 2026-11-15
+**IDs das tarefas:** T-20 (pré-requisito da T-05), T-04 (parte DPMFi, S-008)
+**Commit / branch:** main (não commitado; aguarda o Leonardo)
+**O que foi feito:** (1) os totais da RAIS de 2021 a 2023 foram conferidos com os números oficiais do MTE, e o salto de 2023 foi quebrado por UF, natureza jurídica, tipo de estabelecimento e RAIS negativa, lendo de novo os arquivos brutos; (2) descobri que o MTE republicou 2023 em mai/2026 com layout novo e guardou a versão anterior em `Legado`; baixei a Legado e comparei as duas; (3) baixei o anexo do Relatório Mensal da Dívida (edição dez/2025), extraí a série do custo médio de emissão da DPMFi e preenchi a coluna da tabela de juros. Nenhum dado existente foi alterado.
+
+**Arquivos produzidos**
+- `outputs/tables/rais_2023_checagem.md` + `outputs/tables/perfil/rais_2023/*.csv`, por `src/check_rais_2023.py`.
+- `data/processed/dpmfi_custo_medio.csv` (novo, `src/dpmfi.py`) e `data/processed/taxas_mensais.csv` regenerado por `src/rates.py` com as colunas `dpmfi_custo_medio_aa` e `dpmfi_metodologia`.
+- Novos brutos em `data/raw/`: `tesouro_rmd_anexo_dez2025_2026-11-15.zip`, `tesouro_rmd_texto_ago2026_2026-11-15.pdf`, `mte_rais_tabelas_2022x2023_2026-11-15.xlsx`, `mte_rais_nota_tecnica_2023_2026-11-15.pdf`, `mte_rais_nota_tecnica_2022_2026-11-15.pdf`, `rais/RAIS_ESTAB_2023_legado_2026-11-15.7z`, `rais/mte_comunicado_microdados_2026-11-15.htm`.
+- `DECISIONS.md`: D-013 e D-014 PROPOSTAS. `research/source_register.csv`: S-008 e S-002 atualizadas.
+
+**Checagens de dados**
+| Checagem | Resultado |
+|---|---|
+| Total de vínculos × oficial MTE | 2021: 48.728.871 = oficial. 2022: 52.790.864 = oficial. 2023 (arquivo no painel, versão mai/2026): 55.316.614 contra 54.706.385 oficial (+611 mil, +1,1%). 2023 Legado: 54.706.385 = oficial. |
+| Estabelecimentos × oficial | 2022: 8.453.190 = oficial. 2023 Legado: 11.427.555 = oficial (6.865.999 RAIS negativa + 4.561.556 com vínculo, iguais ao oficial). 2023 novo: 11.768.420 (+341 mil, quase tudo RAIS negativa). |
+| Setor público (natureza 1xxx) × oficial | 2022: 9.833.056 = soma oficial federal+estadual+municipal+outros (valida a definição). 2023 Legado: 10.233.587 = oficial. 2023 novo: 11.436.397 (+1,2 mi; 1023 estadual +540 mil, 1015 federal +326 mil, 1244 município +218 mil). |
+| Onde está a diferença 2023 novo × oficial, por UF | DF +325 mil, RJ +207 mil, MG +128 mil, PB +74 mil; PR −43 mil, MT −33 mil, RS −22 mil, SC −20 mil, PE −20 mil. |
+| Layout 2023 novo | separador `,` (era `;`), extensão `.comt`, nomes com sufixo ` - Código`, coluna `CNAE 2.0 Classe` com 7 dígitos (= subclasse), códigos de tipo/tamanho sem zero à esquerda, código 2 novo em RAIS negativa, 3 códigos de natureza desaparecem (3310, 4049, 9990). A divisão CNAE (2 dígitos) e o grupo de natureza (1º dígito) usados no painel não são afetados. |
+| Série da DPMFi | 181 meses, dez/2010 a dez/2025; valores conferidos com o anexo (dez/2010 = 11,52; dez/2025 = 13,805). Metodologia nova desde jan/2021 (nota do próprio anexo). Não cobre 2002 a nov/2010. |
+| Unidades | Todas as taxas em % a.a. nominal; a RAIS em contagem de vínculos em 31/12. |
+
+**Especificações rodadas:** nenhuma.
+
+**Principais resultados** (todos **DESCRITIVOS**)
+1. O salto de estabelecimentos é de RAIS negativa (empresas sem empregado). Não altera a soma de vínculos; a variável correta para o painel é "estabelecimentos com vínculo" (+2,5% em 2023).
+2. O salto do setor público é quebra de série pela entrada dos órgãos públicos no eSocial (Nota Técnica RAIS 2023). A recodificação das prefeituras (1031 → 1244) ocorre dentro do grupo 1 e não afeta o agregado.
+3. O arquivo de 2023 em uso não é o da divulgação oficial; o Legado é. Recomendo trocar (D-013).
+4. A série da DPMFi existe só desde dez/2010; para 2002 a 2010 proponho reportar só Selic e NTN-B, sem preencher (D-014).
+
+**Premissas adotadas**
+- "Setor público" = natureza jurídica começando com 1 (validada pela igualdade com o oficial de 2022).
+- O oficial de 2021 vem do Sumário Executivo da RAIS 2021 (sem tabela por UF); a comparação por UF cobre 2022 e 2023.
+- A edição dez/2025 do anexo do RMD foi obtida da cópia do Wayback Machine do arquivo oficial do CDN do Tesouro (o site estava fora). Mesmo nome, tamanho e conteúdo do arquivo oficial; registrado no `source_register.csv`.
+
+**Falhas / o que não funcionou**
+- Tesouro Transparente: todas as páginas do RMD respondem "Falha na integração THOT/3PRO" ou 503 desde 12/11; o link direto do CDN para o anexo de dez/2025 responde 404. Só a cópia arquivada funcionou. A edição set/2026 não foi baixada.
+- Monday: o conector não estava autorizado nesta sessão; as linhas não foram registradas.
+- O FTP do MTE não tem dicionário/leiaute para o layout novo de 2023 (só até 2018-2019); o comunicado promete uma tabela "de-para".
+
+**Perguntas para o revisor (Perplexity)**
+1. O MTE publicou alguma nota sobre a republicação dos microdados de 2023 em mai/2026 (ferramenta nova, `.comt`)? Existe tabela oficial atualizada que explique os +611 mil vínculos (DF, RJ, MG)?
+2. Qual é a tabela de natureza jurídica (CONCLA) vigente para os códigos 1325/1333 que aparecem na RAIS 2023?
+3. Há alguma série oficial do custo médio de emissão da DPMFi anterior a dez/2010 (por exemplo, nos RMDs de 2007 a 2010 ou nas "Notas para a Imprensa")?
+
+**Perguntas para o Leonardo**
+1. D-013: trocar o arquivo de 2023 pela versão Legado e tratar 2022 e 2023 como quebra de série? (recomendo sim)
+2. D-014: aceitar que a manchete de custo fiscal no cenário principal cubra 2011 a 2023, com 2002 a 2010 só em Selic/NTN-B? (recomendo sim; a alternativa é reconstruir a série a partir dos leilões, tarefa grande)
+
+---
 ## 2026-11-12 · Resposta à revisão de 12/11 + fontes verificadas (T-01, T-04)
 **Data:** 2026-11-12
 **IDs das tarefas:** T-04 (continuação), T-01 (verificação na fonte do que o Perplexity não conseguiu abrir)

@@ -6,7 +6,8 @@
 ## AGORA: Sprint 0, Viabilidade
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
-| T-05 | Testar merges BNDES × RAIS × IBGE por UF (inclui conversão CNAE 1.0 -> 2.0 e conferência do salto de 2023 na RAIS) | C | T-18, T-19 | Relatório de taxa de match por nível | A FAZER |
+| T-05 | Testar merges BNDES × RAIS × IBGE por UF (inclui conversão CNAE 1.0 -> 2.0). A conferência do salto de 2023 virou a T-20 (feita) | C | T-18, T-19, D-013 | Relatório de taxa de match por nível | A FAZER (merges aguardam a D-013) |
+| T-21 | Decidir D-013 (qual versão da RAIS 2023 e como tratar a quebra de série) e D-014 (benchmark para 2002 a 2010 sem série da DPMFi) | L | `outputs/tables/rais_2023_checagem.md`, D-013/D-014 no DECISIONS | Status APROVADA ou REJEITADA no DECISIONS | A FAZER |
 | T-03 | Fechar com o orientador, em 19/11, os itens da pauta no fim do PROJECT_BRIEF (pergunta x D-011, H3, D-005/D-006, prazos) | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 
 ## PRÓXIMAS
@@ -29,6 +30,8 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-20 | Checagem do salto da RAIS 2023: totais 2021 a 2023 conferidos com o MTE (2021 e 2022 batem; 2023 tem +611 mil por ser uma republicação de mai/2026; a versão Legado bate), quebra por UF e natureza jurídica, layout novo documentado. `outputs/tables/rais_2023_checagem.md` (`src/check_rais_2023.py`). Nenhum dado alterado. Proposta D-013 | 2026-11-15 |
+| T-04 (DPMFi) | Série do custo médio das emissões da DPMFi (S-008) baixada do anexo do RMD dez/2025 (`data/raw/tesouro_rmd_anexo_dez2025_2026-11-15.zip`), extraída por `src/dpmfi.py` e preenchida em `taxas_mensais.csv` (dez/2010 a dez/2025, metodologia nova marcada desde jan/2021). Buraco 2002 a nov/2010: proposta D-014 | 2026-11-15 |
 | T-00 | Criar repositório e estrutura | 2026-11-06 |
 | — | Aprovadas D-001a, D-002, D-003, D-007, D-008, D-009 | 2026-11-06 |
 | — | Aprovada D-004 (opção C) | 2026-11-07 |
@@ -42,5 +45,7 @@
 | — | Revisão do Perplexity sobre o handoff de 07/11 (6 problemas: 3 A, 3 M) e resposta do Claude (conciliação, D-011, D-012) | 2026-11-12 |
 
 ## Bloqueios
-- T-04 (DPMFi): o anexo do Relatório Mensal da Dívida deu erro 503 em 12/11; o Claude tenta de novo. Enquanto isso, o cenário principal da D-001a não pode ser fechado.
+- D-001a: a série da DPMFi só começa em dez/2010; o cenário principal para contratos de 2002 a 2010 depende da D-014. O site do Tesouro Transparente está fora desde 12/11 ("Falha na integração THOT/3PRO" e 503); a edição set/2026 do anexo não foi baixada, usamos a de dez/2025 (cópia arquivada do arquivo oficial). Quando o site voltar, trocar pela edição mais recente.
+- T-05: os merges só devem rodar depois da D-013 (qual arquivo de 2023 entra no painel).
+- Monday: o conector não estava autorizado na sessão de 15/11; as linhas da T-20 e da T-04 (DPMFi) precisam ser registradas à mão (texto em `STATUS.md`).
 - `data/processed/` está no .gitignore: a tabela de juros e a RAIS agregada (4 MB) não vão para o GitHub. Leonardo decide se passam a ser versionadas.
