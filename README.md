@@ -19,7 +19,7 @@ Capstone da pós-graduação em Data Science e Decisão do Insper. Equipe: **Leo
 | `CLAUDE.md` | Regras que o Claude deve seguir | Leonardo |
 | `PERPLEXITY.md` | Regras que o Perplexity deve seguir | Leonardo |
 | `research/` | Fontes, literatura, críticas de método | Perplexity |
-| `data/raw/` | Downloads originais — nunca editados | Claude |
+| `data/raw/` | Downloads originais, nunca editados | Claude |
 | `data/processed/` | Dados limpos gerados por `src/` | Claude |
 | `src/` | Scripts Python (pipeline) | Claude |
 | `notebooks/` | Só exploração no Colab, não a lógica final | Claude / Leonardo |
@@ -30,7 +30,7 @@ Capstone da pós-graduação em Data Science e Decisão do Insper. Equipe: **Leo
 ## Agentes
 | Agente | Papel | Instruções | Onde roda |
 |---|---|---|---|
-| Perplexity | Pesquisa + revisão | `PERPLEXITY.md` | Space do Perplexity "BNDES Capstone — Pesquisa" (cole as instruções e anexe brief, decisões e tarefas) |
+| Perplexity | Pesquisa + revisão | `PERPLEXITY.md` | Space do Perplexity "BNDES Capstone - Pesquisa" (cole as instruções e anexe brief, decisões e tarefas) |
 | Claude | Código + análise + reprodutibilidade | `CLAUDE.md` | Claude Code no VS Code sobre um clone deste repositório (lê o `CLAUDE.md` automaticamente) e o Project "Capstone Project Insper (Final)" no claude.ai |
 
 Os agentes se comunicam só pelos arquivos em `handoffs/`. O Leonardo leva os handoffs entre eles e aprova as decisões.
@@ -58,7 +58,7 @@ Leonardo aprova → Perplexity pesquisa → handoffs/research_to_analysis.md
 - Nenhuma decisão vive só num chat. Se importa, vai para o `DECISIONS.md`.
 - Dados brutos são somente leitura.
 - Números do relatório vêm de `outputs/`, nunca digitados à mão.
-- Descritivo ≠ causal. Rotule cada resultado.
+- Descritivo não é causal. Rotule cada resultado.
 - Tudo em português (D-009); nomes no código podem ficar em inglês.
 
 ## Como rodar (Google Colab + Drive)
