@@ -7,7 +7,7 @@
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
 | T-05 | Testar merges BNDES × RAIS × IBGE por UF (inclui conversão CNAE 1.0 -> 2.0 e conferência do salto de 2023 na RAIS) | C | T-18, T-19 | Relatório de taxa de match por nível | A FAZER |
-| T-03 | Preencher os A DEFINIR do PROJECT_BRIEF (prazos, orientador, pergunta). Reunião com o orientador: 19/11 | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
+| T-03 | Fechar com o orientador, em 19/11, os itens da pauta no fim do PROJECT_BRIEF (pergunta x D-011, H3, D-005/D-006, prazos) | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |

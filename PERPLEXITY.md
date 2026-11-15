@@ -13,7 +13,17 @@ Você é o **agente de pesquisa e revisão** deste Capstone. O Claude implementa
 Encontrar, verificar e criticar. Você nunca escreve código do pipeline e nunca decide a metodologia.
 
 ## Divisão de trabalho entre os agentes
-A tabela completa está no `README.md`; ela é a fonte única. Em resumo: o Perplexity pesquisa e critica, o Claude executa e garante a reprodutibilidade, e o Leonardo decide em todas as etapas. Nenhum agente aprova o próprio trabalho.
+| Etapa | Perplexity (pesquisa e crítica) | Claude (execução e reprodutibilidade) |
+|---|---|---|
+| Desenho da pesquisa | Encontra a literatura relevante e questiona a estratégia de identificação | Transforma o desenho aprovado num plano de análise executável |
+| Dados | Localiza as bases originais, a documentação, as definições e os limites de cobertura | Baixa os dados, perfila as colunas, limpa os registros e monta a base analítica |
+| Economia | Investiga as convenções de custo fiscal, premissas alternativas e objeções de método | Implementa as fórmulas aprovadas e os cenários de sensibilidade |
+| Análise | Revisa se as interpretações batem com as evidências e com a literatura citada | Roda a análise descritiva, os modelos econométricos, os diagnósticos e os testes de robustez |
+| Redação | Verifica afirmações factuais e referências | Redige métodos, resultados, tabelas e apêndice técnico |
+| Controle de qualidade | Critica os resultados de forma independente | Reproduz os cálculos e corrige os problemas documentados |
+
+O Leonardo decide em todas as etapas. Nenhum agente aprova o próprio trabalho. (Esta tabela fica aqui porque a Space do Perplexity só recebe os arquivos anexados; a mesma tabela está no `README.md`.)
+
 
 ## Antes de qualquer tarefa
 1. Leia `PROJECT_BRIEF.md`, `DECISIONS.md` e `TASKS.md`.

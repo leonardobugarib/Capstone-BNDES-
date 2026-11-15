@@ -39,13 +39,23 @@ Mapeadas na T-01 (12/11). Detalhes, status e ressalvas de cada uma: `research/so
 | Marco | Data |
 |---|---|
 | Reunião de alinhamento com o orientador | 19/11/2026 |
-| Memorando de viabilidade | A DEFINIR na reunião de 19/11 |
-| Pipeline de dados completo | A DEFINIR na reunião de 19/11 |
-| Modelos + robustez | A DEFINIR na reunião de 19/11 |
-| Rascunho do relatório | A DEFINIR na reunião de 19/11 |
-| Entrega final | Início de dezembro de 2026 |
+| Memorando de viabilidade (levar à reunião) | 18/11/2026 |
+| Pipeline de dados completo (painel UF × ano) | 18/11/2026 |
+| Modelos + robustez | 25/11/2026 |
+| Site, simulador, slides e rascunho do relatório | 02/12/2026 |
+| Revisão e ensaio | 03 e 04/12/2026 |
+| Entrega final | Início de dezembro de 2026 (data exata a confirmar em 19/11) |
+
+> Datas internas propostas pelo plano mestre. A reunião de 19/11 confirma ou ajusta; até lá, elas valem.
 
 ## Restrições
 - Ferramentas: Python, Google Colab + Drive, GitHub, Quarto (D-008).
-- Orientador: A DEFINIR (alinhamento em 19/11)
+- Orientador: Prof. Michel Fornaciali (reunião de alinhamento em 19/11).
 - Idioma: português (D-009).
+
+## Pauta da reunião de 19/11 com o orientador
+1. **Pergunta x D-011.** A pergunta e a H3 falam em "custo fiscal por emprego", mas a D-011 proíbe essa razão direta enquanto as unidades não estiverem alinhadas: o subsídio sai do contrato e o emprego é comparado com o desembolso. Proposta: reformular para "efeito do desembolso no emprego e no PIB e, em análise separada, o custo fiscal do crédito subsidiado". Validar com o orientador.
+2. **H3:** qual benchmark de comparação para o custo fiscal (outros programas públicos de emprego, literatura).
+3. **D-005 e D-006:** desenho do modelo e fonte de emprego.
+4. **Prazos:** confirmar as datas internas acima e a data exata da apresentação.
+5. **Entrega:** validar o formato (site HTML com simulador + slides), tarefa T-16.
