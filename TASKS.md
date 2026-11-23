@@ -12,7 +12,6 @@
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |
 |---|---|---|---|
-| T-06 | Avaliar D-005 (desenho do modelo) e D-006 (fonte de emprego) conforme o projeto andar | L | D-005 e D-006 APROVADAS ou REJEITADAS antes da T-10 |
 | T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
 | T-07 | Escrever o memorando de viabilidade | C rascunha, P revisa, L aprova | `outputs/feasibility_memo.md` |
 
@@ -29,6 +28,7 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-06 | Aprovadas D-005 (painel com efeitos fixos UF + ano e defasagens 0 a 4, rotulado como associação; event study TJLP→TLP 2018) e D-006 (estoque da RAIS em 31/12) | 2026-11-22 |
 | T-21 | Aprovadas D-013 (RAIS 2023: versão Legado, 2022 e 2023 como quebra de série) e D-014 (DPMFi desde dez/2010; 2002 a 2010 só com Selic e NTN-B) | 2026-11-22 |
 | T-20 | Checagem do salto da RAIS 2023: totais 2021 a 2023 conferidos com o MTE (2021 e 2022 batem; 2023 tem +611 mil por ser uma republicação de mai/2026; a versão Legado bate), quebra por UF e natureza jurídica, layout novo documentado. `outputs/tables/rais_2023_checagem.md` (`src/check_rais_2023.py`). Nenhum dado alterado. Proposta D-013 | 2026-11-15 |
 | T-04 (DPMFi) | Série do custo médio das emissões da DPMFi (S-008) baixada do anexo do RMD dez/2025 (`data/raw/tesouro_rmd_anexo_dez2025_2026-11-15.zip`), extraída por `src/dpmfi.py` e preenchida em `taxas_mensais.csv` (dez/2010 a dez/2025, metodologia nova marcada desde jan/2021). Buraco 2002 a nov/2010: proposta D-014 | 2026-11-15 |

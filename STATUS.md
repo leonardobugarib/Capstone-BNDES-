@@ -22,7 +22,7 @@ Todas as bases estão baixadas e conferidas, inclusive a série do custo médio 
 2. **12/11:** Perplexity rodou T-01, T-02 e a revisão; conciliação do BNDES; D-011 e D-012 aprovadas; tabela de juros e download da RAIS.
 3. **13/11:** RAIS 2002 a 2023 concluída (`outputs/tables/rais_cobertura.md`).
 4. **15/11:** checagem do salto da RAIS 2023 (`outputs/tables/rais_2023_checagem.md`) e série da DPMFi (`src/dpmfi.py`). Propostas D-013 e D-014.
-5. **22/11:** D-013 e D-014 aprovadas.
+5. **22/11:** D-005, D-006, D-013 e D-014 aprovadas. Todas as decisões do projeto estão fechadas.
 
 ## O que descobri de importante em 15/11
 - **RAIS 2023 tem duas versões no FTP do MTE.** A que baixamos (mai/2026, layout novo) soma 55,3 milhões de vínculos; o oficial é 54,7 milhões. A versão `Legado` (dez/2025) bate até o último dígito. Diferença concentrada em DF, RJ e MG (órgãos públicos).
