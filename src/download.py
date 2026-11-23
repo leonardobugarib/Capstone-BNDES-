@@ -129,6 +129,23 @@ SOURCES: list[Source] = [
         f"{SIDRA}/t/6579/n3/all/v/9324/p/all?formato=json",
         "json", 0.2, "SIDRA 6579, v9324: população residente estimada, por UF",
     ),
+    # A série de estimativas (6579) não tem os anos de contagem/censo. Eles vêm das
+    # tabelas oficiais de cada levantamento (T-05, 2026-11-22).
+    Source(
+        "ibge_pop_contagem2007_uf",
+        f"{SIDRA}/t/793/n3/all/v/93/p/2007?formato=json",
+        "json", 0.01, "SIDRA 793, v93: população residente na Contagem 2007 (1º/4/2007), por UF",
+    ),
+    Source(
+        "ibge_pop_censo2010_uf",
+        f"{SIDRA}/t/202/n3/all/v/93/p/2010?formato=json",
+        "json", 0.01, "SIDRA 202, v93: população residente no Censo 2010 (1º/8/2010), por UF",
+    ),
+    Source(
+        "ibge_pop_censo2022_uf",
+        f"{SIDRA}/t/4709/n3/all/v/93/p/2022?formato=json",
+        "json", 0.01, "SIDRA 4709, v93: população residente no Censo 2022 (1º/8/2022), por UF",
+    ),
 ]
 
 

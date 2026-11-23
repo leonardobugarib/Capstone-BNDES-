@@ -81,6 +81,18 @@
 - **Alternativas:** Base dos Dados (BigQuery, exige Google Cloud); IPEADATA (não confirmado se tem UF por CNAE).
 - **Aprovada por Leonardo em:** 2026-11-12 (no chat com o Claude)
 
+### D-005 - Escopo causal vs descritivo
+- **Status:** APROVADA (proposta em 2026-11-06).
+- **Escolha:** painel com efeitos fixos de UF e de ano e defasagens de 0 a 4 anos do desembolso como modelo de base, rotulado como **associação**; estudo de evento da troca TJLP→TLP (2018) como o desenho mais próximo de causal.
+- **Consequências:** o painel (T-08) traz as defasagens 0 a 4 e a dependência de TJLP por UF em 2015–2017 (intensidade da exposição à troca). Nenhum modelo rodado antes da T-10.
+- **Aprovada por Leonardo em:** 2026-11-22 (no chat com o Claude)
+
+### D-006 - Fonte de emprego
+- **Status:** APROVADA (proposta em 2026-11-06).
+- **Escolha:** estoque da RAIS (vínculos ativos em 31/12).
+- **Consequências:** `emprego_formal` no painel = soma dos vínculos ativos em 31/12 do arquivo de estabelecimentos (D-012); Novo CAGED fora.
+- **Aprovada por Leonardo em:** 2026-11-22 (no chat com o Claude)
+
 ### D-013 - Versão e tratamento da RAIS 2023 (e 2022) no painel
 - **Status:** APROVADA (proposta pelo Claude em 2026-11-15, a partir da checagem pedida na T-05).
 - **Em uma frase:** 2023 pode entrar no painel, mas com o arquivo certo e com a etiqueta de "quebra de série" que o próprio MTE colocou.
@@ -95,7 +107,7 @@
 - **Aprovada por Leonardo em:** 2026-11-22 (no chat com o Claude)
 
 ### D-014 - Benchmark da D-001a para 2002 a nov/2010
-- **Status:** APROVADA (proposta pelo Claude em 2026-11-15).
+- **Status:** APROVADA, opção A (proposta pelo Claude em 2026-11-15).
 - **Em uma frase:** a régua principal do custo de oportunidade só existe a partir de dez/2010; para os contratos anteriores precisamos dizer abertamente qual régua usamos.
 - **O que foi encontrado:** a série "custo médio das emissões em oferta pública da DPMFi nos últimos 12 meses" (Tabela 4.2 do texto do RMD; aba 4.3 do anexo) começa em **dez/2010** nas duas edições conferidas (jun/2021 e dez/2025). Desde jan/2021 ela é calculada com metodologia nova (o Tesouro pondera taxa, indexador e volume de forma uniforme na janela de 12 meses). A série do custo médio do **estoque** da DPMFi em 12 meses (aba 4.2) começa em dez/2005, mas mede o custo da dívida antiga, não da captação nova.
 - **Escolha proposta (A):** cenário principal da D-001a só a partir de dez/2010. Para operações contratadas entre 2002 e nov/2010, o custo fiscal é apresentado nos cenários Selic (desde 2000) e NTN-B (desde 2005), com rótulo "sem benchmark principal". A manchete de custo fiscal cobre 2011 a 2023. A troca de metodologia de jan/2021 fica marcada na tabela (`dpmfi_metodologia`) e é citada como limite.

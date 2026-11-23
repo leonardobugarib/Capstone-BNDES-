@@ -2,6 +2,63 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-11-22 · RAIS 2023 Legado, merges (T-05), painel (T-08) e gráficos descritivos (T-09)
+**Data:** 2026-11-22
+**IDs das tarefas:** T-05, T-08, T-09 (+ refação da RAIS 2023 pela D-013)
+**Decisões usadas:** D-003, D-004, D-005, D-006, D-007, D-010, D-011, D-013 (D-005, D-006, D-013 e D-014 aprovadas pelo Leonardo em 22/11)
+**Commit / branch:** main (não commitado; aguarda o Leonardo)
+**O que foi feito:** (1) RAIS 2023 refeita com o arquivo Legado e as 22 bases anuais reagregadas, agora com "estabelecimentos com vínculo" e com a classe CNAE 95 de 2002–2006; (2) BNDES (crédito elegível) × RAIS × PIB × população cruzados por UF e ano, mais um teste no nível de setor com a CNAE 1.0 convertida para 2.0; (3) painel UF × ano 2002–2023 com dicionário; (4) três gráficos descritivos. **Nenhum modelo foi rodado.**
+
+**Arquivos produzidos**
+- Código: `src/merge_bases.py` (novo, T-05), `src/build_panel.py` (novo, T-08), `src/descriptive_figures.py` (novo, T-09), `src/download_rais.py` (Legado em 2023, estabelecimentos com vínculo, classe CNAE 95, conferência com o MTE, `--refazer`), `src/download.py` (+3 fontes de população), `tests/test_merge_bases.py` (3 testes; 7 de 7 passam).
+- Tabelas: `outputs/tables/t05_merges.md`, `outputs/tables/dicionario_painel.md`, `outputs/tables/rais_cobertura.md` (regenerada, com a conferência oficial).
+- Figuras: `outputs/figures/t09_desembolso_pc_uf.png`, `t09_emprego_uf.png`, `t09_desembolso_x_emprego.png`.
+- Dados: `data/processed/painel_uf_ano.csv` (594 × 33) e insumos intermediários (`base_uf_ano_t05.csv`, `bndes_desembolso_uf_mes.csv`, `bndes_desembolso_uf_ano_setor.csv`, `bndes_tjlp_uf_2015_2017.csv`, `ibge_pib_pop_uf_ano.csv`, `rais_uf_ano.csv`, `rais_uf_cnae20_ano.csv`, `cnae95_cnae20_pesos.csv`).
+- Brutos novos: `data/raw/ibge_pop_contagem2007_uf_2026-11-22.json`, `ibge_pop_censo2010_uf_2026-11-22.json`, `ibge_pop_censo2022_uf_2026-11-22.json` (com hash no manifesto).
+
+**Checagens de dados**
+| Checagem | Resultado |
+|---|---|
+| RAIS 2023 (Legado) × oficial MTE | 54.706.385 vínculos = oficial; 11.427.555 estabelecimentos = oficial (conferência automática em `rais_cobertura.md`, inclusive por UF) |
+| Reagregação 2002–2022 × agregado anterior | Idêntica: 63.034 células UF × CNAE × natureza, nenhuma diferença em vínculos ou estabelecimentos. 2022 e 2023 também batem com o oficial **nas 27 UFs**, e os estabelecimentos com vínculo batem com o oficial nos dois anos |
+| Estabelecimentos com vínculo | Sobem 15% de 2021 (3,88 mi) para 2022 (4,45 mi), igual ao oficial: é a quebra do eSocial em 2022, já marcada por `quebra_serie_rais` |
+| Linhas antes/depois dos merges | BNDES elegível (594) × RAIS (594) × IBGE (594) → 594; PIB × população 594 → 594. Grade 27 UFs × 22 anos completa |
+| Chaves sem par | Nenhuma no nível UF-ano. Setor: 20.023 células do BNDES, todas com par na RAIS; 6.619 células da RAIS sem desembolso (normal) |
+| Totais | Crédito elegível 2002–2023 = R$ 1.766,0 bi nominais em todas as etapas (mensal, UF-ano, setor); = R$ 3.287,9 bi em R$ de 2024 |
+| Conversão CNAE 1.0 → 2.0 | 98–99% dos vínculos convertidos pela classe, o resto pela divisão; 0% sem conversão; soma preservada. Teste em 2006: 0,4% dos empregos na caixa errada (UF × divisão) e 0,2% (UF × subsetor BNDES) |
+| Dados faltantes | População sem 2007, 2010, 2022 e 2023 na série de estimativas: preenchidos com Contagem 2007, Censo 2010, Censo 2022; 2023 interpolado |
+| Unidades / deflação | Desembolso deflacionado mês a mês pelo IPCA para R$ médios de 2024; PIB pelo IPCA médio do ano; % do PIB = nominal/nominal |
+
+**Especificações rodadas:** nenhuma.
+
+**Principais resultados** (todos **DESCRITIVOS**)
+1. As bases se encaixam sem perda: 594 de 594 UF-anos com todas as variáveis.
+2. Dependência de TJLP em 2015–2017 varia de 15,6% (AP) a 96,2% (PI); R$ 17,7 bi (11,2%) do contratado no período tem UF `IE` e fica fora.
+3. Desembolso por habitante × crescimento do emprego: correlação de postos −0,08 entre médias das UFs e −0,15 entre UF-anos (2003–2021). Não há associação positiva bruta; isso não diz nada sobre efeito, porque o crédito não é distribuído ao acaso.
+4. A população cai 4,8% de 2021 para 2022 só porque a fonte muda (estimativa → Censo); de −16,4% (AP) a +3,7% (SC).
+
+**Premissas adotadas**
+- População de 2023 = média geométrica Censo 2022 × estimativa 2024 (não existe número oficial para 2023).
+- "PIB real" = PIB nominal deflacionado pelo IPCA (D-007). Não é PIB em volume.
+- Dependência de TJLP: custo financeiro exatamente "TJLP"; variantes (TJ462 etc.) mudam a medida em 0,16 p.p.; escopo principal = reembolsável, cliente não público; `IE` fora.
+- Conversão da CNAE com pesos nacionais de 2006.
+- Paleta dos gráficos: 5 primeiros tons da paleta categórica de referência (o validador de cores precisa de Node, que não está instalado; a região também aparece em legenda e rótulo).
+
+**Falhas / o que não funcionou**
+- A `.venv` não tinha matplotlib, Seaborn e pytest, apesar do `requirements.txt`; instalados.
+- Node.js ausente: o validador automático de paleta não rodou.
+
+**Perguntas para o revisor (Perplexity)**
+1. A interpolação da população de 2023 é aceitável, ou é melhor usar a série das Projeções da População do IBGE (revisão 2024), que é coerente com o Censo 2022 e não tem o degrau de 2022?
+2. O PIB real deflacionado pelo IPCA é defensável para a H2, ou a banca vai esperar o PIB em volume (índice encadeado das Contas Regionais)?
+3. A dependência de TJLP medida em contratos (base de operações) é uma intensidade adequada para o estudo de evento de 2018, dado que o tratamento usa desembolsos?
+
+**Perguntas para o Leonardo**
+1. População: manter a interpolação de 2023 + degrau de 2022 (marcado), ou trocar toda a série pela projeção revisada do IBGE (2000–2070)? Recomendo trocar: elimina o degrau e não muda nenhuma decisão aprovada, mas troca a fonte de uma variável, então precisa do seu aval.
+2. PIB: ficar com o IPCA (D-007 como está) ou baixar o PIB em volume para a H2? Recomendo baixar o volume, como robustez, antes da T-10.
+3. Posso começar a T-10 (modelos)?
+
+---
 ## 2026-11-15 · Checagem do salto da RAIS 2023 (T-20) e série da DPMFi (T-04)
 **Data:** 2026-11-15
 **IDs das tarefas:** T-20 (pré-requisito da T-05), T-04 (parte DPMFi, S-008)

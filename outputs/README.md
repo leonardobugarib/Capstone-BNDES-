@@ -11,7 +11,9 @@ Tudo aqui é gerado por código em `src/`. Nada é digitado à mão. Todo texto 
 | Tabulações dos arquivos brutos da RAIS 2021–2023 usadas na checagem (por UF, natureza, tipo, RAIS negativa) | [`tables/perfil/rais_2023/`](tables/perfil/rais_2023/) | `src/check_rais_2023.py` |
 | Lista do que foi baixado, com data, tamanho e "impressão digital" (SHA-256) | [`tables/download_manifest.csv`](tables/download_manifest.csv) | `src/download.py` |
 | Tabelas intermediárias do raio-X (gate por ano, D-004, custo financeiro, desembolsos por ano) | [`tables/perfil/`](tables/perfil/) | `src/profile_data.py` |
-| Gráficos | `figures/` | ainda nenhum |
+| **Cruzamento BNDES × RAIS × IBGE** (T-05: linhas antes/depois, chaves sem par, conversão CNAE 1.0 → 2.0, fontes da população) | [`tables/t05_merges.md`](tables/t05_merges.md) | `src/merge_bases.py` |
+| **Dicionário do painel UF × ano** (T-08: cada coluna, unidade, fonte, vazios, premissas, dependência de TJLP por UF) | [`tables/dicionario_painel.md`](tables/dicionario_painel.md) | `src/build_panel.py` |
+| **Gráficos descritivos** (T-09: desembolso por habitante por UF; emprego por UF; desembolso × crescimento do emprego) | [`figures/t09_*.png`](figures/) | `src/descriptive_figures.py` |
 | Memorando de viabilidade (T-07) | `feasibility_memo.md` | ainda não escrito |
 
 Para regenerar tudo, a partir da raiz do repositório:
@@ -23,4 +25,7 @@ python -m src.dpmfi           # série da DPMFi a partir do anexo do RMD em data
 python -m src.rates
 python -m src.download_rais   # demora 1 a 2 horas; baixa 1,6 GB
 python -m src.check_rais_2023 # demora ~25 min; relê os brutos de 2021-2023
+python -m src.merge_bases     # T-05; a 1ª vez lê o CSV mensal do BNDES (~3 min)
+python -m src.build_panel     # T-08; a 1ª vez lê as bases de operações (~5 min)
+python -m src.descriptive_figures  # T-09
 ```

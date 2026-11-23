@@ -6,19 +6,18 @@
 ## AGORA: Sprint 0, Viabilidade
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
-| T-05 | Testar merges BNDES × RAIS × IBGE por UF (inclui conversão CNAE 1.0 -> 2.0). A conferência do salto de 2023 virou a T-20 (feita) | C | T-18, T-19, D-013 | Relatório de taxa de match por nível | A FAZER (desbloqueada: D-013 aprovada; primeiro refazer 2023 com o arquivo Legado) |
-| T-03 | Fechar com o orientador, em 19/11, os itens da pauta no fim do PROJECT_BRIEF (pergunta x D-011, H3, D-005/D-006, prazos) | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
+| T-22 | Decidir a fonte da população (manter estimativas + Censo com 2023 interpolado, ou trocar pela projeção revisada do IBGE) e se o PIB em volume entra como robustez | L | `outputs/tables/t05_merges.md`, `dicionario_painel.md`, handoff de 22/11 | Decisão registrada no DECISIONS | A FAZER |
+| T-10 | Modelo principal + diagnósticos (painel com efeitos fixos e defasagens 0 a 4; estudo de evento TJLP→TLP; D-005) | C | `data/processed/painel_uf_ano.csv` | Tabelas de resultados em `outputs/tables/` | A FAZER (aguarda o "pode começar" do Leonardo) |
+| T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |
 |---|---|---|---|
 | T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
 | T-07 | Escrever o memorando de viabilidade | C rascunha, P revisa, L aprova | `outputs/feasibility_memo.md` |
+| T-13a | Revisão do Perplexity sobre o handoff de 22/11 (população, PIB real, dependência de TJLP) | P | Resposta em `handoffs/research_to_analysis.md` |
 
 ## DEPOIS
-- T-08 Construir o painel analítico (`src/build_panel.py`)
-- T-09 Análise descritiva
-- T-10 Modelo principal + diagnósticos
 - T-11 Testes de robustez
 - T-12 Custo fiscal por emprego / por PIB real
 - T-13 Rodada de revisão independente (P)
@@ -28,6 +27,10 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-09 | 3 gráficos DESCRITIVOS em Seaborn (desembolso por habitante por UF, emprego por UF, desembolso × crescimento do emprego) em `outputs/figures/t09_*.png` (`src/descriptive_figures.py`) | 2026-11-22 |
+| T-08 | Painel UF × ano 2002–2023 (594 linhas, 33 colunas) em `data/processed/painel_uf_ano.csv` + dicionário em `outputs/tables/dicionario_painel.md` (`src/build_panel.py`) | 2026-11-22 |
+| T-05 | Merges BNDES × RAIS × IBGE por UF-ano sem chave perdida (594/594) + nível setorial + conversão CNAE 1.0 -> 2.0, em `outputs/tables/t05_merges.md` (`src/merge_bases.py`) | 2026-11-22 |
+| T-18b | RAIS 2023 refeita com o arquivo Legado (= oficial MTE: 54.706.385 vínculos) e 2002–2022 reagregados com estabelecimentos com vínculo (`src/download_rais.py`) | 2026-11-22 |
 | T-06 | Aprovadas D-005 (painel com efeitos fixos UF + ano e defasagens 0 a 4, rotulado como associação; event study TJLP→TLP 2018) e D-006 (estoque da RAIS em 31/12) | 2026-11-22 |
 | T-21 | Aprovadas D-013 (RAIS 2023: versão Legado, 2022 e 2023 como quebra de série) e D-014 (DPMFi desde dez/2010; 2002 a 2010 só com Selic e NTN-B) | 2026-11-22 |
 | T-20 | Checagem do salto da RAIS 2023: totais 2021 a 2023 conferidos com o MTE (2021 e 2022 batem; 2023 tem +611 mil por ser uma republicação de mai/2026; a versão Legado bate), quebra por UF e natureza jurídica, layout novo documentado. `outputs/tables/rais_2023_checagem.md` (`src/check_rais_2023.py`). Nenhum dado alterado. Proposta D-013 | 2026-11-15 |
@@ -45,7 +48,6 @@
 | — | Revisão do Perplexity sobre o handoff de 07/11 (6 problemas: 3 A, 3 M) e resposta do Claude (conciliação, D-011, D-012) | 2026-11-12 |
 
 ## Bloqueios
-- D-001a: a série da DPMFi só começa em dez/2010; o cenário principal para contratos de 2002 a 2010 depende da D-014. O site do Tesouro Transparente está fora desde 12/11 ("Falha na integração THOT/3PRO" e 503); a edição set/2026 do anexo não foi baixada, usamos a de dez/2025 (cópia arquivada do arquivo oficial). Quando o site voltar, trocar pela edição mais recente.
-- T-05: os merges só devem rodar depois da D-013 (qual arquivo de 2023 entra no painel).
-- Monday: o conector não estava autorizado na sessão de 15/11; as linhas da T-20 e da T-04 (DPMFi) precisam ser registradas à mão (texto em `STATUS.md`).
+- D-001a: a série da DPMFi só começa em dez/2010; pela D-014 (aprovada), contratos de 2002 a 2010 ficam só nos cenários Selic e NTN-B. O site do Tesouro Transparente está fora desde 12/11 ("Falha na integração THOT/3PRO" e 503); a edição set/2026 do anexo não foi baixada, usamos a de dez/2025 (cópia arquivada do arquivo oficial). Quando o site voltar, trocar pela edição mais recente.
+- Monday: o conector não está autorizado para o Claude; as linhas de 15/11 e de 22/11 precisam ser registradas à mão (texto em `STATUS.md`).
 - `data/processed/` está no .gitignore: a tabela de juros e a RAIS agregada (4 MB) não vão para o GitHub. Leonardo decide se passam a ser versionadas.

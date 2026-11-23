@@ -3,11 +3,12 @@ Scripts do pipeline, rodados nesta ordem:
 1. `download.py` – baixa os dados brutos (`python -m src.download`)
    - `profile_data.py` – raio-X dos dados brutos → `outputs/tables/data_profile.md` (`python -m src.profile_data`)
    - `reconcile.py` – conciliação do BNDES (D-004) -> `outputs/tables/conciliacao_bndes.md` (`python -m src.reconcile`)
-   - `download_rais.py` – RAIS do FTP do MTE, agregada por UF x CNAE x natureza -> `data/processed/rais_uf_cnae_ano.csv`
+   - `download_rais.py` – RAIS do FTP do MTE, agregada por UF x CNAE x natureza -> `data/processed/rais_uf_cnae_ano.csv` (2023 = arquivo Legado, D-013; `--refazer` reagrega; ~45 min para 2002-2023)
    - `dpmfi.py` – custo médio de emissão da DPMFi (anexo do RMD) -> `data/processed/dpmfi_custo_medio.csv`
    - `rates.py` – tabela mensal de juros (usa `dpmfi.py`) -> `data/processed/taxas_mensais.csv`
    - `check_rais_2023.py` – checagem do salto da RAIS 2023 contra o oficial do MTE -> `outputs/tables/rais_2023_checagem.md` (não altera dados)
-2. `clean.py` – limpa cada fonte
-3. `build_panel.py` – junta tudo no painel analítico
+2. `merge_bases.py` – T-05: cruza BNDES x RAIS x IBGE por UF e ano, converte a CNAE 1.0 -> 2.0 -> `outputs/tables/t05_merges.md` (`python -m src.merge_bases`)
+3. `build_panel.py` – T-08: painel UF x ano -> `data/processed/painel_uf_ano.csv` + `outputs/tables/dicionario_painel.md` (`python -m src.build_panel`)
+   - `descriptive_figures.py` – T-09: 3 gráficos descritivos em Seaborn -> `outputs/figures/t09_*.png` (`python -m src.descriptive_figures`)
 4. `analysis.py` – modelos
 5. `fiscal_cost.py` – cálculos de custo fiscal
