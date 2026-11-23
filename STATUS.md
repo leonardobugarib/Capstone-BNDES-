@@ -1,59 +1,58 @@
-# Onde estamos (atualizado em 2026-11-22)
+# Onde estamos (atualizado em 2026-11-22, fim do dia)
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado).
 
 ## Em uma frase
-**O painel UF × ano está pronto** (`data/processed/painel_uf_ano.csv`, 27 UFs × 2002–2023, com dicionário). A RAIS 2023 agora bate com o oficial do MTE, as bases se cruzam sem perder nenhuma linha e há 3 gráficos descritivos. Nenhum modelo foi rodado. Duas escolhas de fonte esperam você (T-22) antes da T-10.
+**Os primeiros modelos rodaram (T-10).** No painel com efeitos fixos, o crédito do BNDES **não** aparece associado ao emprego formal e só aparece, pequeno, no PIB em volume. O estudo de evento da troca TJLP→TLP não funciona como desenho causal, porque o crédito não caiu mais onde a TJLP pesava mais. Uma decisão espera você (T-23).
 
 ## Semáforo
 
 | Frente | Situação | Quem |
 |---|---|---|
-| Dados do BNDES (operações e desembolsos) | 🟢 baixados, conciliados e agregados por UF-mês | Claude |
-| Juros e inflação (Selic, TJLP, TLP, IPCA, NTN-B, DPMFi) | 🟢 completos; DPMFi só desde dez/2010 (D-014 aprovada) | Claude |
-| Emprego (RAIS) | 🟢 2002–2023; 2021, 2022 e 2023 (arquivo Legado) iguais ao oficial do MTE | Claude |
-| PIB e população por UF | 🟡 completos, mas população de 2023 interpolada e degrau de −4,8% em 2022 (troca estimativa → Censo); PIB "real" só pelo IPCA | Leonardo decide (T-22) |
-| Merges BNDES × RAIS × IBGE (T-05) | 🟢 594 de 594 UF-anos, nenhuma chave sem par | Claude |
-| Painel (T-08) e gráficos descritivos (T-09) | 🟢 prontos | Claude |
-| Modelos (T-10) | ⚪ não começou; aguarda o seu "pode começar" | Leonardo |
+| Dados (BNDES, RAIS, IBGE, juros) | 🟢 completos e conferidos; população das Projeções do IBGE e PIB em volume (D-015) | Claude |
+| Painel UF × ano (T-08) | 🟢 594 × 35, sem chave perdida | Claude |
+| Modelo 1: painel com efeitos fixos (ASSOCIAÇÃO) | 🟢 rodado, com bootstrap e diagnósticos | Claude |
+| Modelo 2: estudo de evento TJLP→TLP | 🔴 sem primeiro estágio: não serve como evidência causal na forma atual | Leonardo decide (T-23) |
+| Custo fiscal (T-12) | ⚪ não começou | Claude |
 
 ## O que foi feito, em ordem
 1. **07/11:** ambiente montado, 13 fontes baixadas, raio-X dos dados.
-2. **12/11:** Perplexity rodou T-01, T-02 e a revisão; conciliação do BNDES; D-011 e D-012 aprovadas.
+2. **12/11:** revisão do Perplexity; conciliação do BNDES; D-011 e D-012.
 3. **13/11:** RAIS 2002 a 2023 agregada.
-4. **15/11:** salto da RAIS 2023 explicado; série da DPMFi. Propostas D-013 e D-014.
-5. **22/11:** D-005, D-006, D-013 e D-014 aprovadas. RAIS 2023 refeita (Legado), merges (T-05), painel (T-08), gráficos (T-09).
+4. **15/11:** salto da RAIS 2023 explicado; série da DPMFi.
+5. **22/11:** D-005, D-006, D-013, D-014 e D-015 aprovadas; RAIS 2023 Legado; merges (T-05); painel (T-08); gráficos (T-09); população e PIB em volume (T-22); modelos (T-10).
 
-## O que descobri de importante em 22/11
-- **RAIS 2023 Legado = oficial**: 54.706.385 vínculos e 11.427.555 estabelecimentos, iguais ao MTE.
-- **A população do IBGE tem buracos e um degrau.** A série de estimativas não tem 2007, 2010, 2022 e 2023. Preenchi com a Contagem 2007 e os Censos 2010 e 2022; 2023 não tem número oficial e foi interpolado. De 2021 para 2022 a população "cai" 4,8% só porque a fonte muda (de −16,4% no AP a +3,7% em SC). Isso infla o desembolso por habitante em 2022–2023.
-- **O PIB baixado é só nominal.** O "PIB real" do painel é deflacionado pelo IPCA (D-007), o que não é o mesmo que PIB em volume.
-- **Conversão da CNAE 1.0 → 2.0 feita com os próprios dados**: o arquivo de 2006 traz as duas classificações; erro de 0,4% no teste. Não afeta os totais por UF.
-- **Dependência de TJLP em 2015–2017** varia de 15,6% (AP) a 96,2% (PI). É a intensidade para o estudo de evento de 2018.
-- **DESCRITIVO:** sem controle nenhum, UFs que recebem mais crédito por habitante **não** crescem mais em emprego (correlação de postos −0,08 entre UFs). Não é resultado causal: o crédito vai para onde há projetos, e isso é o que a T-10 precisa tratar.
+## O que os modelos mostram (detalhe em `outputs/tables/t10_modelos.md`)
+- **Emprego (H1), ASSOCIAÇÃO:** um desembolso de 1% do PIB num ano está associado a um emprego **0,00%** maior 4 anos depois (p = 0,98). Nada muda com emprego privado, sem 2022–2023 ou com o desembolso por habitante (este dá p = 0,04 no teste simples, mas não passa no bootstrap, que é o teste confiável com só 27 estados).
+- **PIB (H2), ASSOCIAÇÃO:** pelo PIB deflacionado pelo IPCA (medida principal), +0,09% (p = 0,40). Pelo PIB em volume, **+0,19% (p = 0,03)**. É o único resultado que sobrevive ao bootstrap, e é pequeno: o desembolso médio é de cerca de 2% do PIB do estado por ano.
+- **Diagnósticos:** o desembolso do ano seguinte não "explica" o crescimento de hoje (placebo ok); nenhum estado sozinho muda a conclusão.
+- **Estudo de evento (o desenho causal da D-005):** os estados mais dependentes de TJLP **não** perderam mais crédito depois de 2018. Sem isso, não dá para dizer que a troca afetou emprego ou PIB *por meio do crédito*. Emprego e PIB também não mudam.
+- **Como contar isso na banca:** "não encontramos associação entre o crédito do BNDES e o emprego formal estadual, e o choque da TLP não gerou variação de crédito suficiente entre estados para um teste causal". Um resultado nulo bem documentado é um resultado.
 
 ## O que só você pode fazer
-1. **T-22: população e PIB.** (a) Recomendo trocar a população pela projeção revisada do IBGE (2000–2070, coerente com o Censo 2022): some o degrau de 2022 e a interpolação de 2023. (b) Recomendo baixar o PIB em volume das Contas Regionais como robustez da H2. As duas trocam a fonte de uma variável, então precisam do seu aval.
-2. **Dizer se posso começar a T-10** (modelos).
+1. **T-23: o que fazer com o estudo de evento.** Opções: (a) reportar o nulo como está; (b) testar outra medida de exposição, por exemplo a participação em TAXA FIXA (PSI) em 2012–2014, com o fim do PSI como choque; (c) rebaixá-lo a descritivo. **Recomendo (a) agora e (b) como robustez**, registrada como decisão nova antes de rodar.
+2. **H2:** citar as duas medidas de PIB lado a lado no relatório? (recomendo sim)
 3. **T-03:** registrar no `PROJECT_BRIEF.md` o que foi fechado com o orientador em 19/11.
 4. **Registrar no Monday** (o conector não está autorizado para o Claude). Uma linha por tarefa:
    - `T-18b | RAIS 2023 refeita com o arquivo Legado (= oficial MTE) | Feito 22/11 | Claude | outputs/tables/rais_cobertura.md`
    - `T-05 | Merges BNDES x RAIS x IBGE + conversão CNAE | Feito 22/11 | Claude | outputs/tables/t05_merges.md`
    - `T-08 | Painel UF x ano 2002-2023 + dicionário | Feito 22/11 | Claude | data/processed/painel_uf_ano.csv; outputs/tables/dicionario_painel.md`
    - `T-09 | 3 gráficos descritivos (Seaborn) | Feito 22/11 | Claude | outputs/figures/t09_*.png`
-   - `T-22 | Decidir fonte da população e PIB em volume | A fazer | Leonardo | handoff 22/11`
+   - `T-22 | População (Projeções IBGE 2024) e PIB em volume, D-015 | Feito 22/11 | Claude | outputs/tables/t05_merges.md`
+   - `T-10 | Modelos: painel FE (associação) + estudo de evento TJLP→TLP | Feito 22/11 | Claude | outputs/tables/t10_modelos.md`
+   - `T-23 | Decidir o destino do estudo de evento (sem primeiro estágio) | A fazer | Leonardo | handoff 22/11`
 
-## Próximos passos do Claude (depois das suas respostas)
-- T-22 aprovada: baixar a nova fonte, refazer o painel (minutos) e mostrar a diferença.
-- T-10: modelo com efeitos fixos e defasagens 0 a 4 (associação) e estudo de evento TJLP→TLP, com `quebra_serie_rais` e robustez até 2021.
+## Próximos passos do Claude (depois da T-23)
+- T-11: robustez (município, setor público, com e sem Mercado de Capitais) e, se aprovada, a medida alternativa de exposição.
+- T-12: custo fiscal por contrato (D-001, D-001a, D-014), em análise separada (D-011).
 - T-07: memorando de viabilidade.
 
 ## Onde encontrar
 | O que | Onde |
 |---|---|
+| Resultados dos modelos | `outputs/tables/t10_modelos.md`, `outputs/figures/t10_estudo_evento.png` |
 | Painel analítico e dicionário | `data/processed/painel_uf_ano.csv`, `outputs/tables/dicionario_painel.md` |
 | Relatório dos merges | `outputs/tables/t05_merges.md` |
 | Gráficos descritivos | `outputs/figures/t09_*.png` |
-| Resultados e tabelas | `outputs/README.md` (índice) |
 | Código | `src/README.md` (ordem de execução) |
 | O que cada agente passou para o outro | `handoffs/` |

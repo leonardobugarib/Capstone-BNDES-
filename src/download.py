@@ -146,6 +146,17 @@ SOURCES: list[Source] = [
         f"{SIDRA}/t/4709/n3/all/v/93/p/2022?formato=json",
         "json", 0.01, "SIDRA 4709, v93: população residente no Censo 2022 (1º/8/2022), por UF",
     ),
+    # T-22 / D-015 (2026-11-22): população coerente com o Censo 2022 e PIB em volume
+    Source(
+        "ibge_projecao_pop_2024_tab4",
+        "https://ftp.ibge.gov.br/Projecao_da_Populacao/Projecao_da_Populacao_2024/projecoes_2024_tab4_indicadores.xlsx",
+        "xlsx", 2, "Projeções da População, revisão 2024 (IBGE): indicadores por UF e ano, 2000-2070, inclui população total",
+    ),
+    Source(
+        "ibge_contas_regionais_especiais_2002_2023",
+        "https://ftp.ibge.gov.br/Contas_Regionais/2023/xls/Especiais_2002_2023_xls.zip",
+        "zip", 1, "Contas Regionais 2002-2023 (IBGE), tabelas especiais; Tabela 3 = série encadeada do volume do PIB por UF",
+    ),
 ]
 
 

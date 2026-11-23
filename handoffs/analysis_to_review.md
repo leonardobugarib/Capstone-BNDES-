@@ -2,6 +2,57 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-11-22 (2) · T-22 (população e PIB em volume, D-015) e T-10 (modelos)
+**Data:** 2026-11-22
+**IDs das tarefas:** T-22, T-10
+**Decisões usadas:** D-005, D-007, D-011, D-013, D-015 (aprovada hoje pelo Leonardo)
+**Commit / branch:** main
+**O que foi feito:** (1) população trocada pelas Projeções da População do IBGE (revisão 2024) em todos os anos; PIB em volume (Contas Regionais, Tabela 3) acrescentado como robustez; painel refeito (594 × 35). (2) Modelos da D-005: painel com efeitos fixos de UF e ano e defasagens 0 a 4 (8 especificações), estudo de evento da troca TJLP→TLP (5 variáveis, 3 versões) e diagnósticos.
+
+**Arquivos produzidos**
+- `src/analysis.py` (novo), `tests/test_analysis.py` (3 testes; 10 de 10 passam), `src/merge_bases.py` e `src/build_panel.py` (D-015), `src/download.py` (+2 fontes), `requirements.txt` (+`xlrd`).
+- `outputs/tables/t10_modelos.md`, `outputs/tables/t10_coeficientes.csv`, `outputs/figures/t10_estudo_evento.png`; `t05_merges.md`, `dicionario_painel.md` e figuras da T-09 regenerados.
+- Brutos: `data/raw/ibge_projecao_pop_2024_tab4_2026-11-22.xlsx`, `data/raw/ibge_contas_regionais_especiais_2002_2023_2026-11-22.zip` (com hash no manifesto).
+
+**Checagens de dados**
+| Checagem | Resultado |
+|---|---|
+| Linhas antes/depois dos merges | Todas as junções 594 → 594, inclusive projeção de população e Contas Regionais |
+| Chaves sem par | Nenhuma |
+| Safra do PIB | Tabela 1 das Contas Regionais = SIDRA 5938 (diferença máxima 0,0000%): volume e nominal são da mesma edição |
+| População | Variação Brasil 2021→2022: −4,8% na série antiga, +0,4% na projeção. A projeção fica 1,7% a 9,7% acima do Censo 2022, conforme a UF |
+| Estimador | Coeficientes do PanelOLS = OLS com dupla remoção de médias (conferido); estatística t igual até a 2ª casa decimal (diferença de graus de liberdade) |
+| Unidades | Tratamento em p.p. do PIB (principal) e R$ mil de 2024 por habitante; resultados em Δlog (painel) e log (estudo de evento) |
+
+**Especificações rodadas**
+- Modelo 1: Δln(y)ᵤₜ = Σₖ₌₀⁴ βₖ·desembolsoᵤ,ₜ₋ₖ + αᵤ + λₜ + ε; PanelOLS; amostra 2006–2023 (N = 486) e 2006–2021 (N = 432); EP agrupado por UF (debiased), Driscoll-Kraay e wild cluster bootstrap restrito (Webb, 9.999 repetições) para H0: Σβ = 0. Placebo com desembolso em t+1; leave-one-UF-out.
+- Modelo 2: yᵤₜ = Σₐ≠₂₀₁₇ θₐ·(dep. TJLPᵤ/10)·1[t = a] + αᵤ + λₜ + ε; janela 2010–2023; EP por UF; teste de Wald conjunto dos θ pré-2018; versões até 2021 e com região × ano.
+
+**Principais resultados**
+1. **ASSOCIAÇÃO, H1:** efeito acumulado de 1 p.p. do PIB desembolsado sobre o emprego formal = 0,00% (p bootstrap 0,98). Nulo também em emprego privado, até 2021 e por habitante (p 0,04 pelo EP agrupado, mas 0,12 no bootstrap).
+2. **ASSOCIAÇÃO, H2:** PIB real (IPCA) +0,09% (p bootstrap 0,40). PIB em volume +0,19% (p bootstrap 0,029): o único resultado que sobrevive ao bootstrap.
+3. **Diagnósticos:** placebo do futuro nulo (p 0,82 e 0,82); retirando uma UF por vez, a soma do emprego vai de −0,28% (sem RO) a +0,13% (sem TO).
+4. **Estudo de evento (desenho causal da D-005):** sem primeiro estágio. O desembolso não caiu mais depois de 2018 nos estados mais dependentes de TJLP (média +2,2% por +10 p.p., p 0,84), e há tendências pré-2018 no próprio desembolso (p < 0,001). Emprego e PIB: médias pós-2018 próximas de zero (p 0,78 e 0,83). **Nenhum resultado pode ser lido como causal.**
+
+**Premissas adotadas**
+- Tratamento principal em % do PIB (comparável entre estados de tamanhos muito diferentes); por habitante como alternativa. Ambos reportados.
+- `quebra_serie_rais` fora da regressão (absorvida pelo efeito fixo de ano); robustez pelo corte em 2021.
+- Dependência de TJLP escalada em +10 p.p. para leitura.
+
+**Falhas / o que não funcionou**
+- O estudo de evento, como especificado na D-005, não tem primeiro estágio. Hipóteses: a TLP entrou de forma gradual; a exposição medida em contratos 2015–2017 não prevê o desembolso; a queda do BNDES depois de 2015 foi geral (absorvida pelo efeito de ano).
+- O teste de Wald com 27 grupos tende a rejeitar demais; os p baixos de pré-tendência são um alerta, não uma prova.
+
+**Perguntas para o revisor (Perplexity)**
+1. Na literatura sobre o BNDES e a TLP (por exemplo, trabalhos que usam a troca de 2018 ou o fim do PSI como choque), qual medida de exposição regional gerou primeiro estágio? Participação de contratos em TJLP, em TAXA FIXA (PSI) ou outra?
+2. A projeção de população do IBGE (revisão 2024) parte do Censo 2022 ajustado pela cobertura? Isso explica ela ficar 2% a 10% acima do Censo?
+3. Faz sentido reportar a associação com o PIB em volume (que sobrevive ao bootstrap) quando a medida principal (IPCA) não mostra nada? Como a literatura trata essa divergência?
+
+**Perguntas para o Leonardo**
+1. T-23: o estudo de evento fica como resultado nulo documentado, testamos outra medida de exposição (minha sugestão: a participação em TAXA FIXA/PSI de 2012–2014, com o fim do PSI em 2015–2016 como choque) ou ele vira só descritivo? Recomendo reportar o nulo agora e testar a alternativa como robustez, com uma nova decisão registrada antes.
+2. A H2 passa a citar as duas medidas de PIB lado a lado?
+
+---
 ## 2026-11-22 · RAIS 2023 Legado, merges (T-05), painel (T-08) e gráficos descritivos (T-09)
 **Data:** 2026-11-22
 **IDs das tarefas:** T-05, T-08, T-09 (+ refação da RAIS 2023 pela D-013)

@@ -6,8 +6,8 @@
 ## AGORA: Sprint 0, Viabilidade
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
-| T-22 | Decidir a fonte da população (manter estimativas + Censo com 2023 interpolado, ou trocar pela projeção revisada do IBGE) e se o PIB em volume entra como robustez | L | `outputs/tables/t05_merges.md`, `dicionario_painel.md`, handoff de 22/11 | Decisão registrada no DECISIONS | A FAZER |
-| T-10 | Modelo principal + diagnósticos (painel com efeitos fixos e defasagens 0 a 4; estudo de evento TJLP→TLP; D-005) | C | `data/processed/painel_uf_ano.csv` | Tabelas de resultados em `outputs/tables/` | A FAZER (aguarda o "pode começar" do Leonardo) |
+| T-23 | Decidir o que fazer com o estudo de evento TJLP→TLP, que não tem primeiro estágio (o crédito não caiu mais onde a TJLP pesava mais): reportar como resultado nulo, testar outra medida de exposição ou rebaixá-lo a descritivo | L | `outputs/tables/t10_modelos.md` (seção 2), handoff de 22/11 | Decisão registrada no DECISIONS | A FAZER |
+| T-11 | Testes de robustez (município como unidade, D-002; setor público, D-004; sem Mercado de Capitais etc.) | C | T-10 | Tabelas em `outputs/tables/` | A FAZER (depois da T-23) |
 | T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 
 ## PRÓXIMAS
@@ -15,10 +15,9 @@
 |---|---|---|---|
 | T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
 | T-07 | Escrever o memorando de viabilidade | C rascunha, P revisa, L aprova | `outputs/feasibility_memo.md` |
-| T-13a | Revisão do Perplexity sobre o handoff de 22/11 (população, PIB real, dependência de TJLP) | P | Resposta em `handoffs/research_to_analysis.md` |
+| T-13a | Revisão do Perplexity sobre os handoffs de 22/11 (população projetada, PIB, dependência de TJLP, modelos da T-10) | P | Resposta em `handoffs/research_to_analysis.md` |
 
 ## DEPOIS
-- T-11 Testes de robustez
 - T-12 Custo fiscal por emprego / por PIB real
 - T-13 Rodada de revisão independente (P)
 - T-14 Redação do relatório
@@ -27,6 +26,8 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-10 | Modelos da D-005: painel com efeitos fixos e defasagens 0 a 4 (ASSOCIAÇÃO, 8 especificações, bootstrap por UF) e estudo de evento TJLP→TLP; sem associação robusta com emprego; sem primeiro estágio no estudo de evento. `outputs/tables/t10_modelos.md` (`src/analysis.py`) | 2026-11-22 |
+| T-22 | D-015 aprovada e aplicada: população das Projeções do IBGE (revisão 2024) e PIB em volume como robustez; painel refeito (594 × 35) | 2026-11-22 |
 | T-09 | 3 gráficos DESCRITIVOS em Seaborn (desembolso por habitante por UF, emprego por UF, desembolso × crescimento do emprego) em `outputs/figures/t09_*.png` (`src/descriptive_figures.py`) | 2026-11-22 |
 | T-08 | Painel UF × ano 2002–2023 (594 linhas, 33 colunas) em `data/processed/painel_uf_ano.csv` + dicionário em `outputs/tables/dicionario_painel.md` (`src/build_panel.py`) | 2026-11-22 |
 | T-05 | Merges BNDES × RAIS × IBGE por UF-ano sem chave perdida (594/594) + nível setorial + conversão CNAE 1.0 -> 2.0, em `outputs/tables/t05_merges.md` (`src/merge_bases.py`) | 2026-11-22 |

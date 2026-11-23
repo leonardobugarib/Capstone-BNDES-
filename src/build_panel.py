@@ -144,6 +144,9 @@ def build(refazer_tjlp: bool = False) -> tuple[pd.DataFrame, dict]:
     fat_ano = fat.groupby("ano")["indice"].mean()
     fator_ano = fat_ano[ANO_BASE] / fat_ano
     p["pib_real"] = p["pib_nominal"] * p["ano"].map(fator_ano)
+    # PIB em volume (D-015, robustez da H2): índice encadeado levado a R$ a preços de 2023
+    base23 = p[p["ano"] == 2023].set_index("uf")
+    p["pib_volume"] = p["uf"].map(base23["pib_nominal"]) * p["pib_volume_idx"] / p["uf"].map(base23["pib_volume_idx"])
 
     # tratamento normalizado
     p["desemb_real_pc"] = p["desembolso_real"] / p["populacao"]
@@ -153,7 +156,8 @@ def build(refazer_tjlp: bool = False) -> tuple[pd.DataFrame, dict]:
     p = p.sort_values(["uf", "ano"]).reset_index(drop=True)
     g = p.groupby("uf")
     for col, nome in [("emprego_formal", "dlog_emprego"), ("emprego_privado", "dlog_emprego_privado"),
-                      ("pib_real", "dlog_pib_real"), ("desembolso_real", "dlog_desembolso_real")]:
+                      ("pib_real", "dlog_pib_real"), ("pib_volume", "dlog_pib_volume"),
+                      ("desembolso_real", "dlog_desembolso_real")]:
         p[nome] = np.log(p[col]) - np.log(g[col].shift(1))
 
     # defasagens 0 a 4 do desembolso (D-005)
@@ -167,9 +171,9 @@ def build(refazer_tjlp: bool = False) -> tuple[pd.DataFrame, dict]:
     p = p.merge(tjlp_por_uf(tj), on="uf", how="left", validate="many_to_one")
 
     ordem = (["uf", "regiao", "ano", "desembolso_nominal", "desembolso_real", "populacao", "pop_fonte",
-              "desemb_real_pc", "desemb_pct_pib", "pib_nominal", "pib_real", "emprego_formal", "emprego_privado",
-              "emprego_publico", "estab_com_vinculo", "dlog_emprego", "dlog_emprego_privado", "dlog_pib_real",
-              "dlog_desembolso_real"]
+              "desemb_real_pc", "desemb_pct_pib", "pib_nominal", "pib_real", "pib_volume", "emprego_formal",
+              "emprego_privado", "emprego_publico", "estab_com_vinculo", "dlog_emprego", "dlog_emprego_privado",
+              "dlog_pib_real", "dlog_pib_volume", "dlog_desembolso_real"]
              + [f"desemb_pc_l{k}" for k in LAGS] + [f"desemb_pib_l{k}" for k in LAGS]
              + ["quebra_serie_rais", "dep_tjlp_1517", "dep_tjlp_1517_com_publico", "contratado_1517_nominal"])
     p = p[[c for c in ordem if c in p.columns]]
@@ -187,14 +191,15 @@ DICIONARIO = [
      "Base de desembolsos mensais do BNDES; exclui EXIM, não reembolsável e Mercado de Capitais (D-004, D-011)"),
     ("desembolso_real", "O mesmo desembolso, em reais de 2024", "R$ de 2024",
      "Cada mês multiplicado pelo fator do IPCA (média de 2024 ÷ índice do mês) e somado no ano (D-007)"),
-    ("populacao", "População residente", "pessoas", "IBGE; ver `pop_fonte`"),
-    ("pop_fonte", "De onde veio a população daquele ano", "texto",
-     "Estimativa anual (SIDRA 6579), Contagem 2007, Censo 2010, Censo 2022; 2023 interpolado"),
+    ("populacao", "População residente em 1º de julho", "pessoas", "Projeções da População, revisão 2024, IBGE (D-015)"),
+    ("pop_fonte", "Fonte da população", "texto", "Igual em todos os anos (D-015)"),
     ("desemb_real_pc", "**Desembolso real por habitante**", "R$ de 2024 por pessoa", "desembolso_real ÷ populacao"),
     ("desemb_pct_pib", "**Desembolso em % do PIB da UF**", "% do PIB", "100 × desembolso_nominal ÷ pib_nominal (nominal sobre nominal: não depende de deflator)"),
     ("pib_nominal", "PIB da UF a preços correntes", "R$ correntes", "SIDRA 5938, v37 (vem em R$ mil; × 1.000)"),
     ("pib_real", "PIB da UF deflacionado pelo IPCA", "R$ de 2024",
-     "pib_nominal × (IPCA médio de 2024 ÷ IPCA médio do ano). **Não é PIB em volume** (ver premissas)"),
+     "pib_nominal × (IPCA médio de 2024 ÷ IPCA médio do ano). Medida principal da H2 (D-007). **Não é PIB em volume**"),
+    ("pib_volume", "PIB da UF em volume (produção física, sem efeito de preços)", "R$ a preços de 2023",
+     "Série encadeada do volume, Contas Regionais 2002–2023 (Tabela 3), ancorada no PIB nominal de 2023. Robustez da H2 (D-015)"),
     ("emprego_formal", "**Emprego formal**: vínculos ativos em 31/12", "vínculos", "RAIS, arquivo de estabelecimentos (D-006); 2023 = arquivo Legado (D-013)"),
     ("emprego_privado", "Vínculos ativos em 31/12 fora do setor público", "vínculos", "RAIS; natureza jurídica não começa com 1"),
     ("emprego_publico", "Vínculos ativos em 31/12 no setor público", "vínculos", "RAIS; natureza jurídica começa com 1. Quebra forte em 2023"),
@@ -202,6 +207,7 @@ DICIONARIO = [
     ("dlog_emprego", "Variação em log do emprego formal (≈ crescimento %/100)", "log", "ln(emprego_t) − ln(emprego_t−1), dentro da UF; vazio em 2002"),
     ("dlog_emprego_privado", "Variação em log do emprego privado", "log", "idem, com emprego_privado"),
     ("dlog_pib_real", "Variação em log do PIB real", "log", "idem, com pib_real"),
+    ("dlog_pib_volume", "Variação em log do PIB em volume (≈ crescimento real oficial do IBGE)", "log", "idem, com pib_volume"),
     ("dlog_desembolso_real", "Variação em log do desembolso real", "log", "idem, com desembolso_real"),
 ] + [(f"desemb_pc_l{k}", f"Desembolso real por habitante defasado {k} ano(s)" + (" (= valor do próprio ano)" if k == 0 else ""),
       "R$ de 2024 por pessoa", f"desemb_real_pc do ano t−{k}, mesma UF (D-005)" + (f"; vazio nos {k} primeiros anos" if k else ""))
@@ -254,13 +260,11 @@ def write_dictionary(p: pd.DataFrame, extra: dict) -> None:
           f"{_br(amplo, 2)} ponto percentual no agregado; ficamos com a TJLP estrita. Varia de {_br(dep.iloc[0], 1)}% ({dep.index[0]}) a {_br(dep.iloc[-1], 1)}% ({dep.index[-1]}). "
           "Em UFs com pouco crédito contratado (RR, AC, AL) a medida se apoia em poucos contratos.", "",
           "## Premissas e limites (leia antes de usar)", "",
-          "1. **PIB real deflacionado pelo IPCA, não PIB em volume.** O IBGE baixado (SIDRA 5938) só tem o PIB a preços correntes. "
-          "Seguimos a D-007 (IPCA para tudo; deflator do PIB \"só se necessário\"). Diferença prática: se os preços de um estado sobem mais que o IPCA "
-          "(por exemplo, um estado agrícola num ano de commodities caras), o \"PIB real\" dele cresce mais do que a produção física. "
-          "Para o PIB em volume seria preciso baixar a série de volume das Contas Regionais.",
-          "2. **População de 2023 interpolada** (média geométrica Censo 2022 × estimativa 2024) e **degrau em 2022**: as estimativas de 2002–2021 "
-          f"foram feitas antes do Censo 2022 e ficam acima dele (Brasil: {_br(100 * (pop_nac[2022] / pop_nac[2021] - 1), 1)}% de 2021 para 2022). O desembolso por habitante sobe artificialmente em 2022–2023. "
-          "A variável `quebra_serie_rais` cobre esses mesmos anos. O IBGE publicou em 2024 uma projeção revisada (2000–2070) compatível com o Censo 2022, que eliminaria o degrau.",
+          "1. **Dois PIBs \"reais\".** `pib_real` deflaciona pelo IPCA (D-007, medida principal): se os preços de um estado sobem mais que o IPCA "
+          "(por exemplo, um estado agrícola num ano de commodities caras), ele cresce mais do que a produção física. `pib_volume` é a produção física "
+          f"medida pelo IBGE (robustez, D-015). Correlação entre `dlog_pib_real` e `dlog_pib_volume`: {_br(p[['dlog_pib_real', 'dlog_pib_volume']].corr().iloc[0, 1], 2)}.",
+          "2. **População projetada** (revisão 2024 do IBGE, D-015): uma fonte só, coerente com o Censo 2022, sem buracos nem degrau "
+          f"(Brasil: {_br(100 * (pop_nac[2022] / pop_nac[2021] - 1), 1)}% de 2021 para 2022). Nos anos entre Censos é estimativa, não contagem.",
           "3. **Desembolso observado por UF** (D-011): é o local registrado pelo BNDES, não necessariamente o do projeto. A base mensal não tem `IE`.",
           "4. **O crédito elegível inclui estados e municípios**: a base mensal não separa o setor público (limite da D-004).",
           "5. **`desemb_pct_pib` usa valores nominais nos dois lados**, por isso não depende do deflator.",

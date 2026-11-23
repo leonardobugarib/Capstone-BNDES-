@@ -4,7 +4,7 @@
 
 ## Em uma frase
 
-As três bases se encaixam: **594 de 594 combinações UF-ano** têm BNDES, RAIS, PIB e população, sem nenhuma chave sem par. No nível de setor, 100,0% das células do BNDES acham emprego na RAIS. As ressalvas estão na população (buracos preenchidos com Censo/Contagem e 2023 interpolado) e na conversão da CNAE de 2002 a 2005.
+As três bases se encaixam: **594 de 594 combinações UF-ano** têm BNDES, RAIS, PIB e população, sem nenhuma chave sem par. No nível de setor, 100,0% das células do BNDES acham emprego na RAIS. A população vem da projeção revisada do IBGE (D-015), sem buracos nem degrau; a principal ressalva é a conversão da CNAE de 2002 a 2005.
 
 ## 1. Cruzamentos por UF e ano
 
@@ -15,14 +15,18 @@ Cada linha é uma junção. "Só esq." = linhas da base da esquerda que não ach
 | Grade 27 UFs × 22 anos × BNDES elegível | uf + ano | 594 | 594 | 594 | 594 | 0 | 0 |
 | BNDES elegível × RAIS | uf + ano | 594 | 594 | 594 | 594 | 0 | 0 |
 | BNDES+RAIS × IBGE (PIB+pop.) | uf + ano | 594 | 594 | 594 | 594 | 0 | 0 |
-| PIB (SIDRA 5938) × População | uf + ano | 594 | 594 | 594 | 594 | 0 | 0 |
+| PIB (SIDRA 5938) × População (projeção 2024) | uf + ano | 594 | 594 | 594 | 594 | 0 | 0 |
+| PIB+pop. × Contas Regionais (volume) | uf + ano | 594 | 594 | 594 | 594 | 0 | 0 |
+| PIB+pop.+volume × Pop. estimativas+Censo | uf + ano | 594 | 594 | 594 | 594 | 0 | 0 |
 
 **Chaves sem par:**
 
 - Grade 27 UFs × 22 anos × BNDES elegível: só esq. = —; só dir. = —.
 - BNDES elegível × RAIS: só esq. = —; só dir. = —.
 - BNDES+RAIS × IBGE (PIB+pop.): só esq. = —; só dir. = —.
-- PIB (SIDRA 5938) × População: só esq. = —; só dir. = —.
+- PIB (SIDRA 5938) × População (projeção 2024): só esq. = —; só dir. = —.
+- PIB+pop. × Contas Regionais (volume): só esq. = —; só dir. = —.
+- PIB+pop.+volume × Pop. estimativas+Censo: só esq. = —; só dir. = —.
 
 ### O que entrou do BNDES
 
@@ -32,9 +36,13 @@ Cada linha é uma junção. "Só esq." = linhas da base da esquerda que não ach
 - Conferência: soma do crédito elegível na base UF-ano = R$ 1.766,0 bi; na base mensal = R$ 1.766,0 bi (iguais). A soma por subsetor dá R$ 1.766,0 bi (igual).
 - O valor oficial da UF `IE` ("não atribuível", D-011) só existe nas bases de operações; a base mensal não tem `IE`.
 
-### População: de onde vem cada ano
+### População (D-015)
 
-| Fonte | Anos |
+A população do painel vem das **Projeções da População, revisão 2024** do IBGE (`ibge_projecao_pop_2024_tab4_2026-11-22.xlsx`), estimada para 1º de julho de cada ano e coerente com o Censo 2022. Uma única fonte para os 22 anos, sem buracos.
+
+**Por que trocamos** (série anterior, mantida só para comparação):
+
+| Fonte da série anterior | Anos |
 |---|---|
 | Censo 2010 (SIDRA 202) | 2010 |
 | Censo 2022 (SIDRA 4709) | 2022 |
@@ -42,7 +50,25 @@ Cada linha é uma junção. "Só esq." = linhas da base da esquerda que não ach
 | estimativa IBGE (SIDRA 6579) | 2002, 2003, 2004, 2005, 2006, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 |
 | interpolada: média geométrica Censo 2022 x estimativa 2024 | 2023 |
 
-**Atenção: degrau de população em 2022.** A população do Brasil cai 4,8% de 2021 (estimativa) para 2022 (Censo). Não é queda real: as estimativas de 2002 a 2021 foram feitas antes do Censo e superestimaram a população. O degrau varia por UF (de -16,4% em AP a +3,7% em SC). Isso infla o desembolso por habitante em 2022–2023. Coincide com a quebra da RAIS (D-013), e o painel já marca esses anos.
+Na série anterior a população do Brasil variava -4,8% de 2021 (estimativa) para 2022 (Censo), de -16,4% em AP a 3,7% em SC: um degrau de fonte, não uma queda real. Na projeção revisada a variação 2021→2022 é de 0,4%.
+
+Diferença da projeção em relação à série anterior (menor e maior entre as UFs, em %):
+
+| Ano | Menor | Maior |
+|---|---|---|
+| 2002 | -1,0% | 7,4% |
+| 2007 | -0,9% | 9,9% |
+| 2010 | 0,4% | 4,3% |
+| 2015 | -5,7% | 5,7% |
+| 2021 | -9,9% | 4,5% |
+| 2022 | 1,7% | 9,7% |
+| 2023 | 0,9% | 4,7% |
+
+Leitura: as duas séries diferem em até ~10% numa UF, nos dois sentidos, e a projeção fica **acima** do Censo 2022 em todas as UFs. Hipótese, ainda não conferida: o IBGE ajusta a população do Censo pela cobertura (pessoas não recenseadas) antes de projetar. O relatório metodológico da revisão 2024 está no mesmo FTP; a conferência ficou como pergunta ao revisor. O que importa para o painel: a projeção é uma série só, suave, sem o degrau de 2022.
+
+### PIB em volume (D-015)
+
+Tabela 3 das Contas Regionais 2002–2023 (série encadeada do volume do PIB, 2002 = 100). Mede a variação da produção física, sem o efeito dos preços. **Mesma safra do PIB nominal:** a Tabela 1 do mesmo arquivo difere do SIDRA em no máximo 0,0000% em qualquer UF-ano.
 
 ## 2. Conversão da CNAE 1.0 para a CNAE 2.0 (RAIS 2002 a 2005)
 
@@ -81,12 +107,13 @@ Liga o desembolso por subsetor do BNDES ao emprego dos mesmos setores na RAIS, u
 |---|---|---|
 | Desembolso do BNDES | R$ | nominal (deflação no painel) |
 | PIB | R$ (SIDRA vem em R$ mil; multiplicado por 1.000) | nominal |
-| População | pessoas | — |
+| PIB em volume | índice, 2002 = 100 (Contas Regionais) | volume (sem preços) |
+| População | pessoas, em 1º de julho | — |
 | Emprego (RAIS) | vínculos ativos em 31/12 | — |
 
 ## 5. Premissas e limites
 
-- População de 2023 é **interpolada** (média geométrica entre o Censo 2022 e a estimativa de 2024); o IBGE não publicou número para 2023.
+- A população é **projetada** (revisão 2024), não contada: entre os Censos, o IBGE estima com base em nascimentos, óbitos e migração.
 - O desembolso por UF é o "desembolso observado por UF" (D-011): o lugar registrado pelo BNDES, não necessariamente onde o projeto gerou empregos.
 - A base mensal não separa setor público de empresas; o crédito elegível inclui empréstimos a estados e municípios (limite já registrado na D-004).
 - A conversão da CNAE usa pesos nacionais de 2006; vale para análises setoriais, não afeta os totais por UF.

@@ -13,6 +13,7 @@ Tudo aqui é gerado por código em `src/`. Nada é digitado à mão. Todo texto 
 | Tabelas intermediárias do raio-X (gate por ano, D-004, custo financeiro, desembolsos por ano) | [`tables/perfil/`](tables/perfil/) | `src/profile_data.py` |
 | **Cruzamento BNDES × RAIS × IBGE** (T-05: linhas antes/depois, chaves sem par, conversão CNAE 1.0 → 2.0, fontes da população) | [`tables/t05_merges.md`](tables/t05_merges.md) | `src/merge_bases.py` |
 | **Dicionário do painel UF × ano** (T-08: cada coluna, unidade, fonte, vazios, premissas, dependência de TJLP por UF) | [`tables/dicionario_painel.md`](tables/dicionario_painel.md) | `src/build_panel.py` |
+| **Modelos** (T-10: painel com efeitos fixos = associação; estudo de evento TJLP→TLP; diagnósticos) | [`tables/t10_modelos.md`](tables/t10_modelos.md), [`tables/t10_coeficientes.csv`](tables/t10_coeficientes.csv), [`figures/t10_estudo_evento.png`](figures/t10_estudo_evento.png) | `src/analysis.py` |
 | **Gráficos descritivos** (T-09: desembolso por habitante por UF; emprego por UF; desembolso × crescimento do emprego) | [`figures/t09_*.png`](figures/) | `src/descriptive_figures.py` |
 | Memorando de viabilidade (T-07) | `feasibility_memo.md` | ainda não escrito |
 
@@ -28,4 +29,5 @@ python -m src.check_rais_2023 # demora ~25 min; relê os brutos de 2021-2023
 python -m src.merge_bases     # T-05; a 1ª vez lê o CSV mensal do BNDES (~3 min)
 python -m src.build_panel     # T-08; a 1ª vez lê as bases de operações (~5 min)
 python -m src.descriptive_figures  # T-09
+python -m src.analysis        # T-10; ~3 min
 ```

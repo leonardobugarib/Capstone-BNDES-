@@ -35,7 +35,7 @@ TINTA, TINTA2, GRADE, FUNDO = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 QUEBRA = "#f0efec"
 ROTULO = "DESCRITIVO: associação, não efeito causal"
 FONTE = ("Fonte: BNDES (desembolsos mensais, crédito elegível), RAIS/MTE, IBGE. R$ de 2024 pelo IPCA. "
-         "Faixa cinza = 2022–2023, quebra de série da RAIS e degrau da população do Censo 2022.")
+         "População: Projeções do IBGE, revisão 2024. Faixa cinza = 2022–2023, quebra de série da RAIS.")
 
 
 def estilo() -> None:

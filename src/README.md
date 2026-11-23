@@ -10,5 +10,5 @@ Scripts do pipeline, rodados nesta ordem:
 2. `merge_bases.py` – T-05: cruza BNDES x RAIS x IBGE por UF e ano, converte a CNAE 1.0 -> 2.0 -> `outputs/tables/t05_merges.md` (`python -m src.merge_bases`)
 3. `build_panel.py` – T-08: painel UF x ano -> `data/processed/painel_uf_ano.csv` + `outputs/tables/dicionario_painel.md` (`python -m src.build_panel`)
    - `descriptive_figures.py` – T-09: 3 gráficos descritivos em Seaborn -> `outputs/figures/t09_*.png` (`python -m src.descriptive_figures`)
-4. `analysis.py` – modelos
+4. `analysis.py` – T-10: painel com efeitos fixos e defasagens 0 a 4 + estudo de evento TJLP→TLP (D-005) -> `outputs/tables/t10_modelos.md`, `t10_coeficientes.csv`, `outputs/figures/t10_estudo_evento.png` (`python -m src.analysis`; ~3 min com 9.999 repetições do bootstrap)
 5. `fiscal_cost.py` – cálculos de custo fiscal

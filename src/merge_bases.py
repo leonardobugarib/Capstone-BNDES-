@@ -10,8 +10,9 @@ O que entra (todas as decisões citadas estão APROVADAS):
 - BNDES: base de desembolsos mensais, só crédito elegível (D-004, D-011); Mercado de
   Capitais, EXIM e não reembolsável ficam fora. Valores nominais neste script.
 - RAIS: estoque de vínculos ativos em 31/12 (D-006), 2023 pelo arquivo Legado (D-013).
-- IBGE: PIB a preços correntes (SIDRA 5938) e população (SIDRA 6579 + Contagem 2007,
-  Censo 2010 e Censo 2022 para os anos sem estimativa; 2023 interpolado, ver abaixo).
+- IBGE: PIB a preços correntes (SIDRA 5938), PIB em volume (Contas Regionais, Tabela 3) e
+  população das Projeções da População, revisão 2024 (D-015). A série antiga (estimativas +
+  Contagem/Censos) fica só como comparação.
 - Conversão CNAE 1.0 -> 2.0 da RAIS 2002-2005, com pesos de emprego do arquivo de 2006,
   que traz as duas classificações em cada estabelecimento.
 
@@ -79,10 +80,51 @@ def uf_nome_para_sigla() -> dict[str, str]:
     return {norm(n): u for n, u in zip(pib["nome"], pib["uf"])}
 
 
-def ibge_pib_pop() -> tuple[pd.DataFrame, dict]:
-    """PIB nominal (R$) e população por UF e ano, com a origem de cada número de população.
+def projecao_populacao() -> pd.DataFrame:
+    """População total em 1º de julho, Projeções da População revisão 2024 (D-015)."""
+    path = latest("ibge_projecao_pop_2024_tab4", "xlsx")
+    if path is None:
+        raise FileNotFoundError("falta data/raw/ibge_projecao_pop_2024_tab4_*.xlsx (python -m src.download --only ibge_projecao)")
+    d = pd.read_excel(path, sheet_name=0, header=None, skiprows=7, usecols=[0, 2, 4], names=["ano", "uf", "populacao"])
+    d = d[d["uf"].isin(set(UF_IBGE.values())) & d["ano"].isin(ANOS)]
+    d = d.assign(ano=d["ano"].astype(int), populacao=d["populacao"].astype(float))
+    d.attrs["arquivo"] = path.name
+    return d
 
-    População (pessoas):
+
+def contas_regionais() -> pd.DataFrame:
+    """PIB nominal e índice de volume (2002 = 100) por UF, Contas Regionais 2002-2023 (Tabelas 1 e 3)."""
+    import io
+    import zipfile
+
+    path = latest("ibge_contas_regionais_especiais_2002_2023", "zip")
+    if path is None:
+        raise FileNotFoundError("falta data/raw/ibge_contas_regionais_especiais_2002_2023_*.zip")
+    mapa = uf_nome_para_sigla()
+    out = {}
+    with zipfile.ZipFile(path) as z:
+        for tab, nome in [("tab01.xls", "pib_nominal_cr"), ("tab03.xls", "pib_volume_idx")]:
+            d = pd.read_excel(io.BytesIO(z.read(tab)), header=None, engine="xlrd")
+            anos = [int(a) for a in d.iloc[3, 1:].dropna()]
+            d = d.iloc[4:, : len(anos) + 1]
+            d.columns = ["local"] + anos
+            d["uf"] = d["local"].astype(str).map(norm).map(mapa)
+            out[nome] = d.dropna(subset=["uf"]).melt(id_vars="uf", value_vars=anos, var_name="ano", value_name=nome)
+    cr = out["pib_nominal_cr"].merge(out["pib_volume_idx"], on=["uf", "ano"], validate="one_to_one")
+    cr["pib_nominal_cr"] = cr["pib_nominal_cr"].astype(float) * 1e6  # R$ milhões -> R$
+    cr["pib_volume_idx"] = cr["pib_volume_idx"].astype(float)
+    cr["ano"] = cr["ano"].astype(int)
+    cr.attrs["arquivo"] = path.name
+    return cr[cr["ano"].isin(ANOS)]
+
+
+def ibge_pib_pop() -> tuple[pd.DataFrame, dict]:
+    """PIB (nominal e volume) e população por UF e ano.
+
+    População principal (D-015): Projeções da População, revisão 2024 (1º de julho), todos os anos.
+    A série antiga (abaixo) fica na coluna `pop_est_censo`, só para comparação no relatório.
+
+    Série antiga, população (pessoas):
     - estimativa anual do IBGE (SIDRA 6579), quando existe;
     - Contagem 2007 (SIDRA 793), Censo 2010 (SIDRA 202) e Censo 2022 (SIDRA 4709) nos anos
       em que o IBGE não publica estimativa porque fez o levantamento;
@@ -104,14 +146,27 @@ def ibge_pib_pop() -> tuple[pd.DataFrame, dict]:
     p24 = pop[pop["ano"] == 2024].set_index("uf")["valor"]
     p23 = ((p22 * p24) ** 0.5).round().rename("valor").reset_index()
     pop = pd.concat([pop, p23.assign(ano=2023, pop_fonte="interpolada: média geométrica Censo 2022 x estimativa 2024")])
-    pop = pop.rename(columns={"valor": "populacao"})[["uf", "ano", "populacao", "pop_fonte"]]
-    pop = pop[pop["ano"].isin(ANOS)]
-    df, rep = merge_report(pib[pib["ano"].isin(ANOS)], pop, ["uf", "ano"], "PIB (SIDRA 5938)", "População")
-    nac = df.groupby("ano")["populacao"].sum()
-    rep["salto_pop_2022"] = (nac.get(2022) / nac.get(2021) - 1) if 2021 in nac and 2022 in nac else None
-    por_uf = df.pivot(index="uf", columns="ano", values="populacao")
+    pop = pop.rename(columns={"valor": "pop_est_censo", "pop_fonte": "pop_est_censo_fonte"})
+    pop = pop[pop["ano"].isin(ANOS)][["uf", "ano", "pop_est_censo", "pop_est_censo_fonte"]]
+    proj = projecao_populacao().assign(pop_fonte="Projeções da População, revisão 2024 (IBGE, 1º/jul)")
+    cr = contas_regionais()
+
+    df, rep = merge_report(pib[pib["ano"].isin(ANOS)], proj, ["uf", "ano"], "PIB (SIDRA 5938)", "População (projeção 2024)")
+    df, rep_cr = merge_report(df.drop(columns="_merge"), cr, ["uf", "ano"], "PIB+pop.", "Contas Regionais (volume)")
+    df, rep_old = merge_report(df.drop(columns="_merge"), pop, ["uf", "ano"], "PIB+pop.+volume", "Pop. estimativas+Censo")
+    df = df.drop(columns="_merge")
+    rep["extra"] = [rep_cr, rep_old]
+    rep["arquivo_proj"] = proj.attrs["arquivo"]
+    rep["vintage_pib"] = float((df["pib_nominal_cr"] / df["pib_nominal"] - 1).abs().max())
+    for col, chave in [("populacao", "salto_pop_2022"), ("pop_est_censo", "salto_pop_2022_antiga")]:
+        nac = df.groupby("ano")[col].sum()
+        rep[chave] = nac[2022] / nac[2021] - 1
+    por_uf = df.pivot(index="uf", columns="ano", values="pop_est_censo")
     rep["salto_pop_2022_uf"] = (por_uf[2022] / por_uf[2021] - 1).sort_values()
-    return df.drop(columns="_merge"), rep
+    rep["dif_proj_antiga"] = (df["populacao"] / df["pop_est_censo"] - 1)
+    rep["dif_proj_antiga_ano"] = df.assign(d=rep["dif_proj_antiga"]).groupby("ano")["d"].agg(["min", "max"])
+    df = df.drop(columns=["pib_nominal_cr"])
+    return df, rep
 
 
 # ----------------------------------------------------------------------------- BNDES
@@ -347,13 +402,14 @@ def build(refazer_bndes: bool = False) -> None:
          "## Em uma frase", "",
          f"As três bases se encaixam: **{rep2['ambos']} de {27 * len(ANOS)} combinações UF-ano** têm BNDES, RAIS, PIB e população, "
          f"sem nenhuma chave sem par. No nível de setor, {_pct(reps['ambos'], reps['n_esq'])} das células do BNDES acham emprego na RAIS. "
-         "As ressalvas estão na população (buracos preenchidos com Censo/Contagem e 2023 interpolado) e na conversão da CNAE de 2002 a 2005.", "",
+         "A população vem da projeção revisada do IBGE (D-015), sem buracos nem degrau; a principal ressalva é a conversão da CNAE de 2002 a 2005.", "",
          "## 1. Cruzamentos por UF e ano", "",
          "Cada linha é uma junção. \"Só esq.\" = linhas da base da esquerda que não acharam par na da direita (e vice-versa).", "",
          "| Junção | Chave | Linhas esq. | Linhas dir. | Linhas depois | Com par | Só esq. | Só dir. |", "|---|---|---|---|---|---|---|---|",
-         _linha_merge(rep_grade), _linha_merge(rep1), _linha_merge(rep2), _linha_merge(rep_ibge), "",
-         "**Chaves sem par:**", ""]
-    for r in (rep_grade, rep1, rep2, rep_ibge):
+         _linha_merge(rep_grade), _linha_merge(rep1), _linha_merge(rep2), _linha_merge(rep_ibge)]
+    L += [_linha_merge(r) for r in rep_ibge["extra"]]
+    L += ["", "**Chaves sem par:**", ""]
+    for r in (rep_grade, rep1, rep2, rep_ibge, *rep_ibge["extra"]):
         L.append(f"- {r['esq']} × {r['dir']}: só esq. = {r['ex_esq']}; só dir. = {r['ex_dir']}.")
     L += ["", "### O que entrou do BNDES", "",
           f"- Arquivo `{info['arquivo']}`: {_br(info['linhas'])} registros (todos os anos). "
@@ -365,16 +421,30 @@ def build(refazer_bndes: bool = False) -> None:
           f"({'iguais' if abs(tot_base - tot_el) < 1 else 'DIFERENTES'}). A soma por subsetor dá R$ {_fmt_bi(tot_setor)} bi "
           f"({'igual' if abs(tot_setor - tot_el) < 1 else 'DIFERENTE'}).",
           "- O valor oficial da UF `IE` (\"não atribuível\", D-011) só existe nas bases de operações; a base mensal não tem `IE`.", "",
-          "### População: de onde vem cada ano", "",
-          "| Fonte | Anos |", "|---|---|"]
-    fontes = ibge.groupby("pop_fonte")["ano"].agg(lambda s: ", ".join(str(a) for a in sorted(s.unique())))
+          "### População (D-015)", "",
+          f"A população do painel vem das **Projeções da População, revisão 2024** do IBGE (`{rep_ibge['arquivo_proj']}`), "
+          "estimada para 1º de julho de cada ano e coerente com o Censo 2022. Uma única fonte para os 22 anos, sem buracos.", "",
+          "**Por que trocamos** (série anterior, mantida só para comparação):", "",
+          "| Fonte da série anterior | Anos |", "|---|---|"]
+    fontes = ibge.groupby("pop_est_censo_fonte")["ano"].agg(lambda s: ", ".join(str(a) for a in sorted(s.unique())))
     L += [f"| {k} | {v} |" for k, v in fontes.items()]
-    sj = rep_ibge["salto_pop_2022"]
+    sa, sn = rep_ibge["salto_pop_2022_antiga"], rep_ibge["salto_pop_2022"]
     su = rep_ibge["salto_pop_2022_uf"]
-    L += ["", f"**Atenção: degrau de população em 2022.** A população do Brasil cai {_pct(-sj, 1)} de 2021 (estimativa) para 2022 (Censo). "
-          "Não é queda real: as estimativas de 2002 a 2021 foram feitas antes do Censo e superestimaram a população. "
-          f"O degrau varia por UF (de {_br(su.iloc[0] * 100, 1)}% em {su.index[0]} a +{_br(su.iloc[-1] * 100, 1)}% em {su.index[-1]}). "
-          "Isso infla o desembolso por habitante em 2022–2023. Coincide com a quebra da RAIS (D-013), e o painel já marca esses anos.", "",
+    dif = rep_ibge["dif_proj_antiga_ano"]
+    L += ["", f"Na série anterior a população do Brasil variava {_br(sa * 100, 1)}% de 2021 (estimativa) para 2022 (Censo), "
+          f"de {_br(su.iloc[0] * 100, 1)}% em {su.index[0]} a {_br(su.iloc[-1] * 100, 1)}% em {su.index[-1]}: um degrau de fonte, não uma queda real. "
+          f"Na projeção revisada a variação 2021→2022 é de {_br(sn * 100, 1)}%.", "",
+          "Diferença da projeção em relação à série anterior (menor e maior entre as UFs, em %):", "",
+          "| Ano | Menor | Maior |", "|---|---|---|"]
+    L += [f"| {a} | {_br(r['min'] * 100, 1)}% | {_br(r['max'] * 100, 1)}% |" for a, r in dif.iterrows() if a in (2002, 2007, 2010, 2015, 2021, 2022, 2023)]
+    L += ["", "Leitura: as duas séries diferem em até ~10% numa UF, nos dois sentidos, e a projeção fica **acima** do Censo 2022 "
+          "em todas as UFs. Hipótese, ainda não conferida: o IBGE ajusta a população do Censo pela cobertura (pessoas não "
+          "recenseadas) antes de projetar. O relatório metodológico da revisão 2024 está no mesmo FTP; a conferência ficou "
+          "como pergunta ao revisor. O que importa para o painel: a projeção é uma série só, suave, sem o degrau de 2022.", "",
+          "### PIB em volume (D-015)", "",
+          "Tabela 3 das Contas Regionais 2002–2023 (série encadeada do volume do PIB, 2002 = 100). Mede a variação da produção física, "
+          "sem o efeito dos preços. **Mesma safra do PIB nominal:** a Tabela 1 do mesmo arquivo difere do SIDRA em no máximo "
+          f"{_br(rep_ibge['vintage_pib'] * 100, 4)}% em qualquer UF-ano.", "",
           "## 2. Conversão da CNAE 1.0 para a CNAE 2.0 (RAIS 2002 a 2005)", "",
           "**Por que precisa:** até 2005 a RAIS classifica as empresas pela CNAE 1.0; de 2006 em diante, pela CNAE 2.0. "
           "É como trocar a tabela de categorias de um plano de contas: sem um de-para, \"indústria de alimentos\" de 2005 e de 2006 não são a mesma caixa.", "",
@@ -405,10 +475,11 @@ def build(refazer_bndes: bool = False) -> None:
           "| Variável | Unidade | Nominal ou real |", "|---|---|---|",
           "| Desembolso do BNDES | R$ | nominal (deflação no painel) |",
           "| PIB | R$ (SIDRA vem em R$ mil; multiplicado por 1.000) | nominal |",
-          "| População | pessoas | — |",
+          "| PIB em volume | índice, 2002 = 100 (Contas Regionais) | volume (sem preços) |",
+          "| População | pessoas, em 1º de julho | — |",
           "| Emprego (RAIS) | vínculos ativos em 31/12 | — |", "",
           "## 5. Premissas e limites", "",
-          "- População de 2023 é **interpolada** (média geométrica entre o Censo 2022 e a estimativa de 2024); o IBGE não publicou número para 2023.",
+          "- A população é **projetada** (revisão 2024), não contada: entre os Censos, o IBGE estima com base em nascimentos, óbitos e migração.",
           "- O desembolso por UF é o \"desembolso observado por UF\" (D-011): o lugar registrado pelo BNDES, não necessariamente onde o projeto gerou empregos.",
           "- A base mensal não separa setor público de empresas; o crédito elegível inclui empréstimos a estados e municípios (limite já registrado na D-004).",
           "- A conversão da CNAE usa pesos nacionais de 2006; vale para análises setoriais, não afeta os totais por UF.", ""]
