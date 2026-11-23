@@ -6,8 +6,7 @@
 ## AGORA: Sprint 0, Viabilidade
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
-| T-05 | Testar merges BNDES × RAIS × IBGE por UF (inclui conversão CNAE 1.0 -> 2.0). A conferência do salto de 2023 virou a T-20 (feita) | C | T-18, T-19, D-013 | Relatório de taxa de match por nível | A FAZER (merges aguardam a D-013) |
-| T-21 | Decidir D-013 (qual versão da RAIS 2023 e como tratar a quebra de série) e D-014 (benchmark para 2002 a 2010 sem série da DPMFi) | L | `outputs/tables/rais_2023_checagem.md`, D-013/D-014 no DECISIONS | Status APROVADA ou REJEITADA no DECISIONS | A FAZER |
+| T-05 | Testar merges BNDES × RAIS × IBGE por UF (inclui conversão CNAE 1.0 -> 2.0). A conferência do salto de 2023 virou a T-20 (feita) | C | T-18, T-19, D-013 | Relatório de taxa de match por nível | A FAZER (desbloqueada: D-013 aprovada; primeiro refazer 2023 com o arquivo Legado) |
 | T-03 | Fechar com o orientador, em 19/11, os itens da pauta no fim do PROJECT_BRIEF (pergunta x D-011, H3, D-005/D-006, prazos) | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 
 ## PRÓXIMAS
@@ -30,6 +29,7 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-21 | Aprovadas D-013 (RAIS 2023: versão Legado, 2022 e 2023 como quebra de série) e D-014 (DPMFi desde dez/2010; 2002 a 2010 só com Selic e NTN-B) | 2026-11-22 |
 | T-20 | Checagem do salto da RAIS 2023: totais 2021 a 2023 conferidos com o MTE (2021 e 2022 batem; 2023 tem +611 mil por ser uma republicação de mai/2026; a versão Legado bate), quebra por UF e natureza jurídica, layout novo documentado. `outputs/tables/rais_2023_checagem.md` (`src/check_rais_2023.py`). Nenhum dado alterado. Proposta D-013 | 2026-11-15 |
 | T-04 (DPMFi) | Série do custo médio das emissões da DPMFi (S-008) baixada do anexo do RMD dez/2025 (`data/raw/tesouro_rmd_anexo_dez2025_2026-11-15.zip`), extraída por `src/dpmfi.py` e preenchida em `taxas_mensais.csv` (dez/2010 a dez/2025, metodologia nova marcada desde jan/2021). Buraco 2002 a nov/2010: proposta D-014 | 2026-11-15 |
 | T-00 | Criar repositório e estrutura | 2026-11-06 |
