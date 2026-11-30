@@ -8,6 +8,8 @@
 |---|---|---|---|---|---|
 | T-25 | Fase 1 das hipóteses alternativas: H4 setor, H5 produtividade, H6 focalização (D-016) + robustez do estudo de evento com exposição ao PSI (D-017) | C | painel, D-016, D-017 | `outputs/tables/t25_hipoteses.md` com todas as hipóteses, inclusive as nulas | A FAZER (até 03/12) |
 | T-24 | Linha do tempo macro e política do BNDES 2002 a 2023, com fonte primária por marco (D-019) | P | D-019 | `research/contexto_macro.md` + `data/processed/linha_do_tempo.csv` | A FAZER (até 03/12) |
+| T-11 | Testes de robustez (município como unidade, D-002; setor público, D-004; sem Mercado de Capitais etc.) | C | T-10 | Tabelas em `outputs/tables/` | A FAZER (depois da T-23) |
+| T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 | T-12 | Custo fiscal nos 3 cenários (D-001, D-001a, D-014), em análise separada (D-011) | C | taxas_mensais, base de operações | `outputs/tables/t12_custo_fiscal.md` | A FAZER (até 06/12) |
 
 ## PRÓXIMAS
