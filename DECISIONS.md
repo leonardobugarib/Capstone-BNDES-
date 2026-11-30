@@ -21,6 +21,10 @@
 | D-013 | Versão e tratamento da RAIS 2023 (e 2022) no painel | APROVADA | (1) Usar a versão **Legado** do arquivo de 2023 (pasta `2023/Legado` do FTP, dez/2025), que bate com o total oficial do MTE; (2) marcar 2022 e 2023 como **quebra de série** (dummy; robustez só até 2021); (3) contar estabelecimentos **com vínculo** (sem RAIS negativa); (4) não ler a classe CNAE de 5 dígitos do arquivo novo de 2023 | A versão nova (mai/2026) tem 611 mil vínculos a mais que o oficial e não tem tabela oficial para conferir; o MTE declara quebra de série em 2022 e 2023 (entrada no eSocial); o salto de estabelecimentos é de empresas sem empregado. Evidência: `outputs/tables/rais_2023_checagem.md` | Manter a versão nova (mais recente, não conciliada); tirar 2023 do painel principal (perde o último ano do PIB estadual) | 2026-11-15 |
 | D-014 | Benchmark da D-001a para 2002 a nov/2010, período sem a série da DPMFi | APROVADA | Cenário principal (custo médio de emissão da DPMFi) começa em **dez/2010**; para contratos de 2002 a 2010 o custo fiscal é reportado só nos cenários Selic e NTN-B (este desde 2005), com rótulo explícito; a manchete de custo fiscal cobre 2011 a 2023 | A série oficial só existe desde dez/2010 (conferido em duas edições do anexo do RMD: jun/2021 e dez/2025). Não preencher por conta própria | Reconstruir 2002 a 2010 a partir dos resultados dos leilões (dataset ds013 do Tesouro, 2000 a 2024), replicando a conta do Tesouro; usar o custo médio do estoque da DPMFi (desde dez/2005) como substituto, que mede outra coisa; encadear com a Selic | 2026-11-15 |
 | D-015 | População e PIB em volume no painel (T-22) | APROVADA | (1) População de 2002 a 2023 = **Projeções da População, revisão 2024** do IBGE (1º de julho), em todos os anos; (2) PIB real continua deflacionado pelo IPCA (D-007) no modelo principal; **PIB em volume** (série encadeada das Contas Regionais) entra como robustez da H2 | A série de estimativas tem buracos (2007, 2010, 2022, 2023) e um degrau de −4,8% em 2022 (troca estimativa → Censo); a projeção revisada é coerente com o Censo 2022 e não tem degrau. O IPCA não mede produção física | Estimativas + Censo com 2023 interpolado; PIB em volume como principal | 2026-11-22 |
+| D-016 | Hipóteses alternativas, registradas antes de rodar | APROVADA | Fase 1: H4 setor (UF × setor × ano), H5 produtividade (PIB por trabalhador e salário médio), H6 focalização (o que explica para onde vai o desembolso). Fase 2: H7 porte (MPME x grandes) e H8 amortecedor de crise (efeito em anos de recessão). Todas reportadas, inclusive as nulas, e rotuladas como ASSOCIAÇÃO | A hipótese principal (H1) deu nula; as novas explicam o porquê e usam dados já baixados | Parar no nulo; testar tudo sem registro prévio | 2026-11-30 |
+| D-017 | Destino do estudo de evento TJLP→TLP (T-23) e das duas medidas de PIB | APROVADA | (1) Reportar o nulo como está, explicando a falta de primeiro estágio; (2) robustez com outra exposição: participação de TAXA FIXA (PSI) em 2012 a 2014, com o fim do PSI como choque; (3) H2 sempre com as duas medidas de PIB lado a lado (IPCA e volume) | Transparência: um nulo bem documentado é resultado | Rebaixar a descritivo; reportar só uma medida de PIB | 2026-11-30 |
+| D-018 | Escopo e prazo final | APROVADA | Apresentação em 15/12/2026. Garantido: painel, modelo de efeitos fixos, estudo de evento, H4 a H6, custo fiscal nos 3 cenários, ranking por UF, contexto macro e político, site e slides. Opcional (só se sobrar tempo após 10/12): LightGBM + SHAP e simulador interativo | Cabe no prazo com folga para revisão e ensaio | Manter tudo como obrigatório | 2026-11-30 |
+| D-019 | Contexto macroeconômico e político | APROVADA | Linha do tempo das "eras" do BNDES e da economia (2002 a 2023) usada em três lugares: (1) como pano de fundo nos gráficos; (2) como períodos nos modelos (H8 e robustez); (3) na narrativa do relatório. Pesquisa feita pelo Perplexity com fonte para cada marco (T-24). Fatos e datas, sem juízo político | Conecta os números ao mundo real e responde "por que o resultado é este" | Sem contexto; contexto só no texto, sem uso nos modelos | 2026-11-30 |
 
 ## Detalhamento
 
@@ -123,6 +127,26 @@
 - **Recomendação:** A agora; B só se o orientador exigir a manchete para o período inteiro (viraria uma tarefa própria).
 - **Consequências:** `fiscal_cost.py` precisa aceitar benchmark ausente por mês e rotular o cenário; o Boletim de Subsídios (S-007) começa em 2008, então a calibração contra o número oficial já era impossível antes disso.
 - **Aprovada por Leonardo em:** 2026-11-22 (no chat com o Claude)
+
+### D-016 - Hipóteses alternativas (registradas antes de rodar)
+- **Status:** APROVADA
+- **Em uma frase:** se o BNDES não aparece no emprego total do estado, testamos onde o efeito poderia estar escondido e para onde o dinheiro vai.
+- **Fase 1 (até 03/12):**
+    1. **H4 - Setor.** Painel UF × setor (seção CNAE) × ano: desembolso do setor contra emprego do mesmo setor, com efeitos fixos de UF × setor e de setor × ano, defasagens 0 a 4. Analogia: avaliar a campanha pelo produto anunciado, e não pelo faturamento da empresa inteira.
+    2. **H5 - Produtividade.** Mesmo modelo da D-005, trocando o resultado por PIB real por trabalhador formal e salário médio real. Ideia: o crédito pode financiar máquinas que aumentam a produção sem aumentar o emprego.
+    3. **H6 - Focalização.** Explicar o desembolso por PIB por habitante defasado, crescimento passado do emprego e do PIB, e região. Pergunta: o dinheiro vai para estados mais pobres ou para os que já cresciam?
+- **Fase 2 (até 06/12):**
+    4. **H7 - Porte.** Separar desembolso para micro, pequenas e médias empresas e para grandes (base de operações).
+    5. **H8 - Amortecedor de crise.** Interação do desembolso com anos de recessão (2009, 2015, 2016, 2020), usando a linha do tempo da D-019.
+- **Regras:** todas as hipóteses são reportadas, inclusive as nulas; com vários testes, mostrar também o p-valor corrigido (Holm), que é a forma de não confundir sorte com efeito; tudo rotulado como ASSOCIAÇÃO; erros-padrão agrupados por UF com bootstrap, como na T-10.
+- **Aprovada por Leonardo em:** 2026-11-30 (no chat com o Claude)
+
+### D-019 - Contexto macroeconômico e político
+- **Status:** APROVADA
+- **Escolha:** uma linha do tempo de 2002 a 2023 com os marcos que mudaram o papel do BNDES: crise de 2008 e resposta anticíclica, PSI (Lei 12.096/2009), empréstimos do Tesouro ao BNDES e as devoluções posteriores, recessão de 2015 e 2016, criação da TLP (Lei 13.483/2017, em vigor em 2018), pandemia de 2020, e mudanças de orientação de governo sobre o banco.
+- **Uso:** faixas sombreadas nos gráficos; variáveis de período nos modelos (H8 e robustez); capítulo curto de contexto no relatório e um slide na apresentação.
+- **Regras:** cada marco com data, fonte primária (lei, relatório do BNDES, Tesouro, IBGE, BCB) e uma frase do que mudou. Valores só com fonte. Descrever o que cada governo fez, sem juízo de valor.
+- **Aprovada por Leonardo em:** 2026-11-30 (no chat com o Claude)
 
 ### D-000: Título (modelo)
 - **Status:** 

@@ -1,8 +1,10 @@
-# Onde estamos (atualizado em 2026-11-22, fim do dia)
+# Onde estamos (atualizado em 2026-11-30)
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado).
 
 ## Em uma frase
+**30/11:** apresentação marcada para **15/12**. H1 (emprego) deu nula; aprovadas as hipóteses alternativas H4 a H8 (D-016), o destino do estudo de evento (D-017), o escopo final (D-018) e o eixo de contexto macro e político (D-019). Próximos: T-25 (Claude), T-24 (Perplexity), T-12 (Claude).
+
 **Os primeiros modelos rodaram (T-10).** No painel com efeitos fixos, o crédito do BNDES **não** aparece associado ao emprego formal e só aparece, pequeno, no PIB em volume. O estudo de evento da troca TJLP→TLP não funciona como desenho causal, porque o crédito não caiu mais onde a TJLP pesava mais. Uma decisão espera você (T-23).
 
 ## Semáforo

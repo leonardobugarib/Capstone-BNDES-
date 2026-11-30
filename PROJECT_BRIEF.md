@@ -8,6 +8,7 @@ Os desembolsos do BNDES geram efeitos em emprego formal e PIB que justifiquem se
 ## Hipóteses
 - H1: Desembolsos maiores do BNDES por região estão associados a maior crescimento do emprego formal.
 - H2: Os desembolsos estão associados a maior crescimento do PIB regional.
+- H4 a H8 (hipóteses alternativas, D-016): setor, produtividade, focalização, porte e amortecedor de crise.
 - H3: O custo fiscal estimado por emprego gerado pode ser comparado a um benchmark de referência. A DEFINIR: qual benchmark (fechar com o orientador).
 
 ## Escopo
@@ -38,15 +39,13 @@ Mapeadas na T-01 (12/11). Detalhes, status e ressalvas de cada uma: `research/so
 ## Prazos
 | Marco | Data |
 |---|---|
-| Reunião de alinhamento com o orientador | 19/11/2026 |
-| Memorando de viabilidade (levar à reunião) | 18/11/2026 |
-| Pipeline de dados completo (painel UF × ano) | 18/11/2026 |
-| Modelos + robustez | 25/11/2026 |
-| Site, simulador, slides e rascunho do relatório | 02/12/2026 |
-| Revisão e ensaio | 03 e 04/12/2026 |
-| Entrega final | Início de dezembro de 2026 (data exata a confirmar em 19/11) |
-
-> Datas internas propostas pelo plano mestre. A reunião de 19/11 confirma ou ajusta; até lá, elas valem.
+| Dados, painel e modelos principais (H1, H2, estudo de evento) | Feito em 22/11/2026 |
+| Fase 1 das hipóteses alternativas (H4 setor, H5 produtividade, H6 focalização), robustez do estudo de evento e linha do tempo de contexto | 03/12/2026 |
+| Custo fiscal nos 3 cenários (T-12) e fase 2 (H7 porte, H8 crise) | 06/12/2026 |
+| Revisão independente do Perplexity (T-13) e gráficos interativos do site | 09/12/2026 |
+| Slides, site e relatório | 12/12/2026 |
+| Ensaio | 13 e 14/12/2026 |
+| **Apresentação final** | **15/12/2026** (D-018) |
 
 ## Restrições
 - Ferramentas: Python, Google Colab + Drive, GitHub, Quarto (D-008).
