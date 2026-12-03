@@ -2,6 +2,67 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-03 (2) · T-12 (custo fiscal nos três cenários)
+**Data:** 2026-12-03
+**IDs das tarefas:** T-12 (C); pede a T-30 (P)
+**Decisões usadas:** D-001, D-001a, D-004, D-007, D-011, D-014, D-015, D-023 (D-023 aprovada pelo Leonardo em 03/12, com as 4 escolhas de método)
+**Commit / branch:** main (commit de 03/12)
+**Pedido ao revisor:** entra na T-13. Confira as premissas da seção 6 do relatório e as evidências abaixo, não só a manchete.
+
+**O que foi feito**
+1. Perfil das duas bases de operações (2002–2023, reembolsável): valor por indexador e ano; spread, carência e prazo por indexador. Daí saíram as 4 perguntas da D-023.
+2. Nova fonte: Focus do BCB (mediana do IPCA esperado 12 meses à frente, diária, desde dez/2001), em `data/raw/bcb_focus_ipca_12m_2026-12-03.json`; coluna `ipca_esperado_12m` em `taxas_mensais.csv` (as demais colunas ficaram idênticas).
+3. `src/fiscal_cost.py`: subsídio de cada contrato nos três cenários; `src/t12_figures.py`: gráfico por ano com as eras.
+
+**Arquivos produzidos**
+- Código: `src/fiscal_cost.py`, `src/t12_figures.py`; mudanças em `src/download.py` e `src/rates.py`; testes `tests/test_fiscal_cost.py` (19 de 19 passam no total).
+- Tabelas: `outputs/tables/t12_custo_fiscal.md`, `t12_custo_fiscal.csv`; intermediário `data/processed/t12_subsidio_agregado.csv`.
+- Figura: `outputs/figures/t12_subsidio_ano.png` (DESCRITIVO).
+
+**Especificação**
+- Subsídio do contrato = V · Σₘ saldoₘ · (b − r)ₘ · qᵐ, com V = valor desembolsado em R$ de 2024 (IPCA do mês da contratação), b e r em taxa mensal equivalente, q = 1/(1 + b mensal).
+- Saldo: 1 durante a carência; depois 1 − (k−1)/A na k-ésima de A parcelas. Teto: saldo 1 durante carência + amortização.
+- r = (1 + indexador) × (1 + juros) − 1; TAXA FIXA: r = juros. TLP: (1 + parte real) × (1 + Focus) − 1. IPCA: Focus.
+- b: DPMFi (custo médio de emissão em 12 meses, desde dez/2010); Selic; NTN-B 5 anos × (1 + Focus).
+- Fórmulas fechadas das somas conferidas contra a soma mês a mês (`tests/test_fiscal_cost.py`).
+
+**Checagens de dados**
+| Checagem | Resultado |
+|---|---|
+| Escopo | Reembolsável 2002–2023: R$ 2.979 bi de 2024 desembolsados; setor público R$ 433 bi (fora do principal, D-004) |
+| Cobertura (empresas) | 88,2% calculado; 11,8% com indexador sem fórmula (TJ462 5,75%; US$/cesta 5,32%; CDI e outros 0,7%); 0,0% sem taxa no mês |
+| Exportação e Mercado de Capitais | Não existem nas bases de operações (só na base mensal) |
+| TAXA FIXA | `juros` é a taxa cheia: mediana de 3,0% em 2013, 5,1% em 2009 e 16,3% em 2023 (segue PSI e depois mercado). Premissa, falta o dicionário do BNDES |
+| Teste de sanidade | TLP sem spread contra NTN-B, 2018–2023: −R$ 1,1 bi (quase zero), como a D-001a previa |
+| Unidades | Tudo em R$ de 2024; valor presente na data da contratação |
+
+**Principais resultados (DESCRITIVO)**
+1. 2011–2023, empresas, DPMFi: **R$ 60,6 bi** líquidos (4,7% do valor). Selic R$ 2,2 bi; NTN-B R$ 62,7 bi.
+2. Por período: 2011–2017 **+R$ 106,8 bi**; 2018–2023 **−R$ 46,2 bi**. Sem spread: +R$ 162,1 bi e −R$ 6,3 bi.
+3. Por indexador (DPMFi): taxa fixa +R$ 66,9 bi (13,3% do valor), TJLP +R$ 39,2 bi, TLP −R$ 37,5 bi, Selic −R$ 8,3 bi.
+4. Por UF: SP lidera em valor (R$ 9,7 bi); por habitante, PA (R$ 1.109), MS (R$ 792) e AP (R$ 625). UF `IE` fora do ranking (R$ 2,7 bi).
+5. Robustez: teto R$ 88,4 bi; sem spread R$ 155,8 bi; com setor público R$ 96,4 bi.
+
+**Premissas adotadas**
+- As da D-023 (visão na contratação, saldo com amortização constante, Focus, cobertura).
+- Valor desembolsado liberado no mês da contratação; desconto pelo próprio cenário; subsídio negativo mantido.
+- Composição multiplicativa de indexador e spread.
+
+**Falhas / o que não funcionou**
+- **Calibração (D-001) não feita.** O Tesouro só publica os boletins em PDF (no catálogo de dados, até 2018) e eles medem outra coisa: subsídio dos empréstimos do Tesouro ao BNDES e equalização do PSI, ano a ano. Pedido: T-30.
+- TJ462 fora (D-023): o subsídio de 2009–2012 está subestimado.
+- Sem risco de crédito, sem cronograma real de liberações e pagamentos.
+
+**Perguntas para o revisor (Perplexity, T-13 e T-30)**
+1. Extraia a série anual oficial do subsídio ao BNDES (explícito e implícito, 2008–2023) dos Boletins de Subsídios e do Orçamento de Subsídios da União, com URL e página. Diga como comparar com a nossa visão na contratação (ordem de grandeza por período, por exemplo).
+2. Confirme no BNDES: o que é `juros` quando `custo_financeiro` = TAXA FIXA (taxa cheia ou spread)? O que é TJ462?
+3. Comparar a taxa do contrato com spread contra o custo do Tesouro (D-001) é a convenção certa, ou a literatura usa só o custo financeiro (sem spread)? O spread do BNDES volta ao Tesouro em parte, via dividendos.
+4. A visão na contratação com taxas fixas pela vida do contrato é aceitável para contratos em TJLP e Selic, cujo indexador varia?
+
+**Perguntas para o Leonardo**
+Respondidas em 03/12: D-024 aprovada (principal com spread, sempre ao lado da versão sem spread e separado por período); commit autorizado.
+
+---
 ## 2026-12-03 · Conferência e reprodução da T-24 e da T-25 (complemento da entrada de 30/11)
 **Data:** 2026-12-03
 **IDs das tarefas:** T-24 (P), T-25 (C)

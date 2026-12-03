@@ -112,6 +112,14 @@ SOURCES: list[Source] = [
     Source("bcb_ipca_mensal", _sgs_urls(433), "json", 0.1, "SGS 433: IPCA, variação mensal (%)"),
     Source("bcb_tlp_27572", _sgs_urls(27572, 2018), "json", 0.1,
            "SGS 27572: série mensal que começa em jan/2018, compatível com a parcela real pré-fixada da TLP (nome oficial a confirmar)"),
+    # --- BCB (Focus): expectativa de IPCA para os 12 meses seguintes (D-023, T-12), diária, desde dez/2001
+    Source(
+        "bcb_focus_ipca_12m",
+        "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses"
+        "?%24filter=Indicador%20eq%20'IPCA'%20and%20Suavizada%20eq%20'S'%20and%20baseCalculo%20eq%200"
+        "&%24orderby=Data%20asc&%24select=Indicador,Data,Suavizada,Mediana,baseCalculo&%24format=json&%24top=100000",
+        "json", 1, "Focus (BCB): mediana da expectativa de IPCA 12 meses à frente, suavizada, base de cálculo 0 (diária)",
+    ),
     # --- Tesouro Direto: preços e taxas diários de todos os títulos (NTN-B para o cenário 3 da D-001a)
     Source(
         "tesouro_direto_precos_taxas",

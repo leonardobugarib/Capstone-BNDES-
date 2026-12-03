@@ -16,7 +16,9 @@ que já foi baixado em `data/raw/`:
   nos últimos 12 meses (S-008, anexo 4.3 do Relatório Mensal da Dívida, lido
   por `src/dpmfi.py`). Começa em dez/2010; vazio antes disso;
 - `dpmfi_metodologia`: "antiga" até dez/2020 e "nova" a partir de jan/2021,
-  quando o Tesouro trocou a forma de calcular esse custo.
+  quando o Tesouro trocou a forma de calcular esse custo;
+- `ipca_esperado_12m`: mediana do Focus (BCB) para o IPCA dos 12 meses seguintes,
+  média do mês (D-023). Converte taxas reais (TLP, IPCA, NTN-B) em nominais.
 
 Interpolar = quando não existe um título que vence exatamente em 5 anos,
 pega-se o título que vence um pouco antes e o que vence um pouco depois e
@@ -70,6 +72,15 @@ def ntnb_5_anos() -> pd.Series:
     return mensal.rename("ntnb_5a_real_aa")
 
 
+def focus_ipca_12m() -> pd.Series:
+    """Focus: mediana diária da expectativa de IPCA 12 meses à frente -> média do mês (% a.a.)."""
+    path = latest("bcb_focus_ipca_12m", "json")
+    d = pd.DataFrame(json.loads(path.read_text(encoding="utf-8"))["value"])
+    d = d[(d["Indicador"] == "IPCA") & (d["Suavizada"] == "S") & (d["baseCalculo"] == 0)]
+    mes = pd.to_datetime(d["Data"]).dt.to_period("M").dt.to_timestamp()
+    return pd.to_numeric(d["Mediana"], errors="coerce").groupby(mes).mean().rename("ipca_esperado_12m")
+
+
 def main() -> None:
     selic_m = sgs("bcb_selic_mensal")
     tab = pd.DataFrame({
@@ -83,6 +94,7 @@ def main() -> None:
     dpmfi = dpmfi_load()[["dpmfi_custo_medio_aa", "metodologia"]].rename(columns={"metodologia": "dpmfi_metodologia"})
     dpmfi = dpmfi.dropna(subset=["dpmfi_custo_medio_aa"])  # S-008: só existe a partir de dez/2010
     tab = tab.join(dpmfi, how="outer")
+    tab = tab.join(focus_ipca_12m(), how="outer")
     tab = tab[(tab.index >= "2000-01-01")].sort_index()
     tab = tab.round(4)
     tab.index.name = "mes"

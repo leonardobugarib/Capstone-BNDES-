@@ -5,7 +5,7 @@ Scripts do pipeline, rodados nesta ordem:
    - `reconcile.py` – conciliação do BNDES (D-004) -> `outputs/tables/conciliacao_bndes.md` (`python -m src.reconcile`)
    - `download_rais.py` – RAIS do FTP do MTE, agregada por UF x CNAE x natureza -> `data/processed/rais_uf_cnae_ano.csv` (2023 = arquivo Legado, D-013; `--refazer` reagrega; ~45 min para 2002-2023)
    - `dpmfi.py` – custo médio de emissão da DPMFi (anexo do RMD) -> `data/processed/dpmfi_custo_medio.csv`
-   - `rates.py` – tabela mensal de juros (usa `dpmfi.py`) -> `data/processed/taxas_mensais.csv`
+   - `rates.py` – tabela mensal de juros (usa `dpmfi.py`; inclui o IPCA esperado do Focus, D-023) -> `data/processed/taxas_mensais.csv`
    - `check_rais_2023.py` – checagem do salto da RAIS 2023 contra o oficial do MTE -> `outputs/tables/rais_2023_checagem.md` (não altera dados)
 2. `merge_bases.py` – T-05: cruza BNDES x RAIS x IBGE por UF e ano, converte a CNAE 1.0 -> 2.0 -> `outputs/tables/t05_merges.md` (`python -m src.merge_bases`)
 3. `build_panel.py` – T-08: painel UF x ano -> `data/processed/painel_uf_ano.csv` + `outputs/tables/dicionario_painel.md` (`python -m src.build_panel`)
@@ -15,4 +15,5 @@ Scripts do pipeline, rodados nesta ordem:
    - `hypotheses.py` – T-25: H4 setor, H5 produtividade, H6 focalização (D-016) e estudo de evento do PSI (D-017), com Holm -> `outputs/tables/t25_hipoteses.md`, `t25_coeficientes.csv` (`python -m src.hypotheses`; ~1 a 2 min com 9.999 repetições; roda depois de `analysis.py`, pois lê `t10_coeficientes.csv`)
    - `t25_figures.py` – gráficos em Seaborn com as eras ao fundo -> `outputs/figures/t25_*.png` (`python -m src.t25_figures`)
    - `perplexity_mcp.py` – cliente do servidor MCP da Perplexity (`.mcp.json`), para chamadas reprodutíveis de pesquisa (`python -m src.perplexity_mcp list`)
-5. `fiscal_cost.py` – cálculos de custo fiscal
+5. `fiscal_cost.py` – T-12: subsídio implícito de cada contrato nos 3 cenários (D-001, D-001a, D-014, D-023) -> `data/processed/t12_subsidio_agregado.csv`, `outputs/tables/t12_custo_fiscal.md`, `t12_custo_fiscal.csv` (`python -m src.fiscal_cost --refazer`; ~1 min; precisa de `rates.py` com o Focus)
+   - `t12_figures.py` – gráfico do subsídio por ano, com as eras ao fundo -> `outputs/figures/t12_subsidio_ano.png` (`python -m src.t12_figures`)

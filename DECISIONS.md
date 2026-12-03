@@ -28,6 +28,8 @@
 | D-020 | Fonte do salário médio real da H5 (D-016) | APROVADA | CEMPRE do IBGE (salários e pessoal assalariado por UF, via SIDRA), deflacionado pelo IPCA (D-007); fonte verificada pelo Perplexity antes de entrar no modelo | Nenhuma base baixada tem salário (o arquivo de estabelecimentos da RAIS só traz vínculos); o CEMPRE é rápido de obter e cobre UF × ano | RAIS vínculos do FTP do MTE (mesma fonte da D-006, cerca de um dia de trabalho; fica como conferência se sobrar tempo depois de 10/12); retirar o salário da H5 | 2026-12-03 |
 | D-021 | Ano-base do estudo de evento do PSI (D-017) | APROVADA | 2015 como principal (último ano em que o PSI podia contratar: prazo geral até 31/12/2015, Lei 12.096); 2014 como robustez, sempre lado a lado | Data legal achada na T-24; 2015 já foi um ano de queda para os mais expostos, por isso a robustez com 2014 | Só 2014; só 2015 | 2026-12-03 |
 | D-022 | Eras da linha do tempo e lista de anos da H8 | APROVADA | (1) As 7 eras da T-24 (2002–2007 a 2023, incluindo a era de um ano só, 2023) nos gráficos e na narrativa; (2) H8 com 2009, 2015, 2016 e 2020, rotulados como "anos de queda do PIB anual (IBGE)"; a lista do CODACE (que inclui 2003, 2008 e 2014) só é citada no texto | As eras têm fonte primária (T-24); o rótulo evita confundir queda do PIB anual com recessão datada pelo CODACE | Lista do CODACE na H8; eras redesenhadas | 2026-12-03 |
+| D-023 | Como calcular o subsídio de cada contrato (T-12, D-001) | APROVADA | (1) Visão na contratação: taxas do mês da contratação mantidas pela vida do contrato, valor presente na contratação; (2) saldo cheio na carência e amortização constante depois (saldo literal "valor × prazo" só como teto, na robustez); (3) inflação esperada = Focus do BCB (mediana do IPCA 12 meses à frente) para TLP, IPCA e cenário NTN-B; (4) indexadores sem fórmula verificada (TJ462, US$/cesta, taxa fixa em US$, CDI, TR e outros) fora do cálculo, numa tabela de cobertura | Não exige projetar juros futuros; perfil de saldo realista; coerente com a visão na contratação; não inventa taxa para indexador sem definição | Caminho realizado das taxas; saldo cheio o prazo todo; IPCA passado; TJ462 como TJLP | 2026-12-03 |
+| D-024 | Manchete do custo fiscal (T-12) | APROVADA | Principal continua a D-001 (taxa do contrato, com spread); toda apresentação mostra também a versão sem spread e separa 2011–2017 de 2018–2023 | O total líquido mistura subsídio de política (PSI, TJLP) com o preço do risco embutido no spread da era da TLP; mostrar as duas versões evita esconder isso | Trocar a principal para sem spread; só o total líquido | 2026-12-03 |
 
 ## Detalhamento
 
@@ -173,6 +175,34 @@
 - **Por quê:** cada era tem fonte primária; os dois critérios de recessão respondem a perguntas diferentes, e o rótulo evita misturá-los.
 - **Evidência:** `research/contexto_macro.md` (seções 1 e 3); `data/processed/linha_do_tempo.csv`; resposta integral em `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md`.
 - **Consequências:** os gráficos da T-25 ficam como estão; a T-26 (H8) usa a lista de 4 anos. Pendência do Perplexity: 2002, 2022 e 2023 ainda estão NÃO VERIFICADOS na série do PIB anual que ele consultou (conferir com o PIB em volume do painel, D-015).
+- **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude)
+
+### D-023 - Como calcular o subsídio de cada contrato (T-12)
+- **Status:** APROVADA
+- **Em uma frase:** para cada contrato, quanto o Tesouro "deixa de ganhar" ao emprestar mais barato que o próprio custo de captação, somado mês a mês pela vida do contrato e trazido para o dia da contratação.
+- **Escolha (as 4 perguntas da T-12):**
+    1. **Visão na contratação.** Taxa do contrato e custo de oportunidade são os do mês da contratação e ficam fixos pela vida do contrato. Valor presente na data da contratação.
+    2. **Saldo devedor.** Saldo cheio durante a carência (só juros); depois, amortização constante até zerar. A leitura literal "valor × prazo" (saldo cheio até o fim) entra só como teto, na robustez.
+    3. **Inflação esperada.** Mediana do Focus (BCB) para o IPCA dos 12 meses seguintes, média do mês. Usada para levar TLP, contratos em IPCA e o cenário NTN-B (taxas reais) à mesma base nominal da DPMFi e da Selic.
+    4. **Cobertura.** Entram TJLP, TAXA FIXA, TLP, SELIC e IPCA (88% do valor reembolsável de 2002 a 2023). TJ462, US$/cesta, taxa fixa em US$, CDI, TR, "sem custo" e outros ficam fora do cálculo e aparecem numa tabela de cobertura por indexador e ano.
+- **Detalhes que decorrem das escolhas (premissas declaradas no relatório):**
+    - Valor = **valor desembolsado** do contrato (o que de fato saiu), liberado no mês da contratação (a base não traz o cronograma de liberações).
+    - Taxa do contrato = indexador no mês da contratação + `juros` (spread). Na **TAXA FIXA**, `juros` é a taxa cheia (a mediana acompanha as taxas do PSI, por exemplo 3% em 2013, e depois as de mercado). TLP e IPCA: (1 + taxa real) × (1 + Focus) − 1, mais o spread.
+    - Custo de oportunidade (D-001a): DPMFi (principal, desde dez/2010, D-014), Selic e NTN-B de 5 anos convertida para nominal com o Focus (desde dez/2004). Sem benchmark no mês, o contrato fica sem valor naquele cenário, com rótulo.
+    - Desconto pelo próprio custo de oportunidade do cenário (o custo do dinheiro para o Tesouro).
+    - Subsídio negativo (contrato mais caro que o benchmark) é mantido, não zerado.
+    - Resultado em R$ de 2024 pelo IPCA do mês da contratação (D-007).
+    - Escopo da D-004: principal = reembolsável para empresas; setor público como robustez. `IE` entra no total nacional e fica fora do ranking por UF (D-011).
+- **Evidência:** perfil das bases de operações em 03/12 (valor por indexador e ano; distribuição de spread, carência e prazo); `research/methodology_review.md`, seção 1.
+- **Consequências:** `src/download.py` ganha a fonte do Focus; `src/rates.py` ganha a coluna `ipca_esperado_12m`; novo `src/fiscal_cost.py`. A razão custo por emprego continua fora (D-011).
+- **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude, respostas às 4 perguntas)
+
+### D-024 - Manchete do custo fiscal (T-12)
+- **Status:** APROVADA
+- **Escolha:** a versão principal continua a da D-001 (taxa do contrato, com spread). Toda tabela, slide ou frase de manchete mostra também a versão sem spread (só o indexador contra o custo do Tesouro) e separa 2011–2017 de 2018–2023.
+- **Por quê:** no total líquido de 2011–2023 (R$ 61 bi no cenário DPMFi), o subsídio de política de 2011–2017 (+R$ 107 bi) é compensado pelo spread da era da TLP (−R$ 46 bi), que é preço do risco, não ganho do Tesouro. Sem spread: R$ 156 bi.
+- **Evidência:** `outputs/tables/t12_custo_fiscal.md` (resumo e seção 5).
+- **Consequências:** nenhuma mudança no cálculo; regra para o relatório, o site e os slides (T-14/T-15).
 - **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude)
 
 ### D-000: Título (modelo)

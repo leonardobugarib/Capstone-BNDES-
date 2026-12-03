@@ -17,6 +17,7 @@ Tudo aqui é gerado por código em `src/`. Nada é digitado à mão. Todo texto 
 | **Gráficos descritivos** (T-09: desembolso por habitante por UF; emprego por UF; desembolso × crescimento do emprego) | [`figures/t09_*.png`](figures/) | `src/descriptive_figures.py` |
 | **Hipóteses alternativas** (T-25: H4 setor, H5 produtividade, H6 focalização = associação; estudo de evento do PSI, D-017; p de Holm) | [`tables/t25_hipoteses.md`](tables/t25_hipoteses.md), [`tables/t25_coeficientes.csv`](tables/t25_coeficientes.csv), [`figures/t25_coeficientes.png`](figures/t25_coeficientes.png), [`figures/t25_evento_psi.png`](figures/t25_evento_psi.png) | `src/hypotheses.py`, `src/t25_figures.py` |
 | **Desembolso por era** (D-019: Brasil e regiões com as eras da linha do tempo ao fundo; descritivo) | [`figures/t25_desembolso_eras.png`](figures/t25_desembolso_eras.png) | `src/t25_figures.py` (eras: `src/timeline.py`) |
+| **Custo fiscal** (T-12: subsídio implícito por contrato, 3 cenários, por ano, indexador e UF; cobertura; robustez com teto, sem spread e setor público; descritivo) | [`tables/t12_custo_fiscal.md`](tables/t12_custo_fiscal.md), [`tables/t12_custo_fiscal.csv`](tables/t12_custo_fiscal.csv), [`figures/t12_subsidio_ano.png`](figures/t12_subsidio_ano.png) | `src/fiscal_cost.py`, `src/t12_figures.py` |
 | Memorando de viabilidade (T-07) | `feasibility_memo.md` | ainda não escrito |
 
 Para regenerar tudo, a partir da raiz do repositório:
@@ -35,4 +36,6 @@ python -m src.analysis        # T-10; ~3 min
 python -m src.timeline        # T-24: eras da linha do tempo
 python -m src.hypotheses      # T-25; ~1 a 2 min (bootstrap)
 python -m src.t25_figures
+python -m src.fiscal_cost --refazer  # T-12; ~1 min
+python -m src.t12_figures
 ```

@@ -6,14 +6,14 @@
 ## AGORA: reta final até 15/12
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
+| T-26 | Fase 2: H7 porte e H8 amortecedor de crise (D-016; H8 com a lista da D-022) | C | painel, base de operações | Seção nova em `outputs/tables/t25_hipoteses.md` | A FAZER (até 06/12) |
 | T-11 | Testes de robustez (município como unidade, D-002; setor público, D-004; sem Mercado de Capitais etc.) | C | T-10 | Tabelas em `outputs/tables/` | A FAZER (depois da T-23) |
 | T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
-| T-12 | Custo fiscal nos 3 cenários (D-001, D-001a, D-014), em análise separada (D-011) | C | taxas_mensais, base de operações | `outputs/tables/t12_custo_fiscal.md` | A FAZER (até 06/12) |
 
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |
 |---|---|---|---|
-| T-26 | Fase 2: H7 porte e H8 amortecedor de crise (D-016; H8 com a lista da D-022) | C | até 06/12 |
+| T-30 | Calibração da T-12 (D-001): extrair dos Boletins de Subsídios do Tesouro (e do Orçamento de Subsídios da União) a série anual oficial do subsídio ao BNDES, separando explícito (equalização do PSI) e implícito (empréstimos do Tesouro), com URL e página; e confirmar no BNDES o que é `juros` na TAXA FIXA e o significado de TJ462 | P | Série em `research/` e instruções em `handoffs/research_to_analysis.md` |
 | T-28 | Verificar o CEMPRE do IBGE para o salário da H5 (tabela do SIDRA, cobertura 2002–2023, quebras, diferença de conceito em relação à RAIS) | P | Fonte em `research/source_register.csv` e instruções em `handoffs/research_to_analysis.md` |
 | T-29 | H5 salário médio real com o CEMPRE (D-020), no mesmo modelo da H5 | C | Linha nova em `outputs/tables/t25_hipoteses.md`, depois da T-28 |
 | T-13 | Revisão independente de todos os resultados (insumo: handoffs de 03/12 e 30/11 em `handoffs/analysis_to_review.md`, T-10 + T-25 + T-24) | P | até 09/12 |
@@ -31,6 +31,7 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-12 | Custo fiscal (DESCRITIVO) nos 3 cenários, contrato a contrato (D-001, D-001a, D-014, D-023): 2011–2023, empresas, DPMFi = R$ 61 bi líquidos (4,7% do valor); +R$ 107 bi em 2011–2017 e −R$ 46 bi em 2018–2023 (o spread passa o contrato acima do custo do Tesouro); sem spread, R$ 156 bi. Cobertura 88%. Calibração pendente (T-30). `outputs/tables/t12_custo_fiscal.md`, `figures/t12_subsidio_ano.png` (`src/fiscal_cost.py`, `src/t12_figures.py`) | 2026-12-03 |
 | T-27 | Aprovadas D-020 (salário da H5 pelo CEMPRE), D-021 (ano-base do PSI 2015 + 2014) e D-022 (7 eras da T-24; H8 com os 4 anos de queda do PIB anual) | 2026-12-03 |
 | T-25 | Fase 1 da D-016 + robustez da D-017 (ASSOCIAÇÃO, bootstrap por UF, Holm sobre 14 testes): H4 setor nulo; H5 PIB por trabalhador nulo (salário não rodado: falta a variável); H6 região é o único resultado na direção prevista que passa em Holm; PSI sem primeiro estágio na direção esperada (o 1º estágio passa em Holm, mas com sinal contrário). Conferido e reproduzido em 03/12 (texto corrigido, região no gráfico, JSON bruto da T-24 guardado). `outputs/tables/t25_hipoteses.md`, figuras `t25_*.png` (`src/hypotheses.py`, `src/t25_figures.py`) | 2026-11-30 |
 | T-24 | Linha do tempo 2002–2023 (D-019) pelo `perplexity_research`: resposta integral em `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md`, resumo em `research/contexto_macro.md`, 7 eras em `data/processed/linha_do_tempo.csv` (`src/timeline.py`). **Aguarda conferência do Leonardo** (T-27) | 2026-11-30 |
