@@ -25,6 +25,9 @@
 | D-017 | Destino do estudo de evento TJLP→TLP (T-23) e das duas medidas de PIB | APROVADA | (1) Reportar o nulo como está, explicando a falta de primeiro estágio; (2) robustez com outra exposição: participação de TAXA FIXA (PSI) em 2012 a 2014, com o fim do PSI como choque; (3) H2 sempre com as duas medidas de PIB lado a lado (IPCA e volume) | Transparência: um nulo bem documentado é resultado | Rebaixar a descritivo; reportar só uma medida de PIB | 2026-11-30 |
 | D-018 | Escopo e prazo final | APROVADA | Apresentação em 15/12/2026. Garantido: painel, modelo de efeitos fixos, estudo de evento, H4 a H6, custo fiscal nos 3 cenários, ranking por UF, contexto macro e político, site e slides. Opcional (só se sobrar tempo após 10/12): LightGBM + SHAP e simulador interativo | Cabe no prazo com folga para revisão e ensaio | Manter tudo como obrigatório | 2026-11-30 |
 | D-019 | Contexto macroeconômico e político | APROVADA | Linha do tempo das "eras" do BNDES e da economia (2002 a 2023) usada em três lugares: (1) como pano de fundo nos gráficos; (2) como períodos nos modelos (H8 e robustez); (3) na narrativa do relatório. Pesquisa feita pelo Perplexity com fonte para cada marco (T-24). Fatos e datas, sem juízo político | Conecta os números ao mundo real e responde "por que o resultado é este" | Sem contexto; contexto só no texto, sem uso nos modelos | 2026-11-30 |
+| D-020 | Fonte do salário médio real da H5 (D-016) | APROVADA | CEMPRE do IBGE (salários e pessoal assalariado por UF, via SIDRA), deflacionado pelo IPCA (D-007); fonte verificada pelo Perplexity antes de entrar no modelo | Nenhuma base baixada tem salário (o arquivo de estabelecimentos da RAIS só traz vínculos); o CEMPRE é rápido de obter e cobre UF × ano | RAIS vínculos do FTP do MTE (mesma fonte da D-006, cerca de um dia de trabalho; fica como conferência se sobrar tempo depois de 10/12); retirar o salário da H5 | 2026-12-03 |
+| D-021 | Ano-base do estudo de evento do PSI (D-017) | APROVADA | 2015 como principal (último ano em que o PSI podia contratar: prazo geral até 31/12/2015, Lei 12.096); 2014 como robustez, sempre lado a lado | Data legal achada na T-24; 2015 já foi um ano de queda para os mais expostos, por isso a robustez com 2014 | Só 2014; só 2015 | 2026-12-03 |
+| D-022 | Eras da linha do tempo e lista de anos da H8 | APROVADA | (1) As 7 eras da T-24 (2002–2007 a 2023, incluindo a era de um ano só, 2023) nos gráficos e na narrativa; (2) H8 com 2009, 2015, 2016 e 2020, rotulados como "anos de queda do PIB anual (IBGE)"; a lista do CODACE (que inclui 2003, 2008 e 2014) só é citada no texto | As eras têm fonte primária (T-24); o rótulo evita confundir queda do PIB anual com recessão datada pelo CODACE | Lista do CODACE na H8; eras redesenhadas | 2026-12-03 |
 
 ## Detalhamento
 
@@ -147,6 +150,30 @@
 - **Uso:** faixas sombreadas nos gráficos; variáveis de período nos modelos (H8 e robustez); capítulo curto de contexto no relatório e um slide na apresentação.
 - **Regras:** cada marco com data, fonte primária (lei, relatório do BNDES, Tesouro, IBGE, BCB) e uma frase do que mudou. Valores só com fonte. Descrever o que cada governo fez, sem juízo de valor.
 - **Aprovada por Leonardo em:** 2026-11-30 (no chat com o Claude)
+
+### D-020 - Fonte do salário médio real da H5
+- **Status:** APROVADA
+- **Escolha:** CEMPRE do IBGE (Cadastro Central de Empresas: salários e outras remunerações e pessoal ocupado assalariado por UF e ano, via SIDRA). Salário médio real = salários / pessoal assalariado, em R$ de 2024 pelo IPCA (D-007).
+- **Por quê:** a H5 da D-016 pede o salário médio real, e nenhuma base já baixada tem salário. O CEMPRE é rápido de obter e cobre UF × ano.
+- **Evidência:** `outputs/tables/t25_hipoteses.md`, seções 2 e 7.
+- **Consequências:** nova tarefa: o Perplexity verifica a fonte (tabela do SIDRA, cobertura 2002–2023, quebras de série, diferença de conceito em relação à RAIS) e o Claude baixa, monta e roda a H5 salário. Como é outra fonte, a diferença de conceito em relação à RAIS vai explícita no relatório. RAIS vínculos fica como conferência opcional depois de 10/12 (D-018).
+- **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude)
+
+### D-021 - Ano-base do estudo de evento do PSI
+- **Status:** APROVADA
+- **Escolha:** ano-base 2015 no modelo principal; 2014 como robustez, sempre reportado ao lado.
+- **Por quê:** o prazo geral de contratação do PSI acabou em 31/12/2015 (Lei 12.096, achado da T-24). Como 2015 já foi um ano de queda para os estados mais expostos, a base 2014 mostra o quanto o resultado depende dessa escolha.
+- **Evidência:** `outputs/tables/t25_hipoteses.md`, seção 4; `research/contexto_macro.md`.
+- **Consequências:** nenhuma mudança no código (é o que `src/hypotheses.py` já faz).
+- **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude)
+
+### D-022 - Eras da linha do tempo e lista de anos da H8
+- **Status:** APROVADA
+- **Escolha:** (1) as 7 eras propostas pelo Perplexity na T-24, inclusive a era de um ano só (2023); (2) a H8 usa 2009, 2015, 2016 e 2020, com o rótulo "anos de queda do PIB anual (IBGE)". A lista do CODACE (2003, 2008, 2009, 2014, 2015, 2016, 2020) aparece só no texto, como leitura mais ampla do ciclo.
+- **Por quê:** cada era tem fonte primária; os dois critérios de recessão respondem a perguntas diferentes, e o rótulo evita misturá-los.
+- **Evidência:** `research/contexto_macro.md` (seções 1 e 3); `data/processed/linha_do_tempo.csv`; resposta integral em `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md`.
+- **Consequências:** os gráficos da T-25 ficam como estão; a T-26 (H8) usa a lista de 4 anos. Pendência do Perplexity: 2002, 2022 e 2023 ainda estão NÃO VERIFICADOS na série do PIB anual que ele consultou (conferir com o PIB em volume do painel, D-015).
+- **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude)
 
 ### D-000: Título (modelo)
 - **Status:** 

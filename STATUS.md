@@ -1,60 +1,61 @@
-# Onde estamos (atualizado em 2026-11-30)
+# Onde estamos (atualizado em 2026-12-03)
 
-> Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado).
+> Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
 
 ## Em uma frase
-**30/11:** apresentação marcada para **15/12**. H1 (emprego) deu nula; aprovadas as hipóteses alternativas H4 a H8 (D-016), o destino do estudo de evento (D-017), o escopo final (D-018) e o eixo de contexto macro e político (D-019). Próximos: T-25 (Claude), T-24 (Perplexity), T-12 (Claude).
+**03/12:** conferi e refiz do zero a T-24 e a T-25: os números são idênticos aos de 30/11 (o código reproduz tudo em cerca de 1 minuto). Corrigi três pontos de texto e um gráfico (lista no handoff de 03/12). Tudo foi commitado em 03/12, com as decisões D-020 a D-022.
 
-**Os primeiros modelos rodaram (T-10).** No painel com efeitos fixos, o crédito do BNDES **não** aparece associado ao emprego formal e só aparece, pequeno, no PIB em volume. O estudo de evento da troca TJLP→TLP não funciona como desenho causal, porque o crédito não caiu mais onde a TJLP pesava mais. Uma decisão espera você (T-23).
+**30/11:** rodamos as hipóteses alternativas (T-25) e a linha do tempo (T-24). Nenhuma delas mostra o crédito do BNDES associado a emprego ou produção. O resultado mais claro é sobre **para onde o dinheiro vai**: o que separa os estados é a região (o Sul recebe muito mais por habitante), não a renda. 
 
 ## Semáforo
 
 | Frente | Situação | Quem |
 |---|---|---|
-| Dados (BNDES, RAIS, IBGE, juros) | 🟢 completos e conferidos; população das Projeções do IBGE e PIB em volume (D-015) | Claude |
-| Painel UF × ano (T-08) | 🟢 594 × 35, sem chave perdida | Claude |
-| Modelo 1: painel com efeitos fixos (ASSOCIAÇÃO) | 🟢 rodado, com bootstrap e diagnósticos | Claude |
-| Modelo 2: estudo de evento TJLP→TLP | 🔴 sem primeiro estágio: não serve como evidência causal na forma atual | Leonardo decide (T-23) |
-| Custo fiscal (T-12) | ⚪ não começou | Claude |
+| Dados e painel UF × ano | 🟢 completos e conferidos | Claude |
+| H1 emprego / H2 PIB (T-10) | 🟢 rodados: H1 nula; H2 só um sinal fraco no PIB em volume, que não passa em Holm | Claude |
+| H4 setor, H5 produtividade, H6 focalização (T-25) | 🟢 rodados; 🟡 salário da H5: fonte decidida (CEMPRE, D-020), falta verificar e rodar | Perplexity (T-28); Claude (T-29) |
+| Estudo de evento (TLP e PSI, D-017) | 🔴 nenhum dos dois choques gera primeiro estágio: reportar como nulo | — |
+| Linha do tempo (T-24) | 🟢 pesquisa feita com fontes primárias; eras e lista da H8 aprovadas (D-022) | Perplexity; Leonardo |
+| Custo fiscal (T-12) | ⚪ não começou (prazo 06/12) | Claude |
+| Revisão independente (T-13) | ⚪ handoff pronto | Perplexity |
 
-## O que foi feito, em ordem
-1. **07/11:** ambiente montado, 13 fontes baixadas, raio-X dos dados.
-2. **12/11:** revisão do Perplexity; conciliação do BNDES; D-011 e D-012.
-3. **13/11:** RAIS 2002 a 2023 agregada.
-4. **15/11:** salto da RAIS 2023 explicado; série da DPMFi.
-5. **22/11:** D-005, D-006, D-013, D-014 e D-015 aprovadas; RAIS 2023 Legado; merges (T-05); painel (T-08); gráficos (T-09); população e PIB em volume (T-22); modelos (T-10).
+## O que os testes mostram (detalhe em `outputs/tables/t25_hipoteses.md`)
+Todos são **ASSOCIAÇÃO**. Fizemos 14 testes principais, por isso usamos a correção de Holm (sobe a régua para não confundir sorte com efeito).
 
-## O que os modelos mostram (detalhe em `outputs/tables/t10_modelos.md`)
-- **Emprego (H1), ASSOCIAÇÃO:** um desembolso de 1% do PIB num ano está associado a um emprego **0,00%** maior 4 anos depois (p = 0,98). Nada muda com emprego privado, sem 2022–2023 ou com o desembolso por habitante (este dá p = 0,04 no teste simples, mas não passa no bootstrap, que é o teste confiável com só 27 estados).
-- **PIB (H2), ASSOCIAÇÃO:** pelo PIB deflacionado pelo IPCA (medida principal), +0,09% (p = 0,40). Pelo PIB em volume, **+0,19% (p = 0,03)**. É o único resultado que sobrevive ao bootstrap, e é pequeno: o desembolso médio é de cerca de 2% do PIB do estado por ano.
-- **Diagnósticos:** o desembolso do ano seguinte não "explica" o crescimento de hoje (placebo ok); nenhum estado sozinho muda a conclusão.
-- **Estudo de evento (o desenho causal da D-005):** os estados mais dependentes de TJLP **não** perderam mais crédito depois de 2018. Sem isso, não dá para dizer que a troca afetou emprego ou PIB *por meio do crédito*. Emprego e PIB também não mudam.
-- **Como contar isso na banca:** "não encontramos associação entre o crédito do BNDES e o emprego formal estadual, e o choque da TLP não gerou variação de crédito suficiente entre estados para um teste causal". Um resultado nulo bem documentado é um resultado.
+- **H4 setor:** o emprego do setor que recebeu o dinheiro também não acompanha o crédito (+0,58% por 1 p.p. do PIB; p 0,58).
+- **H5 produtividade:** o PIB por trabalhador também não (+0,09% pelo IPCA; +0,19% em volume; nenhum passa). O **salário** não foi rodado: nenhuma base baixada tem salário.
+- **H6 focalização:** o dinheiro **não** segue a renda do estado. Segue a **região** (único teste na direção prevista que passa em Holm; o Sul recebe +79% por habitante que o Sudeste, com tudo o mais igual). Há um sinal, que não passa em Holm, de que o crédito vai para onde o PIB já vinha crescendo.
+- **Estudo de evento do PSI (D-017):** os estados que mais dependiam da taxa fixa **não** perderam mais crédito quando o PSI acabou (31/12/2015). Ganharam até mais, sobretudo em 2020–2023. Esse primeiro estágio "ao contrário" também passa em Holm (0,040), mas isso derruba o desenho em vez de apoiá-lo. Sem primeiro estágio, não há leitura causal, como na TLP.
+- **Como contar na banca:** "Procuramos o efeito em quatro lugares, com regras registradas antes de rodar. Não está no emprego total, nem no setor financiado, nem na produtividade. O que os dados mostram com clareza é a geografia do crédito."
+
+## Linha do tempo (T-24, D-019)
+Sete eras, de "Antes da crise global" (2002–2007) a "Nova estratégia" (2023), cada uma com fonte primária. Elas aparecem como faixas de fundo em `outputs/figures/t25_desembolso_eras.png`. Resumo em `research/contexto_macro.md`. Achado útil: a lista de recessão da H8 (2009, 2015, 2016, 2020) é a de **queda do PIB anual**; o CODACE também conta 2003, 2008 e 2014.
+
+## Decisões de 03/12 (T-27, feita)
+Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do IBGE), **D-021** (ano-base do PSI 2015, com 2014 como robustez) e **D-022** (as 7 eras nos gráficos; H8 com 2009, 2015, 2016 e 2020, rotulados como "anos de queda do PIB anual").
 
 ## O que só você pode fazer
-1. **T-23: o que fazer com o estudo de evento.** Opções: (a) reportar o nulo como está; (b) testar outra medida de exposição, por exemplo a participação em TAXA FIXA (PSI) em 2012–2014, com o fim do PSI como choque; (c) rebaixá-lo a descritivo. **Recomendo (a) agora e (b) como robustez**, registrada como decisão nova antes de rodar.
-2. **H2:** citar as duas medidas de PIB lado a lado no relatório? (recomendo sim)
-3. **T-03:** registrar no `PROJECT_BRIEF.md` o que foi fechado com o orientador em 19/11.
-4. **Registrar no Monday** (o conector não está autorizado para o Claude). Uma linha por tarefa:
-   - `T-18b | RAIS 2023 refeita com o arquivo Legado (= oficial MTE) | Feito 22/11 | Claude | outputs/tables/rais_cobertura.md`
-   - `T-05 | Merges BNDES x RAIS x IBGE + conversão CNAE | Feito 22/11 | Claude | outputs/tables/t05_merges.md`
-   - `T-08 | Painel UF x ano 2002-2023 + dicionário | Feito 22/11 | Claude | data/processed/painel_uf_ano.csv; outputs/tables/dicionario_painel.md`
-   - `T-09 | 3 gráficos descritivos (Seaborn) | Feito 22/11 | Claude | outputs/figures/t09_*.png`
-   - `T-22 | População (Projeções IBGE 2024) e PIB em volume, D-015 | Feito 22/11 | Claude | outputs/tables/t05_merges.md`
-   - `T-10 | Modelos: painel FE (associação) + estudo de evento TJLP→TLP | Feito 22/11 | Claude | outputs/tables/t10_modelos.md`
-   - `T-23 | Decidir o destino do estudo de evento (sem primeiro estágio) | A fazer | Leonardo | handoff 22/11`
+1. Pendência antiga: T-03 (reunião de 19/11 no PROJECT_BRIEF).
+2. Enviar à Space do Perplexity os arquivos atualizados (`DECISIONS.md`, `TASKS.md`) e pedir a T-28 (verificar o CEMPRE) e a T-13 (revisão).
+3. **Monday** (o conector não está autorizado para o Claude):
+   - `T-24 | Linha do tempo 2002-2023 (Perplexity) | Feito 30/11 | Perplexity | research/contexto_macro.md`
+   - `T-25 | Hipóteses H4-H6 + estudo de evento PSI | Feito 30/11, conferido 03/12 | Claude | outputs/tables/t25_hipoteses.md`
+   - `T-27 | Decidir salário H5, ano-base PSI, eras/H8 | Feito 03/12 (D-020 a D-022) | Leonardo | DECISIONS.md`
+   - `T-28 | Verificar o CEMPRE para o salário da H5 | A fazer | Perplexity | DECISIONS.md D-020`
+   - `T-29 | H5 salário médio real (CEMPRE) | A fazer | Claude | outputs/tables/t25_hipoteses.md`
 
-## Próximos passos do Claude (depois da T-23)
-- T-11: robustez (município, setor público, com e sem Mercado de Capitais) e, se aprovada, a medida alternativa de exposição.
-- T-12: custo fiscal por contrato (D-001, D-001a, D-014), em análise separada (D-011).
-- T-07: memorando de viabilidade.
+## Próximos passos do Claude
+- T-12: custo fiscal nos 3 cenários (até 06/12).
+- T-26: H7 porte e H8 crise (até 06/12; a H8 usa a lista da D-022).
+- T-29: H5 salário, depois da verificação do CEMPRE pelo Perplexity (T-28).
 
 ## Onde encontrar
 | O que | Onde |
 |---|---|
-| Resultados dos modelos | `outputs/tables/t10_modelos.md`, `outputs/figures/t10_estudo_evento.png` |
+| Hipóteses H4 a H6 e PSI | `outputs/tables/t25_hipoteses.md`, `outputs/figures/t25_coeficientes.png`, `t25_evento_psi.png` |
+| Desembolso por era | `outputs/figures/t25_desembolso_eras.png` |
+| Linha do tempo | `research/contexto_macro.md` (resumo), `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md` (integral; JSON bruto ao lado), `data/processed/linha_do_tempo.csv` |
+| Modelos H1/H2 e TLP | `outputs/tables/t10_modelos.md`, `outputs/figures/t10_estudo_evento.png` |
 | Painel analítico e dicionário | `data/processed/painel_uf_ano.csv`, `outputs/tables/dicionario_painel.md` |
-| Relatório dos merges | `outputs/tables/t05_merges.md` |
-| Gráficos descritivos | `outputs/figures/t09_*.png` |
 | Código | `src/README.md` (ordem de execução) |
-| O que cada agente passou para o outro | `handoffs/` |
+| O que cada agente passou para o outro | `handoffs/` (revisão T-13: entradas de 03/12 e 30/11 em `analysis_to_review.md`) |

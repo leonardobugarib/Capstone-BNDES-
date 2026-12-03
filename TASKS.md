@@ -6,8 +6,6 @@
 ## AGORA: reta final até 15/12
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
-| T-25 | Fase 1 das hipóteses alternativas: H4 setor, H5 produtividade, H6 focalização (D-016) + robustez do estudo de evento com exposição ao PSI (D-017) | C | painel, D-016, D-017 | `outputs/tables/t25_hipoteses.md` com todas as hipóteses, inclusive as nulas | A FAZER (até 03/12) |
-| T-24 | Linha do tempo macro e política do BNDES 2002 a 2023, com fonte primária por marco (D-019) | P | D-019 | `research/contexto_macro.md` + `data/processed/linha_do_tempo.csv` | A FAZER (até 03/12) |
 | T-11 | Testes de robustez (município como unidade, D-002; setor público, D-004; sem Mercado de Capitais etc.) | C | T-10 | Tabelas em `outputs/tables/` | A FAZER (depois da T-23) |
 | T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 | T-12 | Custo fiscal nos 3 cenários (D-001, D-001a, D-014), em análise separada (D-011) | C | taxas_mensais, base de operações | `outputs/tables/t12_custo_fiscal.md` | A FAZER (até 06/12) |
@@ -15,8 +13,10 @@
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |
 |---|---|---|---|
-| T-26 | Fase 2: H7 porte e H8 amortecedor de crise (D-016) | C | até 06/12 |
-| T-13 | Revisão independente de todos os resultados | P | até 09/12 |
+| T-26 | Fase 2: H7 porte e H8 amortecedor de crise (D-016; H8 com a lista da D-022) | C | até 06/12 |
+| T-28 | Verificar o CEMPRE do IBGE para o salário da H5 (tabela do SIDRA, cobertura 2002–2023, quebras, diferença de conceito em relação à RAIS) | P | Fonte em `research/source_register.csv` e instruções em `handoffs/research_to_analysis.md` |
+| T-29 | H5 salário médio real com o CEMPRE (D-020), no mesmo modelo da H5 | C | Linha nova em `outputs/tables/t25_hipoteses.md`, depois da T-28 |
+| T-13 | Revisão independente de todos os resultados (insumo: handoffs de 03/12 e 30/11 em `handoffs/analysis_to_review.md`, T-10 + T-25 + T-24) | P | até 09/12 |
 | T-14/T-15 | Site, slides e relatório | C rascunha, L aprova | até 12/12 |
 | T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
 | T-07 | Escrever o memorando de viabilidade | C rascunha, P revisa, L aprova | `outputs/feasibility_memo.md` |
@@ -31,6 +31,9 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-27 | Aprovadas D-020 (salário da H5 pelo CEMPRE), D-021 (ano-base do PSI 2015 + 2014) e D-022 (7 eras da T-24; H8 com os 4 anos de queda do PIB anual) | 2026-12-03 |
+| T-25 | Fase 1 da D-016 + robustez da D-017 (ASSOCIAÇÃO, bootstrap por UF, Holm sobre 14 testes): H4 setor nulo; H5 PIB por trabalhador nulo (salário não rodado: falta a variável); H6 região é o único resultado na direção prevista que passa em Holm; PSI sem primeiro estágio na direção esperada (o 1º estágio passa em Holm, mas com sinal contrário). Conferido e reproduzido em 03/12 (texto corrigido, região no gráfico, JSON bruto da T-24 guardado). `outputs/tables/t25_hipoteses.md`, figuras `t25_*.png` (`src/hypotheses.py`, `src/t25_figures.py`) | 2026-11-30 |
+| T-24 | Linha do tempo 2002–2023 (D-019) pelo `perplexity_research`: resposta integral em `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md`, resumo em `research/contexto_macro.md`, 7 eras em `data/processed/linha_do_tempo.csv` (`src/timeline.py`). **Aguarda conferência do Leonardo** (T-27) | 2026-11-30 |
 | T-23 | Decidido o destino do estudo de evento: reportar o nulo + robustez com exposição ao PSI; H2 com as duas medidas de PIB (D-017). Aprovadas também D-016, D-018 e D-019 | 2026-11-30 |
 | T-10 | Modelos da D-005: painel com efeitos fixos e defasagens 0 a 4 (ASSOCIAÇÃO, 8 especificações, bootstrap por UF) e estudo de evento TJLP→TLP; sem associação robusta com emprego; sem primeiro estágio no estudo de evento. `outputs/tables/t10_modelos.md` (`src/analysis.py`) | 2026-11-22 |
 | T-22 | D-015 aprovada e aplicada: população das Projeções do IBGE (revisão 2024) e PIB em volume como robustez; painel refeito (594 × 35) | 2026-11-22 |

@@ -2,6 +2,104 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-03 · Conferência e reprodução da T-24 e da T-25 (complemento da entrada de 30/11)
+**Data:** 2026-12-03
+**IDs das tarefas:** T-24 (P), T-25 (C)
+**Decisões usadas:** as mesmas da entrada de 30/11 (D-005, D-011, D-013, D-015, D-016, D-017, D-019)
+**Commit / branch:** main (commit de 03/12, junto com a entrada de 30/11)
+**Pedido ao revisor (T-13):** leia esta entrada junto com a de 30/11, logo abaixo. Os números não mudaram; mudaram o texto, um gráfico e a prova de origem da T-24.
+
+**O que foi feito**
+1. **Reprodução.** Rodei do zero `python -m src.timeline`, `python -m src.hypotheses` (9.999 repetições) e `python -m src.t25_figures`. Os 153 números de `outputs/tables/t25_coeficientes.csv` são **idênticos** aos de 30/11 (diferença máxima 0,0; a semente do bootstrap é fixa) e `linha_do_tempo.csv` também. Tempo total: cerca de 1 minuto (os READMEs diziam ~15 min; corrigido). Testes: 15 de 15 passam.
+2. **Origem da T-24 conferida.** O texto de `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md` contém, palavra por palavra, a resposta da ferramenta `perplexity_research`. As 7 eras do CSV (nome, descrição e fontes) estão literalmente na seção B da resposta. O JSON bruto da chamada, que só existia numa pasta temporária, foi guardado em `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo_bruto.json`.
+
+**Correções (sem mudar nenhum número)**
+| Onde | Antes | Depois | Por quê |
+|---|---|---|---|
+| `research/contexto_macro.md`, seção 5 | Dizia "seção E copiada sem edição", mas trazia só 2 dos 4 parágrafos | Seção E inteira, literal (os 2 parágrafos de Fato entram) | O pedido era não editar a conclusão do Perplexity; cortar parágrafos também é editar |
+| `t25_hipoteses.md`, resumo, e STATUS | "Sobrevive a Holm só: H6 região" | "Na direção prevista, só H6 região"; o 1º estágio do PSI também passa (Holm 0,040), mas com sinal contrário | A frase antiga era falsa ao pé da letra |
+| `t25_hipoteses.md`, seção 4 | "se afastou do que era em 2014" | "do que era no ano-base" | O ano-base principal é 2015 |
+| `t25_coeficientes.png`, painel B | A região, o achado principal, não aparecia (o teste conjunto não tem um coeficiente único) | As 4 regiões vs Sudeste, cada uma com o p dela sozinha; a legenda diz que o teste registrado é o conjunto (p Holm 0,032) e que a cor segue o p do bootstrap | O gráfico deve mostrar o coeficiente de cada hipótese |
+
+**Checagens de dados:** as mesmas da entrada de 30/11; nada mudou nos dados.
+
+**Premissas adotadas:** as mesmas de 30/11.
+
+**Falhas / o que não funcionou**
+- H5 salário médio real continua sem rodar: nenhuma base baixada tem salário. Depende da D-020 (T-27).
+- As eras ainda não foram aprovadas pelo Leonardo; estão nos gráficos como proposta do Perplexity.
+
+**Perguntas para o revisor (Perplexity, T-13):** as 5 da entrada de 30/11, mais:
+6. No painel B do gráfico de coeficientes, Norte e Nordeste têm intervalo pelo erro agrupado que não cruza o zero, mas p do bootstrap acima de 0,05. Mostrar os dois critérios lado a lado é claro o bastante para a banca, ou o intervalo deveria vir do bootstrap também?
+
+**Perguntas para o Leonardo:** respondidas em 03/12: D-020 (salário pelo CEMPRE), D-021 (ano-base 2015 + 2014) e D-022 (7 eras; H8 com os 4 anos de queda do PIB anual) aprovadas; commit autorizado.
+
+---
+## 2026-11-30 · T-25 (hipóteses H4 a H6 e estudo de evento do PSI) e T-24 (linha do tempo, pesquisa do Perplexity)
+**Data:** 2026-11-30
+**IDs das tarefas:** T-25 (C), T-24 (P; chamada feita pelo Claude via `perplexity_research`)
+**Decisões usadas:** D-005, D-011, D-013, D-015, D-016, D-017, D-019 (D-016 a D-019 aprovadas pelo Leonardo em 30/11)
+**Commit / branch:** main (commitado em 03/12)
+**Pedido ao revisor:** esta entrada é o insumo da **T-13** (revisão independente). Confira as evidências abaixo, não só o resumo.
+
+**O que foi feito**
+1. **T-24:** pergunta enviada ao `perplexity_research` com o `PERPLEXITY.md` como instrução de sistema. Resposta integral sem edição em `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md`; resumo em `research/contexto_macro.md`; 7 eras em `data/processed/linha_do_tempo.csv` (`src/timeline.py`, transcrição da seção B da resposta).
+2. **T-25:** H4 setor, H5 produtividade, H6 focalização (D-016) e estudo de evento com exposição à TAXA FIXA/PSI (D-017), com p-valor de Holm sobre 14 testes. Gráficos em Seaborn com as eras ao fundo.
+
+**Arquivos produzidos**
+- Código: `src/hypotheses.py`, `src/t25_figures.py`, `src/timeline.py`, `src/perplexity_mcp.py`; testes `tests/test_hypotheses.py` (15 de 15 passam no total).
+- Tabelas: `outputs/tables/t25_hipoteses.md`, `outputs/tables/t25_coeficientes.csv`; intermediário `data/processed/bndes_taxa_fixa_uf_2012_2014.csv`.
+- Figuras: `outputs/figures/t25_desembolso_eras.png` (DESCRITIVO), `t25_coeficientes.png`, `t25_evento_psi.png`.
+
+**Checagens de dados**
+| Checagem | Resultado |
+|---|---|
+| H4: grade UF × setor × ano | 27 × 18 × 22 = 10.692 células; 486 pares UF × setor; N = 8.625 (2006–2023) |
+| H4: desembolso por setor = desembolso do painel | Sim, R$ 1.766,0 bi nominais; R$ 0 sem setor no de-para |
+| H4: emprego sem setor | 2.250 vínculos-ano com CNAE "??" na RAIS; 131 células com emprego zero (fora) |
+| H4: fusão de seções | L+M+N (subsetor "Ativ imobil, profissional e adm") e S+T ("Outras ativ serviços"), nos dois lados |
+| Estimador | Projeções alternadas (bootstrap) = PanelOLS, diferença máxima 1,2e-17; teste contra dummies em painel desbalanceado |
+| D-017: exposição | Taxa fixa 2012–2014 de 12,1% (PA) a 85,6% (TO); R$ 388,9 bi contratados, R$ 37,2 bi com UF `IE` (fora); 76,9% da taxa fixa com recursos do Tesouro |
+| Unidades | H4/H5 em Δlog por 1 p.p. do PIB da UF (nominal/nominal); H6 em ln de R$ de 2024 por habitante; evento em log por +10 p.p. de exposição |
+
+**Especificações rodadas**
+- H4: Δln(emprego do setor)ᵤₛₜ = Σₖ₌₀⁴ βₖ·(desembolso do setor / PIB da UF)ᵤₛ,ₜ₋ₖ + αᵤₛ + λₛₜ + ε. Robustez: até 2021; sem seção O; só células com ≥ 1.000 empregos em 2005; com efeito UF × ano.
+- H5: modelo da D-005 com Δln(PIB/emprego formal), IPCA e volume; também até 2021.
+- H6: ln(desembolso real por habitante)ᵤₜ = ln(PIB pc)ᵤ,ₜ₋₁ + crescimento médio do emprego e do PIB em t−1..t−3 + região + efeito de ano. Variantes: % do PIB; efeito de UF.
+- D-017: ln(y)ᵤₜ = Σ θₐ·(exp. PSI/10)·1[t = a] + αᵤ + λₜ; janela 2010–2023; base 2015 (fim do prazo do PSI em 31/12/2015, Lei 12.096, achado da T-24) e 2014 como robustez.
+- Todos: EP agrupado por UF; wild cluster bootstrap restrito por UF (Webb, 9.999 repetições), generalizado para teste conjunto (Wald); Holm sobre o teste principal de cada pergunta (14, inclusive H1/H2 da T-10).
+
+**Principais resultados**
+1. **ASSOCIAÇÃO, H4:** +0,58% de emprego do setor por 1 p.p. do PIB desembolsado no setor (p bootstrap 0,58; Holm 1). Nulo em todas as robustezes.
+2. **ASSOCIAÇÃO, H5:** PIB por trabalhador +0,09% (IPCA, p 0,72) e +0,19% (volume, p 0,36). Nulo. **Salário médio real não rodado** (não há salário nos dados baixados).
+3. **ASSOCIAÇÃO, H6:** o único teste **na direção prevista** que passa em Holm é a **região** (o 1º estágio do PSI também passa, mas com sinal contrário; ver item 4; corrigido em 03/12) (p bootstrap 0,002; Holm 0,032): o Sul recebe +79% por habitante que o Sudeste, com renda e crescimento iguais. Renda do estado: nada (elasticidade −0,04, p 0,93). Crescimento passado do PIB: +6,8% por 1 p.p. (p 0,007; Holm 0,084). Dentro do estado, anos mais ricos que o normal recebem mais (elasticidade 2,44, p 0,004; robustez, fora de Holm).
+4. **D-017, estudo de evento:** **sem primeiro estágio na direção esperada.** Com base 2015, os mais expostos ganharam **mais** crédito depois (+13,4%, p 0,003, Holm 0,040), puxado por 2020–2023 e por 2015 ser um ano de queda para eles; com base 2014, +4,7% (p 0,39). Emprego e PIB nulos depois de Holm. **Nada aqui é causal.**
+
+**Premissas adotadas**
+- Setor do crédito = setor do cliente; fusão de seções para casar as classificações (L+M+N; S+T).
+- Crescimento passado na H6 = média de 3 anos; região com Sudeste como referência.
+- TAXA FIXA como marca do PSI (é proxy, não sinônimo).
+- Família de Holm = teste principal de cada pergunta; robustezes fora.
+- Eras da T-24 usadas só nos gráficos; ainda sem aprovação explícita do Leonardo.
+
+**Falhas / o que não funcionou**
+- Salário médio real da H5: falta a variável (estabelecimentos da RAIS não têm salário; Contas Regionais não têm remuneração).
+- O estudo de evento do PSI, como o da TLP, não tem primeiro estágio; há indício de tendência prévia no desembolso com base 2015 (Wald p 0,002; bootstrap 0,079).
+- O teste de Wald com 27 grupos rejeita demais; o bootstrap é a referência.
+
+**Perguntas para o revisor (Perplexity, T-13)**
+1. A fusão de seções CNAE (L+M+N; S+T) e a escolha "setor do cliente" são aceitáveis para um painel setorial? Há trabalhos com BNDES por setor e UF que tratam isso de outro jeito?
+2. TAXA FIXA nas bases de operações é uma marca razoável do PSI? Existe uma marca oficial do programa nas bases abertas (produto, programa, fonte de recurso)?
+3. A literatura sobre o fim do PSI (2015) usa exposição regional? Há registro de que o crédito caiu menos onde o PSI pesava mais (por exemplo, por migração para TJLP/TLP ou para garantias em 2020)?
+4. A família de Holm (14 testes, só o principal de cada pergunta) é defensável, ou a banca vai esperar outra correção (por exemplo, por bloco de hipóteses)?
+5. Verifique a T-24: as fases do PSI depois de 2012, a conciliação das devoluções de 2015/2016 e a série do PIB anual para 2002, 2022 e 2023 (marcadas NÃO VERIFICADO na resposta).
+
+**Perguntas para o Leonardo**
+1. **H5 salário (precisa de D-020):** (a) RAIS vínculos do FTP do MTE (mesma fonte; cerca de um dia); (b) CEMPRE do IBGE via SIDRA (rápido, outra fonte, verificar com o Perplexity); (c) tirar o salário da H5. Recomendo (b).
+2. **Ano-base do PSI:** 2015 (fim legal do PSI) como principal e 2014 como robustez. Confirma?
+3. **Eras e H8:** aprova as 7 eras da T-24 para os gráficos? A H8 (T-26) fica com 2009, 2015, 2016 e 2020 rotulados como "anos de queda do PIB anual", ou usa a lista do CODACE (que inclui 2003, 2008 e 2014)?
+
+---
 ## 2026-11-22 (2) · T-22 (população e PIB em volume, D-015) e T-10 (modelos)
 **Data:** 2026-11-22
 **IDs das tarefas:** T-22, T-10

@@ -1,0 +1,163 @@
+# T-25: hipóteses alternativas H4 a H6 (D-016) e estudo de evento do PSI (D-017)
+
+> Gerado por `src/hypotheses.py` em 2026-12-03. **Tudo é ASSOCIAÇÃO**, menos o estudo de evento, que só poderia ser lido como causal se passasse nos testes, e **não passa** (seção 4). Erros agrupados por UF; p-valor principal = wild cluster bootstrap por UF (9.999 repetições), como na T-10.
+
+## Resumo em uma tela
+
+Cada linha é o teste principal de uma hipótese. Duas colunas de p-valor:
+
+- **p (bootstrap):** chance de ver um número tão grande quanto o nosso se o efeito verdadeiro fosse zero. Abaixo de 0,05 costuma-se dizer "estatisticamente diferente de zero".
+- **p (Holm):** o mesmo p-valor corrigido porque fizemos **14 testes** ao mesmo tempo (as hipóteses deste relatório mais H1 e H2 da T-10). Analogia: quem compra muitos bilhetes de rifa tem muito mais chance de ganhar algum por puro acaso. Holm sobe a régua de cada teste para compensar. Só chamamos de associação o que passa nesta régua.
+
+| Hipótese (resultado) | O que o número diz | p (bootstrap) | p (Holm) | Leitura |
+|---|---|---|---|---|
+| H1 emprego formal (T-10) | +0,00% por 1 p.p. do PIB, 5 anos | 0,984 | 1,000 | nulo |
+| H2 PIB real, IPCA (T-10) | +0,09% por 1 p.p. do PIB, 5 anos | 0,402 | 1,000 | nulo |
+| H2 PIB em volume (T-10) | +0,19% por 1 p.p. do PIB, 5 anos | 0,029 | 0,316 | sinal fraco (só sem correção) |
+| H4 emprego do setor financiado | +0,58% por 1 p.p. do PIB, 5 anos | 0,578 | 1,000 | nulo |
+| H5 PIB (IPCA) por trabalhador | +0,09% por 1 p.p. do PIB, 5 anos | 0,721 | 1,000 | nulo |
+| H5 PIB em volume por trabalhador | +0,19% por 1 p.p. do PIB, 5 anos | 0,360 | 1,000 | nulo |
+| H6 PIB por habitante (ano anterior) | -0,039 (elasticidade: +1% de PIB por habitante no ano anterior) | 0,933 | 1,000 | nulo |
+| H6 crescimento passado do emprego | -0,007 (+1 p.p. de crescimento médio do emprego nos 3 anos anteriores) | 0,963 | 1,000 | nulo |
+| H6 crescimento passado do PIB | 0,068 (+1 p.p. de crescimento médio do PIB real nos 3 anos anteriores) | 0,007 | 0,084 | sinal fraco (só sem correção) |
+| H6 região (4 regiões vs Sudeste) | teste conjunto | 0,002 | 0,032 | **associação** (sobrevive a Holm) |
+| D-017 PSI: desembolso (1º estágio) | +13,35% após 2015 por +10 p.p. de exposição | 0,003 | 0,040 | passa em Holm, mas com sinal **contrário** ao que o desenho precisa (ver seção 4) |
+| D-017 PSI: emprego | +0,45% após 2015 por +10 p.p. de exposição | 0,245 | 1,000 | nulo |
+| D-017 PSI: PIB (IPCA) | −0,08% após 2015 por +10 p.p. de exposição | 0,893 | 1,000 | nulo |
+| D-017 PSI: PIB em volume | +0,51% após 2015 por +10 p.p. de exposição | 0,203 | 1,000 | nulo |
+
+**Em uma frase:** na direção que a hipótese previa, sobrevive à correção de Holm só: H6 região (4 regiões vs Sudeste). Todos os testes sobre emprego e produção são nulos, e o primeiro estágio do PSI tem o sinal contrário ao que o desenho precisa (ele também passa em Holm, mas por isso mesmo derruba o desenho, em vez de apoiá-lo).
+
+**Como contar na banca:** "Testamos, com regras registradas antes de rodar, quatro lugares onde o efeito do BNDES poderia estar escondido. O que encontramos de mais claro não é sobre emprego, e sim sobre **para onde o dinheiro vai**." Ver a seção 3.
+
+## 1. H4: setor (o emprego do setor financiado cresce?)
+
+**Pergunta.** Talvez o BNDES não mexa no emprego total do estado, mas mexa no emprego **do setor que recebeu o dinheiro**. Analogia: avaliar uma campanha de marketing pelas vendas do produto anunciado, e não pelo faturamento da empresa inteira.
+
+**Como.** Painel UF × setor × ano. Desembolso do setor no estado (em % do PIB do estado, defasagens 0 a 4) contra o crescimento do emprego formal do mesmo setor. Efeito fixo de UF × setor (cada setor de cada estado comparado com ele mesmo) e de setor × ano (tira o ciclo nacional de cada setor, por exemplo o boom da construção).
+
+**Setores.** As seções da CNAE (a classificação oficial de atividades do IBGE, com letras de A a U). O BNDES usa 44 subsetores próprios; o de-para oficial do BNDES liga cada um a códigos CNAE. Quando um subsetor do BNDES cobre mais de uma seção, as seções foram fundidas nos dois lados, para que o dinheiro e o emprego falem do mesmo setor. Fusões: L+M+N (por: ATIV IMOBIL, PROFISSIONAL E ADM); S+T (por: OUTRAS ATIV SERVICOS). Resultado: 18 setores: A (Agropecuária), B (Extrativa), C (Transformação), D (Eletricidade e gás), E (Água e esgoto), F (Construção), G (Comércio), H (Transporte), I (Alojamento e alimentação), J (Informação e comunicação), K (Finanças), L+M+N (Imobiliário/Profissionais/Administrativas), O (Administração pública), P (Educação), Q (Saúde), R (Artes), S+T (Outros serviços/Serviços domésticos), U (Organismos internacionais).
+
+**Resultado (ASSOCIAÇÃO).** Somando os 5 anos, 1 p.p. do PIB do estado desembolsado num setor está associado a um emprego **+0,58%** nesse setor (p bootstrap = 0,578). Não dá para distinguir de zero: mesmo olhando o setor que recebeu o dinheiro, o emprego não acompanha o crédito.
+
+| Especificação | N | Efeito acumulado | EP | p (EP agrupado) | p (bootstrap) |
+|---|---|---|---|---|---|
+| Principal: UF×setor e setor×ano, 2006–2023 | 8.625 | +0,58% | 0,50 | 0,252 | 0,578 |
+| Até 2021 (sem a quebra da RAIS) | 7.678 | +0,34% | 0,56 | 0,548 | 0,763 |
+| Sem administração pública (seção O) | 8.139 | +0,67% | 0,51 | 0,204 | 0,570 |
+| Só células com ≥ 1.000 empregos em 2005 | 7.614 | +0,92% | 0,33 | 0,010 | 0,184 |
+| Com efeito fixo extra de UF×ano (tira choques do estado) | 8.625 | +0,33% | 0,45 | 0,462 | 0,596 |
+
+Coeficientes por defasagem (principal): t−0: +0,56%; t−1: −0,45%; t−2: −0,14%; t−3: +0,09%; t−4: +0,53%.
+
+**Checagens.**
+- Grade completa: 10.692 células (27 UFs × 18 setores × 22 anos); 486 pares UF × setor na amostra principal; N = 8.625.
+- Desembolso por setor somado = desembolso do painel UF × ano? sim (R$ 1.766,0 bi nos setores; R$ 0,0 bi sem setor no de-para: nenhum).
+- Empregos da RAIS sem setor (divisão sem seção): 2.250 vínculos-ano.
+- Células com emprego zero (sem crescimento calculável, ficam fora): 131.
+- O estimador por projeções alternadas (usado no bootstrap) reproduz o PanelOLS: diferença máxima de 1.2e-17 nos coeficientes.
+
+**Limites.** (1) O desembolso é registrado pelo setor do cliente; uma fábrica pode comprar caminhões, e o emprego gerado pode estar em outro setor. (2) Setores pequenos em estados pequenos oscilam muito de um ano para outro; a linha "≥ 1.000 empregos" mostra se isso pesa. (3) A RAIS de 2002 a 2005 usa a CNAE antiga, convertida com pesos de 2006 (T-05); a amostra começa em 2006.
+
+## 2. H5: produtividade (o crédito aumenta a produção por trabalhador?)
+
+**Pergunta.** O crédito pode financiar máquinas que aumentam a produção **sem** contratar mais gente. Se for isso, o emprego não muda, mas o PIB por trabalhador sobe.
+
+**Como.** Mesmo modelo da D-005 (efeitos fixos de UF e de ano, defasagens 0 a 4, desembolso em % do PIB), trocando o resultado por **PIB por trabalhador formal**. Pela D-017, sempre com as duas medidas de PIB lado a lado: deflacionado pelo IPCA (principal) e em volume (produção física).
+
+| Especificação | N | Efeito acumulado | EP | p (EP agrupado) | p (bootstrap) |
+|---|---|---|---|---|---|
+| PIB real (IPCA) por trabalhador formal, 2006–2023 | 486 | +0,09% | 0,24 | 0,713 | 0,721 |
+| PIB em volume por trabalhador formal, 2006–2023 | 486 | +0,19% | 0,21 | 0,367 | 0,360 |
+| PIB real (IPCA) por trabalhador, até 2021 | 432 | −0,04% | 0,16 | 0,797 | 0,820 |
+| PIB em volume por trabalhador, até 2021 | 432 | +0,08% | 0,20 | 0,703 | 0,700 |
+
+**Resultado (ASSOCIAÇÃO).** IPCA: +0,09% (p bootstrap 0,721). Volume: +0,19% (p bootstrap 0,360). Como o emprego (H1) deu zero, o PIB por trabalhador praticamente repete o PIB (H2): o pequeno sinal no PIB em volume reaparece aqui, e nada no IPCA.
+
+**Salário médio real: NÃO RODADO.** A D-016 pede o salário médio real como segundo resultado da H5, mas **nenhuma base baixada tem salário**: o arquivo de estabelecimentos da RAIS (D-006, D-012) traz só a contagem de vínculos, e as Contas Regionais 2002–2023 trazem PIB e valor adicionado, não remunerações. Não inventamos uma variável substituta. Opções na seção 7.
+
+## 3. H6: focalização (para onde vai o dinheiro?)
+
+**Pergunta.** O BNDES empresta mais para estados mais pobres (papel de desenvolvimento regional) ou para os que já são ricos e crescem (onde há mais projetos)? Isso importa para ler a H1: se o crédito segue o crescimento, a associação com emprego fica contaminada; se não segue, um nulo é mais informativo.
+
+**Como.** Uma regressão do desembolso real por habitante (em log) de cada estado em cada ano contra: PIB por habitante do ano anterior (em log), crescimento médio do emprego e do PIB nos 3 anos anteriores, e a região (Sudeste como referência). Efeito fixo de ano (tira o "tamanho do BNDES" em cada ano). Uma segunda versão compara cada estado com ele mesmo (efeito fixo de UF; aí a região sai, porque não muda no tempo).
+
+| Versão | Variável | Unidade | Coeficiente | EP | p (EP agrupado) | p (bootstrap) |
+|---|---|---|---|---|---|---|
+| ln desembolso por habitante; efeito de ano + região | ln_pib_pc_l1 | elasticidade: +1% de PIB por habitante no ano anterior | -0,039 | 0,296 | 0,896 | 0,933 |
+| ln desembolso por habitante; efeito de ano + região | cresc_emp_3a | +1 p.p. de crescimento médio do emprego nos 3 anos anteriores | -0,007 | 0,041 | 0,858 | 0,963 |
+| ln desembolso por habitante; efeito de ano + região | cresc_pib_3a | +1 p.p. de crescimento médio do PIB real nos 3 anos anteriores | 0,068 | 0,019 | 0,001 | 0,007 |
+| ln desembolso por habitante; efeito de ano + região | reg_Norte | Norte vs Sudeste | -0,724 | 0,318 | 0,031 | 0,097 |
+| ln desembolso por habitante; efeito de ano + região | reg_Nordeste | Nordeste vs Sudeste | -0,985 | 0,323 | 0,005 | 0,087 |
+| ln desembolso por habitante; efeito de ano + região | reg_Sul | Sul vs Sudeste | 0,581 | 0,053 | < 0,001 | < 0,001 |
+| ln desembolso por habitante; efeito de ano + região | reg_Centro_Oeste | Centro-Oeste vs Sudeste | 0,299 | 0,206 | 0,158 | 0,249 |
+| ln desembolso por habitante; efeito de ano + região | região (conjunto) | teste conjunto das 4 regiões vs Sudeste | — | — | < 0,001 | 0,002 |
+| Desembolso em % do PIB; efeito de ano + região | ln_pib_pc_l1 | elasticidade: +1% de PIB por habitante no ano anterior | -1,313 | 0,625 | 0,046 | 0,179 |
+| Desembolso em % do PIB; efeito de ano + região | cresc_emp_3a | +1 p.p. de crescimento médio do emprego nos 3 anos anteriores | -0,019 | 0,117 | 0,873 | 0,948 |
+| Desembolso em % do PIB; efeito de ano + região | cresc_pib_3a | +1 p.p. de crescimento médio do PIB real nos 3 anos anteriores | 0,092 | 0,035 | 0,016 | 0,035 |
+| Desembolso em % do PIB; efeito de ano + região | reg_Norte | Norte vs Sudeste | 0,165 | 0,761 | 0,830 | 0,856 |
+| Desembolso em % do PIB; efeito de ano + região | reg_Nordeste | Nordeste vs Sudeste | -1,007 | 0,583 | 0,096 | 0,175 |
+| Desembolso em % do PIB; efeito de ano + região | reg_Sul | Sul vs Sudeste | 0,905 | 0,144 | < 0,001 | 0,002 |
+| Desembolso em % do PIB; efeito de ano + região | reg_Centro_Oeste | Centro-Oeste vs Sudeste | 0,991 | 0,381 | 0,015 | 0,026 |
+| Dentro do estado: efeitos de UF e de ano (sem região) | ln_pib_pc_l1 | elasticidade: +1% de PIB por habitante no ano anterior | 2,444 | 0,775 | 0,004 | 0,004 |
+| Dentro do estado: efeitos de UF e de ano (sem região) | cresc_emp_3a | +1 p.p. de crescimento médio do emprego nos 3 anos anteriores | 0,034 | 0,030 | 0,263 | 0,196 |
+| Dentro do estado: efeitos de UF e de ano (sem região) | cresc_pib_3a | +1 p.p. de crescimento médio do PIB real nos 3 anos anteriores | -0,020 | 0,025 | 0,437 | 0,450 |
+
+**Como ler.** Na versão principal o resultado está em log: um coeficiente de 0,5 na região significa cerca de e^0,5 − 1 ≈ 65% a mais de desembolso por habitante do que o Sudeste, com o mesmo PIB por habitante e o mesmo crescimento passado. No PIB por habitante, o coeficiente é uma elasticidade: 1,0 = um estado 10% mais rico recebe 10% a mais por habitante.
+
+R² da versão principal: 0,41. Desembolso médio: R$ 810 por habitante por ano (R$ de 2024).
+
+**Leitura (ASSOCIAÇÃO).**
+
+(1) **Renda:** entre estados, o desembolso por habitante não acompanha o PIB por habitante (elasticidade -0,04, p 0,933): o BNDES não empresta mais, por pessoa, aos estados mais ricos, nem aos mais pobres.
+
+(2) **Região:** o que separa os estados é a região (teste conjunto: p 0,002). Diferença de desembolso por habitante em relação ao Sudeste, com renda e crescimento iguais: Norte −52% (p 0,097); Nordeste −63% (p 0,087); Sul +79% (p < 0,001); Centro-Oeste +35% (p 0,249). O Sul é o caso mais nítido.
+
+(3) **Crescimento passado:** estados cujo PIB cresceu mais nos 3 anos anteriores recebem mais (+6,8% de desembolso por habitante para cada 1 p.p. de crescimento médio, p 0,007); o emprego passado não pesa (p 0,963). Esse sinal não passa na correção de Holm, mas aponta na direção que preocupa: o crédito tende a ir para onde a economia já estava acelerando.
+
+(4) **Dentro do mesmo estado:** em anos em que o estado está mais rico do que o normal para ele, recebe mais crédito por habitante (elasticidade 2,44, p 0,004). É coerente com o item 3: o crédito acompanha o ciclo do estado (associação; a direção não é testada). Isso **não** entra na família de Holm (é robustez).
+
+**Por que importa para a H1:** se o crédito vai para onde a economia já ia bem, uma associação positiva com emprego seria suspeita; achar zero mesmo assim reforça que o crédito do BNDES não aparece no emprego estadual.
+
+## 4. D-017: estudo de evento com exposição ao PSI
+
+**Pergunta.** O desenho causal da D-005 (troca TJLP→TLP em 2018) não teve primeiro estágio: o crédito não caiu mais onde a TJLP pesava mais (T-10). A D-017 manda testar outro choque: o **fim do PSI** (Programa de Sustentação do Investimento), que emprestava a **taxa fixa** subsidiada e encolheu a partir de 2015. Estados que dependiam mais da taxa fixa em 2012–2014 deveriam ter perdido mais crédito depois.
+
+**Exposição.** % do valor contratado em 2012–2014 com custo financeiro TAXA FIXA (reembolsável, clientes não públicos, como na dependência de TJLP). Varia de 12,1% (PA) a 85,6% (TO); mediana 59,2%. Valor contratado no período: R$ 388,9 bi, dos quais R$ 37,2 bi com UF `IE` (fora, D-011). Checagem do rótulo "PSI": 76,9% do valor em taxa fixa veio de recursos do Tesouro, que é como o PSI era financiado. A taxa fixa **não é sinônimo** de PSI (há taxa fixa fora do programa), mas é a melhor marca disponível nas bases públicas.
+
+**Como.** ln(resultado) = Σ θ_ano · (exposição/10) · 1[ano] + efeitos fixos de UF e de ano; base = 2015 (último ano em que o PSI podia contratar: o prazo geral acabou em 31/12/2015, pela Lei 12.096; ver T-24); janela 2010–2023. Cada θ diz quanto um estado com +10 p.p. de exposição se afastou, naquele ano, do que era no ano-base, em relação aos menos expostos. **Primeiro estágio** = o crédito cair mais nos estados mais expostos depois de 2015. Sem isso, não há canal para levar o choque ao emprego.
+
+| Ano-base | Resultado | Média dos θ depois do ano-base (+10 p.p. de exposição) | p (EP agrupado) | p (bootstrap) | Tendência antes do ano-base: p (Wald) | p (bootstrap) |
+|---|---|---|---|---|---|---|
+| 2015 (principal) | Desembolso real (primeiro estágio) | +13,35% | 0,002 | 0,003 | 0,002 | 0,079 |
+| 2015 (principal) | Emprego formal | +0,45% | 0,262 | 0,245 | 0,237 | 0,462 |
+| 2015 (principal) | PIB real (IPCA) | −0,08% | 0,903 | 0,893 | 0,877 | 0,920 |
+| 2015 (principal) | PIB em volume | +0,51% | 0,224 | 0,203 | 0,607 | 0,699 |
+| 2014 (robustez) | Desembolso real (primeiro estágio) | +4,74% | 0,386 | 0,389 | 0,133 | 0,331 |
+| 2014 (robustez) | Emprego formal | +0,90% | 0,045 | 0,038 | 0,945 | 0,962 |
+| 2014 (robustez) | PIB real (IPCA) | −0,12% | 0,890 | 0,882 | 0,774 | 0,832 |
+| 2014 (robustez) | PIB em volume | +0,58% | 0,192 | 0,167 | 0,907 | 0,916 |
+
+**Não há primeiro estágio na direção esperada.** O desenho precisa que os estados mais expostos à taxa fixa percam **mais** crédito quando o PSI acaba. Aconteceu o contrário ou nada: a média depois de 2015 é +13,4% (p bootstrap 0,003). Ano a ano, a diferença entre os grupos é pequena e imprecisa de 2016 a 2019 (média +6,9%), e os mais expostos só se descolam **para cima** em 2020–2023 (média +19,8%), na era da pandemia, que não tem a ver com o PSI. Com ano-base 2015 o número fica maior porque 2015 já foi um ano de queda para os mais expostos (o PSI encolheu antes de acabar): comparar com um ano ruim faz todo o resto parecer melhor. Por isso mostramos também o ano-base 2014. Conclusão: como na TJLP→TLP, a queda do crédito do BNDES depois de 2015 foi geral e fica no efeito de ano. **Nenhum resultado desta seção pode ser lido como causal.** Reportamos o nulo (D-017).
+
+Gráfico: `outputs/figures/t25_evento_psi.png` (com as eras da linha do tempo ao fundo).
+
+## 5. A família de testes e a correção de Holm
+
+Família = o teste principal de cada pergunta: H1 e H2 (T-10, p do bootstrap de lá), H4, H5 (duas medidas), H6 (três variáveis contínuas e a região em conjunto) e D-017 (primeiro estágio, emprego e as duas medidas de PIB). Total: 14 testes. As especificações de robustez **não** entram na família: elas servem para ver se o teste principal é frágil, não para dar mais chances de achar algo.
+
+Holm, em uma frase: ordena os p-valores do menor para o maior e multiplica o 1º pelo número de testes (14), o 2º por 13, e assim por diante, sem deixar a ordem inverter.
+
+## 6. Premissas, falhas e limites
+
+1. **ASSOCIAÇÃO em tudo.** O BNDES escolhe onde emprestar; nenhum desses coeficientes diz "o crédito causou".
+2. **H4:** o setor do crédito é o do cliente, não o do emprego gerado; fusões de seções para casar as duas classificações (listadas acima).
+3. **H5:** sem salário (ver seção 7). O PIB por trabalhador usa o emprego **formal** no denominador; mudanças na formalização mexem no indicador. As versões até 2021 evitam a quebra da RAIS (D-013).
+4. **H6:** crescimento passado medido como média de 3 anos (t−1 a t−3) para não depender de um ano atípico. Escolha nossa; o PIB por habitante usa a população projetada (D-015).
+5. **D-017:** taxa fixa como marca do PSI; ano-base 2015 (robustez: 2014). O fim do PSI coincide com a recessão de 2015–2016 e com a TLP em 2018, então o pós-choque mistura eventos. A linha do tempo (T-24) mostra esses marcos.
+6. **Bootstrap:** 27 grupos; o teste conjunto (Wald) com poucos grupos tende a rejeitar demais, por isso o bootstrap é o p de referência.
+
+## 7. Perguntas para o Leonardo
+
+1. **Salário médio real (H5).** Opções: (a) baixar os microdados de **vínculos** da RAIS no mesmo FTP do MTE (mesma fonte da D-006; arquivos grandes, cerca de um dia de download e agregação para 2002–2023); (b) usar o **CEMPRE** do IBGE (salários e pessoal assalariado por UF, via SIDRA; rápido, mas é outra fonte e precisa de verificação do Perplexity); (c) retirar o salário da H5 e registrar. **Recomendo (b) agora**, com (a) como conferência só se sobrar tempo depois de 10/12 (D-018). Precisa de decisão nova (D-020).
+2. **Ano-base do PSI.** Usamos 2015, porque a T-24 achou na Lei 12.096 o fim do prazo geral de contratação em 31/12/2015; 2014 aparece como robustez. Confirma?
