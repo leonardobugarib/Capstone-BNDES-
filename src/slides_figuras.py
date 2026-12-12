@@ -88,7 +88,7 @@ def menos(v: float, _=None) -> str:
 def salva(fig, nome: str) -> None:
     fig.savefig(OUT / nome, dpi=DPI, facecolor=FUNDO)
     plt.close(fig)
-    print("ok:", (OUT / nome).relative_to(ROOT))
+    print("ok:", OUT.name + "/" + nome)
 
 
 def painel() -> pd.DataFrame:
