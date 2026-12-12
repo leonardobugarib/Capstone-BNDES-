@@ -3,6 +3,8 @@
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
 
 ## Em uma frase
+**12/12 (5):** **Previsão (T-32, PREDITIVO):** saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados (no emprego, nada; no PIB, no máximo 5% menos erro, e a média histórica do estado prevê melhor que todos os modelos). **Painel (T-33):** `site/painel.html`, um arquivo de 2 MB que abre sem servidor, sem internet e no celular (mapa, ranking, simulador de custo nos 3 cenários e "e se o crédito seguisse a população?"). Também prontos: 6 figuras de slide em `site/figuras/slide_*.png`, todos os números de slide com origem em `outputs/apresentacao/numeros_finais.md` e o notebook `notebooks/00_reproduzir_tudo.ipynb` (Colab).
+
 **12/12 (4):** decisões da T-34 registradas (D-027, D-028). **H5 salário (T-29): nulo** (+0,01%, p 0,93); Holm agora com 18 testes: a região continua passando (0,041) e o primeiro estágio "ao contrário" do PSI deixa de passar (0,053). **Custo fiscal (T-12b):** com a TJ462 e a soma do BNDES, 2011–2023 vai de R$ 61 bi para **R$ 70 bi** (cobertura 94%), ao lado do implícito oficial do Tesouro (R$ 220 bi, outra medida).
 
 **12/12 (3):** rascunho do site, do relatório e dos slides (T-14/T-15) em `site/` (Quarto). Nenhum número é digitado à mão: `src/site_numeros.py` tira tudo de `outputs/`. Falta renderizar (o Quarto não está instalado nesta máquina) e a sua leitura.
@@ -32,7 +34,10 @@
 | Linha do tempo (T-24) | 🟢 pesquisa feita com fontes primárias; eras e lista da H8 aprovadas (D-022) | Perplexity; Leonardo |
 | Custo fiscal (T-12, T-12b) | 🟢 refeito com a D-027 (TJ462, soma) e calibrado lado a lado com o Boletim do Tesouro | Claude |
 | Robustez da H1/H2 (T-11) | 🟢 feita em 12/12: nada muda na H1 nem na H2 (IPCA); PIB em volume frágil | Claude |
-| Revisão independente (T-13) | ⚪ handoff pronto | Perplexity |
+| Previsão (T-32) | 🟢 feita em 12/12: o BNDES quase não melhora a previsão; LightGBM sobreajusta | Claude |
+| Painel interativo (T-33) | 🟢 `site/painel.html` (Bokeh + CustomJS; Panel testado e descartado: 14,9 MB e CDN) | Claude |
+| Figuras de slide, números finais, notebook | 🟢 prontos; o deck (D-028) será refeito à parte | Claude |
+| Revisão independente (T-13) | ⚪ handoffs prontos (entradas de 12/12 em `analysis_to_review.md`) | Perplexity |
 
 ## O que os testes mostram (detalhe em `outputs/tables/t25_hipoteses.md`)
 Todos são **ASSOCIAÇÃO**. Fizemos 18 testes principais (D-025 e D-027: uma família só para H1 a H8, o salário da H5 e o PSI), por isso usamos a correção de Holm (sobe a régua para não confundir sorte com efeito).
@@ -79,15 +84,18 @@ Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do
    - `T-25 | Hipóteses H4-H6 + estudo de evento PSI | Feito 30/11, conferido 03/12 | Claude | outputs/tables/t25_hipoteses.md`
    - `T-27 | Decidir salário H5, ano-base PSI, eras/H8 | Feito 03/12 (D-020 a D-022) | Leonardo | DECISIONS.md`
    - `T-28 | Verificar o CEMPRE para o salário da H5 | Feito 12/12 | Perplexity | research/respostas_perplexity/2026-12-12_T28_cempre.md`
-   - `T-29 | H5 salário médio real (CEMPRE) | A fazer | Claude | outputs/tables/t25_hipoteses.md`
+   - `T-29 | H5 salário médio real (CEMPRE) | Feito 12/12 (nulo) | Claude | outputs/tables/t25_hipoteses.md`
    - `T-12 | Custo fiscal nos 3 cenários | Feito 03/12 | Claude | outputs/tables/t12_custo_fiscal.md`
    - `T-30 | Série oficial do subsídio, TJ462, juros na taxa fixa | Feito 12/12 | Perplexity | research/respostas_perplexity/2026-12-12_T30_subsidio_oficial.md`
-   - `T-34 | Decidir H5 salário, TJ462, soma x composição, calibração | A fazer | Leonardo | handoffs/research_to_analysis.md`
+   - `T-34 | Decidir H5 salário, TJ462, soma x composição, calibração | Feito 12/12 (D-027, D-028) | Leonardo | DECISIONS.md`
    - `T-26 | H7 porte e H8 crise | Feito 03/12, commitado 12/12 | Claude | outputs/tables/t25_hipoteses.md`
    - `T-11 | Robustez H1/H2 (município, setor público, MC, sem SP/RJ/DF, até 2021) | Feito 12/12 | Claude | outputs/tables/t11_robustez.md`
+   - `T-12b | Custo fiscal com TJ462, soma e calibração | Feito 12/12 | Claude | outputs/tables/t12_custo_fiscal.md`
+   - `T-32 | Desempenho preditivo (o BNDES melhora a previsão?) | Feito 12/12 | Claude | outputs/tables/t32_desempenho.md`
+   - `T-33 | Painel interativo em um arquivo | Feito 12/12 | Claude | site/painel.html`
 
 ## Próximos passos do Claude
-Ver `TASKS.md` (AGORA). Agora: T-14/T-15 (relatório, site Quarto e apresentação oficial em 7 blocos). Depois: T-32 (LightGBM + SHAP) e T-33 (painel). T-29 e T-12b esperam a T-34.
+Ver `TASKS.md` (AGORA). Itens de 12/12 feitos (T-29, T-12b, T-32, T-33, figuras de slide, números finais, notebook). Falta: correções da revisão (T-13), o deck oficial (D-028, refeito à parte) e renderizar o site com o Quarto.
 
 ## Onde encontrar
 | O que | Onde |

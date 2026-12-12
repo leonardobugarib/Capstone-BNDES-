@@ -2,6 +2,36 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-12 (6) · Insumos do deck (D-028): figuras de slide, números finais e notebook de reprodução
+**Data:** 2026-12-12
+**IDs das tarefas:** T-14/T-15 (insumos), reprodutibilidade
+**Decisões usadas:** D-008 (Colab), D-024, D-026, D-028
+**Commit / branch:** main
+**Pedido ao revisor:** conferir se algum título de slide diz mais do que o número sustenta.
+
+**O que foi feito**
+1. `src/slides_figuras.py` → `site/figuras/slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`. 16:9 (2000 × 1125 px), fonte grande, título = a mensagem, escrito a partir dos números. `site/apresentacao.qmd` **não** foi tocado.
+2. `src/numeros_finais.py` → `outputs/apresentacao/numeros_finais.md`: 57 números, cada um com rótulo (DESCRITIVO, ASSOCIAÇÃO ou PREDITIVO) e arquivo/linha de origem.
+3. `notebooks/00_reproduzir_tudo.ipynb` (Colab): clona o repositório, instala `requirements.txt` e chama `python -m src.<script>` na ordem de `src/README.md`, com os testes no fim. `src/README.md` foi reordenado pelas dependências reais (antes, `site_numeros.py` aparecia antes do custo fiscal de que depende; as ferramentas da Perplexity estavam no meio do pipeline).
+4. `src/download.py` tenta `curl` quando o `requests` falha (o CDN do Tesouro não respondeu ao `requests` em 12/12).
+
+**Checagens**
+- 39 testes passam (`python -m pytest tests`), incluindo: figuras 16:9 e com os 6 nomes; fatias por região somam 100%; números finais com origem preenchida e família de Holm igual à tabela; o notebook chama exatamente os scripts do README, na mesma ordem, e toda célula compila.
+- Cada figura de slide foi aberta e lida depois de gerada (títulos, sobreposições, cortes).
+
+**Premissas**
+- Nas figuras de mapa e de regiões, crédito = desembolso da base mensal (o mesmo do painel e do modelo), 2011–2023; o mapa da T-31 usa o valor dos contratos calculados, por isso os números por habitante diferem um pouco.
+- No slide de coeficientes, o intervalo é ±1,96 × erro agrupado por UF; a régua de decisão continua sendo o p do bootstrap com Holm.
+
+**Falhas / o que não foi feito**
+- O notebook **não foi rodado do início ao fim** (≈ 2 h e GBs de download). Testei a função que chama os scripts com os últimos passos e a validade de todas as células.
+- O slide de coeficientes mostra o PIB em volume com intervalo que não cruza o zero; o título diz "nenhuma passa na régua" (Holm), e o subtítulo explica o sinal fraco. Na fala, isso precisa ser dito.
+- O Quarto continua sem renderizar nesta máquina.
+
+**Perguntas para o Leonardo**
+1. As seis mensagens dos títulos são as que você quer na banca? Em especial: "Sul e Centro-Oeste recebem cerca de 3 vezes mais crédito por habitante que o Nordeste".
+2. O notebook clona `github.com/leonardobugarib/Capstone-BNDES-`. O repositório estará público no dia, ou a banca vai rodar a partir de uma cópia?
+---
 ## 2026-12-12 (5) · T-33 (painel interativo em um arquivo só)
 **Data:** 2026-12-12
 **IDs das tarefas:** T-33 (C)
