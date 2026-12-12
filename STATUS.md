@@ -3,11 +3,13 @@
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
 
 ## Em uma frase
-**12/12 (2):** a Perplexity fez a T-28 (CEMPRE) e a T-30 (subsídio oficial), e eu conferi os pontos-chave na fonte. Três achados pedem decisão sua (T-31): a TJ462 é TJLP + 1% a.a. e pode voltar ao custo fiscal; o BNDES define o custo total como **soma** do indexador com os juros (nós compomos); e o salário do CEMPRE só existe com certeza de 2006 em diante.
+**12/12 (2):** a Perplexity fez a T-28 (CEMPRE) e a T-30 (subsídio oficial), e eu conferi os pontos-chave na fonte. Três achados pedem decisão sua (T-34): a TJ462 é TJLP + 1% a.a. e pode voltar ao custo fiscal; o BNDES define o custo total como **soma** do indexador com os juros (nós compomos); e o salário do CEMPRE só existe com certeza de 2006 em diante.
 
 **12/12 (1):** robustez da H1 e da H2 (T-11) feita. O nulo do emprego e do PIB pelo IPCA se mantém em todos os 14 testes, inclusive com os 5.570 municípios como unidade. O sinal fraco do PIB em volume é frágil: some quando o crédito é medido pela base de operações. A T-26 (H7 e H8) foi reproduzida do zero e commitada.
 
 **03/12 (noite):** H7 porte e H8 crise (T-26) rodadas com o desenho da D-025: as duas são nulas. A região (H6) segue como o único resultado que passa em Holm, agora com 17 testes.
+
+**12/12 (manhã, sessão na nuvem):** o Leonardo liberou os opcionais (D-026, registrada lá como D-025): robustez completa, LightGBM + SHAP e painel interativo com simulador de custo fiscal. O deck de 09–10/12 foi só teste; a versão oficial sai das tabelas finais. Plano dia a dia em `TASKS.md` (AGORA). Mapas por UF feitos em 09/12 (T-31).
 
 **03/12 (tarde):** custo fiscal (T-12) calculado nos três cenários. O subsídio se concentra em 2011–2017 (PSI e TJLP); a partir de 2018, com a TLP, os contratos passam a cobrar mais que o custo do Tesouro. Falta a calibração contra o número oficial (T-30, Perplexity).
 
@@ -21,10 +23,10 @@
 |---|---|---|
 | Dados e painel UF × ano | 🟢 completos e conferidos | Claude |
 | H1 emprego / H2 PIB (T-10) | 🟢 rodados: H1 nula; H2 só um sinal fraco no PIB em volume, que não passa em Holm | Claude |
-| H4 a H8 (T-25 e T-26) | 🟢 rodados (H7 porte e H8 crise em 03/12, D-025); 🟡 salário da H5: CEMPRE verificado (T-28); falta decidir período e medida (T-31) e rodar (T-29) | Leonardo; Claude |
+| H4 a H8 (T-25 e T-26) | 🟢 rodados (H7 porte e H8 crise em 03/12, D-025); 🟡 salário da H5: CEMPRE verificado (T-28); falta decidir período e medida (T-34) e rodar (T-29) | Leonardo; Claude |
 | Estudo de evento (TLP e PSI, D-017) | 🔴 nenhum dos dois choques gera primeiro estágio: reportar como nulo | — |
 | Linha do tempo (T-24) | 🟢 pesquisa feita com fontes primárias; eras e lista da H8 aprovadas (D-022) | Perplexity; Leonardo |
-| Custo fiscal (T-12) | 🟢 calculado nos 3 cenários (D-023); 🟡 série oficial obtida (T-30); falta decidir TJ462 e soma × composição (T-31) e refazer (T-12b) | Leonardo; Claude |
+| Custo fiscal (T-12) | 🟢 calculado nos 3 cenários (D-023); 🟡 série oficial obtida (T-30); falta decidir TJ462 e soma × composição (T-34) e refazer (T-12b) | Leonardo; Claude |
 | Robustez da H1/H2 (T-11) | 🟢 feita em 12/12: nada muda na H1 nem na H2 (IPCA); PIB em volume frágil | Claude |
 | Revisão independente (T-13) | ⚪ handoff pronto | Perplexity |
 
@@ -65,7 +67,7 @@ Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do
 
 ## O que só você pode fazer
 1. Pendência antiga: T-03 (reunião de 19/11 no PROJECT_BRIEF).
-2. **T-31 (decisões, detalhe em `handoffs/research_to_analysis.md`, entradas de 12/12):** (a) H5 salário: 2006–2023 ou tentar 2002–2005; razão anual da D-020 ou salário médio mensal do IBGE. (b) Custo fiscal: incluir TJ462 como TJLP + 1%? Somar ou compor indexador e juros? (c) Como mostrar a calibração.
+2. **T-34 (decisões, detalhe em `handoffs/research_to_analysis.md`, entradas de 12/12):** (a) H5 salário: 2006–2023 ou tentar 2002–2005; razão anual da D-020 ou salário médio mensal do IBGE. (b) Custo fiscal: incluir TJ462 como TJLP + 1%? Somar ou compor indexador e juros? (c) Como mostrar a calibração.
 3. Pedir ao Perplexity a T-13 (revisão), com os handoffs de 03/12 e de 12/12 (T-11).
 4. **Monday** (o conector não está autorizado para o Claude):
    - `T-24 | Linha do tempo 2002-2023 (Perplexity) | Feito 30/11 | Perplexity | research/contexto_macro.md`
@@ -75,13 +77,12 @@ Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do
    - `T-29 | H5 salário médio real (CEMPRE) | A fazer | Claude | outputs/tables/t25_hipoteses.md`
    - `T-12 | Custo fiscal nos 3 cenários | Feito 03/12 | Claude | outputs/tables/t12_custo_fiscal.md`
    - `T-30 | Série oficial do subsídio, TJ462, juros na taxa fixa | Feito 12/12 | Perplexity | research/respostas_perplexity/2026-12-12_T30_subsidio_oficial.md`
-   - `T-31 | Decidir H5 salário, TJ462, soma x composição, calibração | A fazer | Leonardo | handoffs/research_to_analysis.md`
+   - `T-34 | Decidir H5 salário, TJ462, soma x composição, calibração | A fazer | Leonardo | handoffs/research_to_analysis.md`
    - `T-26 | H7 porte e H8 crise | Feito 03/12, commitado 12/12 | Claude | outputs/tables/t25_hipoteses.md`
    - `T-11 | Robustez H1/H2 (município, setor público, MC, sem SP/RJ/DF, até 2021) | Feito 12/12 | Claude | outputs/tables/t11_robustez.md`
 
 ## Próximos passos do Claude
-- T-14/T-15: rascunho do site, slides e relatório (até 12/12).
-- T-29 (H5 salário) e T-12b (custo fiscal refeito), depois da T-31.
+Ver `TASKS.md` (AGORA). Agora: T-14/T-15 (relatório, site Quarto e apresentação oficial em 7 blocos). Depois: T-32 (LightGBM + SHAP) e T-33 (painel). T-29 e T-12b esperam a T-34.
 
 ## Onde encontrar
 | O que | Onde |

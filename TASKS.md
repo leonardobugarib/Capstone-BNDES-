@@ -3,19 +3,23 @@
 > Responsável: L = Leonardo, P = Perplexity, C = Claude.
 > Visão de uma página: `STATUS.md`.
 
-## AGORA: reta final até 15/12
-| ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
+## AGORA: reta final até 15/12 (plano de 12/12, D-026)
+| ID | Tarefa | Resp. | Pronta quando | Prazo | Status |
 |---|---|---|---|---|---|
-| T-14/T-15 | Site, slides e relatório | C rascunha, L aprova | T-10 a T-12, T-25, T-26, T-11 | Rascunhos para o Leonardo | A FAZER (até 12/12; atrasada) |
-| T-31 | Decidir o que a T-28 e a T-30 abriram: (1) H5 salário: período (2006–2023 ou tentar 2002–2005 somando as faixas da tabela 1733) e medida (razão anual da D-020 ou salário médio mensal do IBGE); (2) T-12: incluir TJ462 como TJLP + 1% a.a.; soma ou composição do indexador com os juros; (3) como mostrar a calibração contra o Boletim | L | `handoffs/research_to_analysis.md` (entradas de 12/12) | Decisões registradas no DECISIONS | A FAZER |
-| T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
+| T-34 | Decidir o que a T-28 e a T-30 abriram: (1) H5 salário: período (2006–2023 ou tentar 2002–2005 somando as faixas da tabela 1733) e medida (razão anual da D-020 ou salário médio mensal do IBGE); (2) T-12: incluir TJ462 como TJLP + 1% a.a.; soma ou composição do indexador com os juros; (3) como mostrar a calibração contra o Boletim | L | Decisões no DECISIONS (insumo: `handoffs/research_to_analysis.md`, entradas de 12/12) | 13/12 | A FAZER |
+| T-29 | H5 salário pelo CEMPRE (tabelas 1685 e 9509 já verificadas na T-28) | C | Linha nova em `t25_hipoteses.md` | 13/12 | Espera a T-34 |
+| T-12b | Aplicar a T-30 na T-12: TJ462, soma × composição e tabela de calibração contra o Boletim | C | Tabela de calibração em `t12_custo_fiscal.md` | 13/12 | Espera a T-34 |
+| T-32 | LightGBM + SHAP exploratório (D-026) | C | `outputs/tables/t32_lightgbm.md` + figuras | 13/12 | A FAZER |
+| T-33 | Painel interativo HoloViz/Panel: mapa, ranking, simulador de custo e distribuição (D-026) | C | `site/painel.html` | 13/12 | A FAZER |
+| T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 | A FAZER |
+| T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-026) + site Quarto | C rascunha, L aprova | `site/` e `outputs/apresentacao/` | 14/12 | EM ANDAMENTO (12/12) |
+| T-03 | Registrar o resultado da reunião de 19/11 no PROJECT_BRIEF | L | Nenhum A DEFINIR | já | A FAZER |
+
+> T-26 e T-11 (12/12) e T-28/T-30 (pesquisa, 12/12) saíram do AGORA: ver FEITAS. A T-31 do plano é a dos mapas (09/12); as decisões abertas em 12/12 viraram T-34.
 
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |
 |---|---|---|---|
-| T-29 | H5 salário médio real com o CEMPRE (D-020), no mesmo modelo da H5 | C | Linha nova em `outputs/tables/t25_hipoteses.md`, depois da T-31 (tabelas 1685 e 9509 já verificadas) |
-| T-12b | Refazer o custo fiscal com o que a T-31 decidir (TJ462, soma × composição) e montar a comparação com a série oficial | C | `outputs/tables/t12_custo_fiscal.md` atualizado, depois da T-31 |
-| T-13 | Revisão independente de todos os resultados (insumo: handoffs de 03/12 e 30/11 em `handoffs/analysis_to_review.md`, T-10 + T-25 + T-24) | P | até 09/12 |
 | T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
 | T-07 | Escrever o memorando de viabilidade | C rascunha, P revisa, L aprova | `outputs/feasibility_memo.md` |
 | T-13a | Revisão do Perplexity sobre os handoffs de 22/11 (população projetada, PIB, dependência de TJLP, modelos da T-10) | P | Resposta em `handoffs/research_to_analysis.md` |
@@ -29,6 +33,7 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-31 | Mapas de crédito e subsídio por habitante por UF e tabela por região (DESCRITIVO; sessão na nuvem). `outputs/figures/t31_mapa_uf.png`, `outputs/tables/t31_uf_por_habitante.csv`, `t31_regioes.csv` (`src/mapa_uf.py`) | 2026-12-09 |
 | T-30 | Série anual oficial do subsídio ao BNDES (Boletim do Tesouro, 5º bim. 2026, Tabelas I e II, pp. 4 e 6; OSU), explícito × implícito, competência × caixa; TJ462 = TJLP + 1% a.a. (Circular BNDES 52/2009); `juros` na TAXA FIXA = custo total (dicionários do BNDES, p. 1). Pelo `perplexity_research` via MCP, conferido pelo Claude na fonte. `research/respostas_perplexity/2026-12-12_T30_subsidio_oficial.md`; handoff em `handoffs/research_to_analysis.md` | 2026-12-12 |
 | T-28 | CEMPRE para a H5: tabelas 1685 (2006–2021) e 9509 (2022–2024), variáveis 708, 662, 5944 e 10143; quebra em 2022; 2002–2005 só nas tabelas antigas (total = `..`, faixas com valor); a razão da D-020 não é o salário médio mensal do IBGE. Pelo `perplexity_research` via MCP, conferido pelo Claude na API. `research/respostas_perplexity/2026-12-12_T28_cempre.md`; S-014 | 2026-12-12 |
 | T-11 | Robustez da H1 e da H2 (ASSOCIAÇÃO, bootstrap por UF; regra de "muda?" fixada antes): (a) município como unidade (5.570 municípios; RAIS reagregada por município; PIB dos Municípios), (b) setor público (na base de operações, porque a mensal não separa), (c) com Mercado de Capitais, (d) sem SP, RJ e DF, (e) até 2021. H1 e H2 (IPCA) não mudam em nenhum dos 14 testes; o sinal fraco do PIB em volume cai para p 0,065–0,076 na base de operações. `outputs/tables/t11_robustez.md` (`src/robustness.py`, `src/rais_municipio.py`) | 2026-12-12 |

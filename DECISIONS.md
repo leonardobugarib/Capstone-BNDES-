@@ -31,6 +31,7 @@
 | D-023 | Como calcular o subsídio de cada contrato (T-12, D-001) | APROVADA | (1) Visão na contratação: taxas do mês da contratação mantidas pela vida do contrato, valor presente na contratação; (2) saldo cheio na carência e amortização constante depois (saldo literal "valor × prazo" só como teto, na robustez); (3) inflação esperada = Focus do BCB (mediana do IPCA 12 meses à frente) para TLP, IPCA e cenário NTN-B; (4) indexadores sem fórmula verificada (TJ462, US$/cesta, taxa fixa em US$, CDI, TR e outros) fora do cálculo, numa tabela de cobertura | Não exige projetar juros futuros; perfil de saldo realista; coerente com a visão na contratação; não inventa taxa para indexador sem definição | Caminho realizado das taxas; saldo cheio o prazo todo; IPCA passado; TJ462 como TJLP | 2026-12-03 |
 | D-024 | Manchete do custo fiscal (T-12) | APROVADA | Principal continua a D-001 (taxa do contrato, com spread); toda apresentação mostra também a versão sem spread e separa 2011–2017 de 2018–2023 | O total líquido mistura subsídio de política (PSI, TJLP) com o preço do risco embutido no spread da era da TLP; mostrar as duas versões evita esconder isso | Trocar a principal para sem spread; só o total líquido | 2026-12-03 |
 | D-025 | Desenho da fase 2 da D-016 (T-26: H7 porte e H8 crise) | APROVADA | (1) H7 com o desembolso por porte da base mensal (MPME vs grandes; mesma base da H1), base de operações sem setor público como robustez; (2) H8 = desembolso das defasagens 0 a 4 × ano de queda do PIB anual, teste = soma das 5 interações; (3) família de Holm única com 17 testes (os 14 da T-25 + H7 MPME, H7 grandes e H8, todos com emprego); versões com PIB como robustez | MPME + grandes = tratamento da H1; leitura literal de "efeito em anos de recessão"; uma régua só para todas as hipóteses | Base de operações como principal; crédito liberado na crise; família separada para a fase 2 | 2026-12-03 |
+| D-026 | Opcionais liberados e versão oficial da apresentação (registrada como D-025 numa sessão na nuvem; renumerada em 12/12 porque D-025 já era o desenho da T-26) | APROVADA | (1) Rodar também os opcionais da D-018: robustez completa (T-11), LightGBM + SHAP (T-32) e painel interativo (T-33); (2) o simulador passa a ser de **custo fiscal e distribuição** (cenário de juros, período, UF; "e se o crédito seguisse a população?"), não de empregos, porque não há efeito em emprego para simular; (3) o deck de 09 e 10/12 é só teste: a versão oficial (T-15) é refeita a partir de `outputs/` depois das análises, no roteiro do orientador (7 blocos, 20 min) | O Leonardo tem dias livres até 15/12; um simulador de empregos com efeito nulo seria enganoso | Manter opcionais fora | 2026-12-12 |
 
 ## Detalhamento
 
@@ -216,6 +217,14 @@
 - **Limites conhecidos:** na base mensal, o setor público entra como "grande" (na base de operações, 18% do porte grande é setor público); a robustez com a base de operações mostra o tamanho disso. A H8 tem só 4 anos de crise.
 - **Consequências:** novo `src/hypotheses_fase2.py`; `src/hypotheses.py` passa a incluir H7 e H8 no relatório e na família de Holm.
 - **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude, respostas às 3 perguntas)
+
+### D-026 - Opcionais liberados e versão oficial da apresentação
+- **Status:** APROVADA
+- **Em uma frase:** com alguns dias livres, rodamos tudo o que era opcional, mas sem prometer o que os dados não mostram.
+- **LightGBM + SHAP (T-32):** árvore de decisão em conjunto que procura padrões que o modelo linear não vê (efeitos não lineares e combinações de estado, setor e período). Com 594 observações, é **exploratório**: validação fora do tempo (treino até 2016, teste 2017 a 2023), comparação com um modelo ingênuo e SHAP só para descrever, nunca como causa.
+- **Painel interativo (T-33):** HoloViz/Panel (D-010), exportado em HTML para o site e a demonstração: mapa por UF, ranking e o simulador de custo fiscal e distribuição.
+- **Apresentação oficial (T-15):** refeita a partir das tabelas e figuras finais em `outputs/`, nos 7 blocos do Prof. Michel (problema 2 min, dados 2, metodologia 3, resultados 4, demonstração 3, impacto e limitações 2, conclusão 2). O deck de teste serve só de rascunho de estrutura.
+- **Aprovada por Leonardo em:** 2026-12-12 (no chat com o Claude)
 
 ### D-000: Título (modelo)
 - **Status:** 
