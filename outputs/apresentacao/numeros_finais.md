@@ -1,0 +1,95 @@
+# Números finais da apresentação
+
+> Gerado por `src/numeros_finais.py` em 12/12/2026. **Não edite à mão**: rode o script depois de qualquer análise. Cada número traz o rótulo (DESCRITIVO, ASSOCIAÇÃO ou PREDITIVO) e o arquivo de onde saiu. p = p-valor do bootstrap por UF; Holm = p corrigido pelo número de testes. Valores em R$ de 2024.
+
+
+## Dados
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| UFs × anos no painel | 27 × 22 = 594 linhas (2002–2023) | — | `data/processed/painel_uf_ano.csv` |
+| Crédito do BNDES no painel, 2002–2023 | R$ 3.288 bi de 2024 | DESCRITIVO | data/processed/painel_uf_ano.csv (soma de `desembolso_real`) |
+| Emprego formal em 2023 | 54,7 milhões de vínculos | DESCRITIVO | data/processed/painel_uf_ano.csv (`emprego_formal`, 2023) |
+| Crédito por ano: média 2002–2006 | R$ 83 bi | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_eras)` |
+| Crédito por ano: pico (2013) | R$ 319 bi | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_eras)` |
+| Crédito por ano: média 2017–2023 | R$ 84 bi | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_eras)` |
+
+## Hipóteses (efeito de 1 p.p. do PIB desembolsado, 5 anos)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Testes na família de Holm | 18 | — | outputs/tables/t25_coeficientes.csv (`tipo = familia_holm`) |
+| H1 emprego formal | +0,00% (p 0,984; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H1-pib`) |
+| H2 PIB real (IPCA) | +0,09% (p 0,402; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H2-pib`) |
+| H2 PIB em volume | +0,19% (p 0,029; Holm 0,431) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H2-vol`) |
+| H4 emprego do setor financiado | +0,58% (p 0,578; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H4`) |
+| H5 PIB por trabalhador (IPCA) | +0,09% (p 0,721; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H5-ipca`) |
+| H5 PIB por trabalhador (volume) | +0,19% (p 0,360; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H5-vol`) |
+| H5 salário médio mensal real (CEMPRE) | +0,01% (p 0,932; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H5-sal`) |
+| H7 emprego: crédito a MPME | −1,12% (p 0,275; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H7-mpme`) |
+| H7 emprego: crédito a grandes | +0,05% (p 0,692; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H7-grande`) |
+| H8 emprego no ano de crise (diferença) | −0,46% (p 0,165; Holm 1,000) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H8`) |
+| H6 região (teste conjunto) | p 0,002; Holm 0,041 (o único que passa) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H6:regiao`) |
+| H6: desembolso por habitante, Sul vs Sudeste (tudo o mais igual) | +79% | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H6:reg_Sul`, exp(b) − 1) |
+| H6: desembolso por habitante, Centro-Oeste vs Sudeste (tudo o mais igual) | +35% | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H6:reg_Centro_Oeste`, exp(b) − 1) |
+| H6: desembolso por habitante, Norte vs Sudeste (tudo o mais igual) | −52% | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H6:reg_Norte`, exp(b) − 1) |
+| H6: desembolso por habitante, Nordeste vs Sudeste (tudo o mais igual) | −63% | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H6:reg_Nordeste`, exp(b) − 1) |
+| H6 crescimento passado do PIB | p 0,007; Holm 0,112 | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = H6:cresc_pib_3a`) |
+| PSI: 1º estágio (desembolso após 2015, +10 p.p. de exposição) | +13% (p 0,003; Holm 0,053); sinal contrário ao do desenho | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = PSI:ln_desembolso_real`) |
+| PSI: emprego após 2015 | +0,45% (p 0,245) | ASSOCIAÇÃO | outputs/tables/t25_coeficientes.csv (`id = PSI:ln_emprego`) |
+
+## Robustez (T-11)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Municípios na robustez (a) | 5.570 | — | outputs/tables/t11_robustez.csv (`id = a1`) |
+| Município como unidade: emprego | −0,01% (p 0,648) | ASSOCIAÇÃO | outputs/tables/t11_robustez.csv (`id = a1`, `y = dlog_emprego`) |
+| Município como unidade: PIB (IPCA) | +0,03% (p 0,086) | ASSOCIAÇÃO | outputs/tables/t11_robustez.csv (`id = a1`, `y = dlog_pib_real`) |
+| Testes de H1/H2 (IPCA) em que algo muda (p < 0,05) | 0 de 14 | ASSOCIAÇÃO | `outputs/tables/t11_robustez.csv` |
+| PIB em volume na base de operações (p) | 0,065 a 0,076 | ASSOCIAÇÃO | outputs/tables/t11_robustez.csv (`id = b1, b2`) |
+
+## Custo fiscal (T-12, T-12b; R$ de 2024, empresas)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Subsídio 2011–2023, DPMFi (principal) | R$ 70 bi (5,1% de R$ 1.370 bi emprestados) | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = manchete_2011_2023`) |
+| Subsídio 2011–2023, Selic / NTN-B | R$ 9 bi / R$ 70 bi | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = manchete_2011_2023`) |
+| Taxa média do contrato × custo do Tesouro (DPMFi) | 8,6% × 10,5% ao ano | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = manchete_2011_2023`) |
+| Subsídio 2011–2017 (com spread / sem spread) | R$ 113 bi / R$ 172 bi | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = manchete_periodos`, `grupo = 2011-2017`) |
+| Subsídio 2018–2023 (com spread / sem spread) | −R$ 43 bi / −R$ 6 bi | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = manchete_periodos`, `grupo = 2018-2023`) |
+| Subsídio 2011–2023 sem spread | R$ 165 bi | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = manchete_periodos`) |
+| Número anterior (03/12) e efeitos da T-12b | R$ 61 bi → R$ 70 bi (soma R$ 6 bi; TJ462 R$ 3 bi) | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = mudanca_t12b`) |
+| Implícito oficial do Tesouro, 2011–2023 (ordem de grandeza) | R$ 220 bi (R$ 200 bi até 2017) | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = calibracao`); fonte: Boletim do Tesouro, 5º bim. 2026, Tabela I |
+| Maior subsídio por habitante (UF) | PA R$ 1.160, MS R$ 835, PR R$ 646 | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = ranking_uf`) |
+| Maior subsídio em valor (UF) | SP R$ 11,6 bi | DESCRITIVO | outputs/tables/t12_custo_fiscal.csv (`tabela = ranking_uf`) |
+| Cobertura do cálculo | 88,2% → 94,0% do valor | — | `outputs/tables/t12_custo_fiscal.md (seção 0)` |
+
+## Previsão (T-32; MAE no teste 2017–2023, p.p.)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Emprego: MAE (a) média do estado / (b) sem BNDES / (c) com BNDES / (d) LightGBM | 4,28 / 3,97 / 3,86 / 4,25 | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = erro`, `alvo = dlog_emprego`) |
+| Emprego: diferença (c) − (b) [IC 95%] | −0,10 [−0,24; 0,07] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_emprego`, `comparacao = c − b`) |
+| PIB (IPCA): MAE (a) média do estado / (b) sem BNDES / (c) com BNDES / (d) LightGBM | 3,79 / 5,10 / 4,87 / 5,28 | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = erro`, `alvo = dlog_pib_real`) |
+| PIB (IPCA): diferença (c) − (b) [IC 95%] | −0,23 [−0,36; −0,12] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_pib_real`, `comparacao = c − b`) |
+| PIB em volume: MAE (a) média do estado / (b) sem BNDES / (c) com BNDES / (d) LightGBM | 2,46 / 3,16 / 3,11 / 3,39 | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = erro`, `alvo = dlog_pib_volume`) |
+| PIB em volume: diferença (c) − (b) [IC 95%] | −0,05 [−0,10; −0,00] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_pib_volume`, `comparacao = c − b`) |
+
+## Distribuição por região (2011–2023, crédito = base mensal)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Centro-Oeste: crédito por habitante; fatia do crédito × fatia da população | R$ 15.800; 12% × 8% | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_regioes, slide_mapa, painel)` |
+| Centro-Oeste: se o crédito seguisse a população | −R$ 92 bi (−37%) | DESCRITIVO | `outputs/tables/t33_painel_dados.csv / painel (botão "E se o crédito seguisse a população?")` |
+| Nordeste: crédito por habitante; fatia do crédito × fatia da população | R$ 5.540; 15% × 27% | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_regioes, slide_mapa, painel)` |
+| Nordeste: se o crédito seguisse a população | +R$ 248 bi (+81%) | DESCRITIVO | `outputs/tables/t33_painel_dados.csv / painel (botão "E se o crédito seguisse a população?")` |
+| Norte: crédito por habitante; fatia do crédito × fatia da população | R$ 8.598; 7% × 9% | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_regioes, slide_mapa, painel)` |
+| Norte: se o crédito seguisse a população | +R$ 25 bi (+16%) | DESCRITIVO | `outputs/tables/t33_painel_dados.csv / painel (botão "E se o crédito seguisse a população?")` |
+| Sudeste: crédito por habitante; fatia do crédito × fatia da população | R$ 9.759; 41% × 42% | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_regioes, slide_mapa, painel)` |
+| Sudeste: se o crédito seguisse a população | +R$ 21 bi (+2%) | DESCRITIVO | `outputs/tables/t33_painel_dados.csv / painel (botão "E se o crédito seguisse a população?")` |
+| Sul: crédito por habitante; fatia do crédito × fatia da população | R$ 16.852; 24% × 14% | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_regioes, slide_mapa, painel)` |
+| Sul: se o crédito seguisse a população | −R$ 202 bi (−41%) | DESCRITIVO | `outputs/tables/t33_painel_dados.csv / painel (botão "E se o crédito seguisse a população?")` |
+
+## Figuras de slide (D-028)
+
+Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`. Painel: `site/painel.html` (`src/t33_painel.py`).

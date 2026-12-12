@@ -26,3 +26,4 @@ Scripts do pipeline, rodados nesta ordem:
    - `mapa_uf.py` – T-31: mapas de crédito e subsídio por habitante por UF e tabela por região (malha do IBGE) -> `outputs/figures/t31_mapa_uf.png`, `outputs/tables/t31_*.csv` (`python -m src.mapa_uf`; roda depois de `fiscal_cost.py`)
    - `t33_painel.py` – T-33: painel interativo em um arquivo só (Bokeh + CustomJS, sem servidor nem internet) -> `outputs/tables/t33_painel_dados.csv`, `site/painel.html` (`python -m src.t33_painel`; roda depois de `fiscal_cost.py`)
    - `slides_figuras.py` – D-028: figuras de slide 16:9, uma mensagem cada, títulos escritos a partir dos números -> `site/figuras/slide_*.png` (`python -m src.slides_figuras`; roda depois de `hypotheses.py`, `fiscal_cost.py` e `t32_predicao.py`)
+   - `numeros_finais.py` – todos os números de slide, com rótulo e arquivo de origem -> `outputs/apresentacao/numeros_finais.md` (`python -m src.numeros_finais`; roda por último, junto com `site_numeros.py`)
