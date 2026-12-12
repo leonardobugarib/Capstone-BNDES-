@@ -1,0 +1,237 @@
+---
+title: "O crédito do BNDES gera emprego? E quanto custa?"
+subtitle: "Capstone · banca de 15/12/2026"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.06
+    smaller: false
+    footer: "Rascunho (T-15) · tudo sobre emprego e PIB é ASSOCIAÇÃO"
+    chalkboard: false
+---
+
+# 1 · O problema {background-color="#14213D"}
+
+::: notes
+Bloco 1, 2 minutos. Abrir com a pergunta, não com o BNDES em geral.
+:::
+
+## A pergunta
+
+::: {.columns}
+::: {.column width="55%"}
+- O BNDES empresta a juros abaixo do custo do Tesouro.
+- A diferença é um **subsídio**, pago por todos.
+- A justificativa: o crédito gera **investimento, emprego e crescimento** onde é aplicado.
+:::
+::: {.column width="45%"}
+::: {.callout-tip appearance="simple"}
+**Nossa pergunta**
+
+O crédito do BNDES anda junto com mais emprego e mais PIB nos estados que o recebem?
+
+E quanto ele custou ao Tesouro?
+:::
+:::
+:::
+
+::: notes
+Duas partes que não se misturam: efeito (emprego e PIB) e custo (subsídio por contrato). Não calculamos "custo por emprego": com efeito zero, a razão não tem sentido.
+:::
+
+# 2 · Os dados {background-color="#14213D"}
+
+::: notes
+Bloco 2, 2 minutos.
+:::
+
+## Duas décadas, 27 estados, {{< var rob.municipios >}} municípios
+
+| Base | O que tiramos dela |
+|---|---|
+| BNDES (dados abertos) | Crédito a empresas por estado e município; taxa e prazo de cada contrato |
+| RAIS (MTE) | Empregos formais em 31/12 |
+| IBGE | PIB dos estados e dos municípios |
+| BCB e Tesouro | Juros, inflação, custo da dívida pública |
+
+- {{< var painel.anos >}}: {{< var painel.desembolso_real >}} em crédito (R$ de 2024).
+- Fora: exportação, doações e Mercado de Capitais.
+
+::: notes
+Cuidados: o estado registrado nem sempre é onde o projeto gera emprego; a RAIS tem quebra em 2022 e 2023, por isso tudo é rodado também até 2021.
+:::
+
+## O crédito subiu e caiu com a política
+
+![](figuras/t25_desembolso_eras.png){fig-alt="Desembolso real do BNDES de 2002 a 2023, no Brasil e por região, com sete eras de política ao fundo; pico de R$ 319 bi em 2013 e queda a partir de 2015." width="100%"}
+
+::: notes
+Pico em 2013 (PSI). Queda forte a partir de 2015 (recessão, fim do PSI) e TLP em 2018. Essa variação entre anos e estados é o que o modelo usa.
+:::
+
+# 3 · Metodologia {background-color="#14213D"}
+
+::: notes
+Bloco 3, 3 minutos. Três ideias: comparar cada estado com ele mesmo, régua exigente, regras escritas antes.
+:::
+
+## Comparar cada estado com ele mesmo
+
+- **Efeito fixo de estado:** SP com SP, Acre com Acre.
+- **Efeito fixo de ano:** desconta o que atingiu todos ao mesmo tempo (recessão, pandemia).
+- **Pergunta:** nos anos em que um estado recebeu *mais crédito que o normal para ele*, o emprego cresceu mais nos 4 anos seguintes?
+
+::: {.callout-note appearance="simple"}
+Analogia: para saber se a propaganda vende, compare cada loja nos meses com e sem propaganda, não a loja grande com a pequena.
+:::
+
+::: notes
+Defasagens de 0 a 4 anos; a soma é o efeito acumulado. Isso é associação: o BNDES empresta onde já há projeto.
+:::
+
+## Uma régua exigente
+
+- **Só 27 estados:** o p-valor vem de um *bootstrap* que reembaralha cada estado milhares de vezes.
+- **{{< var holm.testes >}} testes ao mesmo tempo:** correção de **Holm**. Quem compra muitos bilhetes de rifa ganha algum por acaso.
+- **Regras escritas antes de rodar**, inclusive as hipóteses alternativas e o que conta como "o resultado mudou".
+- **Duas tentativas de leitura causal:** o fim da TJLP (2018) e o fim do PSI (2015).
+
+::: notes
+Tudo registrado em DECISIONS.md antes de ver os resultados. Isso protege contra procurar até achar.
+:::
+
+# 4 · Resultados {background-color="#14213D"}
+
+::: notes
+Bloco 4, 4 minutos. Quatro mensagens: emprego nulo; nulo em todo lugar onde procuramos; o dinheiro segue a região; o custo.
+:::
+
+## Emprego e PIB não se movem com o crédito
+
+| 1% do PIB emprestado num ano → 4 anos depois | Efeito | p |
+|---|---|---|
+| Emprego formal (H1) | **{{< var h1.efeito >}}** | {{< var h1.p >}} |
+| PIB real (H2) | **{{< var h2.efeito >}}** | {{< var h2.p >}} |
+| Emprego, com {{< var rob.municipios >}} municípios | **{{< var rob.mun_emprego >}}** | {{< var rob.mun_emprego_p >}} |
+
+- Nada muda em **{{< var rob.testes_principais >}} testes de robustez**: municípios, setor público, Mercado de Capitais, sem SP/RJ/DF, até 2021.
+
+::: notes
+O PIB em volume mostra um sinal pequeno ({{< var h2vol.efeito >}}), mas não passa em Holm e some quando o crédito é medido pelos contratos. Dizer isso se perguntarem.
+:::
+
+## Procuramos o efeito em seis lugares
+
+![](figuras/t25_coeficientes.png){fig-alt="Coeficientes de todas as hipóteses com intervalos de 95%: emprego e produção perto de zero; Sul acima do Sudeste; desembolso sobe depois do fim do PSI." height="560"}
+
+::: notes
+Setor financiado, produtividade, porte (MPME {{< var h7mpme.efeito >}}), crise ({{< var h8.efeito >}}), fim do PSI. Nenhum passa. Os desenhos causais falharam no primeiro estágio: a TLP não reduziu o crédito onde a TJLP pesava mais; o fim do PSI até aumentou o crédito onde ele pesava mais.
+:::
+
+## O dinheiro segue a região, não a renda
+
+::: {.columns}
+::: {.column width="58%"}
+![](figuras/t31_mapa_uf.png){fig-alt="Mapas de crédito e subsídio por habitante por estado; crédito mais alto no Sul, MS, MT, RO e PA."}
+:::
+::: {.column width="42%"}
+- Com renda e crescimento iguais, o **Sul recebe {{< var h6.sul >}}** por habitante em relação ao Sudeste.
+- O Nordeste tem {{< var regiao.nordeste.share_pop >}} da população e recebeu {{< var regiao.nordeste.share >}} do crédito.
+- Único resultado que passa em Holm ({{< var h6.holm_regiao >}}).
+:::
+:::
+
+::: notes
+A renda do estado não explica o crédito. Há um sinal fraco de que o crédito vai para onde o PIB já crescia.
+:::
+
+## Quanto custou: {{< var custo.total >}} em 2011–2023
+
+::: {.columns}
+::: {.column width="60%"}
+![](figuras/t12_subsidio_ano.png){fig-alt="Subsídio por ano de contratação nos três cenários: positivo até 2016, negativo de 2018 em diante."}
+:::
+::: {.column width="40%"}
+- {{< var custo.pct >}} do valor emprestado (R$ de 2024).
+- **{{< var custo.ate2017 >}}** até 2017 (PSI e TJLP).
+- **{{< var custo.desde2018 >}}** desde 2018: com a TLP, o contrato cobra mais que o custo do Tesouro.
+- Sem o spread: {{< var custo.semspread >}}.
+:::
+:::
+
+::: notes
+DESCRITIVO. Três cenários sempre juntos: DPMFi (principal), Selic {{< var custo.selic >}}, NTN-B {{< var custo.ntnb >}}. O spread paga risco e trabalho do banco, não é lucro do Tesouro. Calibração contra o Boletim do Tesouro em andamento (T-12b).
+:::
+
+# 5 · Demonstração {background-color="#14213D"}
+
+::: notes
+Bloco 5, 3 minutos. Painel interativo (T-33) com mapa, ranking e simulador de custo fiscal e distribuição (D-026).
+:::
+
+## Painel interativo
+
+::: {.callout-warning appearance="simple"}
+**Em construção (T-33).** O painel terá: mapa e ranking por estado; simulador de **custo fiscal** por cenário de juros e período; e a pergunta "e se o crédito seguisse a população?".
+:::
+
+- Não simulamos empregos: com efeito estimado em zero, um simulador de empregos seria enganoso (D-026).
+- Plano B se o painel não estiver pronto: navegar o mapa e a tabela por região do relatório.
+
+::: notes
+Trocar este slide pelo link do painel quando a T-33 estiver pronta.
+:::
+
+# 6 · Impacto e limitações {background-color="#14213D"}
+
+::: notes
+Bloco 6, 2 minutos.
+:::
+
+## O que isso muda, e o que não sabemos
+
+::: {.columns}
+::: {.column width="50%"}
+**Impacto**
+
+- Se o benefício em emprego não aparece, a justificativa do subsídio precisa ser outra.
+- A distribuição regional do crédito é uma escolha de política, e hoje não segue a renda.
+- Desde a TLP, o subsídio por contrato praticamente acabou.
+:::
+::: {.column width="50%"}
+**Limites**
+
+- Associação, não causa.
+- O estado registrado pode ser o da sede do cliente.
+- Só emprego formal (RAIS).
+- Custo fiscal é uma conta contábil com premissas (D-023).
+:::
+:::
+
+::: notes
+Ausência de evidência não é evidência de ausência: se o efeito existe, é pequeno demais para aparecer no estado ou no município.
+:::
+
+# 7 · Conclusão {background-color="#14213D"}
+
+::: notes
+Bloco 7, 2 minutos.
+:::
+
+## Em três frases
+
+1. **Emprego e PIB:** nenhuma associação com o crédito do BNDES, em todos os lugares onde procuramos.
+2. **Distribuição:** o crédito segue a região (Sul), não a renda.
+3. **Custo:** {{< var custo.total >}} em 2011–2023, concentrados no PSI e na TJLP.
+
+::: {.callout-tip appearance="simple"}
+Pergunta para o debate: se o emprego não aparece, **para que** e **para onde** deve ir o subsídio?
+:::
+
+::: notes
+Agradecer. Relatório, dados e código no site do projeto.
+:::

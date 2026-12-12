@@ -12,7 +12,7 @@
 | T-32 | LightGBM + SHAP exploratório (D-026) | C | `outputs/tables/t32_lightgbm.md` + figuras | 13/12 | A FAZER |
 | T-33 | Painel interativo HoloViz/Panel: mapa, ranking, simulador de custo e distribuição (D-026) | C | `site/painel.html` | 13/12 | A FAZER |
 | T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 | A FAZER |
-| T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-026) + site Quarto | C rascunha, L aprova | `site/` e `outputs/apresentacao/` | 14/12 | EM ANDAMENTO (12/12) |
+| T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-026) + site Quarto | C rascunha, L aprova | `site/` (relatório, slides e reprodutibilidade em Quarto; os slides ficaram em `site/apresentacao.qmd` para usar as mesmas variáveis) | 14/12 | RASCUNHO PRONTO 12/12: falta renderizar (Quarto não instalado nesta máquina), revisão do Leonardo e encaixar T-29, T-12b, T-13 e T-33 |
 | T-03 | Registrar o resultado da reunião de 19/11 no PROJECT_BRIEF | L | Nenhum A DEFINIR | já | A FAZER |
 
 > T-26 e T-11 (12/12) e T-28/T-30 (pesquisa, 12/12) saíram do AGORA: ver FEITAS. A T-31 do plano é a dos mapas (09/12); as decisões abertas em 12/12 viraram T-34.

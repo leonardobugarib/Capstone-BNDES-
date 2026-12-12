@@ -1,0 +1,105 @@
+# Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.
+
+gerado: "12/12/2026"
+tlp:
+  primeiro_estagio: "+2,2%"
+  p: "0,842"
+  p_pre: "< 0,001"
+painel:
+  ufs: "27"
+  anos: "2002–2023"
+  n: "594"
+  desembolso_nominal: "R$ 1.766 bi"
+  desembolso_real: "R$ 3.288 bi"
+  emprego_2023: "54,7 milhões"
+  desemb_pib_medio: "2,2%"
+h1:
+  efeito: "+0,00%"
+  p: "0,984"
+  holm: "1,000"
+h2:
+  efeito: "+0,09%"
+  p: "0,402"
+  holm: "1,000"
+h2vol:
+  efeito: "+0,19%"
+  p: "0,029"
+  holm: "0,402"
+h4:
+  efeito: "+0,58%"
+  p: "0,578"
+  holm: "1,000"
+h5:
+  efeito: "+0,09%"
+  p: "0,721"
+  holm: "1,000"
+h7mpme:
+  efeito: "−1,12%"
+  p: "0,275"
+  holm: "1,000"
+h7grande:
+  efeito: "+0,05%"
+  p: "0,692"
+  holm: "1,000"
+h8:
+  efeito: "−0,46%"
+  p: "0,165"
+  holm: "1,000"
+h6:
+  p_regiao: "0,002"
+  holm_regiao: "0,039"
+  sul: "+79%"
+  nordeste: "−63%"
+  norte: "−52%"
+  p_cresc_pib: "0,007"
+  holm_cresc_pib: "0,105"
+psi:
+  desembolso: "+13%"
+  holm: "0,050"
+holm:
+  testes: "17"
+rob:
+  testes_principais: "14"
+  mudam_principais: "0"
+  mun_emprego: "−0,01%"
+  mun_emprego_p: "0,648"
+  mun_pib: "+0,03%"
+  mun_pib_p: "0,086"
+  municipios: "5.570"
+  vol_ops_p: "0,065 a 0,076"
+custo:
+  total: "R$ 61 bi"
+  pct: "4,7%"
+  valor: "R$ 1.291 bi"
+  selic: "R$ 2 bi"
+  ntnb: "R$ 63 bi"
+  ate2017: "R$ 107 bi"
+  desde2018: "−R$ 46 bi"
+  semspread: "R$ 156 bi"
+  taxa_contrato: "8,7%"
+  custo_tesouro: "10,4%"
+  uf1: "PA"
+  uf1_pc: "R$ 1.109"
+  uf2: "MS"
+  uf2_pc: "R$ 792"
+regiao:
+  centro_oeste:
+    cred_pc: "R$ 6.299"
+    share: "8%"
+    share_pop: "8%"
+  norte:
+    cred_pc: "R$ 5.629"
+    share: "8%"
+    share_pop: "9%"
+  nordeste:
+    cred_pc: "R$ 3.493"
+    share: "17%"
+    share_pop: "27%"
+  sul:
+    cred_pc: "R$ 9.506"
+    share: "24%"
+    share_pop: "14%"
+  sudeste:
+    cred_pc: "R$ 5.849"
+    share: "43%"
+    share_pop: "42%"

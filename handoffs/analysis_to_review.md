@@ -2,6 +2,32 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-12 (2) · T-14/T-15 (rascunho do site, relatório e slides)
+**Data:** 2026-12-12
+**IDs das tarefas:** T-14/T-15 (C rascunha, L aprova)
+**Decisões usadas:** D-008 (Quarto), D-010, D-011 (efeito e custo separados), D-024 (custo com e sem spread, dois períodos), D-026 (7 blocos, simulador sem empregos)
+**Commit / branch:** main
+**Pedido ao revisor:** entra na T-13. Conferir se o texto diz algo que os números não sustentam, sobretudo linguagem causal.
+
+**O que foi feito**
+1. `src/site_numeros.py`: lê `outputs/tables/` e escreve `site/_variables.yml` (82 números já no formato brasileiro), 4 tabelas curtas em `site/_gerado/` e copia 8 figuras para `site/figuras/`.
+2. `site/`: `index.qmd` (resumo em uma tela), `relatorio.qmd` (relatório curto), `apresentacao.qmd` (reveal.js, 7 blocos do orientador, com notas de fala), `reprodutibilidade.qmd`.
+
+**Checagens**
+- Toda variável, include, figura e link usados nas páginas existe (script de checagem; 0 falhas).
+- Os textos alternativos das figuras foram escritos depois de ver cada figura.
+- **Não renderizado:** o Quarto não está instalado nesta máquina, e rodar o Quarto portátil baixado foi bloqueado pela permissão automática.
+
+**Premissas / falhas**
+- Os slides ficaram em `site/apresentacao.qmd`, não em `outputs/apresentacao/` como dizia o plano, para usar as mesmas variáveis do site.
+- O bloco 5 (demonstração) tem um slide provisório até o painel da T-33.
+- O custo fiscal ainda é o da T-12 (sem TJ462); muda depois da T-34 e da T-12b.
+
+**Perguntas para o Leonardo**
+1. O tom e a ordem dos slides servem para a banca? Os 7 blocos estão com 2 a 5 slides cada.
+2. Quer a frase final ("para que e para onde deve ir o subsídio?") como fechamento?
+
+---
 ## 2026-12-12 (1) · T-11 (robustez da H1 e da H2)
 **Data:** 2026-12-12
 **IDs das tarefas:** T-11 (C)

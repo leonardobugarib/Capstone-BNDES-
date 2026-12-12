@@ -1,0 +1,43 @@
+---
+title: "Dados e código"
+subtitle: "De onde vem cada número e como refazer tudo"
+---
+
+## Regra do projeto
+
+Nenhum número deste site foi digitado à mão. O código em `src/` baixa os dados públicos, monta as bases e gera as tabelas e as figuras em `outputs/`. O script `src/site_numeros.py` lê essas tabelas e escreve os números do site (`site/_variables.yml`). Se uma análise muda, roda-se o script de novo e o site se atualiza.
+
+## Como refazer
+
+A partir da raiz do repositório, com o `requirements.txt` instalado (funciona no Google Colab):
+
+```bash
+python -m src.download             # dados brutos (BNDES, BCB, IBGE, Tesouro)
+python -m src.download_rais        # RAIS do FTP do MTE (1 a 2 horas)
+python -m src.merge_bases          # cruzamento BNDES × RAIS × IBGE
+python -m src.build_panel          # painel estado × ano
+python -m src.analysis             # H1 e H2 (T-10)
+python -m src.hypotheses           # H4 a H8 e PSI (T-25 e T-26)
+python -m src.rais_municipio       # RAIS por município (T-11)
+python -m src.robustness           # robustez (T-11)
+python -m src.fiscal_cost --refazer  # custo fiscal (T-12)
+python -m src.site_numeros         # números, tabelas e figuras do site
+quarto render site                 # o site e os slides
+```
+
+A ordem completa e o que cada script faz estão em `src/README.md`; onde está cada resultado, em `outputs/README.md`.
+
+## Onde está cada resultado
+
+| Resultado | Tabela completa |
+|---|---|
+| H1 e H2, estudo de evento TJLP → TLP | `outputs/tables/t10_modelos.md` |
+| Hipóteses H4 a H8 e PSI, correção de Holm | `outputs/tables/t25_hipoteses.md` |
+| Robustez (município, setor público, etc.) | `outputs/tables/t11_robustez.md` |
+| Custo fiscal nos três cenários | `outputs/tables/t12_custo_fiscal.md` |
+| Crédito e subsídio por habitante | `outputs/tables/t31_uf_por_habitante.csv`, `t31_regioes.csv` |
+| Cruzamento das bases (linhas antes e depois) | `outputs/tables/t05_merges.md` |
+
+## Decisões
+
+Cada escolha de método tem um registro em `DECISIONS.md`, com a alternativa descartada e a data de aprovação. As fontes estão em `research/source_register.csv`, e as pesquisas de apoio, em `research/`.

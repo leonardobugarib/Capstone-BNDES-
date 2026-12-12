@@ -1,0 +1,203 @@
+"""T-14/T-15: números, tabelas e figuras do site e da apresentação, lidos dos resultados.
+
+Por que existe: o relatório, o site e os slides (Quarto, D-008) citam dezenas de números.
+Digitá-los à mão é o jeito mais fácil de errar ou de deixar um número velho depois de
+refazer uma análise. Este script lê as tabelas geradas pelo pipeline e escreve:
+
+- `site/_variables.yml`: cada número, já no formato brasileiro, usado no texto como
+  `{{< var h1.efeito >}}` (atalho de variáveis do Quarto);
+- `site/_gerado/*.md`: tabelas curtas, incluídas nas páginas com `{{< include >}}`;
+- `site/figuras/`: cópia das figuras de `outputs/figures/` (o site só publica o que está dentro de `site/`).
+
+Rode de novo sempre que um resultado mudar. Depois: `quarto render site`.
+
+Insumos: `outputs/tables/` (t10, t11, t12, t25, t31) e `data/processed/painel_uf_ano.csv`.
+Uso: python -m src.site_numeros
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import shutil
+
+import numpy as np
+import pandas as pd
+
+from src.profile_data import ROOT, _br
+
+TAB = ROOT / "outputs" / "tables"
+FIG = ROOT / "outputs" / "figures"
+SITE = ROOT / "site"
+GER = SITE / "_gerado"
+FIGS_SITE = ("t09_desembolso_pc_uf.png", "t09_desembolso_x_emprego.png", "t10_estudo_evento.png", "t12_subsidio_ano.png",
+             "t25_coeficientes.png", "t25_desembolso_eras.png", "t25_evento_psi.png", "t31_mapa_uf.png")
+
+
+def pct(b: float, dec: int = 2) -> str:
+    """Coeficiente em log -> texto em %, com sinal (0,0019 -> '+0,19%')."""
+    return ("+" if b >= 0 else "−") + _br(abs(100 * b), dec) + "%"
+
+
+def p(x: float) -> str:
+    return "< 0,001" if x < 0.001 else _br(x, 3)
+
+
+def bi(x: float, dec: int = 0) -> str:
+    return ("−" if x < 0 else "") + "R$ " + _br(abs(x), dec) + " bi"
+
+
+# ----------------------------------------------------------------------------- leitura
+def familia() -> pd.DataFrame:
+    t = pd.read_csv(TAB / "t25_coeficientes.csv")
+    return t[t["tipo"] == "familia_holm"].set_index("id")
+
+
+def h6_regioes() -> pd.Series:
+    t = pd.read_csv(TAB / "t25_coeficientes.csv")
+    h = t[(t["tipo"] == "hipotese") & t["id"].str.startswith("H6:reg_")].set_index("variavel")
+    return h["b"]
+
+
+def custo() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    t = pd.read_csv(TAB / "t12_custo_fiscal.csv")
+    man = t[t["tabela"] == "manchete_2011_2023"].set_index("grupo")
+    per = t[t["tabela"] == "manchete_periodos"].set_index("grupo")
+    uf = t[t["tabela"] == "ranking_uf"].set_index("grupo")
+    return man, per, uf
+
+
+# ----------------------------------------------------------------------------- variáveis
+def variaveis() -> dict:
+    f = familia()
+    rob = pd.read_csv(TAB / "t11_robustez.csv")
+    man, per, uf = custo()
+    reg = pd.read_csv(TAB / "t31_regioes.csv").set_index("reg")
+    painel = pd.read_csv(ROOT / "data" / "processed" / "painel_uf_ano.csv")
+    r6 = h6_regioes()
+    d06 = painel[painel["ano"] >= 2006]
+
+    def linha(i: str) -> dict:
+        r = f.loc[i]
+        return {"efeito": pct(r["b"]), "p": p(r["p_boot"]), "holm": p(r["p_holm"])}
+
+    rb = rob[rob["id"] != "principal"]
+    princ_ys = rb["y"].isin(["dlog_emprego", "dlog_pib_real"])
+    mun = rob[rob["id"] == "a1"].set_index("y")
+    ops = rob[rob["id"].isin(["b1", "b2"]) & (rob["y"] == "dlog_pib_volume")]
+    dp = man.loc["DPMFi (principal)"]
+    uf_pc = uf.sort_values("pc_dpmfi", ascending=False)
+    t10 = pd.read_csv(TAB / "t10_coeficientes.csv")
+    es = t10[(t10["modelo"] == "estudo_evento") & (t10["fim"] == 2023) & (~t10["regiao_ano"].astype(bool))]
+    fs = es[es["y"] == "ln_desembolso_real"].iloc[0]
+    v = {
+        "gerado": dt.date.today().strftime("%d/%m/%Y"),
+        "tlp": {"primeiro_estagio": pct(fs["media_pos"], 1), "p": p(fs["media_pos_p"]), "p_pre": p(fs["p_pre_conjunto"])},
+        "painel": {"ufs": str(painel["uf"].nunique()), "anos": f"{painel['ano'].min()}–{painel['ano'].max()}", "n": _br(len(painel)),
+                   "desembolso_nominal": bi(painel["desembolso_nominal"].sum() / 1e9),
+                   "desembolso_real": bi(painel["desembolso_real"].sum() / 1e9),
+                   "emprego_2023": _br(painel.loc[painel["ano"] == 2023, "emprego_formal"].sum() / 1e6, 1) + " milhões",
+                   "desemb_pib_medio": _br(d06["desemb_pct_pib"].mean(), 1) + "%"},
+        "h1": linha("H1-pib"), "h2": linha("H2-pib"), "h2vol": linha("H2-vol"),
+        "h4": linha("H4"), "h5": linha("H5-ipca"), "h7mpme": linha("H7-mpme"), "h7grande": linha("H7-grande"), "h8": linha("H8"),
+        "h6": {"p_regiao": p(f.loc["H6:regiao", "p_boot"]), "holm_regiao": p(f.loc["H6:regiao", "p_holm"]),
+               "sul": pct(np.exp(r6["reg_Sul"]) - 1, 0), "nordeste": pct(np.exp(r6["reg_Nordeste"]) - 1, 0),
+               "norte": pct(np.exp(r6["reg_Norte"]) - 1, 0), "p_cresc_pib": p(f.loc["H6:cresc_pib_3a", "p_boot"]),
+               "holm_cresc_pib": p(f.loc["H6:cresc_pib_3a", "p_holm"])},
+        "psi": {"desembolso": pct(f.loc["PSI:ln_desembolso_real", "b"], 0), "holm": p(f.loc["PSI:ln_desembolso_real", "p_holm"])},
+        "holm": {"testes": str(len(f))},
+        "rob": {"testes_principais": str(int(princ_ys.sum())),
+                "mudam_principais": str(int(rb[princ_ys]["p_boot"].lt(0.05).sum())),
+                "mun_emprego": pct(mun.loc["dlog_emprego", "b"]), "mun_emprego_p": p(mun.loc["dlog_emprego", "p_boot"]),
+                "mun_pib": pct(mun.loc["dlog_pib_real", "b"]), "mun_pib_p": p(mun.loc["dlog_pib_real", "p_boot"]),
+                "municipios": _br(mun["municipios"].iloc[0]),
+                "vol_ops_p": f"{p(ops['p_boot'].min())} a {p(ops['p_boot'].max())}"},
+        "custo": {"total": bi(dp["subs_dpmfi_bi"]), "pct": _br(dp["taxa_subs_dpmfi_pct"], 1) + "%",
+                  "valor": bi(dp["valor_bi"]), "selic": bi(dp["subs_selic_bi"]), "ntnb": bi(dp["subs_ntnb_bi"]),
+                  "ate2017": bi(per.loc["2011-2017", "subs_dpmfi_bi"]), "desde2018": bi(per.loc["2018-2023", "subs_dpmfi_bi"]),
+                  "semspread": bi(dp["semspread_dpmfi_bi"]),
+                  "taxa_contrato": _br(dp["taxa_contrato_dpmfi_aa"], 1) + "%", "custo_tesouro": _br(dp["bench_dpmfi_aa"], 1) + "%",
+                  "uf1": uf_pc.index[0], "uf1_pc": "R$ " + _br(uf_pc["pc_dpmfi"].iloc[0]),
+                  "uf2": uf_pc.index[1], "uf2_pc": "R$ " + _br(uf_pc["pc_dpmfi"].iloc[1])},
+        "regiao": {r: {"cred_pc": "R$ " + _br(reg.loc[r, "cred_pc"]), "share": _br(reg.loc[r, "share"], 0) + "%",
+                       "share_pop": _br(reg.loc[r, "share_pop"], 0) + "%"} for r in reg.index},
+    }
+    v["regiao"] = {k.lower().replace("-", "_"): x for k, x in v["regiao"].items()}
+    return v
+
+
+def para_yaml(d: dict, nivel: int = 0) -> list[str]:
+    """YAML simples (só dicionários e textos), sem depender de pyyaml."""
+    L = []
+    for k, x in d.items():
+        if isinstance(x, dict):
+            L.append("  " * nivel + f"{k}:")
+            L += para_yaml(x, nivel + 1)
+        else:
+            L.append("  " * nivel + f'{k}: "{x}"')
+    return L
+
+
+# ----------------------------------------------------------------------------- tabelas
+def tabela_hipoteses() -> str:
+    f = familia()
+    nomes = [("H1-pib", "H1", "Emprego formal do estado"), ("H2-pib", "H2", "PIB real do estado (IPCA)"),
+             ("H2-vol", "H2", "PIB em volume (robustez)"), ("H4", "H4", "Emprego do setor que recebeu o crédito"),
+             ("H5-ipca", "H5", "PIB por trabalhador"), ("H7-mpme", "H7", "Emprego: crédito a micro, pequenas e médias"),
+             ("H7-grande", "H7", "Emprego: crédito a grandes"), ("H8", "H8", "Emprego no ano de crise (a mais)"),
+             ("PSI:ln_emprego", "PSI", "Emprego após o fim do PSI")]
+    L = ["| Hipótese | Onde procuramos o efeito | Efeito acumulado | p (bootstrap) | p (Holm) |", "|---|---|---|---|---|"]
+    for i, h, nome in nomes:
+        r = f.loc[i]
+        L.append(f"| {h} | {nome} | {pct(r['b'])} | {p(r['p_boot'])} | {p(r['p_holm'])} |")
+    return "\n".join(L) + "\n\n: Efeito acumulado = variação em 4 anos para um desembolso de 1% do PIB do estado num ano (PSI: por +10 p.p. de exposição). Todos são ASSOCIAÇÃO. {.striped}\n"
+
+
+def tabela_robustez() -> str:
+    t = pd.read_csv(TAB / "t11_robustez.csv")
+    nomes = {"principal": "Modelo principal (27 UFs)", "a1": "Municípios como unidade", "b1": "Base de operações, só empresas",
+             "b2": "Base de operações, com setor público", "c": "Com Mercado de Capitais", "d": "Sem SP, RJ e DF", "e": "Até 2021"}
+    L = ["| Versão | Emprego (H1) | PIB pelo IPCA (H2) | PIB em volume |", "|---|---|---|---|"]
+    for i, nome in nomes.items():
+        d = t[t["id"] == i].set_index("y")
+        cel = []
+        for y in ("dlog_emprego", "dlog_pib_real", "dlog_pib_volume"):
+            cel.append(f"{pct(d.loc[y, 'b'])} (p {p(d.loc[y, 'p_boot'])})" if y in d.index else "—")
+        L.append(f"| {nome} | " + " | ".join(cel) + " |")
+    return "\n".join(L) + "\n\n: Efeito acumulado e p de bootstrap por UF. \"—\": não existe PIB em volume por município. {.striped}\n"
+
+
+def tabela_custo() -> str:
+    _, per, _ = custo()
+    L = ["| Período | Desembolsado | Subsídio (DPMFi) | Selic | NTN-B | Sem spread (DPMFi) |", "|---|---|---|---|---|---|"]
+    for g in ("2011-2017", "2018-2023", "2011-2023"):
+        r = per.loc[g]
+        L.append(f"| {g.replace('-', '–')} | {bi(r['valor_bi'])} | {bi(r['subs_dpmfi_bi'])} | {bi(r['subs_selic_bi'])} | "
+                 f"{bi(r['subs_ntnb_bi'])} | {bi(r['semspread_dpmfi_bi'])} |")
+    return "\n".join(L) + "\n\n: R$ bilhões de 2024, crédito reembolsável a empresas. DESCRITIVO. {.striped}\n"
+
+
+def tabela_regioes() -> str:
+    r = pd.read_csv(TAB / "t31_regioes.csv").set_index("reg").sort_values("cred_pc", ascending=False)
+    L = ["| Região | Crédito por habitante | Subsídio por habitante | Fatia do crédito | Fatia da população |", "|---|---|---|---|---|"]
+    for g, x in r.iterrows():
+        L.append(f"| {g} | R$ {_br(x['cred_pc'])} | R$ {_br(x['subs_pc'])} | {_br(x['share'], 0)}% | {_br(x['share_pop'], 0)}% |")
+    return "\n".join(L) + "\n\n: 2011–2023, R$ de 2024, cenário DPMFi. DESCRITIVO. {.striped}\n"
+
+
+def main() -> int:
+    GER.mkdir(parents=True, exist_ok=True)
+    (SITE / "figuras").mkdir(parents=True, exist_ok=True)
+    v = variaveis()
+    cab = ["# Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.", ""]
+    (SITE / "_variables.yml").write_text("\n".join(cab + para_yaml(v)) + "\n", encoding="utf-8")
+    for nome, txt in (("tabela_hipoteses.md", tabela_hipoteses()), ("tabela_robustez.md", tabela_robustez()),
+                      ("tabela_custo.md", tabela_custo()), ("tabela_regioes.md", tabela_regioes())):
+        (GER / nome).write_text(txt, encoding="utf-8")
+    for fig in FIGS_SITE:
+        shutil.copy2(FIG / fig, SITE / "figuras" / fig)
+    print(f"ok: {SITE / '_variables.yml'}, {len(list(GER.glob('*.md')))} tabelas, {len(FIGS_SITE)} figuras")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

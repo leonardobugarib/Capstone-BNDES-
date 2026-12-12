@@ -1,0 +1,36 @@
+# Site do Capstone (D-008: Quarto -> HTML, publicado no GitHub Pages).
+# Os números vêm de _variables.yml, gerado por `python -m src.site_numeros`.
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - relatorio.qmd
+    - apresentacao.qmd
+    - reprodutibilidade.qmd
+
+lang: pt-BR
+
+website:
+  title: "BNDES: crédito, emprego e custo fiscal"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Início
+      - href: relatorio.qmd
+        text: Relatório
+      - href: apresentacao.qmd
+        text: Apresentação
+      - href: reprodutibilidade.qmd
+        text: Dados e código
+  page-footer:
+    center: "Capstone · dados do BNDES, MTE (RAIS), IBGE, BCB e Tesouro Nacional · números gerados por src/site_numeros.py"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-title: "Nesta página"
+    number-sections: false
+    fig-align: center
+    lightbox: true

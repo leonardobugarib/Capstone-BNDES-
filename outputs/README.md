@@ -19,6 +19,7 @@ Tudo aqui é gerado por código em `src/`. Nada é digitado à mão. Todo texto 
 | **Desembolso por era** (D-019: Brasil e regiões com as eras da linha do tempo ao fundo; descritivo) | [`figures/t25_desembolso_eras.png`](figures/t25_desembolso_eras.png) | `src/t25_figures.py` (eras: `src/timeline.py`) |
 | **Custo fiscal** (T-12: subsídio implícito por contrato, 3 cenários, por ano, indexador e UF; cobertura; robustez com teto, sem spread e setor público; descritivo) | [`tables/t12_custo_fiscal.md`](tables/t12_custo_fiscal.md), [`tables/t12_custo_fiscal.csv`](tables/t12_custo_fiscal.csv), [`figures/t12_subsidio_ano.png`](figures/t12_subsidio_ano.png) | `src/fiscal_cost.py`, `src/t12_figures.py` |
 | **Robustez do modelo principal** (T-11: município como unidade, setor público, Mercado de Capitais, sem SP/RJ/DF, até 2021; tabela única com "muda?"; associação) | [`tables/t11_robustez.md`](tables/t11_robustez.md), [`tables/t11_robustez.csv`](tables/t11_robustez.csv) | `src/robustness.py` (RAIS por município: `src/rais_municipio.py`) |
+| **Site, relatório e slides** (T-14/T-15, rascunho; Quarto) | [`../site/`](../site/): `index.qmd`, `relatorio.qmd`, `apresentacao.qmd`, `reprodutibilidade.qmd` | `src/site_numeros.py` + `quarto render site` |
 | Memorando de viabilidade (T-07) | `feasibility_memo.md` | ainda não escrito |
 
 Para regenerar tudo, a partir da raiz do repositório:
