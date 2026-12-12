@@ -31,6 +31,8 @@
 **Perguntas para o Leonardo**
 1. As seis mensagens dos títulos são as que você quer na banca? Em especial: "Sul e Centro-Oeste recebem cerca de 3 vezes mais crédito por habitante que o Nordeste".
 2. O notebook clona `github.com/leonardobugarib/Capstone-BNDES-`. O repositório estará público no dia, ou a banca vai rodar a partir de uma cópia?
+
+**Respostas do Leonardo (12/12, no chat com o Claude):** (1) manter o PIB em volume no slide de coeficientes, com o título e o subtítulo como estão; (2) o repositório estará público, então o notebook pode clonar do GitHub.
 ---
 ## 2026-12-12 (5) · T-33 (painel interativo em um arquivo só)
 **Data:** 2026-12-12
