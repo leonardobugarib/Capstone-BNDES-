@@ -1,0 +1,13 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "Perplexity API error: 429 Too Many Requests\n{\"error\":{\"message\":\"Request rate limit exceeded, please try again later.\",\"type\":\"request_rate_limit_exceeded\",\"code\":429}}"
+   }
+  ],
+  "isError": true
+ },
+ "jsonrpc": "2.0",
+ "id": 2
+}

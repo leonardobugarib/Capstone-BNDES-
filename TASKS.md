@@ -7,14 +7,14 @@
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
 | T-14/T-15 | Site, slides e relatório | C rascunha, L aprova | T-10 a T-12, T-25, T-26, T-11 | Rascunhos para o Leonardo | A FAZER (até 12/12; atrasada) |
+| T-31 | Decidir o que a T-28 e a T-30 abriram: (1) H5 salário: período (2006–2023 ou tentar 2002–2005 somando as faixas da tabela 1733) e medida (razão anual da D-020 ou salário médio mensal do IBGE); (2) T-12: incluir TJ462 como TJLP + 1% a.a.; soma ou composição do indexador com os juros; (3) como mostrar a calibração contra o Boletim | L | `handoffs/research_to_analysis.md` (entradas de 12/12) | Decisões registradas no DECISIONS | A FAZER |
 | T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |
 |---|---|---|---|
-| T-30 | Calibração da T-12 (D-001): extrair dos Boletins de Subsídios do Tesouro (e do Orçamento de Subsídios da União) a série anual oficial do subsídio ao BNDES, separando explícito (equalização do PSI) e implícito (empréstimos do Tesouro), com URL e página; e confirmar no BNDES o que é `juros` na TAXA FIXA e o significado de TJ462 | P | Série em `research/` e instruções em `handoffs/research_to_analysis.md` |
-| T-28 | Verificar o CEMPRE do IBGE para o salário da H5 (tabela do SIDRA, cobertura 2002–2023, quebras, diferença de conceito em relação à RAIS) | P | Fonte em `research/source_register.csv` e instruções em `handoffs/research_to_analysis.md` |
-| T-29 | H5 salário médio real com o CEMPRE (D-020), no mesmo modelo da H5 | C | Linha nova em `outputs/tables/t25_hipoteses.md`, depois da T-28 |
+| T-29 | H5 salário médio real com o CEMPRE (D-020), no mesmo modelo da H5 | C | Linha nova em `outputs/tables/t25_hipoteses.md`, depois da T-31 (tabelas 1685 e 9509 já verificadas) |
+| T-12b | Refazer o custo fiscal com o que a T-31 decidir (TJ462, soma × composição) e montar a comparação com a série oficial | C | `outputs/tables/t12_custo_fiscal.md` atualizado, depois da T-31 |
 | T-13 | Revisão independente de todos os resultados (insumo: handoffs de 03/12 e 30/11 em `handoffs/analysis_to_review.md`, T-10 + T-25 + T-24) | P | até 09/12 |
 | T-16 | Validar escopo e entrega (site HTML + simulador) com o Prof. Michel | L | Retorno do orientador registrado no DECISIONS |
 | T-07 | Escrever o memorando de viabilidade | C rascunha, P revisa, L aprova | `outputs/feasibility_memo.md` |
@@ -29,6 +29,8 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-30 | Série anual oficial do subsídio ao BNDES (Boletim do Tesouro, 5º bim. 2026, Tabelas I e II, pp. 4 e 6; OSU), explícito × implícito, competência × caixa; TJ462 = TJLP + 1% a.a. (Circular BNDES 52/2009); `juros` na TAXA FIXA = custo total (dicionários do BNDES, p. 1). Pelo `perplexity_research` via MCP, conferido pelo Claude na fonte. `research/respostas_perplexity/2026-12-12_T30_subsidio_oficial.md`; handoff em `handoffs/research_to_analysis.md` | 2026-12-12 |
+| T-28 | CEMPRE para a H5: tabelas 1685 (2006–2021) e 9509 (2022–2024), variáveis 708, 662, 5944 e 10143; quebra em 2022; 2002–2005 só nas tabelas antigas (total = `..`, faixas com valor); a razão da D-020 não é o salário médio mensal do IBGE. Pelo `perplexity_research` via MCP, conferido pelo Claude na API. `research/respostas_perplexity/2026-12-12_T28_cempre.md`; S-014 | 2026-12-12 |
 | T-11 | Robustez da H1 e da H2 (ASSOCIAÇÃO, bootstrap por UF; regra de "muda?" fixada antes): (a) município como unidade (5.570 municípios; RAIS reagregada por município; PIB dos Municípios), (b) setor público (na base de operações, porque a mensal não separa), (c) com Mercado de Capitais, (d) sem SP, RJ e DF, (e) até 2021. H1 e H2 (IPCA) não mudam em nenhum dos 14 testes; o sinal fraco do PIB em volume cai para p 0,065–0,076 na base de operações. `outputs/tables/t11_robustez.md` (`src/robustness.py`, `src/rais_municipio.py`) | 2026-12-12 |
 | T-26 | Fase 2 da D-016 com o desenho da D-025 (ASSOCIAÇÃO, bootstrap por UF, Holm sobre 17 testes): H7 porte nulo (MPME −1,12%, p 0,28; grandes +0,05%, p 0,69); H8 crise nulo (−0,46%, p 0,16). Região (H6) segue passando em Holm (0,039). `outputs/tables/t25_hipoteses.md` seções 5 e 6 (`src/hypotheses_fase2.py`) | 2026-12-03 |
 | T-12 | Custo fiscal (DESCRITIVO) nos 3 cenários, contrato a contrato (D-001, D-001a, D-014, D-023): 2011–2023, empresas, DPMFi = R$ 61 bi líquidos (4,7% do valor); +R$ 107 bi em 2011–2017 e −R$ 46 bi em 2018–2023 (o spread passa o contrato acima do custo do Tesouro); sem spread, R$ 156 bi. Cobertura 88%. Calibração pendente (T-30). `outputs/tables/t12_custo_fiscal.md`, `figures/t12_subsidio_ano.png` (`src/fiscal_cost.py`, `src/t12_figures.py`) | 2026-12-03 |

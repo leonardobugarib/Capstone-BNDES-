@@ -1,0 +1,13 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "Request timeout: Perplexity API did not respond within 300000ms. Consider increasing PERPLEXITY_TIMEOUT_MS."
+   }
+  ],
+  "isError": true
+ },
+ "jsonrpc": "2.0",
+ "id": 2
+}

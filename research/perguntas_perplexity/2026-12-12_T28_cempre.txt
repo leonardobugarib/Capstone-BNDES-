@@ -1,0 +1,17 @@
+Tarefa T-28 (Responsável = Perplexity) do Capstone "BNDES: emprego, PIB e custo fiscal, 2002-2023".
+
+Contexto do projeto (você não tem os arquivos; este resumo é fiel a eles):
+- Painel UF x ano, 2002-2023, 27 UFs. Emprego formal = RAIS (MTE), estoque de vínculos ativos em 31/12 (D-006). Deflator: IPCA, R$ de 2024 (D-007).
+- Hipótese H5 (produtividade, D-016): o crédito do BNDES estaria associado a maior salário médio real, e não a mais emprego.
+- Decisão D-020 (APROVADA pelo Leonardo em 03/12/2026): o salário médio real da H5 virá do CEMPRE do IBGE (Cadastro Central de Empresas): "salários e outras remunerações" / "pessoal ocupado assalariado", por UF e ano, via SIDRA, deflacionado pelo IPCA para R$ de 2024. Antes de o Claude baixar os dados, você precisa verificar a fonte.
+- A RAIS 2022 e 2023 tem quebra de série declarada pelo MTE (entrada no eSocial); a RAIS é a nossa medida de emprego.
+
+O que preciso (abra as páginas que citar; trecho de busca não é fonte; data de acesso em cada URL):
+1) Tabela(s) do SIDRA do CEMPRE com as variáveis "pessoal ocupado assalariado" e "salários e outras remunerações" (e, se houver, "salário médio mensal") com nível geográfico UF (n3). Para cada tabela: número, título exato, URL da tabela no SIDRA, URL da API (apisidra.ibge.gov.br) que retornaria UF x ano, códigos das variáveis, unidade (R$ mil? salários mínimos?), classificações obrigatórias (ex.: CNAE, faixa de pessoal) e o código do "Total".
+2) Cobertura anual: quais anos de 2002 a 2023 existem em cada tabela? Qual é o último ano publicado e em que data? Se a série 2002-2023 estiver partida em várias tabelas (ex.: CNAE 1.0 até 2006 e CNAE 2.0 depois), diga exatamente onde é o corte e se há ano de sobreposição.
+3) Quebras de série e mudanças de método: mudança de CNAE, mudança de fonte (o CEMPRE usa a RAIS, eSocial e pesquisas econômicas do IBGE como insumo? desde quando?), mudança no tratamento de unidades locais x sede, órgãos públicos e entidades sem fins lucrativos, e qualquer quebra em 2019-2023 ligada ao eSocial. Cite a nota técnica ou a publicação "Estatísticas do Cadastro Central de Empresas" correspondente, com URL e página.
+4) Diferença de conceito em relação à RAIS: o que o CEMPRE conta (empresas e outras organizações formais, unidades locais, pessoal ocupado em 31/12 x média do ano, assalariados x total), se inclui administração pública e se a UF é a da unidade local ou da sede. O "salários e outras remunerações" é anual e inclui 13º, férias, horas extras e encargos? Como transformar em salário médio mensal (dividir por 12 ou 13,33?), segundo o próprio IBGE.
+5) Ressalvas para usar o CEMPRE por UF numa regressão com efeitos fixos de UF e ano (ex.: revisões, sigilo, mudanças de cobertura num ano só).
+6) Recomendação prática: a tabela e a fórmula que o Claude deve usar, e o que o Claude NÃO deve presumir.
+
+Formato: siga as regras da mensagem de sistema (Fato / Interpretação / Relevância para nós; NÃO VERIFICADO quando não conseguir confirmar). Termine com: (a) uma linha pronta para o research/source_register.csv com as colunas id,nome,instituicao,url,tipo,variaveis,nivel_geografico,periodo,frequencia,data_acesso,uso,ressalvas,status (use o id S-014); (b) um handoff curto para o Claude no modelo "Dados a buscar / Definições e fórmulas / Armadilhas / O que o Claude NÃO deve presumir / Perguntas para o Leonardo".
