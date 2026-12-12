@@ -2,6 +2,44 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-12 (5) · T-33 (painel interativo em um arquivo só)
+**Data:** 2026-12-12
+**IDs das tarefas:** T-33 (C)
+**Decisões usadas:** D-001a (3 cenários), D-010 (HoloViz/Panel, com a saída prevista), D-011 (crédito e subsídio de bases diferentes), D-014, D-015, D-026 (simulador de custo e distribuição, sem empregos), D-027, D-028 (painel embutido no slide da demonstração)
+**Commit / branch:** main
+**Pedido ao revisor:** abrir `site/painel.html` no computador e no celular; conferir se algum texto sugere efeito causal.
+
+**O que foi feito**
+- `src/t33_painel.py` gera `outputs/tables/t33_painel_dados.csv` (UF × ano × cenário: crédito, subsídio, população; 1.782 linhas) e `site/painel.html` (**2,0 MB**, um arquivo, abre direto do disco, sem servidor nem internet).
+- Conteúdo: (a) mapa por UF, crédito ou subsídio por habitante, período livre (de/até) e atalhos (2011–2023, 2011–2017, 2018–2023, 2002–2023); (b) ranking com filtro de região; (c) simulador: cenário DPMFi, Selic ou NTN-B e período → subsídio total, por região e por habitante, e os outros dois cenários ao lado; (d) botão "E se o crédito seguisse a população?" → quanto cada região ganharia ou perderia, em R$ e em %, no crédito e no subsídio do cenário escolhido.
+- Link direto para um estado (útil no slide): `painel.html#cenario=selic&de=2018&ate=2023&medida=subsidio&regiao=Sul&populacao=1`.
+
+**Por que Bokeh com CustomJS e não Panel (D-010)**
+Testei Panel 1.11 com `embed=True`: um protótipo mínimo (mapa + 4 controles com 144 combinações fixas, **sem** simulador e **sem** o botão da população) deu **14,9 MB** e levou 36 s para exportar. O painel pedido (período livre, 3 cenários, 2 medidas, 6 regiões, botão) exigiria milhares de combinações pré-calculadas, muito acima de 15 MB. O HTML do Panel também chama CSS, ícones e módulos de CDN (cdn.holoviz.org, cdn.jsdelivr.net), e os controles não quebram linha no celular. Com Bokeh + CustomJS, os dados vão embutidos e o navegador refaz as contas a cada clique. (As URLs de CDN que aparecem dentro do código do Bokeh são de recursos opcionais não usados: Google Maps, MathJax e ícones.)
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| Subsídio 2011–2023 por cenário no CSV × ranking por UF da T-12 | Igual (DPMFi R$ 64,9 bi; Selic R$ 12,0 bi; NTN-B R$ 66,5 bi; sem os contratos "IE") |
+| JavaScript × Python (3 estados: DPMFi 2011–2023, Selic 2018–2023, NTN-B 2002–2010) | Iguais: subsídio total, 3 primeiros do ranking e ganho/perda por região (`tests/test_t33.py`, roda o Edge sem internet) |
+| Redistribuição pela população | Soma dos ganhos e perdas = 0 |
+| Aberto direto do disco, sem rede (Edge, `--host-resolver-rules=MAP * ~NOTFOUND`) | Renderiza e calcula |
+| Celular (375 px, dentro de um iframe) e desktop (1280 px) | Sem rolagem lateral; controles quebram linha; tabelas com rolagem própria |
+
+**Premissas adotadas**
+- Crédito = desembolso de crédito elegível da base mensal (o tratamento do modelo, D-011). O mapa da T-31 usa o valor dos contratos calculados; por isso os números por habitante diferem um pouco entre os dois.
+- Por habitante = total do período ÷ população média do período. No subsídio, só os anos que o cenário cobre.
+- Ano sem custo de oportunidade do cenário (DPMFi antes de 2011, NTN-B antes de 2005) aparece como "sem dado", nunca como zero; o painel avisa.
+
+**Falhas / limites**
+- Não testei num celular físico; o teste de 375 px é por iframe no Edge.
+- "E se seguisse a população" é uma conta de distribuição, não recomendação; com subsídio negativo (2018–2023), a coluna do subsídio fica pouco intuitiva.
+- Rótulos de UF do Nordeste se sobrepõem no mapa pequeno (o toque/hover mostra o valor).
+
+**Perguntas para o Leonardo**
+1. Os atalhos de período (2011–2017 PSI/TJLP e 2018–2023 TLP) são os certos para a demonstração?
+2. Quer que o painel abra direto em algum estado específico no slide (por exemplo, subsídio, 2011–2017, com o botão da população aberto)?
+---
 ## 2026-12-12 (4) · T-32 (desempenho preditivo: o BNDES melhora a previsão?)
 **Data:** 2026-12-12
 **IDs das tarefas:** T-32 (C), reformulada pelo Leonardo em 12/12

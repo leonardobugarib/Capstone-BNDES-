@@ -24,3 +24,4 @@ Scripts do pipeline, rodados nesta ordem:
    - `t12_figures.py` – gráfico do subsídio por ano, com as eras ao fundo e o implícito oficial do Tesouro (calibração, D-027) -> `outputs/figures/t12_subsidio_ano.png` (`python -m src.t12_figures`)
    - `t32_predicao.py` – T-32: desempenho preditivo fora do tempo (treino 2006–2016, teste 2017–2023), 4 modelos, bootstrap por UF e SHAP -> `outputs/tables/t32_desempenho.md`, `t32_desempenho.csv`, `outputs/figures/t32_*.png` (`python -m src.t32_predicao`; ~1 min)
    - `mapa_uf.py` – T-31: mapas de crédito e subsídio por habitante por UF e tabela por região (malha do IBGE) -> `outputs/figures/t31_mapa_uf.png`, `outputs/tables/t31_*.csv` (`python -m src.mapa_uf`; roda depois de `fiscal_cost.py`)
+   - `t33_painel.py` – T-33: painel interativo em um arquivo só (Bokeh + CustomJS, sem servidor nem internet) -> `outputs/tables/t33_painel_dados.csv`, `site/painel.html` (`python -m src.t33_painel`; roda depois de `fiscal_cost.py`)
