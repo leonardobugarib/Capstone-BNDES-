@@ -172,6 +172,32 @@ SOURCES: list[Source] = [
         [f"{SIDRA}/t/5938/n6/all/v/37/p/{a}?formato=json" for a in range(2002, 2024)],
         "json", 30, "SIDRA 5938, v37: PIB a preços correntes (R$ mil), por município, 2002-2023 (S-004)",
     ),
+    # T-29 / D-027 (2026-12-12): salário da H5 pelo CEMPRE do IBGE (S-014). Duas tabelas porque a
+    # série muda de metodologia em 2022: 1685 (2006-2021, encerrada) e 9509 (2022 em diante).
+    # v708 assalariados em 31/12; v5944 assalariado médio; v662 salários (R$ mil); v10143 salário médio mensal (R$).
+    Source(
+        "ibge_cempre_1685_uf",
+        f"{SIDRA}/t/1685/n3/all/v/708,5944,662,10143/p/all?formato=json",
+        "json", 0.3, "SIDRA 1685 (CEMPRE, série encerrada em 2021): assalariados, salários e salário médio mensal por UF, 2006-2021",
+    ),
+    Source(
+        "ibge_cempre_9509_uf",
+        f"{SIDRA}/t/9509/n3/all/v/708,5944,662,10143/p/all?formato=json",
+        "json", 0.1, "SIDRA 9509 (CEMPRE, série nova desde 2022): assalariados, salários e salário médio mensal por UF, 2022-2024",
+    ),
+    # T-31/T-33 (2026-12-12): contorno das UFs para o mapa e o painel (API de malhas do IBGE, qualidade mínima: leve para o celular).
+    Source(
+        "ibge_malha_uf",
+        "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF",
+        "geojson", 0.3, "Malha das 27 UFs (IBGE, API de malhas v3, qualidade mínima); `codarea` = código IBGE da UF",
+    ),
+    # T-12b / D-027 (3) (2026-12-12): calibração contra a série oficial do subsídio implícito (T-30).
+    Source(
+        "tesouro_boletim_subsidios_bndes_5bim2026",
+        "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/56337_1841847/"
+        "Boletim%20de%20Subs%C3%ADdios%20do%20Tesouro%20Nacional%20ao%20BNDES%20e%20a%20FINEP%20-%205%C2%BA%20Bimestre%202026.pdf",
+        "pdf", 1, "Boletim de Subsídios do Tesouro ao BNDES e à FINEP, 5º bimestre de 2026; Tabela I (p. 4): explícito e implícito por ano, R$ correntes",
+    ),
 ]
 
 

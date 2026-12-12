@@ -8,12 +8,13 @@ estudo de evento, que só seria causal se passasse nos testes (e mesmo assim com
   acompanha o emprego desse mesmo setor nesse estado? Efeitos fixos de UF × setor (compara o
   setor com ele mesmo) e de setor × ano (tira o ciclo nacional de cada setor). Defasagens 0 a 4.
 - **H5 produtividade.** Mesmo modelo da D-005, com PIB real por trabalhador formal como
-  resultado (IPCA e volume, D-017). O salário médio real NÃO foi rodado: não há salário nos
-  dados baixados (ver relatório).
+  resultado (IPCA e volume, D-017) e, desde a T-29 (D-027), o **salário médio mensal real**
+  do CEMPRE/IBGE (variável 10143; tabelas 1685 e 9509), 2006–2023, com a versão até 2021
+  ao lado por causa da quebra de 2022.
 - **H6 focalização.** O que explica o desembolso por habitante: PIB por habitante do ano
   anterior, crescimento passado do emprego e do PIB e região.
 - **H7 porte e H8 crise (T-26, D-025).** Em `src/hypotheses_fase2.py`; entram aqui no relatório
-  e na família de Holm (17 testes).
+  e na família de Holm (18 testes, com a H5 salário da T-29).
 - **D-017.** Estudo de evento com a participação de TAXA FIXA (o canal do PSI) no valor
   contratado em 2012-2014 como exposição, e o fim do PSI como choque.
 
@@ -21,7 +22,7 @@ Erros-padrão agrupados por UF; p-valor principal = wild cluster bootstrap restr
 (pesos de Webb), como na T-10. Com muitos testes, o p-valor de Holm corrige o "efeito
 loteria": quanto mais bilhetes você compra, mais fácil sair um prêmio por acaso.
 
-Insumos: `data/processed/painel_uf_ano.csv`, `rais_uf_cnae20_ano.csv`,
+Insumos: `data/processed/painel_uf_ano.csv`, `rais_uf_cnae20_ano.csv`, CEMPRE do IBGE em `data/raw/`,
 `bndes_desembolso_uf_ano_setor.csv`, `outputs/tables/t10_coeficientes.csv`, de-para CNAE e
 bases de operações do BNDES em `data/raw/`.
 Saídas: `outputs/tables/t25_hipoteses.md`, `outputs/tables/t25_coeficientes.csv`,
@@ -42,7 +43,8 @@ from scipy import stats
 
 from src.analysis import TRAT, carrega, soma, twfe
 from src.hypotheses_fase2 import h7_porte, h8_crise
-from src.build_panel import LAGS
+from src.build_panel import LAGS, ipca_fatores
+from src.download_rais import UF_IBGE
 from src.profile_data import UFS, latest, to_number
 from src.merge_bases import _expand_codes, norm
 from src.profile_data import ROOT, _br
@@ -323,6 +325,82 @@ def h5_produtividade(p: pd.DataFrame, reps: int) -> pd.DataFrame:
     return pd.DataFrame(linhas)
 
 
+# ----------------------------------------------------------------------------- H5 salário (T-29, D-027)
+ANO_QUEBRA_CEMPRE = 2022  # o CEMPRE muda de metodologia em 2022 (tabela 1685 -> 9509); 2022-2023 = quebra
+
+
+def cempre_uf() -> pd.DataFrame:
+    """Salário médio mensal do CEMPRE por UF e ano, 2006–2023 (D-027).
+
+    Junta a tabela 1685 (2006–2021) e a 9509 (2022 em diante), lidas como vieram do SIDRA.
+    `salario_medio_mensal` (variável 10143, R$ correntes) é levado a R$ médios de 2024 pelo
+    IPCA médio do ano (D-007), a mesma régua do PIB real do painel. Também guarda a razão
+    anual da D-020 (salários / assalariados em 31/12 / 12), só para conferência.
+    """
+    import json
+    partes = []
+    for tab in ("1685", "9509"):
+        f = latest(f"ibge_cempre_{tab}_uf", "json")
+        if f is None:
+            raise FileNotFoundError(f"CEMPRE {tab} não baixado: rode python -m src.download --only ibge_cempre")
+        d = pd.DataFrame(json.loads(f.read_text(encoding="utf-8"))[1:])
+        d = d.assign(tabela=tab, uf=d["D1C"].astype(int).map(UF_IBGE), ano=d["D3C"].astype(int),
+                     var=d["D2C"], v=pd.to_numeric(d["V"], errors="coerce"))
+        if d["v"].isna().any():
+            raise ValueError(f"CEMPRE {tab}: célula sem número ({d.loc[d['v'].isna(), 'V'].unique()})")
+        partes.append(d)
+    d = pd.concat(partes)
+    d = d.pivot_table(index=["uf", "ano", "tabela"], columns="var", values="v", aggfunc="first").reset_index()
+    d = d.rename(columns={"708": "assalariados_31dez", "5944": "assalariado_medio", "662": "salarios_mil", "10143": "salario_medio_mensal"})
+    d = d[d["ano"].between(2006, 2023)]
+    if d.duplicated(["uf", "ano"]).any():
+        raise ValueError("CEMPRE: o mesmo ano aparece nas duas tabelas")
+    if len(d) != 27 * 18 or set(d["uf"]) != UFS:
+        raise ValueError(f"CEMPRE: esperado 27 UFs × 18 anos, veio {len(d)} linhas")
+    fat = ipca_fatores()
+    idx = fat.groupby("ano")["indice"].mean()
+    d["salario_real"] = d["salario_medio_mensal"] * d["ano"].map(idx[2024] / idx)
+    d["razao_d020_mensal"] = 1000 * d["salarios_mil"] / d["assalariados_31dez"] / 12
+    d["conferencia_ibge"] = 1000 * d["salarios_mil"] / d["assalariado_medio"] / 13  # fórmula do IBGE para a 10143
+    d["quebra_serie_cempre"] = (d["ano"] >= ANO_QUEBRA_CEMPRE).astype(int)
+    d = d.sort_values(["uf", "ano"]).reset_index(drop=True)
+    d["dlog_salario"] = np.log(d["salario_real"]).groupby(d["uf"]).diff()
+    return d
+
+
+def h5_salario(p: pd.DataFrame, reps: int) -> tuple[pd.DataFrame, dict]:
+    """H5 salário (D-027): o crédito do BNDES acompanha o salário médio mensal real do estado?
+
+    Mesmo modelo da D-005 (efeitos fixos de UF e de ano, defasagens 0 a 4, desembolso em % do PIB).
+    Principal: 2007–2023 (a variação em log precisa do ano anterior, e o CEMPRE começa em 2006).
+    A quebra de 2022 atinge todas as UFs no mesmo ano; o efeito fixo de ano absorve o degrau
+    nacional, e a versão até 2021 mostra se a quebra pesa.
+    """
+    c = cempre_uf()
+    n_antes = len(p)
+    p = p.merge(c[["uf", "ano", "salario_real", "dlog_salario", "quebra_serie_cempre"]], on=["uf", "ano"], how="left", validate="one_to_one")
+    assert len(p) == n_antes
+    info = {"n_cempre": len(c), "sem_par": int(p.loc[p["ano"].between(2006, 2023), "salario_real"].isna().sum()),
+            "dif_ibge_max": float((c["conferencia_ibge"] / c["salario_medio_mensal"] - 1).abs().max()),
+            "corr_dlog_d020": float(np.corrcoef(*c.assign(dl=np.log(c["razao_d020_mensal"]).groupby(c["uf"]).diff())
+                                                 .dropna(subset=["dl", "dlog_salario"])[["dl", "dlog_salario"]].to_numpy().T)[0, 1]),
+            "ro_2023": c.query("uf == 'RO' and ano == 2023").iloc[0][["salario_medio_mensal", "razao_d020_mensal"]].to_dict(),
+            "br_sal_2006": float(c[c["ano"] == 2006]["salario_real"].median()),
+            "br_sal_2023": float(c[c["ano"] == 2023]["salario_real"].median())}
+    xs = [f"{TRAT['pib'][0]}_l{k}" for k in LAGS]
+    linhas = []
+    for sid, fim, rot, princ in [("H5-sal", 2023, "Salário médio mensal real (CEMPRE), 2007–2023", True),
+                                 ("H5-sal-2021", 2021, "Salário médio mensal real, até 2021 (sem a quebra do CEMPRE)", False)]:
+        d = p[p["ano"].between(2007, fim)]
+        res = twfe(d, "dlog_salario", xs)
+        s = soma(res, xs, d["uf"].nunique())
+        pb = boot_p(d, "dlog_salario", xs, ["uf", "ano"], np.ones(len(xs)), reps)
+        linhas.append({"id": sid, "hipotese": "H5", "especificacao": rot, "resultado": "Salário médio mensal real (Δlog)",
+                       "unidade": "1 p.p. do PIB desembolsado, soma de 5 anos", "n": int(res.nobs),
+                       "b": s["b"], "se": s["se"], "p": s["p"], "p_boot": pb, "principal": princ})
+    return pd.DataFrame(linhas), info
+
+
 # ----------------------------------------------------------------------------- H6 focalização
 def painel_h6(p: pd.DataFrame) -> pd.DataFrame:
     p = p.sort_values(["uf", "ano"]).copy()
@@ -478,7 +556,7 @@ def veredito(p_boot: float, p_holm: float, contrario: bool = False) -> str:
 
 
 def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd.DataFrame, psi: pd.Series,
-              ex_psi: pd.DataFrame, reps: int, info7: dict) -> str:
+              ex_psi: pd.DataFrame, reps: int, info7: dict, info5: dict) -> str:
     hoje = dt.date.today().isoformat()
     f = fam.set_index("id")
 
@@ -509,7 +587,7 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
     L += [lin(i) for i in fam["id"]]
     L += ["", "**Em uma frase:** " + frase_resumo(fam), "",
           "**Como contar na banca:** \"Testamos, com regras registradas antes de rodar, vários lugares onde o efeito do BNDES poderia estar escondido "
-          "(setor, produtividade, porte da empresa, anos de crise e o fim do PSI). "
+          "(setor, produtividade, salário, porte da empresa, anos de crise e o fim do PSI). "
           "O que encontramos de mais claro não é sobre emprego, e sim sobre **para onde o dinheiro vai**.\" Ver a seção 3.", ""]
 
     # ---------- H4
@@ -547,14 +625,36 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
           "**Como.** Mesmo modelo da D-005 (efeitos fixos de UF e de ano, defasagens 0 a 4, desembolso em % do PIB), trocando o resultado por **PIB por trabalhador formal**. "
           "Pela D-017, sempre com as duas medidas de PIB lado a lado: deflacionado pelo IPCA (principal) e em volume (produção física).", "",
           "| Especificação | N | Efeito acumulado | EP | p (EP agrupado) | p (bootstrap) |", "|---|---|---|---|---|---|"]
-    for i, r in h5.iterrows():
+    for i, r in h5[~h5.index.str.startswith("H5-sal")].iterrows():
         L.append(f"| {r['especificacao']} | {_br(r['n'])} | {_pct(r['b'])} | {_br(100 * r['se'], 2)} | {_p(r['p'])} | {_p(r['p_boot'])} |")
+    hs = h5.loc["H5-sal"]
     L += ["", f"**Resultado (ASSOCIAÇÃO).** IPCA: {_pct(h5.loc['H5-ipca', 'b'])} (p bootstrap {_p(h5.loc['H5-ipca', 'p_boot'])}). "
           f"Volume: {_pct(h5.loc['H5-vol', 'b'])} (p bootstrap {_p(h5.loc['H5-vol', 'p_boot'])}). "
           "Como o emprego (H1) deu zero, o PIB por trabalhador praticamente repete o PIB (H2): o pequeno sinal no PIB em volume reaparece aqui, e nada no IPCA.", "",
-          "**Salário médio real: NÃO RODADO.** A D-016 pede o salário médio real como segundo resultado da H5, mas **nenhuma base baixada tem salário**: "
-          "o arquivo de estabelecimentos da RAIS (D-006, D-012) traz só a contagem de vínculos, e as Contas Regionais 2002–2023 trazem PIB e valor adicionado, não remunerações. "
-          "Não inventamos uma variável substituta. A fonte já foi decidida (D-020: CEMPRE do IBGE); roda na T-29, depois da verificação do Perplexity (T-28).", ""]
+          "### 2b. H5 salário (T-29, D-027)", "",
+          "**Pergunta.** Se o crédito deixa as empresas mais produtivas, parte disso pode aparecer no **salário**, mesmo sem mais vagas.", "",
+          "**Medida.** O **salário médio mensal** publicado pelo IBGE no CEMPRE (Cadastro Central de Empresas; variável 10143; tabela 1685 para 2006–2021 e 9509 para 2022–2023), "
+          "levado a R$ de 2024 pelo IPCA médio do ano (D-007). O IBGE calcula essa média dividindo a massa salarial do ano pelo número médio de assalariados e por 13 (inclui o 13º). "
+          "A D-027 trocou a razão anual da D-020 por esta medida porque é a que qualquer leitor confere no SIDRA. Mesmo modelo da D-005. "
+          "O CEMPRE inclui administração pública e entidades sem fins lucrativos, como a RAIS.", "",
+          "| Especificação | N | Efeito acumulado | EP | p (EP agrupado) | p (bootstrap) |", "|---|---|---|---|---|---|"]
+    for i, r in h5[h5.index.str.startswith("H5-sal")].iterrows():
+        L.append(f"| {r['especificacao']} | {_br(r['n'])} | {_pct(r['b'])} | {_br(100 * r['se'], 2)} | {_p(r['p'])} | {_p(r['p_boot'])} |")
+    ro = info5["ro_2023"]
+    L += ["", f"**Resultado (ASSOCIAÇÃO).** Somando os 5 anos, 1 p.p. do PIB desembolsado está associado a um salário médio real **{_pct(hs['b'])}** "
+          f"(p bootstrap {_p(hs['p_boot'])}). "
+          + ("É diferente de zero no bootstrap; veja no resumo se sobrevive a Holm. " if hs["p_boot"] < 0.05 else
+             "Não dá para distinguir de zero: o crédito também não aparece no salário. ")
+          + f"Até 2021, sem a quebra: {_pct(h5.loc['H5-sal-2021', 'b'])} (p bootstrap {_p(h5.loc['H5-sal-2021', 'p_boot'])}).", "",
+          "**Checagens.**",
+          f"- 27 UFs × 18 anos (2006–2023) do CEMPRE, sem célula em sigilo; {info5['sem_par']} UF-ano do painel sem salário em 2006–2023.",
+          f"- A fórmula do IBGE (salários ÷ assalariado médio ÷ 13) reproduz a variável 10143: diferença máxima de {_br(100 * info5['dif_ibge_max'], 4)}% (só arredondamento).",
+          f"- Exemplo: RO, 2023: salário médio mensal do IBGE R$ {_br(ro['salario_medio_mensal'], 2)}; a razão antiga da D-020 dividida por 12 daria R$ {_br(ro['razao_d020_mensal'], 2)}. "
+          f"As variações anuais das duas medidas têm correlação de {_br(info5['corr_dlog_d020'], 2)}.",
+          f"- Mediana entre as UFs do salário real: R$ {_br(info5['br_sal_2006'], 0)} em 2006 e R$ {_br(info5['br_sal_2023'], 0)} em 2023 (R$ de 2024).", "",
+          "**Quebra de 2022.** O CEMPRE mudou de metodologia em 2022 (nova tabela, 9509) e, em 2023, o setor público passou a declarar pelo eSocial. "
+          "O degrau atinge todos os estados no mesmo ano, e o efeito fixo de ano o absorve; o que sobra (o degrau ser diferente entre estados) é o que a versão até 2021 testa. "
+          "2002–2005 não foram reconstruídos (D-027).", ""]
 
     # ---------- H6
     L += ["## 3. H6: focalização (para onde vai o dinheiro?)", "",
@@ -601,7 +701,7 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
 
     # ---------- Holm
     L += ["## 7. A família de testes e a correção de Holm", "",
-          f"Família = o teste principal de cada pergunta: H1 e H2 (T-10, p do bootstrap de lá), H4, H5 (duas medidas), H6 (três variáveis contínuas e a região em conjunto), "
+          f"Família = o teste principal de cada pergunta: H1 e H2 (T-10, p do bootstrap de lá), H4, H5 (PIB por trabalhador nas duas medidas e salário, T-29), H6 (três variáveis contínuas e a região em conjunto), "
           f"H7 (MPME e grandes), H8 (interação com a crise; fase 2, D-025) e D-017 (primeiro estágio, emprego e as duas medidas de PIB). Total: {len(fam)} testes. As especificações de robustez **não** entram na família: "
           "elas servem para ver se o teste principal é frágil, não para dar mais chances de achar algo.", "",
           f"Holm, em uma frase: ordena os p-valores do menor para o maior e multiplica o 1º pelo número de testes ({len(fam)}), o 2º por {len(fam) - 1}, e assim por diante, sem deixar a ordem inverter.", ""]
@@ -610,7 +710,7 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
     L += ["## 8. Premissas, falhas e limites", "",
           "1. **ASSOCIAÇÃO em tudo.** O BNDES escolhe onde emprestar; nenhum desses coeficientes diz \"o crédito causou\".",
           "2. **H4:** o setor do crédito é o do cliente, não o do emprego gerado; fusões de seções para casar as duas classificações (listadas acima).",
-          "3. **H5:** sem salário por enquanto (D-020, T-29). O PIB por trabalhador usa o emprego **formal** no denominador; mudanças na formalização mexem no indicador. "
+          "3. **H5:** o salário (T-29) é o salário médio mensal do CEMPRE, que mede outra população que a RAIS (unidades locais do cadastro do IBGE) e começa em 2006; 2022–2023 são quebra. O PIB por trabalhador usa o emprego **formal** no denominador; mudanças na formalização mexem no indicador. "
           "As versões até 2021 evitam a quebra da RAIS (D-013).",
           "4. **H6:** crescimento passado medido como média de 3 anos (t−1 a t−3) para não depender de um ano atípico. Escolha nossa; o PIB por habitante usa a população projetada (D-015).",
           f"5. **D-017:** taxa fixa como marca do PSI; ano-base {PSI_BASE} (robustez: {PSI_BASE_ALT}). O fim do PSI coincide com a recessão de 2015–2016 e com a TLP em 2018, então o pós-choque mistura eventos. "
@@ -622,7 +722,7 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
           "8. **Bootstrap:** 27 grupos; o teste conjunto (Wald) com poucos grupos tende a rejeitar demais, por isso o bootstrap é o p de referência.", "",
           "## 9. Decisões já tomadas e pendências", "",
           f"- **Ano-base do PSI (D-021):** {PSI_BASE} como principal e {PSI_BASE_ALT} como robustez.",
-          "- **Salário da H5 (D-020):** CEMPRE do IBGE; o Perplexity verifica a fonte (T-28) e o Claude roda (T-29).",
+          "- **Salário da H5 (D-020, D-027):** salário médio mensal do CEMPRE (variável 10143), 2006–2023, com versão até 2021; rodado na T-29.",
           "- **Desenho da fase 2 (D-025):** H7 pela base mensal, H8 como interação com o ano de crise, uma família de Holm só.", ""]
     return "\n".join(L)
 
@@ -781,7 +881,8 @@ def familia(t: pd.DataFrame, es: pd.DataFrame) -> pd.DataFrame:
         r = t10.loc[i]
         linhas.append({"id": i, "rotulo": rot, "efeito": f"{_pct(r['soma'])} por 1 p.p. do PIB, 5 anos", "p_boot": r["soma_p_boot"], "b": r["soma"], "se": r["soma_se"]})
     tt = t.set_index("id")
-    for i, rot in [("H4", "H4 emprego do setor financiado"), ("H5-ipca", "H5 PIB (IPCA) por trabalhador"), ("H5-vol", "H5 PIB em volume por trabalhador")]:
+    for i, rot in [("H4", "H4 emprego do setor financiado"), ("H5-ipca", "H5 PIB (IPCA) por trabalhador"), ("H5-vol", "H5 PIB em volume por trabalhador"),
+                   ("H5-sal", "H5 salário médio mensal real (CEMPRE)")]:
         r = tt.loc[i]
         linhas.append({"id": i, "rotulo": rot, "efeito": f"{_pct(r['b'])} por 1 p.p. do PIB, 5 anos", "p_boot": r["p_boot"], "b": r["b"], "se": r["se"]})
     for i, rot in [("H6:ln_pib_pc_l1", "H6 PIB por habitante (ano anterior)"), ("H6:cresc_emp_3a", "H6 crescimento passado do emprego"),
@@ -824,6 +925,8 @@ def main(argv: list[str] | None = None) -> int:
     t4, info4 = h4_setor(p, a.reps)
     print("H5 produtividade...", flush=True)
     t5 = h5_produtividade(p, a.reps)
+    print("H5 salário (T-29)...", flush=True)
+    t5s, info5 = h5_salario(p, a.reps)
     print("H6 focalização...", flush=True)
     t6, ex6 = h6_focalizacao(p, a.reps)
     print("H7 porte e H8 crise (T-26)...", flush=True)
@@ -831,14 +934,14 @@ def main(argv: list[str] | None = None) -> int:
     t8 = h8_crise(p, a.reps, boot_p)
     print("D-017 PSI...", flush=True)
     es = pd.concat([estudo_evento_psi(p, a.reps, PSI_BASE), estudo_evento_psi(p, a.reps, PSI_BASE_ALT)], ignore_index=True)
-    t = pd.concat([t4, t5, t6, t7, t8], ignore_index=True)
+    t = pd.concat([t4, t5, t5s, t6, t7, t8], ignore_index=True)
     fam = familia(t, es)
 
     out = pd.concat([t.assign(tipo="hipotese"),
                      fam.assign(tipo="familia_holm", hipotese=fam["id"].str.split(r"[-:]").str[0]),
                      es.assign(tipo="evento_psi", hipotese="D-017")], ignore_index=True)
     out.to_csv(OUT_CSV, index=False, encoding="utf-8")
-    OUT_MD.write_text(relatorio(t, fam, info4, ex6, es, psi, ex_psi, a.reps, info7), encoding="utf-8")
+    OUT_MD.write_text(relatorio(t, fam, info4, ex6, es, psi, ex_psi, a.reps, info7, info5), encoding="utf-8")
     # o console do Windows (cp1252) não imprime "−"; troca o caractere só na tela
     print(fam[["rotulo", "efeito", "p_boot", "p_holm"]].to_string().encode("ascii", "replace").decode())
     print(f"ok: {OUT_MD.relative_to(ROOT)}, {OUT_CSV.relative_to(ROOT)}")

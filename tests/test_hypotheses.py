@@ -45,3 +45,22 @@ def test_secoes_cnae():
 def test_eras_continuas():
     e = eras()
     assert e["inicio"].min() == 2002 and e["fim"].max() == 2023 and len(e) == 7
+
+
+def test_cempre_salario_t29():
+    """T-29 (D-027): CEMPRE completo (27 UFs × 2006–2023), fórmula do IBGE e exemplo conferido na fonte."""
+    import pytest
+    from src.hypotheses import cempre_uf
+    try:
+        c = cempre_uf()
+    except FileNotFoundError:
+        pytest.skip("CEMPRE não baixado (python -m src.download --only ibge_cempre)")
+    assert len(c) == 27 * 18 and c["ano"].min() == 2006 and c["ano"].max() == 2023
+    # a variável 10143 = salários / assalariado médio / 13 (metodologia do IBGE)
+    assert (c["conferencia_ibge"] / c["salario_medio_mensal"] - 1).abs().max() < 1e-3
+    ro = c.query("uf == 'RO' and ano == 2023").iloc[0]
+    assert ro["salario_medio_mensal"] == 3277.32  # conferido na API do IBGE (T-28)
+    assert (c.loc[c["ano"] == 2024 - 1, "quebra_serie_cempre"] == 1).all()
+    assert (c.loc[c["ano"] <= 2021, "quebra_serie_cempre"] == 0).all()
+    # o primeiro ano de cada UF não tem variação
+    assert c.groupby("uf")["dlog_salario"].apply(lambda s: s.isna().sum()).eq(1).all()

@@ -7,31 +7,32 @@
 Cada linha é o teste principal de uma hipótese. Duas colunas de p-valor:
 
 - **p (bootstrap):** chance de ver um número tão grande quanto o nosso se o efeito verdadeiro fosse zero. Abaixo de 0,05 costuma-se dizer "estatisticamente diferente de zero".
-- **p (Holm):** o mesmo p-valor corrigido porque fizemos **17 testes** ao mesmo tempo (as hipóteses deste relatório mais H1 e H2 da T-10). Analogia: quem compra muitos bilhetes de rifa tem muito mais chance de ganhar algum por puro acaso. Holm sobe a régua de cada teste para compensar. Só chamamos de associação o que passa nesta régua.
+- **p (Holm):** o mesmo p-valor corrigido porque fizemos **18 testes** ao mesmo tempo (as hipóteses deste relatório mais H1 e H2 da T-10). Analogia: quem compra muitos bilhetes de rifa tem muito mais chance de ganhar algum por puro acaso. Holm sobe a régua de cada teste para compensar. Só chamamos de associação o que passa nesta régua.
 
 | Hipótese (resultado) | O que o número diz | p (bootstrap) | p (Holm) | Leitura |
 |---|---|---|---|---|
 | H1 emprego formal (T-10) | +0,00% por 1 p.p. do PIB, 5 anos | 0,984 | 1,000 | nulo |
 | H2 PIB real, IPCA (T-10) | +0,09% por 1 p.p. do PIB, 5 anos | 0,402 | 1,000 | nulo |
-| H2 PIB em volume (T-10) | +0,19% por 1 p.p. do PIB, 5 anos | 0,029 | 0,402 | sinal fraco (só sem correção) |
+| H2 PIB em volume (T-10) | +0,19% por 1 p.p. do PIB, 5 anos | 0,029 | 0,431 | sinal fraco (só sem correção) |
 | H4 emprego do setor financiado | +0,58% por 1 p.p. do PIB, 5 anos | 0,578 | 1,000 | nulo |
 | H5 PIB (IPCA) por trabalhador | +0,09% por 1 p.p. do PIB, 5 anos | 0,721 | 1,000 | nulo |
 | H5 PIB em volume por trabalhador | +0,19% por 1 p.p. do PIB, 5 anos | 0,360 | 1,000 | nulo |
+| H5 salário médio mensal real (CEMPRE) | +0,01% por 1 p.p. do PIB, 5 anos | 0,932 | 1,000 | nulo |
 | H6 PIB por habitante (ano anterior) | -0,039 (elasticidade: +1% de PIB por habitante no ano anterior) | 0,933 | 1,000 | nulo |
 | H6 crescimento passado do emprego | -0,007 (+1 p.p. de crescimento médio do emprego nos 3 anos anteriores) | 0,963 | 1,000 | nulo |
-| H6 crescimento passado do PIB | 0,068 (+1 p.p. de crescimento médio do PIB real nos 3 anos anteriores) | 0,007 | 0,105 | sinal fraco (só sem correção) |
-| H6 região (4 regiões vs Sudeste) | teste conjunto | 0,002 | 0,039 | **associação** (sobrevive a Holm) |
+| H6 crescimento passado do PIB | 0,068 (+1 p.p. de crescimento médio do PIB real nos 3 anos anteriores) | 0,007 | 0,112 | sinal fraco (só sem correção) |
+| H6 região (4 regiões vs Sudeste) | teste conjunto | 0,002 | 0,041 | **associação** (sobrevive a Holm) |
 | H7 emprego: crédito a MPME | −1,12% por 1 p.p. do PIB, 5 anos | 0,275 | 1,000 | nulo |
 | H7 emprego: crédito a grandes | +0,05% por 1 p.p. do PIB, 5 anos | 0,692 | 1,000 | nulo |
 | H8 emprego: diferença no ano de crise | −0,46% no ano de crise vs anos normais, por 1 p.p. do PIB, 5 anos | 0,165 | 1,000 | nulo |
-| D-017 PSI: desembolso (1º estágio) | +13,35% após 2015 por +10 p.p. de exposição | 0,003 | 0,050 | passa em Holm, mas com sinal **contrário** ao que o desenho precisa (ver seção 4) |
+| D-017 PSI: desembolso (1º estágio) | +13,35% após 2015 por +10 p.p. de exposição | 0,003 | 0,053 | sinal **contrário** ao que o desenho precisa (ver seção 4) |
 | D-017 PSI: emprego | +0,45% após 2015 por +10 p.p. de exposição | 0,245 | 1,000 | nulo |
 | D-017 PSI: PIB (IPCA) | −0,08% após 2015 por +10 p.p. de exposição | 0,893 | 1,000 | nulo |
 | D-017 PSI: PIB em volume | +0,51% após 2015 por +10 p.p. de exposição | 0,203 | 1,000 | nulo |
 
-**Em uma frase:** na direção que a hipótese previa, sobrevive à correção de Holm só: H6 região (4 regiões vs Sudeste). Todos os testes sobre emprego e produção são nulos, e o primeiro estágio do PSI tem o sinal contrário ao que o desenho precisa (ele também passa em Holm, mas por isso mesmo derruba o desenho, em vez de apoiá-lo).
+**Em uma frase:** na direção que a hipótese previa, sobrevive à correção de Holm só: H6 região (4 regiões vs Sudeste). Todos os testes sobre emprego e produção são nulos, e o primeiro estágio do PSI tem o sinal contrário ao que o desenho precisa.
 
-**Como contar na banca:** "Testamos, com regras registradas antes de rodar, vários lugares onde o efeito do BNDES poderia estar escondido (setor, produtividade, porte da empresa, anos de crise e o fim do PSI). O que encontramos de mais claro não é sobre emprego, e sim sobre **para onde o dinheiro vai**." Ver a seção 3.
+**Como contar na banca:** "Testamos, com regras registradas antes de rodar, vários lugares onde o efeito do BNDES poderia estar escondido (setor, produtividade, salário, porte da empresa, anos de crise e o fim do PSI). O que encontramos de mais claro não é sobre emprego, e sim sobre **para onde o dinheiro vai**." Ver a seção 3.
 
 ## 1. H4: setor (o emprego do setor financiado cresce?)
 
@@ -77,7 +78,26 @@ Coeficientes por defasagem (principal): t−0: +0,56%; t−1: −0,45%; t−2: �
 
 **Resultado (ASSOCIAÇÃO).** IPCA: +0,09% (p bootstrap 0,721). Volume: +0,19% (p bootstrap 0,360). Como o emprego (H1) deu zero, o PIB por trabalhador praticamente repete o PIB (H2): o pequeno sinal no PIB em volume reaparece aqui, e nada no IPCA.
 
-**Salário médio real: NÃO RODADO.** A D-016 pede o salário médio real como segundo resultado da H5, mas **nenhuma base baixada tem salário**: o arquivo de estabelecimentos da RAIS (D-006, D-012) traz só a contagem de vínculos, e as Contas Regionais 2002–2023 trazem PIB e valor adicionado, não remunerações. Não inventamos uma variável substituta. A fonte já foi decidida (D-020: CEMPRE do IBGE); roda na T-29, depois da verificação do Perplexity (T-28).
+### 2b. H5 salário (T-29, D-027)
+
+**Pergunta.** Se o crédito deixa as empresas mais produtivas, parte disso pode aparecer no **salário**, mesmo sem mais vagas.
+
+**Medida.** O **salário médio mensal** publicado pelo IBGE no CEMPRE (Cadastro Central de Empresas; variável 10143; tabela 1685 para 2006–2021 e 9509 para 2022–2023), levado a R$ de 2024 pelo IPCA médio do ano (D-007). O IBGE calcula essa média dividindo a massa salarial do ano pelo número médio de assalariados e por 13 (inclui o 13º). A D-027 trocou a razão anual da D-020 por esta medida porque é a que qualquer leitor confere no SIDRA. Mesmo modelo da D-005. O CEMPRE inclui administração pública e entidades sem fins lucrativos, como a RAIS.
+
+| Especificação | N | Efeito acumulado | EP | p (EP agrupado) | p (bootstrap) |
+|---|---|---|---|---|---|
+| Salário médio mensal real (CEMPRE), 2007–2023 | 459 | +0,01% | 0,09 | 0,935 | 0,932 |
+| Salário médio mensal real, até 2021 (sem a quebra do CEMPRE) | 405 | +0,03% | 0,09 | 0,701 | 0,696 |
+
+**Resultado (ASSOCIAÇÃO).** Somando os 5 anos, 1 p.p. do PIB desembolsado está associado a um salário médio real **+0,01%** (p bootstrap 0,932). Não dá para distinguir de zero: o crédito também não aparece no salário. Até 2021, sem a quebra: +0,03% (p bootstrap 0,696).
+
+**Checagens.**
+- 27 UFs × 18 anos (2006–2023) do CEMPRE, sem célula em sigilo; 0 UF-ano do painel sem salário em 2006–2023.
+- A fórmula do IBGE (salários ÷ assalariado médio ÷ 13) reproduz a variável 10143: diferença máxima de 0,0006% (só arredondamento).
+- Exemplo: RO, 2023: salário médio mensal do IBGE R$ 3.277,32; a razão antiga da D-020 dividida por 12 daria R$ 3.526,15. As variações anuais das duas medidas têm correlação de 0,61.
+- Mediana entre as UFs do salário real: R$ 2.699 em 2006 e R$ 3.420 em 2023 (R$ de 2024).
+
+**Quebra de 2022.** O CEMPRE mudou de metodologia em 2022 (nova tabela, 9509) e, em 2023, o setor público passou a declarar pelo eSocial. O degrau atinge todos os estados no mesmo ano, e o efeito fixo de ano o absorve; o que sobra (o degrau ser diferente entre estados) é o que a versão até 2021 testa. 2002–2005 não foram reconstruídos (D-027).
 
 ## 3. H6: focalização (para onde vai o dinheiro?)
 
@@ -200,15 +220,15 @@ A linha "anos normais" é o efeito acumulado fora da crise no mesmo modelo; a li
 
 ## 7. A família de testes e a correção de Holm
 
-Família = o teste principal de cada pergunta: H1 e H2 (T-10, p do bootstrap de lá), H4, H5 (duas medidas), H6 (três variáveis contínuas e a região em conjunto), H7 (MPME e grandes), H8 (interação com a crise; fase 2, D-025) e D-017 (primeiro estágio, emprego e as duas medidas de PIB). Total: 17 testes. As especificações de robustez **não** entram na família: elas servem para ver se o teste principal é frágil, não para dar mais chances de achar algo.
+Família = o teste principal de cada pergunta: H1 e H2 (T-10, p do bootstrap de lá), H4, H5 (PIB por trabalhador nas duas medidas e salário, T-29), H6 (três variáveis contínuas e a região em conjunto), H7 (MPME e grandes), H8 (interação com a crise; fase 2, D-025) e D-017 (primeiro estágio, emprego e as duas medidas de PIB). Total: 18 testes. As especificações de robustez **não** entram na família: elas servem para ver se o teste principal é frágil, não para dar mais chances de achar algo.
 
-Holm, em uma frase: ordena os p-valores do menor para o maior e multiplica o 1º pelo número de testes (17), o 2º por 16, e assim por diante, sem deixar a ordem inverter.
+Holm, em uma frase: ordena os p-valores do menor para o maior e multiplica o 1º pelo número de testes (18), o 2º por 17, e assim por diante, sem deixar a ordem inverter.
 
 ## 8. Premissas, falhas e limites
 
 1. **ASSOCIAÇÃO em tudo.** O BNDES escolhe onde emprestar; nenhum desses coeficientes diz "o crédito causou".
 2. **H4:** o setor do crédito é o do cliente, não o do emprego gerado; fusões de seções para casar as duas classificações (listadas acima).
-3. **H5:** sem salário por enquanto (D-020, T-29). O PIB por trabalhador usa o emprego **formal** no denominador; mudanças na formalização mexem no indicador. As versões até 2021 evitam a quebra da RAIS (D-013).
+3. **H5:** o salário (T-29) é o salário médio mensal do CEMPRE, que mede outra população que a RAIS (unidades locais do cadastro do IBGE) e começa em 2006; 2022–2023 são quebra. O PIB por trabalhador usa o emprego **formal** no denominador; mudanças na formalização mexem no indicador. As versões até 2021 evitam a quebra da RAIS (D-013).
 4. **H6:** crescimento passado medido como média de 3 anos (t−1 a t−3) para não depender de um ano atípico. Escolha nossa; o PIB por habitante usa a população projetada (D-015).
 5. **D-017:** taxa fixa como marca do PSI; ano-base 2015 (robustez: 2014). O fim do PSI coincide com a recessão de 2015–2016 e com a TLP em 2018, então o pós-choque mistura eventos. A linha do tempo (T-24) mostra esses marcos.
 6. **H7:** na base mensal, o setor público entra como "grande" (na base de operações, cerca de 18% do porte grande é setor público); a robustez com a base de operações sem setor público mostra o tamanho disso. O porte é o informado pelo BNDES na liberação.
@@ -218,5 +238,5 @@ Holm, em uma frase: ordena os p-valores do menor para o maior e multiplica o 1º
 ## 9. Decisões já tomadas e pendências
 
 - **Ano-base do PSI (D-021):** 2015 como principal e 2014 como robustez.
-- **Salário da H5 (D-020):** CEMPRE do IBGE; o Perplexity verifica a fonte (T-28) e o Claude roda (T-29).
+- **Salário da H5 (D-020, D-027):** salário médio mensal do CEMPRE (variável 10143), 2006–2023, com versão até 2021; rodado na T-29.
 - **Desenho da fase 2 (D-025):** H7 pela base mensal, H8 como interação com o ano de crise, uma família de Holm só.
