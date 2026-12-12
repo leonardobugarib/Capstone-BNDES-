@@ -2,6 +2,62 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-12 (1) · T-11 (robustez da H1 e da H2)
+**Data:** 2026-12-12
+**IDs das tarefas:** T-11 (C)
+**Decisões usadas:** D-002 (município como robustez), D-004 (setor público como robustez), D-005, D-007, D-011 (Mercado de Capitais fora do principal), D-013 (até 2021)
+**Commit / branch:** main
+**Pedido ao revisor:** entra na T-13. Olhar sobretudo o desenho do teste por município e o tratamento do setor público (b).
+
+**O que foi feito**
+1. RAIS reagregada por município × ano a partir dos mesmos brutos da T-18 (`src/rais_municipio.py`).
+2. PIB dos Municípios baixado do SIDRA (tabela 5938, n6, 2002–2023; `data/raw/ibge_pib_municipios_2026-12-12.json`, no manifesto).
+3. Base mensal do BNDES agregada por código do município (mesmo filtro de crédito elegível do principal).
+4. Cinco testes de robustez, cada um mudando uma escolha, com H1 (emprego), H2 (PIB pelo IPCA) e, por UF, o PIB em volume. Regra de "muda?" escrita no código antes de rodar.
+
+**Arquivos produzidos**
+- Código: `src/robustness.py`, `src/rais_municipio.py` (novos); `src/download.py` (fonte `ibge_pib_municipios`). Testes: `tests/test_robustness.py` (o estimador por município bate com o PanelOLS em painel desbalanceado; regra do veredito). 21 de 21 passam.
+- Tabelas: `outputs/tables/t11_robustez.md`, `t11_robustez.csv`. Intermediários: `data/processed/rais_mun_ano.csv`, `painel_mun_ano.csv`, `bndes_desembolso_mun_ano.csv`, `bndes_operacoes_uf_ano_publico.csv`.
+
+**Checagens de dados**
+| Checagem | Resultado |
+|---|---|
+| RAIS por município × RAIS por UF (soma por ano) | Igual; diferença máxima 1.925 vínculos (2022) = vínculos com município inválido, já registrados na T-05. 2021–2023 batem com o oficial do MTE |
+| BNDES por município × painel por UF | Total igual (R$ 1.766,0 bi nominais); **21,8% (R$ 384,8 bi) está no código 9999998 "DIVERSOS"** (projeto em vários municípios) e fica fora do teste (a); 12% a 39% conforme o ano |
+| RAIS × PIB municipal | 0,00% dos vínculos sem PIB municipal; 74 município-ano sem RAIS |
+| Linha principal × T-10 | Idêntica (H1 +0,00%, p 0,984; H2 +0,09%, p 0,402; volume +0,19%, p 0,029) |
+| Crédito elegível + Mercado de Capitais × painel | Elegível bate com o painel (diferença 0,0); Mercado de Capitais = R$ 114 bi (6,1%) |
+| Setor público na base de operações | 12,9% do valor desembolsado reembolsável sem `IE` (R$ 178 bi nominais) |
+| Tratamento por município | 16% dos município-ano com zero; p99 = 15,1% do PIB; máximo 2.371% |
+
+**Especificações rodadas**
+- Por UF: o mesmo modelo e o mesmo código da T-10 (PanelOLS, EP agrupado por UF, wild bootstrap WCR por UF, 9.999 repetições), trocando só o tratamento ou a amostra.
+- Por município: Δln(y)ₘₜ = Σₖ βₖ·desembolsoₘ,ₜ₋ₖ (% do PIB municipal) + αₘ + λₜ + ε, 2006–2023; efeitos fixos por projeções alternadas; EP agrupado por UF (e por município, ao lado); bootstrap por UF. Variante com o tratamento limitado ao percentil 99 (sensibilidade que **não** estava na D-002, marcada como extra).
+
+**Principais resultados (ASSOCIAÇÃO)**
+1. H1 e H2 (IPCA) não mudam em nenhum dos 14 testes. Por município: emprego −0,01% (p bootstrap 0,648), PIB +0,03% (p 0,086).
+2. Setor público: só empresas e com setor público dão quase o mesmo número (diferença < 0,05 p.p.).
+3. O sinal fraco do PIB em volume se mantém com Mercado de Capitais, sem SP/RJ/DF e até 2021, mas cai para p 0,076 (só empresas) e 0,065 (com setor público) na base de operações, com efeito parecido (+0,16%, +0,15%).
+
+**Premissas adotadas**
+- "Com setor público" só é testável na base de operações (valor no ano do contrato), porque a base mensal não tem a natureza do cliente; a base mensal já contém o setor público.
+- "Sem Mercado de Capitais" é o próprio principal; a robustez o inclui.
+- Município do BNDES = `municipio_codigo` da base mensal; "DIVERSOS" fora.
+
+**Falhas / o que não funcionou**
+- 22% do crédito não tem município: o teste (a) olha só o crédito com município definido, que pode ser diferente (projetos menores e mais locais).
+- O município do BNDES provavelmente é o do cliente (regra geográfica não documentada; revisão de 12/11).
+- PIB em volume não existe por município.
+
+**Perguntas para o revisor (Perplexity, T-13)**
+1. Agrupar o erro por UF num painel de municípios é a escolha conservadora certa? A literatura de crédito do BNDES por município (ex.: estudos com RAIS municipal) agrupa como?
+2. Há documentação do BNDES sobre o código 9999998 "DIVERSOS" e sobre a regra do município na base mensal?
+3. A sensibilidade com o tratamento limitado ao percentil 99 é defensável, ou a literatura usa outra normalização (por habitante, por emprego inicial)?
+
+**Perguntas para o Leonardo**
+1. A tabela do relatório e dos slides deve mostrar o PIB em volume como "frágil" (cai na base de operações), como está no texto da T-11?
+
+---
 ## 2026-12-03 (3) · T-26 (H7 porte e H8 crise, fase 2 da D-016)
 **Data:** 2026-12-03
 **IDs das tarefas:** T-26 (C)

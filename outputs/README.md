@@ -18,6 +18,7 @@ Tudo aqui é gerado por código em `src/`. Nada é digitado à mão. Todo texto 
 | **Hipóteses alternativas** (T-25 e T-26: H4 setor, H5 produtividade, H6 focalização, H7 porte, H8 crise = associação; estudo de evento do PSI, D-017; p de Holm sobre 17 testes) | [`tables/t25_hipoteses.md`](tables/t25_hipoteses.md), [`tables/t25_coeficientes.csv`](tables/t25_coeficientes.csv), [`figures/t25_coeficientes.png`](figures/t25_coeficientes.png), [`figures/t25_evento_psi.png`](figures/t25_evento_psi.png) | `src/hypotheses.py`, `src/hypotheses_fase2.py`, `src/t25_figures.py` |
 | **Desembolso por era** (D-019: Brasil e regiões com as eras da linha do tempo ao fundo; descritivo) | [`figures/t25_desembolso_eras.png`](figures/t25_desembolso_eras.png) | `src/t25_figures.py` (eras: `src/timeline.py`) |
 | **Custo fiscal** (T-12: subsídio implícito por contrato, 3 cenários, por ano, indexador e UF; cobertura; robustez com teto, sem spread e setor público; descritivo) | [`tables/t12_custo_fiscal.md`](tables/t12_custo_fiscal.md), [`tables/t12_custo_fiscal.csv`](tables/t12_custo_fiscal.csv), [`figures/t12_subsidio_ano.png`](figures/t12_subsidio_ano.png) | `src/fiscal_cost.py`, `src/t12_figures.py` |
+| **Robustez do modelo principal** (T-11: município como unidade, setor público, Mercado de Capitais, sem SP/RJ/DF, até 2021; tabela única com "muda?"; associação) | [`tables/t11_robustez.md`](tables/t11_robustez.md), [`tables/t11_robustez.csv`](tables/t11_robustez.csv) | `src/robustness.py` (RAIS por município: `src/rais_municipio.py`) |
 | Memorando de viabilidade (T-07) | `feasibility_memo.md` | ainda não escrito |
 
 Para regenerar tudo, a partir da raiz do repositório:
@@ -38,4 +39,6 @@ python -m src.hypotheses      # T-25 e T-26; ~3 min (bootstrap)
 python -m src.t25_figures
 python -m src.fiscal_cost --refazer  # T-12; ~1 min
 python -m src.t12_figures
+python -m src.rais_municipio # T-11 (a); ~25 min; relê os brutos da RAIS
+python -m src.robustness      # T-11; ~20 min (bootstrap por município)
 ```

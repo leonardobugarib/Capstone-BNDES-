@@ -1,8 +1,10 @@
-# Onde estamos (atualizado em 2026-12-03)
+# Onde estamos (atualizado em 2026-12-12)
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
 
 ## Em uma frase
+**12/12:** robustez da H1 e da H2 (T-11) feita. O nulo do emprego e do PIB pelo IPCA se mantém em todos os 14 testes, inclusive com os 5.570 municípios como unidade. O sinal fraco do PIB em volume é frágil: some quando o crédito é medido pela base de operações. A T-26 (H7 e H8) foi reproduzida do zero e commitada.
+
 **03/12 (noite):** H7 porte e H8 crise (T-26) rodadas com o desenho da D-025: as duas são nulas. A região (H6) segue como o único resultado que passa em Holm, agora com 17 testes.
 
 **03/12 (tarde):** custo fiscal (T-12) calculado nos três cenários. O subsídio se concentra em 2011–2017 (PSI e TJLP); a partir de 2018, com a TLP, os contratos passam a cobrar mais que o custo do Tesouro. Falta a calibração contra o número oficial (T-30, Perplexity).
@@ -21,6 +23,7 @@
 | Estudo de evento (TLP e PSI, D-017) | 🔴 nenhum dos dois choques gera primeiro estágio: reportar como nulo | — |
 | Linha do tempo (T-24) | 🟢 pesquisa feita com fontes primárias; eras e lista da H8 aprovadas (D-022) | Perplexity; Leonardo |
 | Custo fiscal (T-12) | 🟢 calculado nos 3 cenários (D-023); 🟡 calibração contra o número oficial pendente (T-30) | Claude; Perplexity |
+| Robustez da H1/H2 (T-11) | 🟢 feita em 12/12: nada muda na H1 nem na H2 (IPCA); PIB em volume frágil | Claude |
 | Revisão independente (T-13) | ⚪ handoff pronto | Perplexity |
 
 ## O que os testes mostram (detalhe em `outputs/tables/t25_hipoteses.md`)
@@ -34,6 +37,13 @@ Todos são **ASSOCIAÇÃO**. Fizemos 17 testes principais (D-025: uma família s
 - **H8 crise (T-26):** no ano de queda do PIB, o crédito dos 5 anos anteriores não segura o emprego (−0,46%, p 0,16; o sinal é até o oposto de um amortecedor).
 - **Holm com 17 testes:** a região continua passando (0,039), e é o único resultado na direção prevista.
 - **Como contar na banca:** "Procuramos o efeito em seis lugares, com regras registradas antes de rodar: emprego total, setor financiado, produtividade, porte da empresa, anos de crise e o fim do PSI. Não está em nenhum deles. O que os dados mostram com clareza é a geografia do crédito."
+
+## Robustez (T-11, detalhe em `outputs/tables/t11_robustez.md`)
+ASSOCIAÇÃO. Mudamos uma escolha de cada vez e vimos se a conclusão se mantém (regra fixada antes de rodar).
+- **(a) Município como unidade:** 5.570 municípios em vez de 27 UFs. Emprego −0,01% (p 0,648), PIB +0,03% (p 0,086). Nulo. Ficam fora 22% do crédito, marcado como "DIVERSOS" (projetos em vários municípios).
+- **(b) Setor público:** a base mensal não separa o setor público, então comparamos na base de operações. Com e sem estados e municípios, o número quase não muda.
+- **(c) Com Mercado de Capitais, (d) sem SP, RJ e DF, (e) até 2021:** nada muda.
+- **PIB em volume:** o sinal fraco (+0,19%, p 0,029) se mantém em (c), (d) e (e), mas cai para p 0,065–0,076 na base de operações. Tamanho parecido, evidência frágil.
 
 ## Custo fiscal (T-12, detalhe em `outputs/tables/t12_custo_fiscal.md`)
 DESCRITIVO. Subsídio = quanto o Tesouro deixa de ganhar ao emprestar mais barato que o próprio custo de captação, contrato a contrato, trazido para a data da contratação (D-001, D-023).
@@ -61,10 +71,10 @@ Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do
    - `T-29 | H5 salário médio real (CEMPRE) | A fazer | Claude | outputs/tables/t25_hipoteses.md`
    - `T-12 | Custo fiscal nos 3 cenários | Feito 03/12 | Claude | outputs/tables/t12_custo_fiscal.md`
    - `T-30 | Calibração do custo fiscal (Boletim do Tesouro) | A fazer | Perplexity | TASKS.md`
-   - `T-26 | H7 porte e H8 crise | Feito 03/12 | Claude | outputs/tables/t25_hipoteses.md`
+   - `T-26 | H7 porte e H8 crise | Feito 03/12, commitado 12/12 | Claude | outputs/tables/t25_hipoteses.md`
+   - `T-11 | Robustez H1/H2 (município, setor público, MC, sem SP/RJ/DF, até 2021) | Feito 12/12 | Claude | outputs/tables/t11_robustez.md`
 
 ## Próximos passos do Claude
-- T-11: testes de robustez do modelo principal (município, setor público, sem Mercado de Capitais).
 - T-14/T-15: rascunho do site, slides e relatório (até 12/12).
 - T-29: H5 salário, depois da verificação do CEMPRE pelo Perplexity (T-28).
 
@@ -75,6 +85,7 @@ Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do
 | Desembolso por era | `outputs/figures/t25_desembolso_eras.png` |
 | Custo fiscal | `outputs/tables/t12_custo_fiscal.md`, `outputs/figures/t12_subsidio_ano.png` |
 | Linha do tempo | `research/contexto_macro.md` (resumo), `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md` (integral; JSON bruto ao lado), `data/processed/linha_do_tempo.csv` |
+| Robustez H1/H2 | `outputs/tables/t11_robustez.md` |
 | Modelos H1/H2 e TLP | `outputs/tables/t10_modelos.md`, `outputs/figures/t10_estudo_evento.png` |
 | Painel analítico e dicionário | `data/processed/painel_uf_ano.csv`, `outputs/tables/dicionario_painel.md` |
 | Código | `src/README.md` (ordem de execução) |

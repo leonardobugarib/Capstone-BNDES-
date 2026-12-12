@@ -165,6 +165,13 @@ SOURCES: list[Source] = [
         "https://ftp.ibge.gov.br/Contas_Regionais/2023/xls/Especiais_2002_2023_xls.zip",
         "zip", 1, "Contas Regionais 2002-2023 (IBGE), tabelas especiais; Tabela 3 = série encadeada do volume do PIB por UF",
     ),
+    # T-11 (a) / D-002 (2026-12-12): PIB dos Municípios, para o teste com o município como unidade.
+    # Um pedido por ano (o SIDRA limita o número de valores por consulta).
+    Source(
+        "ibge_pib_municipios",
+        [f"{SIDRA}/t/5938/n6/all/v/37/p/{a}?formato=json" for a in range(2002, 2024)],
+        "json", 30, "SIDRA 5938, v37: PIB a preços correntes (R$ mil), por município, 2002-2023 (S-004)",
+    ),
 ]
 
 
