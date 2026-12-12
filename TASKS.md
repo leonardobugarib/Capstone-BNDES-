@@ -3,12 +3,18 @@
 > Responsável: L = Leonardo, P = Perplexity, C = Claude.
 > Visão de uma página: `STATUS.md`.
 
-## AGORA: reta final até 15/12
-| ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
-|---|---|---|---|---|---|
-| T-26 | Fase 2: H7 porte e H8 amortecedor de crise (D-016; H8 com a lista da D-022) | C | painel, base de operações | Seção nova em `outputs/tables/t25_hipoteses.md` | A FAZER (até 06/12) |
-| T-11 | Testes de robustez (município como unidade, D-002; setor público, D-004; sem Mercado de Capitais etc.) | C | T-10 | Tabelas em `outputs/tables/` | A FAZER (depois da T-23) |
-| T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
+## AGORA: reta final até 15/12 (plano de 12/12, D-025)
+| ID | Tarefa | Resp. | Pronta quando | Prazo |
+|---|---|---|---|---|
+| T-26 | H7 porte e H8 crise (D-016, lista da D-022) | C | Seção nova em `outputs/tables/t25_hipoteses.md` | 12/12 |
+| T-11 | Robustez: município (D-002), setor público (D-004), sem Mercado de Capitais, sem SP/RJ/DF, até 2021 | C | `outputs/tables/t11_robustez.md` | 12/12 |
+| T-28 → T-29 | Salário médio pelo CEMPRE: verificar a fonte (P, via API) e rodar a H5 salário (C) | P → C | Linha nova em `t25_hipoteses.md` | 13/12 |
+| T-30 | Calibração do custo fiscal com o Boletim do Tesouro + significado de TJ462 e de `juros` na taxa fixa (P, via API); aplicar na T-12 (C) | P → C | Tabela de calibração em `t12_custo_fiscal.md` | 13/12 |
+| T-32 | LightGBM + SHAP exploratório (D-025) | C | `outputs/tables/t32_lightgbm.md` + figuras | 13/12 |
+| T-33 | Painel interativo HoloViz/Panel: mapa, ranking, simulador de custo e distribuição (D-025) | C | `site/painel.html` | 13/12 |
+| T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 |
+| T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-025) + site Quarto | C rascunha, L aprova | `site/` e `outputs/apresentacao/` | 14/12 |
+| T-03 | Registrar o resultado da reunião de 19/11 no PROJECT_BRIEF | L | Nenhum A DEFINIR | já |
 
 ## PRÓXIMAS
 | ID | Tarefa | Resp. | Pronta quando |

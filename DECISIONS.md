@@ -30,6 +30,7 @@
 | D-022 | Eras da linha do tempo e lista de anos da H8 | APROVADA | (1) As 7 eras da T-24 (2002–2007 a 2023, incluindo a era de um ano só, 2023) nos gráficos e na narrativa; (2) H8 com 2009, 2015, 2016 e 2020, rotulados como "anos de queda do PIB anual (IBGE)"; a lista do CODACE (que inclui 2003, 2008 e 2014) só é citada no texto | As eras têm fonte primária (T-24); o rótulo evita confundir queda do PIB anual com recessão datada pelo CODACE | Lista do CODACE na H8; eras redesenhadas | 2026-12-03 |
 | D-023 | Como calcular o subsídio de cada contrato (T-12, D-001) | APROVADA | (1) Visão na contratação: taxas do mês da contratação mantidas pela vida do contrato, valor presente na contratação; (2) saldo cheio na carência e amortização constante depois (saldo literal "valor × prazo" só como teto, na robustez); (3) inflação esperada = Focus do BCB (mediana do IPCA 12 meses à frente) para TLP, IPCA e cenário NTN-B; (4) indexadores sem fórmula verificada (TJ462, US$/cesta, taxa fixa em US$, CDI, TR e outros) fora do cálculo, numa tabela de cobertura | Não exige projetar juros futuros; perfil de saldo realista; coerente com a visão na contratação; não inventa taxa para indexador sem definição | Caminho realizado das taxas; saldo cheio o prazo todo; IPCA passado; TJ462 como TJLP | 2026-12-03 |
 | D-024 | Manchete do custo fiscal (T-12) | APROVADA | Principal continua a D-001 (taxa do contrato, com spread); toda apresentação mostra também a versão sem spread e separa 2011–2017 de 2018–2023 | O total líquido mistura subsídio de política (PSI, TJLP) com o preço do risco embutido no spread da era da TLP; mostrar as duas versões evita esconder isso | Trocar a principal para sem spread; só o total líquido | 2026-12-03 |
+| D-025 | Opcionais liberados e versão oficial da apresentação | APROVADA | (1) Rodar também os opcionais da D-018: robustez completa (T-11), LightGBM + SHAP (T-32) e painel interativo (T-33); (2) o simulador passa a ser de **custo fiscal e distribuição** (cenário de juros, período, UF; "e se o crédito seguisse a população?"), não de empregos, porque não há efeito em emprego para simular; (3) o deck de 09 e 10/12 é só teste: a versão oficial (T-15) é refeita a partir de `outputs/` depois das análises, no roteiro do orientador (7 blocos, 20 min) | O Leonardo tem dias livres até 15/12; um simulador de empregos com efeito nulo seria enganoso | Manter opcionais fora | 2026-12-12 |
 
 ## Detalhamento
 
@@ -204,6 +205,14 @@
 - **Evidência:** `outputs/tables/t12_custo_fiscal.md` (resumo e seção 5).
 - **Consequências:** nenhuma mudança no cálculo; regra para o relatório, o site e os slides (T-14/T-15).
 - **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude)
+
+### D-025 - Opcionais liberados e versão oficial da apresentação
+- **Status:** APROVADA
+- **Em uma frase:** com alguns dias livres, rodamos tudo o que era opcional, mas sem prometer o que os dados não mostram.
+- **LightGBM + SHAP (T-32):** árvore de decisão em conjunto que procura padrões que o modelo linear não vê (efeitos não lineares e combinações de estado, setor e período). Com 594 observações, é **exploratório**: validação fora do tempo (treino até 2016, teste 2017 a 2023), comparação com um modelo ingênuo e SHAP só para descrever, nunca como causa.
+- **Painel interativo (T-33):** HoloViz/Panel (D-010), exportado em HTML para o site e a demonstração: mapa por UF, ranking e o simulador de custo fiscal e distribuição.
+- **Apresentação oficial (T-15):** refeita a partir das tabelas e figuras finais em `outputs/`, nos 7 blocos do Prof. Michel (problema 2 min, dados 2, metodologia 3, resultados 4, demonstração 3, impacto e limitações 2, conclusão 2). O deck de teste serve só de rascunho de estrutura.
+- **Aprovada por Leonardo em:** 2026-12-12 (no chat com o Claude)
 
 ### D-000: Título (modelo)
 - **Status:** 

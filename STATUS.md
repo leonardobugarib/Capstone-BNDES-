@@ -1,8 +1,10 @@
-# Onde estamos (atualizado em 2026-12-03)
+# Onde estamos (atualizado em 2026-12-12)
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
 
 ## Em uma frase
+**12/12:** nada foi executado desde 03/12. O Leonardo liberou os opcionais (D-025): robustez completa, LightGBM + SHAP e painel interativo com simulador de custo fiscal. O deck de 09–10/12 foi só teste; a versão oficial sai das tabelas finais. Plano dia a dia em `TASKS.md` (AGORA).
+
 **03/12 (tarde):** custo fiscal (T-12) calculado nos três cenários. O subsídio se concentra em 2011–2017 (PSI e TJLP); a partir de 2018, com a TLP, os contratos passam a cobrar mais que o custo do Tesouro. Falta a calibração contra o número oficial (T-30, Perplexity).
 
 **03/12 (manhã):** conferi e refiz do zero a T-24 e a T-25: os números são idênticos aos de 30/11 (o código reproduz tudo em cerca de 1 minuto). Corrigi três pontos de texto e um gráfico (lista no handoff de 03/12). Tudo foi commitado em 03/12, com as decisões D-020 a D-022.
@@ -58,8 +60,7 @@ Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do
    - `T-30 | Calibração do custo fiscal (Boletim do Tesouro) | A fazer | Perplexity | TASKS.md`
 
 ## Próximos passos do Claude
-- T-26: H7 porte e H8 crise (até 06/12; a H8 usa a lista da D-022).
-- T-29: H5 salário, depois da verificação do CEMPRE pelo Perplexity (T-28).
+Ver `TASKS.md` (AGORA): 12/12 T-26 e T-11; 13/12 T-28/29, T-30, T-32, T-33; 14/12 T-13, relatório, site e apresentação oficial.
 
 ## Onde encontrar
 | O que | Onde |
