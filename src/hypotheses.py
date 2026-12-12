@@ -1,4 +1,4 @@
-"""T-25: fase 1 das hipóteses alternativas (D-016) e robustez do estudo de evento (D-017).
+"""T-25 e T-26: hipóteses alternativas H4 a H8 (D-016, D-025) e robustez do estudo de evento (D-017).
 
 Por que existe: a H1 (emprego total do estado) deu nula na T-10. Aqui testamos onde um
 efeito poderia estar escondido e para onde o dinheiro vai. **Tudo é ASSOCIAÇÃO**, exceto o
@@ -12,6 +12,8 @@ estudo de evento, que só seria causal se passasse nos testes (e mesmo assim com
   dados baixados (ver relatório).
 - **H6 focalização.** O que explica o desembolso por habitante: PIB por habitante do ano
   anterior, crescimento passado do emprego e do PIB e região.
+- **H7 porte e H8 crise (T-26, D-025).** Em `src/hypotheses_fase2.py`; entram aqui no relatório
+  e na família de Holm (17 testes).
 - **D-017.** Estudo de evento com a participação de TAXA FIXA (o canal do PSI) no valor
   contratado em 2012-2014 como exposição, e o fim do PSI como choque.
 
@@ -39,10 +41,12 @@ from linearmodels.panel import PanelOLS
 from scipy import stats
 
 from src.analysis import TRAT, carrega, soma, twfe
+from src.hypotheses_fase2 import h7_porte, h8_crise
 from src.build_panel import LAGS
 from src.profile_data import UFS, latest, to_number
 from src.merge_bases import _expand_codes, norm
 from src.profile_data import ROOT, _br
+from src.timeline import QUEDA_PIB_IBGE
 
 PROC = ROOT / "data" / "processed"
 OUT_MD = ROOT / "outputs" / "tables" / "t25_hipoteses.md"
@@ -474,7 +478,7 @@ def veredito(p_boot: float, p_holm: float, contrario: bool = False) -> str:
 
 
 def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd.DataFrame, psi: pd.Series,
-              ex_psi: pd.DataFrame, reps: int) -> str:
+              ex_psi: pd.DataFrame, reps: int, info7: dict) -> str:
     hoje = dt.date.today().isoformat()
     f = fam.set_index("id")
 
@@ -491,7 +495,7 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
     fixa_tes = emp_ex["valor_taxa_fixa_tesouro"].sum() / emp_ex["valor_taxa_fixa"].sum()
     psi_s = psi.sort_values()
 
-    L = [f"# T-25: hipóteses alternativas H4 a H6 (D-016) e estudo de evento do PSI (D-017)", "",
+    L = [f"# T-25 e T-26: hipóteses alternativas H4 a H8 (D-016, D-025) e estudo de evento do PSI (D-017)", "",
          f"> Gerado por `src/hypotheses.py` em {hoje}. **Tudo é ASSOCIAÇÃO**, menos o estudo de evento, que só "
          "poderia ser lido como causal se passasse nos testes, e **não passa** (seção 4). "
          f"Erros agrupados por UF; p-valor principal = wild cluster bootstrap por UF ({_br(reps)} repetições), como na T-10.", "",
@@ -504,7 +508,8 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
          "| Hipótese (resultado) | O que o número diz | p (bootstrap) | p (Holm) | Leitura |", "|---|---|---|---|---|"]
     L += [lin(i) for i in fam["id"]]
     L += ["", "**Em uma frase:** " + frase_resumo(fam), "",
-          "**Como contar na banca:** \"Testamos, com regras registradas antes de rodar, quatro lugares onde o efeito do BNDES poderia estar escondido. "
+          "**Como contar na banca:** \"Testamos, com regras registradas antes de rodar, vários lugares onde o efeito do BNDES poderia estar escondido "
+          "(setor, produtividade, porte da empresa, anos de crise e o fim do PSI). "
           "O que encontramos de mais claro não é sobre emprego, e sim sobre **para onde o dinheiro vai**.\" Ver a seção 3.", ""]
 
     # ---------- H4
@@ -549,7 +554,7 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
           "Como o emprego (H1) deu zero, o PIB por trabalhador praticamente repete o PIB (H2): o pequeno sinal no PIB em volume reaparece aqui, e nada no IPCA.", "",
           "**Salário médio real: NÃO RODADO.** A D-016 pede o salário médio real como segundo resultado da H5, mas **nenhuma base baixada tem salário**: "
           "o arquivo de estabelecimentos da RAIS (D-006, D-012) traz só a contagem de vínculos, e as Contas Regionais 2002–2023 trazem PIB e valor adicionado, não remunerações. "
-          "Não inventamos uma variável substituta. Opções na seção 7.", ""]
+          "Não inventamos uma variável substituta. A fonte já foi decidida (D-020: CEMPRE do IBGE); roda na T-29, depois da verificação do Perplexity (T-28).", ""]
 
     # ---------- H6
     L += ["## 3. H6: focalização (para onde vai o dinheiro?)", "",
@@ -592,29 +597,104 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
             L.append(f"| {rot} | {ROT_ES[y]} | {_pct(r['media_pos'])} | {_p(r['media_pos_p'])} | {_p(r['media_pos_p_boot'])} | {_p(r['p_pre'])} | {_p(r['p_pre_boot'])} |")
     L += ["", leitura_psi(es_m, es), "", "Gráfico: `outputs/figures/t25_evento_psi.png` (com as eras da linha do tempo ao fundo).", ""]
 
+    L += secao_h7(t, info7) + secao_h8(t)
+
     # ---------- Holm
-    L += ["## 5. A família de testes e a correção de Holm", "",
-          f"Família = o teste principal de cada pergunta: H1 e H2 (T-10, p do bootstrap de lá), H4, H5 (duas medidas), H6 (três variáveis contínuas e a região em conjunto) "
-          f"e D-017 (primeiro estágio, emprego e as duas medidas de PIB). Total: {len(fam)} testes. As especificações de robustez **não** entram na família: "
+    L += ["## 7. A família de testes e a correção de Holm", "",
+          f"Família = o teste principal de cada pergunta: H1 e H2 (T-10, p do bootstrap de lá), H4, H5 (duas medidas), H6 (três variáveis contínuas e a região em conjunto), "
+          f"H7 (MPME e grandes), H8 (interação com a crise; fase 2, D-025) e D-017 (primeiro estágio, emprego e as duas medidas de PIB). Total: {len(fam)} testes. As especificações de robustez **não** entram na família: "
           "elas servem para ver se o teste principal é frágil, não para dar mais chances de achar algo.", "",
           f"Holm, em uma frase: ordena os p-valores do menor para o maior e multiplica o 1º pelo número de testes ({len(fam)}), o 2º por {len(fam) - 1}, e assim por diante, sem deixar a ordem inverter.", ""]
 
     # ---------- premissas etc.
-    L += ["## 6. Premissas, falhas e limites", "",
+    L += ["## 8. Premissas, falhas e limites", "",
           "1. **ASSOCIAÇÃO em tudo.** O BNDES escolhe onde emprestar; nenhum desses coeficientes diz \"o crédito causou\".",
           "2. **H4:** o setor do crédito é o do cliente, não o do emprego gerado; fusões de seções para casar as duas classificações (listadas acima).",
-          "3. **H5:** sem salário (ver seção 7). O PIB por trabalhador usa o emprego **formal** no denominador; mudanças na formalização mexem no indicador. "
+          "3. **H5:** sem salário por enquanto (D-020, T-29). O PIB por trabalhador usa o emprego **formal** no denominador; mudanças na formalização mexem no indicador. "
           "As versões até 2021 evitam a quebra da RAIS (D-013).",
           "4. **H6:** crescimento passado medido como média de 3 anos (t−1 a t−3) para não depender de um ano atípico. Escolha nossa; o PIB por habitante usa a população projetada (D-015).",
           f"5. **D-017:** taxa fixa como marca do PSI; ano-base {PSI_BASE} (robustez: {PSI_BASE_ALT}). O fim do PSI coincide com a recessão de 2015–2016 e com a TLP em 2018, então o pós-choque mistura eventos. "
           "A linha do tempo (T-24) mostra esses marcos.",
-          "6. **Bootstrap:** 27 grupos; o teste conjunto (Wald) com poucos grupos tende a rejeitar demais, por isso o bootstrap é o p de referência.", "",
-          "## 7. Perguntas para o Leonardo", "",
-          "1. **Salário médio real (H5).** Opções: (a) baixar os microdados de **vínculos** da RAIS no mesmo FTP do MTE (mesma fonte da D-006; arquivos grandes, "
-          "cerca de um dia de download e agregação para 2002–2023); (b) usar o **CEMPRE** do IBGE (salários e pessoal assalariado por UF, via SIDRA; rápido, mas é outra fonte e "
-          "precisa de verificação do Perplexity); (c) retirar o salário da H5 e registrar. **Recomendo (b) agora**, com (a) como conferência só se sobrar tempo depois de 10/12 (D-018). Precisa de decisão nova (D-020).",
-          f"2. **Ano-base do PSI.** Usamos {PSI_BASE}, porque a T-24 achou na Lei 12.096 o fim do prazo geral de contratação em 31/12/2015; {PSI_BASE_ALT} aparece como robustez. Confirma?", ""]
+          "6. **H7:** na base mensal, o setor público entra como \"grande\" (na base de operações, cerca de 18% do porte grande é setor público); "
+          "a robustez com a base de operações sem setor público mostra o tamanho disso. O porte é o informado pelo BNDES na liberação.",
+          "7. **H8:** só 4 anos de crise (2009, 2015, 2016, 2020; D-022) e 27 UFs: pouca informação para separar o efeito da crise. "
+          "A pandemia (2020) é uma crise de outra natureza; a versão sem 2020 mostra se ela domina o resultado.",
+          "8. **Bootstrap:** 27 grupos; o teste conjunto (Wald) com poucos grupos tende a rejeitar demais, por isso o bootstrap é o p de referência.", "",
+          "## 9. Decisões já tomadas e pendências", "",
+          f"- **Ano-base do PSI (D-021):** {PSI_BASE} como principal e {PSI_BASE_ALT} como robustez.",
+          "- **Salário da H5 (D-020):** CEMPRE do IBGE; o Perplexity verifica a fonte (T-28) e o Claude roda (T-29).",
+          "- **Desenho da fase 2 (D-025):** H7 pela base mensal, H8 como interação com o ano de crise, uma família de Holm só.", ""]
     return "\n".join(L)
+
+
+ROT_Y = {"dlog_emprego": "emprego formal", "dlog_pib_real": "PIB real (IPCA)", "dlog_pib_volume": "PIB em volume"}
+
+
+def _tab_rob(d: pd.DataFrame) -> list[str]:
+    L = ["| Especificação | Parte | N | Efeito acumulado | EP | p (EP agrupado) | p (bootstrap) |", "|---|---|---|---|---|---|---|"]
+    for _, r in d.iterrows():
+        L.append(f"| {r['especificacao']} | {r['variavel']} | {_br(r['n'])} | {_pct(r['b'])} | {_br(100 * r['se'], 2)} | {_p(r['p'])} | {_p(r['p_boot'])} |")
+    return L
+
+
+def secao_h7(t: pd.DataFrame, info7: dict) -> list[str]:
+    """Seção do relatório para a H7 (porte), com leitura gerada a partir dos números."""
+    h = t[t["hipotese"] == "H7"].set_index("id")
+    m, g, dif = h.loc["H7-mpme"], h.loc["H7-grande"], h.loc["H7-dif"]
+    def frase(r, quem):
+        sig = r["p_boot"] < 0.05
+        return (f"{quem}: {_pct(r['b'])} de emprego por 1 p.p. do PIB, somando 5 anos (p bootstrap {_p(r['p_boot'])}; "
+                + ("diferente de zero no bootstrap" if sig else "não dá para distinguir de zero") + ")")
+    ops = h[h["especificacao"].str.contains("operações")]
+    L = ["## 5. H7: porte (o crédito a micro, pequenas e médias empresas pesa diferente?)", "",
+         "**Pergunta.** Talvez o crédito a empresas menores, que dependem mais de financiamento, apareça no emprego, e o crédito a grandes, não. "
+         "Analogia: R$ 1 milhão para uma padaria que quer abrir outra loja tende a virar contratação; para uma siderúrgica, pode virar só uma máquina nova.", "",
+         "**Como (D-025).** O mesmo modelo da H1 (efeitos fixos de UF e de ano, defasagens de 0 a 4), mas com o desembolso separado em dois: MPME "
+         "(micro, pequena e média) e grandes, cada um em % do PIB do estado, no mesmo modelo. Base mensal (a mesma da H1): "
+         + ("MPME + grandes = exatamente o desembolso da H1 (diferença de menos de R$ 0,01 por UF-ano). " if info7["dif_max_painel"] < 0.01
+            else f"ATENÇÃO: MPME + grandes difere do desembolso da H1 em até R$ {_br(info7['dif_max_painel'], 0)} por UF-ano. ")
+         + f"As MPMEs ficam com {_br(info7['mpme_pct'], 1)}% do valor de 2002 a 2023.", "",
+         f"**Resultado (ASSOCIAÇÃO).** Crédito a {frase(m, 'MPME')}; crédito a {frase(g, 'grandes')}. "
+         f"Diferença entre os dois: {_pct(dif['b'])} (p bootstrap {_p(dif['p_boot'])}).", ""]
+    L += _tab_rob(h.reset_index())
+    if len(ops):
+        L += ["", f"Na base de operações sem o setor público (robustez), as MPMEs ficam com {_br(info7['ops']['mpme_pct'], 1)}% do valor; "
+              "o valor fica no ano do contrato, não no da liberação."]
+    nulos = m["p_boot"] >= 0.05 and g["p_boot"] >= 0.05
+    vol = h.loc["H7-vol-grande"] if "H7-vol-grande" in h.index else None
+    if nulos:
+        txt = ("**Leitura.** Nenhum dos dois tipos de crédito acompanha o emprego do estado, e a diferença entre eles também não se distingue de zero. "
+               "Ou seja, o nulo da H1 não vem de uma parte que puxa para cima e outra que puxa para baixo. O resultado vale também até 2021 e na base de operações "
+               "sem o setor público.")
+    else:
+        txt = ("**Leitura.** Um dos dois tipos de crédito se distingue de zero no bootstrap: é ali que o efeito estaria escondido (associação; veja no resumo "
+               "se sobrevive a Holm).")
+    if vol is not None and vol["p_boot"] < 0.05:
+        txt += (f" Nas robustezes, o pequeno sinal do PIB em volume que já aparecia na H2 vem do crédito a grandes ({_pct(vol['b'])}, p bootstrap "
+                f"{_p(vol['p_boot'])}); é robustez, fora da família de Holm.")
+    L += ["", txt, ""]
+    return L
+
+
+def secao_h8(t: pd.DataFrame) -> list[str]:
+    """Seção do relatório para a H8 (crise)."""
+    h = t[t["hipotese"] == "H8"].set_index("id")
+    r, base = h.loc["H8"], h.loc["H8-base"]
+    sig = r["p_boot"] < 0.05
+    L = ["## 6. H8: amortecedor de crise (o crédito segura o emprego nos anos ruins?)", "",
+         "**Pergunta.** Talvez o crédito do BNDES não mude o emprego em anos normais, mas ajude a segurar empregos quando a economia cai. "
+         "Analogia: um seguro que não faz diferença no dia a dia, só no acidente.", "",
+         f"**Como (D-025).** O modelo da H1 mais a interação de cada defasagem do desembolso com o ano de queda do PIB anual ({', '.join(map(str, QUEDA_PIB_IBGE))}; D-022). "
+         "O efeito fixo de ano já tira a queda geral daquele ano; a interação pergunta se, **dentro** do ano de crise, os estados que tinham recebido mais crédito "
+         "perderam menos emprego. O teste é a soma das 5 interações.", "",
+         f"**Resultado (ASSOCIAÇÃO).** No ano de crise, a associação entre o crédito dos 5 anos anteriores e o emprego muda em {_pct(r['b'])} "
+         f"por 1 p.p. do PIB, em relação a anos normais (p bootstrap {_p(r['p_boot'])}). "
+         + ("O sinal é negativo, o oposto de um amortecedor (um amortecedor daria um número positivo: mais crédito, menos emprego perdido). " if r["b"] < 0 else "")
+         + ("É diferente de zero no bootstrap; veja no resumo se sobrevive a Holm. " if sig else "Não dá para distinguir de zero: não há sinal de amortecedor. ")
+         + f"Em anos normais, a associação é {_pct(base['b'])} (p bootstrap {_p(base['p_boot'])}).", ""]
+    L += _tab_rob(h.reset_index())
+    L += ["", "A linha \"anos normais\" é o efeito acumulado fora da crise no mesmo modelo; a linha \"interação\" é o que muda no ano de crise.", ""]
+    return L
 
 
 ROT_ES = {"ln_desembolso_real": "Desembolso real (primeiro estágio)", "ln_emprego": "Emprego formal",
@@ -709,6 +789,11 @@ def familia(t: pd.DataFrame, es: pd.DataFrame) -> pd.DataFrame:
         r = tt.loc[i]
         ef = "teste conjunto" if pd.isna(r["b"]) else f"{_br(r['b'], 3)} ({r['unidade']})"
         linhas.append({"id": i, "rotulo": rot, "efeito": ef, "p_boot": r["p_boot"], "b": r["b"], "se": r["se"]})
+    for i, rot, ef in [("H7-mpme", "H7 emprego: crédito a MPME", "por 1 p.p. do PIB, 5 anos"),
+                       ("H7-grande", "H7 emprego: crédito a grandes", "por 1 p.p. do PIB, 5 anos"),
+                       ("H8", "H8 emprego: diferença no ano de crise", "no ano de crise vs anos normais, por 1 p.p. do PIB, 5 anos")]:
+        r = tt.loc[i]
+        linhas.append({"id": i, "rotulo": rot, "efeito": f"{_pct(r['b'])} {ef}", "p_boot": r["p_boot"], "b": r["b"], "se": r["se"]})
     em = es[es["base"] == PSI_BASE].drop_duplicates("y").set_index("y")
     for y, rot in [("ln_desembolso_real", "D-017 PSI: desembolso (1º estágio)"), ("ln_emprego", "D-017 PSI: emprego"),
                    ("ln_pib_real", "D-017 PSI: PIB (IPCA)"), ("ln_pib_volume", "D-017 PSI: PIB em volume")]:
@@ -741,17 +826,21 @@ def main(argv: list[str] | None = None) -> int:
     t5 = h5_produtividade(p, a.reps)
     print("H6 focalização...", flush=True)
     t6, ex6 = h6_focalizacao(p, a.reps)
+    print("H7 porte e H8 crise (T-26)...", flush=True)
+    t7, info7 = h7_porte(p, a.reps, boot_p)
+    t8 = h8_crise(p, a.reps, boot_p)
     print("D-017 PSI...", flush=True)
     es = pd.concat([estudo_evento_psi(p, a.reps, PSI_BASE), estudo_evento_psi(p, a.reps, PSI_BASE_ALT)], ignore_index=True)
-    t = pd.concat([t4, t5, t6], ignore_index=True)
+    t = pd.concat([t4, t5, t6, t7, t8], ignore_index=True)
     fam = familia(t, es)
 
     out = pd.concat([t.assign(tipo="hipotese"),
                      fam.assign(tipo="familia_holm", hipotese=fam["id"].str.split(r"[-:]").str[0]),
                      es.assign(tipo="evento_psi", hipotese="D-017")], ignore_index=True)
     out.to_csv(OUT_CSV, index=False, encoding="utf-8")
-    OUT_MD.write_text(relatorio(t, fam, info4, ex6, es, psi, ex_psi, a.reps), encoding="utf-8")
-    print(fam[["rotulo", "efeito", "p_boot", "p_holm"]].to_string())
+    OUT_MD.write_text(relatorio(t, fam, info4, ex6, es, psi, ex_psi, a.reps, info7), encoding="utf-8")
+    # o console do Windows (cp1252) não imprime "−"; troca o caractere só na tela
+    print(fam[["rotulo", "efeito", "p_boot", "p_holm"]].to_string().encode("ascii", "replace").decode())
     print(f"ok: {OUT_MD.relative_to(ROOT)}, {OUT_CSV.relative_to(ROOT)}")
     return 0
 

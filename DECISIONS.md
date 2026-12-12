@@ -30,6 +30,7 @@
 | D-022 | Eras da linha do tempo e lista de anos da H8 | APROVADA | (1) As 7 eras da T-24 (2002–2007 a 2023, incluindo a era de um ano só, 2023) nos gráficos e na narrativa; (2) H8 com 2009, 2015, 2016 e 2020, rotulados como "anos de queda do PIB anual (IBGE)"; a lista do CODACE (que inclui 2003, 2008 e 2014) só é citada no texto | As eras têm fonte primária (T-24); o rótulo evita confundir queda do PIB anual com recessão datada pelo CODACE | Lista do CODACE na H8; eras redesenhadas | 2026-12-03 |
 | D-023 | Como calcular o subsídio de cada contrato (T-12, D-001) | APROVADA | (1) Visão na contratação: taxas do mês da contratação mantidas pela vida do contrato, valor presente na contratação; (2) saldo cheio na carência e amortização constante depois (saldo literal "valor × prazo" só como teto, na robustez); (3) inflação esperada = Focus do BCB (mediana do IPCA 12 meses à frente) para TLP, IPCA e cenário NTN-B; (4) indexadores sem fórmula verificada (TJ462, US$/cesta, taxa fixa em US$, CDI, TR e outros) fora do cálculo, numa tabela de cobertura | Não exige projetar juros futuros; perfil de saldo realista; coerente com a visão na contratação; não inventa taxa para indexador sem definição | Caminho realizado das taxas; saldo cheio o prazo todo; IPCA passado; TJ462 como TJLP | 2026-12-03 |
 | D-024 | Manchete do custo fiscal (T-12) | APROVADA | Principal continua a D-001 (taxa do contrato, com spread); toda apresentação mostra também a versão sem spread e separa 2011–2017 de 2018–2023 | O total líquido mistura subsídio de política (PSI, TJLP) com o preço do risco embutido no spread da era da TLP; mostrar as duas versões evita esconder isso | Trocar a principal para sem spread; só o total líquido | 2026-12-03 |
+| D-025 | Desenho da fase 2 da D-016 (T-26: H7 porte e H8 crise) | APROVADA | (1) H7 com o desembolso por porte da base mensal (MPME vs grandes; mesma base da H1), base de operações sem setor público como robustez; (2) H8 = desembolso das defasagens 0 a 4 × ano de queda do PIB anual, teste = soma das 5 interações; (3) família de Holm única com 17 testes (os 14 da T-25 + H7 MPME, H7 grandes e H8, todos com emprego); versões com PIB como robustez | MPME + grandes = tratamento da H1; leitura literal de "efeito em anos de recessão"; uma régua só para todas as hipóteses | Base de operações como principal; crédito liberado na crise; família separada para a fase 2 | 2026-12-03 |
 
 ## Detalhamento
 
@@ -204,6 +205,17 @@
 - **Evidência:** `outputs/tables/t12_custo_fiscal.md` (resumo e seção 5).
 - **Consequências:** nenhuma mudança no cálculo; regra para o relatório, o site e os slides (T-14/T-15).
 - **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude)
+
+### D-025 - Desenho da fase 2 da D-016 (T-26)
+- **Status:** APROVADA
+- **Escolha:**
+    1. **H7 porte.** Desembolso de crédito elegível da base mensal (D-011) separado em MPME (micro, pequena e média) e grandes, cada um em % do PIB da UF, com defasagens de 0 a 4, os dois no mesmo modelo da D-005. Testes principais: soma das 5 defasagens de MPME e soma das 5 de grandes, com o emprego formal como resultado. Robustez: diferença MPME − grandes; PIB (IPCA e volume, D-017); até 2021 (D-013); base de operações sem setor público (valor desembolsado no ano do contrato, sem UF `IE`).
+    2. **H8 crise.** Modelo da D-005 mais a interação de cada defasagem do desembolso com o ano de queda do PIB anual (2009, 2015, 2016, 2020; D-022). Teste principal: soma das 5 interações, com o emprego formal como resultado ("no ano de crise, o crédito dos 5 anos anteriores está associado a uma queda menor do emprego?"). Robustez: PIB (IPCA e volume), sem 2020 (a pandemia é uma crise de outra natureza), até 2021.
+    3. **Holm.** Uma família só para a D-016: os 14 testes da T-25 mais H7 MPME, H7 grandes e H8 = 17 testes. A T-25 é atualizada.
+- **Por quê:** a soma MPME + grandes é exatamente o tratamento da H1, então a H7 mostra de onde vem o nulo. Uma família só evita a crítica de que dividir a família afrouxa a régua.
+- **Limites conhecidos:** na base mensal, o setor público entra como "grande" (na base de operações, 18% do porte grande é setor público); a robustez com a base de operações mostra o tamanho disso. A H8 tem só 4 anos de crise.
+- **Consequências:** novo `src/hypotheses_fase2.py`; `src/hypotheses.py` passa a incluir H7 e H8 no relatório e na família de Holm.
+- **Aprovada por Leonardo em:** 2026-12-03 (no chat com o Claude, respostas às 3 perguntas)
 
 ### D-000: Título (modelo)
 - **Status:** 

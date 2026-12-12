@@ -6,7 +6,6 @@
 ## AGORA: reta final até 15/12
 | ID | Tarefa | Resp. | Insumo | Pronta quando | Status |
 |---|---|---|---|---|---|
-| T-26 | Fase 2: H7 porte e H8 amortecedor de crise (D-016; H8 com a lista da D-022) | C | painel, base de operações | Seção nova em `outputs/tables/t25_hipoteses.md` | A FAZER (até 06/12) |
 | T-11 | Testes de robustez (município como unidade, D-002; setor público, D-004; sem Mercado de Capitais etc.) | C | T-10 | Tabelas em `outputs/tables/` | A FAZER (depois da T-23) |
 | T-03 | Registrar o resultado da reunião de 19/11 com o orientador (pergunta x D-011, H3, prazos) no PROJECT_BRIEF | L | — | Nenhum A DEFINIR em Escopo e Prazos | A FAZER |
 
@@ -31,6 +30,7 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-26 | Fase 2 da D-016 com o desenho da D-025 (ASSOCIAÇÃO, bootstrap por UF, Holm sobre 17 testes): H7 porte nulo (MPME −1,12%, p 0,28; grandes +0,05%, p 0,69); H8 crise nulo (−0,46%, p 0,16). Região (H6) segue passando em Holm (0,039). `outputs/tables/t25_hipoteses.md` seções 5 e 6 (`src/hypotheses_fase2.py`) | 2026-12-03 |
 | T-12 | Custo fiscal (DESCRITIVO) nos 3 cenários, contrato a contrato (D-001, D-001a, D-014, D-023): 2011–2023, empresas, DPMFi = R$ 61 bi líquidos (4,7% do valor); +R$ 107 bi em 2011–2017 e −R$ 46 bi em 2018–2023 (o spread passa o contrato acima do custo do Tesouro); sem spread, R$ 156 bi. Cobertura 88%. Calibração pendente (T-30). `outputs/tables/t12_custo_fiscal.md`, `figures/t12_subsidio_ano.png` (`src/fiscal_cost.py`, `src/t12_figures.py`) | 2026-12-03 |
 | T-27 | Aprovadas D-020 (salário da H5 pelo CEMPRE), D-021 (ano-base do PSI 2015 + 2014) e D-022 (7 eras da T-24; H8 com os 4 anos de queda do PIB anual) | 2026-12-03 |
 | T-25 | Fase 1 da D-016 + robustez da D-017 (ASSOCIAÇÃO, bootstrap por UF, Holm sobre 14 testes): H4 setor nulo; H5 PIB por trabalhador nulo (salário não rodado: falta a variável); H6 região é o único resultado na direção prevista que passa em Holm; PSI sem primeiro estágio na direção esperada (o 1º estágio passa em Holm, mas com sinal contrário). Conferido e reproduzido em 03/12 (texto corrigido, região no gráfico, JSON bruto da T-24 guardado). `outputs/tables/t25_hipoteses.md`, figuras `t25_*.png` (`src/hypotheses.py`, `src/t25_figures.py`) | 2026-11-30 |

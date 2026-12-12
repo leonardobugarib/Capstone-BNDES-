@@ -2,6 +2,62 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-03 (3) · T-26 (H7 porte e H8 crise, fase 2 da D-016)
+**Data:** 2026-12-03
+**IDs das tarefas:** T-26 (C)
+**Decisões usadas:** D-005, D-011, D-013, D-016, D-022, D-025 (D-025 aprovada pelo Leonardo em 03/12: H7 pela base mensal, H8 como interação com o ano de crise, uma família de Holm com 17 testes)
+**Commit / branch:** main (commit autorizado pelo Leonardo em 12/12)
+**Reprodução em 12/12:** `python -m src.hypotheses` refeito do zero: `t25_coeficientes.csv` idêntico ao de 03/12 (181 linhas, diferença máxima 0,0); relatório idêntico exceto a data. 19 de 19 testes passam. Corrigido só o `print` final, que quebrava no console do Windows (cp1252) depois de gravar as saídas.
+**Nota sobre a base da H7:** a D-016 dizia "base de operações"; a D-025 (aprovada depois) pôs a base mensal como principal (MPME + grandes = tratamento da H1) e a base de operações sem setor público como robustez. Seguimos a D-025; as duas versões estão na tabela e ambas são nulas (operações: MPME −2,22%, p 0,112).
+**Pedido ao revisor:** entra na T-13. Atenção: os p de Holm da T-25 mudaram, porque a família passou de 14 para 17 testes; os coeficientes da T-25 não mudaram (conferido: diferença 0,0 em todas as 139 linhas antigas).
+
+**O que foi feito**
+1. Desembolso de crédito elegível da base mensal por ano × UF × porte (MPME = micro + pequena + média; grandes), com o mesmo filtro da T-05.
+2. Robustez da H7: base de operações, reembolsável, sem setor público e sem UF `IE`, valor desembolsado no ano do contrato.
+3. H7 e H8 no mesmo módulo e relatório da T-25, com a família de Holm única.
+
+**Arquivos produzidos**
+- Código: `src/hypotheses_fase2.py` (novo), `src/hypotheses.py` (relatório e família), `src/t25_figures.py` (H7 e H8 no painel A). Testes: 19 de 19 passam.
+- Tabelas: `outputs/tables/t25_hipoteses.md` (seções 5 e 6 novas; Holm atualizado), `t25_coeficientes.csv`; intermediários `data/processed/bndes_desembolso_uf_ano_porte.csv` e `bndes_operacoes_uf_ano_porte.csv`.
+- Figura: `outputs/figures/t25_coeficientes.png`.
+
+**Checagens de dados**
+| Checagem | Resultado |
+|---|---|
+| MPME + grandes = desembolso do painel (H1) | Sim, diferença máxima < R$ 0,01 por UF-ano; total R$ 1.766,0 bi nominais; nenhum valor sem porte |
+| Participação das MPME | 38,2% na base mensal (2002–2023); 32,0% na base de operações sem setor público; 58% em 2020 e 50% em 2023 |
+| Setor público no porte "grande" | Na base de operações, 18,3% do porte grande é setor público; na base mensal não dá para separar |
+| Anos de crise na amostra | 2009, 2015, 2016, 2020 (4 anos; D-022) |
+
+**Especificações rodadas**
+- H7: Δln(emprego)ᵤₜ = Σₖ βₖ·MPMEᵤ,ₜ₋ₖ + Σₖ γₖ·Grandesᵤ,ₜ₋ₖ + αᵤ + λₜ + ε, k = 0 a 4, em % do PIB da UF; 2006–2023. Testes: Σβ e Σγ (principais), Σβ − Σγ (robustez). Robustez: PIB IPCA e volume, até 2021, base de operações.
+- H8: Δln(emprego)ᵤₜ = Σₖ βₖ·Dᵤ,ₜ₋ₖ + Σₖ δₖ·Dᵤ,ₜ₋ₖ·Criseₜ + αᵤ + λₜ + ε. Teste: Σδ. Robustez: PIB IPCA e volume, sem 2020, até 2021.
+- EP agrupado por UF; wild cluster bootstrap restrito (Webb, 9.999 repetições) com a restrição linear de cada teste; Holm sobre 17 testes.
+
+**Principais resultados (ASSOCIAÇÃO)**
+1. **H7:** MPME −1,12% por 1 p.p. do PIB, 5 anos (p bootstrap 0,275; Holm 1); grandes +0,05% (p 0,692; Holm 1); diferença −1,17% (p 0,272). Nulo também até 2021 e na base de operações (MPME −2,22%, p 0,112).
+2. **H7, robustez:** o sinal fraco do PIB em volume da H2 vem do crédito a grandes (+0,17%, p 0,030), fora da família.
+3. **H8:** no ano de crise, −0,46% em relação a anos normais (p 0,165; Holm 1); o sinal é o oposto de um amortecedor. Sem 2020: −0,31% (p 0,489).
+4. **Holm com 17 testes:** região (H6) 0,039, ainda passa; 1º estágio do PSI 0,0496 (sinal contrário); crescimento passado do PIB (H6) 0,105; H2 volume 0,402.
+
+**Premissas adotadas**
+- As da D-025. Porte = o informado pelo BNDES na liberação (base mensal) ou no contrato (operações).
+- Família de Holm = só o teste principal de cada pergunta; robustezes fora.
+
+**Falhas / o que não funcionou**
+- Na base mensal, o setor público entra como "grande" (sem como separar); a robustez com a base de operações cobre isso só em parte (valor no ano do contrato).
+- H8 tem só 4 anos de crise: pouca informação.
+
+**Perguntas para o revisor (Perplexity, T-13)**
+1. Há literatura sobre o efeito do crédito do BNDES por porte (MPME vs grandes) no emprego, em nível estadual ou municipal? O que ela encontra?
+2. Interagir as defasagens do desembolso com o ano de queda do PIB (com efeito fixo de ano) é um desenho aceitável para "amortecedor de crise"? Que alternativa a literatura usa?
+3. A família de Holm com 17 testes (só o principal de cada pergunta) é defensável para a banca?
+
+**Perguntas para o Leonardo**
+1. ~~Posso commitar a T-26?~~ Sim (12/12).
+2. A H7 fica com a base mensal como principal (D-025) ou você quer inverter para a base de operações? Os dois resultados são nulos; inverter só muda qual linha é a manchete e entra na família de Holm.
+
+---
 ## 2026-12-03 (2) · T-12 (custo fiscal nos três cenários)
 **Data:** 2026-12-03
 **IDs das tarefas:** T-12 (C); pede a T-30 (P)

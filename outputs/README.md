@@ -15,7 +15,7 @@ Tudo aqui é gerado por código em `src/`. Nada é digitado à mão. Todo texto 
 | **Dicionário do painel UF × ano** (T-08: cada coluna, unidade, fonte, vazios, premissas, dependência de TJLP por UF) | [`tables/dicionario_painel.md`](tables/dicionario_painel.md) | `src/build_panel.py` |
 | **Modelos** (T-10: painel com efeitos fixos = associação; estudo de evento TJLP→TLP; diagnósticos) | [`tables/t10_modelos.md`](tables/t10_modelos.md), [`tables/t10_coeficientes.csv`](tables/t10_coeficientes.csv), [`figures/t10_estudo_evento.png`](figures/t10_estudo_evento.png) | `src/analysis.py` |
 | **Gráficos descritivos** (T-09: desembolso por habitante por UF; emprego por UF; desembolso × crescimento do emprego) | [`figures/t09_*.png`](figures/) | `src/descriptive_figures.py` |
-| **Hipóteses alternativas** (T-25: H4 setor, H5 produtividade, H6 focalização = associação; estudo de evento do PSI, D-017; p de Holm) | [`tables/t25_hipoteses.md`](tables/t25_hipoteses.md), [`tables/t25_coeficientes.csv`](tables/t25_coeficientes.csv), [`figures/t25_coeficientes.png`](figures/t25_coeficientes.png), [`figures/t25_evento_psi.png`](figures/t25_evento_psi.png) | `src/hypotheses.py`, `src/t25_figures.py` |
+| **Hipóteses alternativas** (T-25 e T-26: H4 setor, H5 produtividade, H6 focalização, H7 porte, H8 crise = associação; estudo de evento do PSI, D-017; p de Holm sobre 17 testes) | [`tables/t25_hipoteses.md`](tables/t25_hipoteses.md), [`tables/t25_coeficientes.csv`](tables/t25_coeficientes.csv), [`figures/t25_coeficientes.png`](figures/t25_coeficientes.png), [`figures/t25_evento_psi.png`](figures/t25_evento_psi.png) | `src/hypotheses.py`, `src/hypotheses_fase2.py`, `src/t25_figures.py` |
 | **Desembolso por era** (D-019: Brasil e regiões com as eras da linha do tempo ao fundo; descritivo) | [`figures/t25_desembolso_eras.png`](figures/t25_desembolso_eras.png) | `src/t25_figures.py` (eras: `src/timeline.py`) |
 | **Custo fiscal** (T-12: subsídio implícito por contrato, 3 cenários, por ano, indexador e UF; cobertura; robustez com teto, sem spread e setor público; descritivo) | [`tables/t12_custo_fiscal.md`](tables/t12_custo_fiscal.md), [`tables/t12_custo_fiscal.csv`](tables/t12_custo_fiscal.csv), [`figures/t12_subsidio_ano.png`](figures/t12_subsidio_ano.png) | `src/fiscal_cost.py`, `src/t12_figures.py` |
 | Memorando de viabilidade (T-07) | `feasibility_memo.md` | ainda não escrito |
@@ -34,7 +34,7 @@ python -m src.build_panel     # T-08; a 1ª vez lê as bases de operações (~5 
 python -m src.descriptive_figures  # T-09
 python -m src.analysis        # T-10; ~3 min
 python -m src.timeline        # T-24: eras da linha do tempo
-python -m src.hypotheses      # T-25; ~1 a 2 min (bootstrap)
+python -m src.hypotheses      # T-25 e T-26; ~3 min (bootstrap)
 python -m src.t25_figures
 python -m src.fiscal_cost --refazer  # T-12; ~1 min
 python -m src.t12_figures

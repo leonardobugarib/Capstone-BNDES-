@@ -3,6 +3,8 @@
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
 
 ## Em uma frase
+**03/12 (noite):** H7 porte e H8 crise (T-26) rodadas com o desenho da D-025: as duas são nulas. A região (H6) segue como o único resultado que passa em Holm, agora com 17 testes.
+
 **03/12 (tarde):** custo fiscal (T-12) calculado nos três cenários. O subsídio se concentra em 2011–2017 (PSI e TJLP); a partir de 2018, com a TLP, os contratos passam a cobrar mais que o custo do Tesouro. Falta a calibração contra o número oficial (T-30, Perplexity).
 
 **03/12 (manhã):** conferi e refiz do zero a T-24 e a T-25: os números são idênticos aos de 30/11 (o código reproduz tudo em cerca de 1 minuto). Corrigi três pontos de texto e um gráfico (lista no handoff de 03/12). Tudo foi commitado em 03/12, com as decisões D-020 a D-022.
@@ -15,20 +17,23 @@
 |---|---|---|
 | Dados e painel UF × ano | 🟢 completos e conferidos | Claude |
 | H1 emprego / H2 PIB (T-10) | 🟢 rodados: H1 nula; H2 só um sinal fraco no PIB em volume, que não passa em Holm | Claude |
-| H4 setor, H5 produtividade, H6 focalização (T-25) | 🟢 rodados; 🟡 salário da H5: fonte decidida (CEMPRE, D-020), falta verificar e rodar | Perplexity (T-28); Claude (T-29) |
+| H4 a H8 (T-25 e T-26) | 🟢 rodados (H7 porte e H8 crise em 03/12, D-025); 🟡 salário da H5: fonte decidida (CEMPRE, D-020), falta verificar e rodar | Perplexity (T-28); Claude (T-29) |
 | Estudo de evento (TLP e PSI, D-017) | 🔴 nenhum dos dois choques gera primeiro estágio: reportar como nulo | — |
 | Linha do tempo (T-24) | 🟢 pesquisa feita com fontes primárias; eras e lista da H8 aprovadas (D-022) | Perplexity; Leonardo |
 | Custo fiscal (T-12) | 🟢 calculado nos 3 cenários (D-023); 🟡 calibração contra o número oficial pendente (T-30) | Claude; Perplexity |
 | Revisão independente (T-13) | ⚪ handoff pronto | Perplexity |
 
 ## O que os testes mostram (detalhe em `outputs/tables/t25_hipoteses.md`)
-Todos são **ASSOCIAÇÃO**. Fizemos 14 testes principais, por isso usamos a correção de Holm (sobe a régua para não confundir sorte com efeito).
+Todos são **ASSOCIAÇÃO**. Fizemos 17 testes principais (D-025: uma família só para H1 a H8 e o PSI), por isso usamos a correção de Holm (sobe a régua para não confundir sorte com efeito).
 
 - **H4 setor:** o emprego do setor que recebeu o dinheiro também não acompanha o crédito (+0,58% por 1 p.p. do PIB; p 0,58).
 - **H5 produtividade:** o PIB por trabalhador também não (+0,09% pelo IPCA; +0,19% em volume; nenhum passa). O **salário** não foi rodado: nenhuma base baixada tem salário.
 - **H6 focalização:** o dinheiro **não** segue a renda do estado. Segue a **região** (único teste na direção prevista que passa em Holm; o Sul recebe +79% por habitante que o Sudeste, com tudo o mais igual). Há um sinal, que não passa em Holm, de que o crédito vai para onde o PIB já vinha crescendo.
-- **Estudo de evento do PSI (D-017):** os estados que mais dependiam da taxa fixa **não** perderam mais crédito quando o PSI acabou (31/12/2015). Ganharam até mais, sobretudo em 2020–2023. Esse primeiro estágio "ao contrário" também passa em Holm (0,040), mas isso derruba o desenho em vez de apoiá-lo. Sem primeiro estágio, não há leitura causal, como na TLP.
-- **Como contar na banca:** "Procuramos o efeito em quatro lugares, com regras registradas antes de rodar. Não está no emprego total, nem no setor financiado, nem na produtividade. O que os dados mostram com clareza é a geografia do crédito."
+- **Estudo de evento do PSI (D-017):** os estados que mais dependiam da taxa fixa **não** perderam mais crédito quando o PSI acabou (31/12/2015). Ganharam até mais, sobretudo em 2020–2023. Esse primeiro estágio "ao contrário" também passa em Holm, no limite (0,0496), mas isso derruba o desenho em vez de apoiá-lo. Sem primeiro estágio, não há leitura causal, como na TLP.
+- **H7 porte (T-26):** nem o crédito a MPME (−1,12%, p 0,28) nem o crédito a grandes (+0,05%, p 0,69) acompanham o emprego. O nulo da H1 não vem de uma parte que puxa para cima e outra para baixo. O pequeno sinal do PIB em volume (H2) vem do crédito a grandes (robustez, fora de Holm).
+- **H8 crise (T-26):** no ano de queda do PIB, o crédito dos 5 anos anteriores não segura o emprego (−0,46%, p 0,16; o sinal é até o oposto de um amortecedor).
+- **Holm com 17 testes:** a região continua passando (0,039), e é o único resultado na direção prevista.
+- **Como contar na banca:** "Procuramos o efeito em seis lugares, com regras registradas antes de rodar: emprego total, setor financiado, produtividade, porte da empresa, anos de crise e o fim do PSI. Não está em nenhum deles. O que os dados mostram com clareza é a geografia do crédito."
 
 ## Custo fiscal (T-12, detalhe em `outputs/tables/t12_custo_fiscal.md`)
 DESCRITIVO. Subsídio = quanto o Tesouro deixa de ganhar ao emprestar mais barato que o próprio custo de captação, contrato a contrato, trazido para a data da contratação (D-001, D-023).
@@ -56,9 +61,11 @@ Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do
    - `T-29 | H5 salário médio real (CEMPRE) | A fazer | Claude | outputs/tables/t25_hipoteses.md`
    - `T-12 | Custo fiscal nos 3 cenários | Feito 03/12 | Claude | outputs/tables/t12_custo_fiscal.md`
    - `T-30 | Calibração do custo fiscal (Boletim do Tesouro) | A fazer | Perplexity | TASKS.md`
+   - `T-26 | H7 porte e H8 crise | Feito 03/12 | Claude | outputs/tables/t25_hipoteses.md`
 
 ## Próximos passos do Claude
-- T-26: H7 porte e H8 crise (até 06/12; a H8 usa a lista da D-022).
+- T-11: testes de robustez do modelo principal (município, setor público, sem Mercado de Capitais).
+- T-14/T-15: rascunho do site, slides e relatório (até 12/12).
 - T-29: H5 salário, depois da verificação do CEMPRE pelo Perplexity (T-28).
 
 ## Onde encontrar

@@ -104,7 +104,7 @@ def fig_coeficientes(c: pd.DataFrame) -> None:
     reg["contrario"], reg["p_holm"] = False, np.nan
     fam = pd.concat([fam, reg[fam.columns.intersection(reg.columns)]], ignore_index=True)
     fam["grupo"] = np.select(
-        [fam["id"].str.startswith(("H1", "H2", "H4", "H5")), fam["id"].str.startswith("H6"), fam["id"].str.startswith("PSI")],
+        [fam["id"].str.startswith(("H1", "H2", "H4", "H5", "H7", "H8")), fam["id"].str.startswith("H6"), fam["id"].str.startswith("PSI")],
         ["A. Efeito acumulado de 1 p.p. do PIB desembolsado (5 anos), em %",
          "B. Focalização (H6): o que acompanha o desembolso por habitante",
          "C. PSI (D-017): média depois do fim do PSI, por +10 p.p. de exposição, em %"], "")
