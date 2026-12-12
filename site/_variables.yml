@@ -24,7 +24,7 @@ h2:
 h2vol:
   efeito: "+0,19%"
   p: "0,029"
-  holm: "0,402"
+  holm: "0,431"
 h4:
   efeito: "+0,58%"
   p: "0,578"
@@ -32,6 +32,10 @@ h4:
 h5:
   efeito: "+0,09%"
   p: "0,721"
+  holm: "1,000"
+h5sal:
+  efeito: "+0,01%"
+  p: "0,932"
   holm: "1,000"
 h7mpme:
   efeito: "−1,12%"
@@ -47,17 +51,17 @@ h8:
   holm: "1,000"
 h6:
   p_regiao: "0,002"
-  holm_regiao: "0,039"
+  holm_regiao: "0,041"
   sul: "+79%"
   nordeste: "−63%"
   norte: "−52%"
   p_cresc_pib: "0,007"
-  holm_cresc_pib: "0,105"
+  holm_cresc_pib: "0,112"
 psi:
   desembolso: "+13%"
-  holm: "0,050"
+  holm: "0,053"
 holm:
-  testes: "17"
+  testes: "18"
 rob:
   testes_principais: "14"
   mudam_principais: "0"
@@ -68,38 +72,44 @@ rob:
   municipios: "5.570"
   vol_ops_p: "0,065 a 0,076"
 custo:
-  total: "R$ 61 bi"
-  pct: "4,7%"
-  valor: "R$ 1.291 bi"
-  selic: "R$ 2 bi"
-  ntnb: "R$ 63 bi"
-  ate2017: "R$ 107 bi"
-  desde2018: "−R$ 46 bi"
-  semspread: "R$ 156 bi"
-  taxa_contrato: "8,7%"
-  custo_tesouro: "10,4%"
+  total: "R$ 70 bi"
+  pct: "5,1%"
+  valor: "R$ 1.370 bi"
+  selic: "R$ 9 bi"
+  ntnb: "R$ 70 bi"
+  ate2017: "R$ 113 bi"
+  desde2018: "−R$ 43 bi"
+  semspread: "R$ 165 bi"
+  taxa_contrato: "8,6%"
+  custo_tesouro: "10,5%"
   uf1: "PA"
-  uf1_pc: "R$ 1.109"
+  uf1_pc: "R$ 1.160"
   uf2: "MS"
-  uf2_pc: "R$ 792"
+  uf2_pc: "R$ 835"
+  anterior: "R$ 61 bi"
+  efeito_soma: "R$ 6 bi"
+  efeito_tj462: "R$ 3 bi"
+  oficial: "R$ 220 bi"
+  oficial_ate2017: "R$ 200 bi"
+  oficial_desde2018: "R$ 20 bi"
 regiao:
   centro_oeste:
-    cred_pc: "R$ 6.299"
+    cred_pc: "R$ 6.466"
     share: "8%"
     share_pop: "8%"
-  norte:
-    cred_pc: "R$ 5.629"
-    share: "8%"
-    share_pop: "9%"
   nordeste:
-    cred_pc: "R$ 3.493"
+    cred_pc: "R$ 3.679"
     share: "17%"
     share_pop: "27%"
-  sul:
-    cred_pc: "R$ 9.506"
-    share: "24%"
-    share_pop: "14%"
+  norte:
+    cred_pc: "R$ 5.746"
+    share: "8%"
+    share_pop: "9%"
   sudeste:
-    cred_pc: "R$ 5.849"
+    cred_pc: "R$ 6.251"
     share: "43%"
     share_pop: "42%"
+  sul:
+    cred_pc: "R$ 9.936"
+    share: "24%"
+    share_pop: "14%"

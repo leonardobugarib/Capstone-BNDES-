@@ -71,6 +71,9 @@ def variaveis() -> dict:
     f = familia()
     rob = pd.read_csv(TAB / "t11_robustez.csv")
     man, per, uf = custo()
+    t12 = pd.read_csv(TAB / "t12_custo_fiscal.csv")
+    mud = t12[t12["tabela"] == "mudanca_t12b"].set_index("grupo")
+    cal = t12[t12["tabela"] == "calibracao"].set_index("grupo")
     reg = pd.read_csv(TAB / "t31_regioes.csv").set_index("reg")
     painel = pd.read_csv(ROOT / "data" / "processed" / "painel_uf_ano.csv")
     r6 = h6_regioes()
@@ -98,7 +101,7 @@ def variaveis() -> dict:
                    "emprego_2023": _br(painel.loc[painel["ano"] == 2023, "emprego_formal"].sum() / 1e6, 1) + " milhões",
                    "desemb_pib_medio": _br(d06["desemb_pct_pib"].mean(), 1) + "%"},
         "h1": linha("H1-pib"), "h2": linha("H2-pib"), "h2vol": linha("H2-vol"),
-        "h4": linha("H4"), "h5": linha("H5-ipca"), "h7mpme": linha("H7-mpme"), "h7grande": linha("H7-grande"), "h8": linha("H8"),
+        "h4": linha("H4"), "h5": linha("H5-ipca"), "h5sal": linha("H5-sal"), "h7mpme": linha("H7-mpme"), "h7grande": linha("H7-grande"), "h8": linha("H8"),
         "h6": {"p_regiao": p(f.loc["H6:regiao", "p_boot"]), "holm_regiao": p(f.loc["H6:regiao", "p_holm"]),
                "sul": pct(np.exp(r6["reg_Sul"]) - 1, 0), "nordeste": pct(np.exp(r6["reg_Nordeste"]) - 1, 0),
                "norte": pct(np.exp(r6["reg_Norte"]) - 1, 0), "p_cresc_pib": p(f.loc["H6:cresc_pib_3a", "p_boot"]),
@@ -117,7 +120,14 @@ def variaveis() -> dict:
                   "semspread": bi(dp["semspread_dpmfi_bi"]),
                   "taxa_contrato": _br(dp["taxa_contrato_dpmfi_aa"], 1) + "%", "custo_tesouro": _br(dp["bench_dpmfi_aa"], 1) + "%",
                   "uf1": uf_pc.index[0], "uf1_pc": "R$ " + _br(uf_pc["pc_dpmfi"].iloc[0]),
-                  "uf2": uf_pc.index[1], "uf2_pc": "R$ " + _br(uf_pc["pc_dpmfi"].iloc[1])},
+                  "uf2": uf_pc.index[1], "uf2_pc": "R$ " + _br(uf_pc["pc_dpmfi"].iloc[1]),
+                  # T-12b (D-027): o que mudou e a calibração contra o Boletim do Tesouro
+                  "anterior": bi(mud.loc["2011-2023 DPMFi (principal)", "anterior_bi"]),
+                  "efeito_soma": bi(mud.loc["2011-2023 DPMFi (principal)", "efeito_soma_bi"]),
+                  "efeito_tj462": bi(mud.loc["2011-2023 DPMFi (principal)", "efeito_tj462_bi"]),
+                  "oficial": bi(cal.loc["2011-2023", "oficial_implicito_bi"]),
+                  "oficial_ate2017": bi(cal.loc["2011-2017", "oficial_implicito_bi"]),
+                  "oficial_desde2018": bi(cal.loc["2018-2023", "oficial_implicito_bi"])},
         "regiao": {r: {"cred_pc": "R$ " + _br(reg.loc[r, "cred_pc"]), "share": _br(reg.loc[r, "share"], 0) + "%",
                        "share_pop": _br(reg.loc[r, "share_pop"], 0) + "%"} for r in reg.index},
     }
@@ -142,7 +152,7 @@ def tabela_hipoteses() -> str:
     f = familia()
     nomes = [("H1-pib", "H1", "Emprego formal do estado"), ("H2-pib", "H2", "PIB real do estado (IPCA)"),
              ("H2-vol", "H2", "PIB em volume (robustez)"), ("H4", "H4", "Emprego do setor que recebeu o crédito"),
-             ("H5-ipca", "H5", "PIB por trabalhador"), ("H7-mpme", "H7", "Emprego: crédito a micro, pequenas e médias"),
+             ("H5-ipca", "H5", "PIB por trabalhador"), ("H5-sal", "H5", "Salário médio mensal real (CEMPRE, 2007–2023)"), ("H7-mpme", "H7", "Emprego: crédito a micro, pequenas e médias"),
              ("H7-grande", "H7", "Emprego: crédito a grandes"), ("H8", "H8", "Emprego no ano de crise (a mais)"),
              ("PSI:ln_emprego", "PSI", "Emprego após o fim do PSI")]
     L = ["| Hipótese | Onde procuramos o efeito | Efeito acumulado | p (bootstrap) | p (Holm) |", "|---|---|---|---|---|"]

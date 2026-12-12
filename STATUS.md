@@ -3,6 +3,8 @@
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
 
 ## Em uma frase
+**12/12 (4):** decisões da T-34 registradas (D-027, D-028). **H5 salário (T-29): nulo** (+0,01%, p 0,93); Holm agora com 18 testes: a região continua passando (0,041) e o primeiro estágio "ao contrário" do PSI deixa de passar (0,053). **Custo fiscal (T-12b):** com a TJ462 e a soma do BNDES, 2011–2023 vai de R$ 61 bi para **R$ 70 bi** (cobertura 94%), ao lado do implícito oficial do Tesouro (R$ 220 bi, outra medida).
+
 **12/12 (3):** rascunho do site, do relatório e dos slides (T-14/T-15) em `site/` (Quarto). Nenhum número é digitado à mão: `src/site_numeros.py` tira tudo de `outputs/`. Falta renderizar (o Quarto não está instalado nesta máquina) e a sua leitura.
 
 **12/12 (2):** a Perplexity fez a T-28 (CEMPRE) e a T-30 (subsídio oficial), e eu conferi os pontos-chave na fonte. Três achados pedem decisão sua (T-34): a TJ462 é TJLP + 1% a.a. e pode voltar ao custo fiscal; o BNDES define o custo total como **soma** do indexador com os juros (nós compomos); e o salário do CEMPRE só existe com certeza de 2006 em diante.
@@ -25,23 +27,23 @@
 |---|---|---|
 | Dados e painel UF × ano | 🟢 completos e conferidos | Claude |
 | H1 emprego / H2 PIB (T-10) | 🟢 rodados: H1 nula; H2 só um sinal fraco no PIB em volume, que não passa em Holm | Claude |
-| H4 a H8 (T-25 e T-26) | 🟢 rodados (H7 porte e H8 crise em 03/12, D-025); 🟡 salário da H5: CEMPRE verificado (T-28); falta decidir período e medida (T-34) e rodar (T-29) | Leonardo; Claude |
+| H4 a H8 (T-25, T-26, T-29) | 🟢 rodados; H5 salário (CEMPRE, D-027) nulo em 12/12; Holm com 18 testes | Claude |
 | Estudo de evento (TLP e PSI, D-017) | 🔴 nenhum dos dois choques gera primeiro estágio: reportar como nulo | — |
 | Linha do tempo (T-24) | 🟢 pesquisa feita com fontes primárias; eras e lista da H8 aprovadas (D-022) | Perplexity; Leonardo |
-| Custo fiscal (T-12) | 🟢 calculado nos 3 cenários (D-023); 🟡 série oficial obtida (T-30); falta decidir TJ462 e soma × composição (T-34) e refazer (T-12b) | Leonardo; Claude |
+| Custo fiscal (T-12, T-12b) | 🟢 refeito com a D-027 (TJ462, soma) e calibrado lado a lado com o Boletim do Tesouro | Claude |
 | Robustez da H1/H2 (T-11) | 🟢 feita em 12/12: nada muda na H1 nem na H2 (IPCA); PIB em volume frágil | Claude |
 | Revisão independente (T-13) | ⚪ handoff pronto | Perplexity |
 
 ## O que os testes mostram (detalhe em `outputs/tables/t25_hipoteses.md`)
-Todos são **ASSOCIAÇÃO**. Fizemos 17 testes principais (D-025: uma família só para H1 a H8 e o PSI), por isso usamos a correção de Holm (sobe a régua para não confundir sorte com efeito).
+Todos são **ASSOCIAÇÃO**. Fizemos 18 testes principais (D-025 e D-027: uma família só para H1 a H8, o salário da H5 e o PSI), por isso usamos a correção de Holm (sobe a régua para não confundir sorte com efeito).
 
 - **H4 setor:** o emprego do setor que recebeu o dinheiro também não acompanha o crédito (+0,58% por 1 p.p. do PIB; p 0,58).
-- **H5 produtividade:** o PIB por trabalhador também não (+0,09% pelo IPCA; +0,19% em volume; nenhum passa). O **salário** não foi rodado: nenhuma base baixada tem salário.
+- **H5 produtividade:** o PIB por trabalhador também não (+0,09% pelo IPCA; +0,19% em volume; nenhum passa). O **salário médio mensal real** (CEMPRE/IBGE, 2007–2023, T-29) também não: +0,01% (p 0,93).
 - **H6 focalização:** o dinheiro **não** segue a renda do estado. Segue a **região** (único teste na direção prevista que passa em Holm; o Sul recebe +79% por habitante que o Sudeste, com tudo o mais igual). Há um sinal, que não passa em Holm, de que o crédito vai para onde o PIB já vinha crescendo.
-- **Estudo de evento do PSI (D-017):** os estados que mais dependiam da taxa fixa **não** perderam mais crédito quando o PSI acabou (31/12/2015). Ganharam até mais, sobretudo em 2020–2023. Esse primeiro estágio "ao contrário" também passa em Holm, no limite (0,0496), mas isso derruba o desenho em vez de apoiá-lo. Sem primeiro estágio, não há leitura causal, como na TLP.
+- **Estudo de evento do PSI (D-017):** os estados que mais dependiam da taxa fixa **não** perderam mais crédito quando o PSI acabou (31/12/2015). Ganharam até mais, sobretudo em 2020–2023. Esse primeiro estágio "ao contrário" tem p 0,003 sozinho, mas não passa em Holm com 18 testes (0,053); de todo jeito, derruba o desenho em vez de apoiá-lo. Sem primeiro estágio, não há leitura causal, como na TLP.
 - **H7 porte (T-26):** nem o crédito a MPME (−1,12%, p 0,28) nem o crédito a grandes (+0,05%, p 0,69) acompanham o emprego. O nulo da H1 não vem de uma parte que puxa para cima e outra para baixo. O pequeno sinal do PIB em volume (H2) vem do crédito a grandes (robustez, fora de Holm).
 - **H8 crise (T-26):** no ano de queda do PIB, o crédito dos 5 anos anteriores não segura o emprego (−0,46%, p 0,16; o sinal é até o oposto de um amortecedor).
-- **Holm com 17 testes:** a região continua passando (0,039), e é o único resultado na direção prevista.
+- **Holm com 18 testes:** a região continua passando (0,041), e é o único resultado que passa.
 - **Como contar na banca:** "Procuramos o efeito em seis lugares, com regras registradas antes de rodar: emprego total, setor financiado, produtividade, porte da empresa, anos de crise e o fim do PSI. Não está em nenhum deles. O que os dados mostram com clareza é a geografia do crédito."
 
 ## Robustez (T-11, detalhe em `outputs/tables/t11_robustez.md`)
@@ -54,12 +56,13 @@ ASSOCIAÇÃO. Mudamos uma escolha de cada vez e vimos se a conclusão se mantém
 ## Custo fiscal (T-12, detalhe em `outputs/tables/t12_custo_fiscal.md`)
 DESCRITIVO. Subsídio = quanto o Tesouro deixa de ganhar ao emprestar mais barato que o próprio custo de captação, contrato a contrato, trazido para a data da contratação (D-001, D-023).
 - **Regra de apresentação (D-024):** principal com spread (D-001), sempre ao lado da versão sem spread e separado em 2011–2017 e 2018–2023.
-- **2011–2023, empresas, cenário DPMFi:** R$ 61 bi líquidos (R$ de 2024), 4,7% do valor emprestado. Selic: R$ 2 bi; NTN-B: R$ 63 bi.
-- **O líquido esconde dois períodos opostos:** +R$ 107 bi em 2011–2017 (PSI e TJLP abaixo do custo do Tesouro) e −R$ 46 bi em 2018–2023 (com a TLP, o contrato mais o spread passa a cobrar **acima** do custo do Tesouro).
-- **Sem o spread** (só o indexador contra o custo do Tesouro, robustez): R$ 156 bi em 2011–2023. No cenário NTN-B, a TLP dá subsídio quase zero (−R$ 1 bi), como a D-001a previa: a checagem confirma que a conta está certa.
-- **Por UF:** SP lidera em valor (R$ 9,7 bi); por habitante, PA (R$ 1.109), MS (R$ 792) e AP (R$ 625).
-- **Série oficial (T-30, Boletim do Tesouro):** o implícito oficial de 2011–2023 soma cerca de R$ 224 bi (R$ 204 bi até 2017; R$ 20 bi depois), mais a equalização do PSI à parte. Não é um gabarito: o Tesouro mede o empréstimo da União ao BNDES; nós medimos a taxa cobrada da empresa.
-- **Cobertura:** 88% do valor. Ficam fora TJ462 (6%, quase todo de 2009–2012, a fase mais subsidiada), moeda estrangeira (5%) e outros.
+- **T-12b (D-027):** custo do contrato = indexador **somado** aos juros (definição do BNDES) e TJ462 = TJLP + 1% (conferido: o 1% não está em `juros`). O número de 03/12 (R$ 61 bi) passa a R$ 70 bi: +R$ 6 bi da soma, +R$ 3 bi da TJ462.
+- **2011–2023, empresas, cenário DPMFi:** R$ 70 bi líquidos (R$ de 2024), 5,1% do valor emprestado. Selic: R$ 9 bi; NTN-B: R$ 70 bi.
+- **O líquido esconde dois períodos opostos:** +R$ 113 bi em 2011–2017 (PSI e TJLP abaixo do custo do Tesouro) e −R$ 43 bi em 2018–2023 (com a TLP, o contrato mais o spread passa a cobrar **acima** do custo do Tesouro).
+- **Sem o spread** (só o indexador contra o custo do Tesouro, robustez): R$ 165 bi em 2011–2023. No cenário NTN-B, a TLP dá subsídio quase zero (−R$ 1 bi), como a D-001a previa: a checagem confirma que a conta está certa.
+- **Por UF:** SP lidera em valor (R$ 11,6 bi); por habitante, PA (R$ 1.160), MS (R$ 835) e PR (R$ 646).
+- **Calibração (D-027):** o implícito oficial de 2011–2023 (Boletim do Tesouro, Tabela I, em R$ de 2024) soma R$ 220 bi (R$ 200 bi até 2017; R$ 20 bi depois), mais a equalização do PSI à parte. Ordem de grandeza: o Tesouro mede o empréstimo da União ao BNDES; nós medimos a taxa cobrada da empresa. Até 2014 as duas séries andam juntas (R$ 20–37 bi por ano); em 2015–2017 a nossa cai (poucos contratos novos, mais caros) e a oficial não (juros sobre o estoque antigo).
+- **Cobertura:** 94% do valor. Ficam fora moeda estrangeira (5%) e outros (CDI, TR).
 
 ## Linha do tempo (T-24, D-019)
 Sete eras, de "Antes da crise global" (2002–2007) a "Nova estratégia" (2023), cada uma com fonte primária. Elas aparecem como faixas de fundo em `outputs/figures/t25_desembolso_eras.png`. Resumo em `research/contexto_macro.md`. Achado útil: a lista de recessão da H8 (2009, 2015, 2016, 2020) é a de **queda do PIB anual**; o CODACE também conta 2003, 2008 e 2014.

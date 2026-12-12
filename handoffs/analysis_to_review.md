@@ -2,6 +2,50 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-12 (3) · T-29 (H5 salário) e T-12b (custo fiscal com TJ462, soma e calibração)
+**Data:** 2026-12-12
+**IDs das tarefas:** T-29, T-12b (C); decisões da T-34 registradas como D-027 e D-028
+**Decisões usadas:** D-005, D-007, D-013, D-016, D-020, D-023, D-024, D-025, D-027
+**Commit / branch:** main
+**Pedido ao revisor:** entra na T-13. Na T-29, olhar o tratamento da quebra do CEMPRE em 2022. Na T-12b, olhar a conferência de que o 1% da TJ462 não está em `juros` e o texto da calibração.
+
+**O que foi feito**
+1. **T-29.** CEMPRE baixado do SIDRA (tabelas 1685 e 9509; variáveis 708, 5944, 662 e 10143; `data/raw/ibge_cempre_*_2026-12-12.json`, no manifesto). Salário médio mensal (v10143) levado a R$ de 2024 pelo IPCA médio do ano. Mesmo modelo da D-005. Principal 2007–2023 (a variação precisa do ano anterior); robustez até 2021. Entrou na família de Holm (18 testes).
+2. **T-12b.** Em `src/fiscal_cost.py`: (a) taxa do contrato = indexador + juros (soma), com a composição antiga calculada ao lado só para medir a diferença; (b) TJ462 = TJLP + 1% a.a.; (c) conferência da TJ462 nos dados (`checa_tj462`); (d) Tabela I do Boletim do Tesouro lida do PDF oficial (`data/raw/tesouro_boletim_subsidios_bndes_5bim2026_2026-12-12.pdf`, baixado com curl porque o CDN não respondeu ao requests) e posta ao lado do nosso número, ano a ano. Figura com a série oficial em cinza tracejado. `src/mapa_uf.py` refeito como módulo (malha oficial do IBGE no lugar de um GeoJSON externo sem origem) e rodado de novo. `src/site_numeros.py` e o relatório do site atualizados (a apresentação não foi tocada, D-028).
+
+**Principais resultados**
+| | Antes | Agora |
+|---|---|---|
+| H5 salário (ASSOCIAÇÃO) | não rodado | +0,01% por 1 p.p. do PIB, 5 anos (p bootstrap 0,932; até 2021: +0,03%, p 0,696). Nulo |
+| Holm | 17 testes; região 0,039; PSI 1º estágio "ao contrário" 0,0496 | 18 testes; região **0,041** (continua passando); PSI 1º estágio **0,053** (deixa de passar) |
+| Subsídio 2011–2023, DPMFi (DESCRITIVO) | R$ 61 bi | **R$ 70 bi** (soma: +R$ 6 bi; TJ462: +R$ 3 bi) |
+| 2011–2017 / 2018–2023 | +R$ 107 bi / −R$ 46 bi | +R$ 113 bi / −R$ 43 bi |
+| Sem spread | R$ 156 bi | R$ 165 bi |
+| Selic / NTN-B | R$ 2 bi / R$ 63 bi | R$ 9 bi / R$ 70 bi |
+| Cobertura | 88,2% | 94,0% |
+| Implícito oficial 2011–2023 (R$ de 2024) | — | R$ 220 bi (R$ 200 bi até 2017; R$ 20 bi depois) |
+
+**Checagens de dados**
+- CEMPRE: 27 UFs × 18 anos, nenhuma célula em sigilo ou vazia; a fórmula do IBGE (salários ÷ assalariado médio ÷ 13) reproduz a v10143 (diferença só de arredondamento); RO 2023 = R$ 3.277,32, como na conferência da T-28; o merge com o painel não perde nem cria linhas.
+- TJ462: em 20 células com ≥ 20 contratos TJ462 e TJLP (mesma base, produto, instrumento e ano; 33% do valor TJ462), a diferença mediana de `juros` é 0,12 p.p. (ponderada 0,34 p.p.). Se o 1% estivesse em `juros`, seria perto de 1 p.p.
+- A composição antiga, recalculada no código novo, reproduz exatamente o número de 03/12 (R$ 60,6 bi; −R$ 46,2 bi em 2018–2023).
+- Boletim: 2015 e 2023 conferidos contra o PDF dentro do código (teste automático).
+
+**Premissas adotadas**
+- A quebra de 2022 do CEMPRE atinge todas as UFs no mesmo ano; o efeito fixo de ano absorve o degrau nacional. O que sobra (degrau diferente por UF) é testado pela versão até 2021.
+- "Sem spread" para a TJ462 = TJLP + 1% (o 1% é parte do custo financeiro, segundo a Circular 52/2009, e não do spread).
+- O oficial foi levado a R$ de 2024 pelo IPCA médio do ano (nossa régua), não pela coluna do Boletim atualizada até 31/10/2026.
+
+**Falhas / o que não funcionou**
+- A conferência da TJ462 cobre só 33% do valor (células com os dois indexadores). No resto, "o 1% não está em `juros`" é premissa.
+- A Circular 52/2009 fala da TJ462 nos produtos FINAME, mas a base usa o código também em FINEM, PEC, Project Finance etc. Tratamos todo TJ462 como TJLP + 1%.
+- Com o 18º teste, o primeiro estágio "ao contrário" do PSI deixa de passar em Holm (0,053). A leitura não muda (sem primeiro estágio na direção esperada, não há desenho causal), mas o STATUS dizia "passa no limite".
+- `t31`: o "crédito por habitante" é o valor dos contratos **calculados**; com a TJ462 ele subiu (Sul: R$ 9.506 → R$ 9.936).
+
+**Perguntas para o Leonardo**
+1. A frase "o PSI também passa em Holm, no limite" sai da narrativa (agora é 0,053)?
+2. Para a banca: manchete "R$ 70 bi em 2011–2023 (R$ 113 bi até 2017, −R$ 43 bi depois)" ao lado de "oficial: R$ 220 bi"? Recomendo mostrar a figura com as duas séries e dizer que medem elos diferentes.
+---
 ## 2026-12-12 (2) · T-14/T-15 (rascunho do site, relatório e slides)
 **Data:** 2026-12-12
 **IDs das tarefas:** T-14/T-15 (C rascunha, L aprova)

@@ -5,7 +5,7 @@ toc: false
 ---
 
 ::: {.callout-note appearance="simple"}
-**Rascunho para revisão (T-14/T-15).** Faltam a revisão independente (T-13), o salário médio da H5 (T-29), a calibração do custo fiscal contra o número oficial (T-12b) e o painel interativo (T-33).
+**Rascunho para revisão (T-14/T-15).** Falta a revisão independente (T-13).
 :::
 
 ## A resposta em três frases

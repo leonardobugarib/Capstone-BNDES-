@@ -34,3 +34,47 @@ def test_subsidio_exemplo_simples():
 
 def test_nominal():
     assert abs(nominal(np.array([5.0]), np.array([4.0]))[0] - 9.2) < 1e-12
+
+
+# ----------------------------------------------------------------------------- T-12b (D-027)
+def _chunk_sintetico():
+    """Três contratos de jan/2013: TJLP, TJ462 e TAXA FIXA, com juros de 2% (formato texto da base do BNDES)."""
+    import pandas as pd
+    return pd.DataFrame({
+        "uf": ["SP", "SP", "SP"], "data_da_contratacao": ["2013-01-15"] * 3, "valor_desembolsado_reais": ["1000,00"] * 3,
+        "custo_financeiro": ["TJLP", "TJ462", "TAXA FIXA"], "juros": ["2,0", "2,0", "3,0"],
+        "prazo_carencia_meses": ["12"] * 3, "prazo_amortizacao_meses": ["48"] * 3,
+        "modalidade_de_apoio": ["REEMBOLSÁVEL"] * 3, "natureza_do_cliente": ["PRIVADA"] * 3})
+
+
+def test_t12b_soma_tj462_e_taxa_fixa():
+    """Taxa = indexador + juros (soma); TJ462 = TJLP + 1 p.p.; TAXA FIXA = juros; a composição fica só como comparação."""
+    import pandas as pd
+    from src.fiscal_cost import TJ462_ADICIONAL, calcula_chunk
+    tjlp = 5.0
+    tx = pd.DataFrame({"mes": [pd.Timestamp("2013-01-01")], "idx_TJLP": [tjlp], "idx_TJ462": [tjlp + TJ462_ADICIONAL],
+                       "idx_SELIC": [7.25], "idx_TAXA FIXA": [0.0], "idx_TLP": [np.nan], "idx_IPCA": [5.5],
+                       "b_dpmfi": [10.0], "b_selic": [7.25], "b_ntnb": [np.nan], "fator_2024": [1.0]})
+    a = calcula_chunk(_chunk_sintetico(), "teste", tx).reset_index().set_index("indexador")
+    assert (a["status"] == "calculado").all()
+    taxa = {"TJLP": tjlp + 2.0, "TJ462": tjlp + 1.0 + 2.0, "TAXA FIXA": 3.0}  # soma, não composição
+    for ix, r in taxa.items():
+        esperado = subsidio(np.array([1000.0]), np.array([r]), np.array([10.0]), np.array([12]), np.array([48]))[0]
+        assert abs(a.loc[ix, "subs_dpmfi"] - esperado) < 1e-9, ix
+    comp = ((1 + tjlp / 100) * 1.02 - 1) * 100  # composição antiga (D-023): cobra mais, subsídio menor
+    assert comp > tjlp + 2.0
+    assert a.loc["TJLP", "subs_dpmfi_comp"] < a.loc["TJLP", "subs_dpmfi"]
+    assert abs(a.loc["TAXA FIXA", "subs_dpmfi_comp"] - a.loc["TAXA FIXA", "subs_dpmfi"]) < 1e-12  # taxa fixa não muda
+
+
+def test_boletim_oficial_le_a_tabela_i():
+    import pytest
+    from src.fiscal_cost import boletim_oficial
+    try:
+        b = boletim_oficial()
+    except FileNotFoundError:
+        pytest.skip("Boletim do Tesouro não baixado")
+    b = b.set_index("ano")
+    assert b.index.min() == 2008 and b.index.max() == 2025
+    assert b.loc[2023, "implicito_uniao_bndes"] == 2_003_641_661  # conferido no PDF, p. 4
+    assert np.isnan(b.loc[2008, "equalizacao_bndes"])  # "-" na fonte não vira zero

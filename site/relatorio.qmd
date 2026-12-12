@@ -5,7 +5,7 @@ number-sections: true
 ---
 
 ::: {.callout-warning appearance="simple"}
-**Rascunho (T-14).** Pendências que podem mudar o texto: revisão independente de todos os resultados (T-13); salário médio da H5 (T-29); custo fiscal com a TJ462 e calibração contra o Boletim do Tesouro (T-12b, depois da decisão T-34); painel interativo (T-33); modelo exploratório LightGBM + SHAP (T-32).
+**Rascunho (T-14).** Pendências que podem mudar o texto: revisão independente de todos os resultados (T-13); painel interativo (T-33); modelo exploratório LightGBM + SHAP (T-32).
 :::
 
 # Em uma página
@@ -15,7 +15,7 @@ number-sections: true
 **O que encontramos.**
 
 - **Emprego e PIB: nada.** Um desembolso de 1% do PIB do estado num ano está associado a {{< var h1.efeito >}} de emprego formal e {{< var h2.efeito >}} de PIB real quatro anos depois. Os dois números são indistinguíveis de zero (p {{< var h1.p >}} e {{< var h2.p >}}). O resultado se mantém em todos os {{< var rob.testes_principais >}} testes de robustez, inclusive com os {{< var rob.municipios >}} municípios como unidade.
-- **O efeito também não aparece escondido** no setor financiado, na produtividade, no porte da empresa, nos anos de crise nem no fim do PSI.
+- **O efeito também não aparece escondido** no setor financiado, na produtividade, no salário, no porte da empresa, nos anos de crise nem no fim do PSI.
 - **O que os dados mostram com clareza é a geografia do crédito.** O dinheiro não segue a renda do estado: segue a região. O Sul recebe {{< var h6.sul >}} por habitante em relação ao Sudeste, com renda e crescimento iguais.
 - **Custo fiscal (DESCRITIVO).** De 2011 a 2023, o subsídio aos contratos com empresas foi de {{< var custo.total >}} (R$ de 2024), {{< var custo.pct >}} do valor emprestado. Foram {{< var custo.ate2017 >}} até 2017 e {{< var custo.desde2018 >}} a partir de 2018, quando a TLP passou a cobrar das empresas mais que o custo do Tesouro.
 
@@ -77,7 +77,7 @@ Emprego e PIB não se movem com o crédito. O PIB em volume mostra um sinal pequ
 Antes de rodar, registramos cinco hipóteses alternativas (D-016, D-025). Se o crédito não aparece no emprego total do estado, talvez apareça:
 
 - no **setor** que recebeu o dinheiro (H4);
-- na **produtividade**, se o crédito comprou máquinas em vez de contratar gente (H5);
+- na **produtividade** e no **salário**, se o crédito comprou máquinas em vez de contratar gente (H5; o salário médio mensal real vem do CEMPRE do IBGE, 2007–2023, e dá {{< var h5sal.efeito >}}, p {{< var h5sal.p >}});
 - no **porte** da empresa, porque micro, pequenas e médias dependem mais de crédito (H7);
 - nos **anos de crise**, com o crédito funcionando como um amortecedor (H8: 2009, 2015, 2016 e 2020);
 - no **fim do PSI**, o programa de juros subsidiados encerrado em 2015 (D-017).
@@ -136,7 +136,9 @@ O custo de captação tem três versões, mostradas sempre juntas (D-001a): o cu
 ![Subsídio por ano de contratação, nos três cenários.](figuras/t12_subsidio_ano.png){fig-alt="Dois painéis de linhas de 2002 a 2023. Painel A: subsídio por ano de contratação nos três cenários, positivo até 2016, com pico entre 2012 e 2014, e negativo de 2018 em diante. Painel B: taxa média dos contratos abaixo do custo do Tesouro até cerca de 2016 e acima depois."}
 
 ::: {.callout-note appearance="simple"}
-**Calibração em andamento (T-30 → T-12b).** O Boletim de Subsídios do Tesouro mede outra coisa: o subsídio no empréstimo da União **ao BNDES**, e não a taxa cobrada da empresa. Por isso ele serve de ordem de grandeza, não de gabarito. Os contratos em TJ462 (TJLP + 1% ao ano, quase todos de 2009 a 2012) ainda estão fora da conta; incluí-los depende da decisão T-34.
+**Calibração (D-027): ordem de grandeza, não gabarito.** O Tesouro mede o empréstimo da União ao BNDES; nós medimos a taxa cobrada da empresa. Em 2011–2023, o subsídio implícito oficial (Boletim de Subsídios do Tesouro, Tabela I, em R$ de 2024) soma {{< var custo.oficial >}} ({{< var custo.oficial_ate2017 >}} até 2017 e {{< var custo.oficial_desde2018 >}} depois). O nosso soma {{< var custo.total >}} com spread e {{< var custo.semspread >}} sem spread. As duas contas contam a mesma história no tempo, mas não precisam bater: o oficial é o custo de cada ano sobre tudo o que a União já tinha emprestado ao BNDES; o nosso põe todo o custo futuro de cada contrato no ano em que ele foi assinado.
+
+**O que mudou na T-12b.** Seguimos a definição do próprio BNDES: o custo do contrato é o indexador **somado** aos juros (antes compúnhamos as duas taxas), e a TJ462 (TJLP + 1% ao ano) voltou para a conta. O total de 2011–2023 passou de {{< var custo.anterior >}} para {{< var custo.total >}}: a soma acrescenta {{< var custo.efeito_soma >}} e a TJ462, {{< var custo.efeito_tj462 >}}.
 :::
 
 # Limitações
@@ -150,7 +152,7 @@ O custo de captação tem três versões, mostradas sempre juntas (D-001a): o cu
 
 # Conclusão
 
-Com dados públicos de duas décadas, não encontramos associação entre o crédito do BNDES e o emprego ou o PIB dos estados. Isso vale no total, no setor financiado, na produtividade, no porte da empresa, nos anos de crise e nas mudanças de política de 2015 e 2018. Também vale com municípios em vez de estados.
+Com dados públicos de duas décadas, não encontramos associação entre o crédito do BNDES e o emprego ou o PIB dos estados. Isso vale no total, no setor financiado, na produtividade, no salário, no porte da empresa, nos anos de crise e nas mudanças de política de 2015 e 2018. Também vale com municípios em vez de estados.
 
 Isso **não** prova que o crédito não tenha efeito. Mostra que, se o efeito existe, ele é pequeno demais para aparecer no nível do estado ou do município, ou está fora do que a RAIS mede. O que os dados mostram com clareza é para onde o dinheiro foi: para o Sul, mais que para o Nordeste, e não para os estados mais pobres. Também mostram quanto custou: {{< var custo.total >}} em 2011–2023, concentrados na fase do PSI e da TJLP.
 

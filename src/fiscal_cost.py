@@ -12,16 +12,23 @@ Regras (D-001, D-001a, D-004, D-007, D-011, D-014, D-023):
 - Visão na contratação: taxas do mês da contratação, fixas pela vida do contrato.
 - Valor = valor desembolsado, liberado no mês da contratação. Saldo cheio na carência (só juros)
   e amortização constante depois. Teto (robustez) = saldo cheio até o fim ("valor × prazo").
-- Taxa do contrato = (1 + indexador) × (1 + juros) − 1. TAXA FIXA: `juros` é a taxa cheia.
-  TLP e IPCA viram nominais com o Focus (IPCA esperado 12 meses).
+- Taxa do contrato = indexador + juros, **somados** (D-027, definição do dicionário do BNDES, p. 1;
+  até 03/12 era a composição (1 + indexador) × (1 + juros) − 1, guardada ao lado para comparar).
+  TAXA FIXA: `juros` é a taxa cheia. TLP e IPCA viram nominais com o Focus (IPCA esperado 12 meses).
+  TJ462 = TJLP + 1% a.a. (Circular BNDES 52/2009; D-027), depois de conferir nos dados que o 1% não
+  está dentro de `juros` (`checa_tj462`).
 - Cenários: DPMFi (principal, desde dez/2010), Selic, NTN-B 5 anos + Focus (desde dez/2004).
   Desconto pelo próprio cenário. Subsídio negativo é mantido.
 - Indexadores sem fórmula verificada ficam fora e vão para a tabela de cobertura.
 - Resultado em R$ de 2024 pelo IPCA do mês da contratação.
+- Calibração (D-027): o subsídio implícito oficial do Boletim do Tesouro (Tabela I) ao lado do nosso,
+  ano a ano, como **ordem de grandeza** (o Tesouro mede o empréstimo da União ao BNDES; nós, a taxa
+  cobrada da empresa).
 
 Tudo aqui é DESCRITIVO (uma estimativa contábil de custo), não um efeito causal.
 
 Saídas: `data/processed/t12_subsidio_agregado.csv` (ano × UF × indexador × público × base),
+`data/processed/t12b_tj462_juros.csv` (conferência da TJ462), `data/processed/t12b_boletim_oficial.csv`,
 `outputs/tables/t12_custo_fiscal.md`, `outputs/tables/t12_custo_fiscal.csv`.
 Uso: python -m src.fiscal_cost --refazer  (cerca de 1 min: lê as bases de operações inteiras; sem --refazer, só refaz o relatório)
 """
@@ -44,7 +51,13 @@ OUT_CSV = ROOT / "outputs" / "tables" / "t12_custo_fiscal.csv"
 
 ANOS = range(2002, 2024)
 MANCHETE = (2011, 2023)  # D-014: a DPMFi começa em dez/2010
-CALCULAVEIS = ("TJLP", "TAXA FIXA", "TLP", "SELIC", "IPCA")  # D-023 (4)
+CALCULAVEIS_D023 = ("TJLP", "TAXA FIXA", "TLP", "SELIC", "IPCA")  # D-023 (4): a conta de 03/12
+CALCULAVEIS = CALCULAVEIS_D023 + ("TJ462",)  # D-027 (2): TJ462 = TJLP + 1% a.a.
+TJ462_ADICIONAL = 1.0  # p.p. a.a. sobre a TJLP (Circular BNDES nº 52/2009, p. 1)
+F_TJ462 = PROC / "t12b_tj462_juros.csv"
+F_BOLETIM = PROC / "t12b_boletim_oficial.csv"
+ROTULO_CALIBRACAO = ("ordem de grandeza: o Tesouro mede o empréstimo da União ao BNDES; "
+                     "nós medimos a taxa cobrada da empresa")
 CENARIOS = {"dpmfi": "DPMFi (principal)", "selic": "Selic", "ntnb": "NTN-B 5 anos"}
 BASES = [("bndes_operacoes_nao_automaticas", "nao_automaticas", "valor_contratado_reais"),
          ("bndes_operacoes_indiretas_automaticas", "indiretas_automaticas", "valor_da_operacao_em_reais")]
@@ -96,7 +109,7 @@ def taxas() -> pd.DataFrame:
     pi = t["ipca_esperado_12m"]
     out = pd.DataFrame({
         "mes": t["mes"],
-        "idx_TJLP": t["tjlp_aa"], "idx_SELIC": t["selic_aa"], "idx_TAXA FIXA": 0.0,
+        "idx_TJLP": t["tjlp_aa"], "idx_TJ462": t["tjlp_aa"] + TJ462_ADICIONAL, "idx_SELIC": t["selic_aa"], "idx_TAXA FIXA": 0.0,
         "idx_TLP": nominal(t["tlp_real_aa"], pi), "idx_IPCA": pi,
         "b_dpmfi": t["dpmfi_custo_medio_aa"], "b_selic": t["selic_aa"], "b_ntnb": nominal(t["ntnb_5a_real_aa"], pi),
     })
@@ -129,8 +142,10 @@ def calcula_chunk(ch: pd.DataFrame, base: str, tx: pd.DataFrame) -> pd.DataFrame
     d["v_real"] = d["v"] * d["fator_2024"]
     calc = d["indexador"].isin(CALCULAVEIS)
     idx = np.select([d["indexador"].eq(c) for c in CALCULAVEIS], [d[f"idx_{c}"] for c in CALCULAVEIS], np.nan)
-    d["r"] = np.where(calc, ((1 + idx / 100) * (1 + d["juros"] / 100) - 1) * 100, np.nan)
-    d.loc[d["indexador"].eq("TAXA FIXA"), "r"] = d["juros"]  # taxa cheia (D-023)
+    d["r"] = np.where(calc, idx + d["juros"], np.nan)  # D-027: custo total = indexador + juros (soma)
+    d["r_comp"] = np.where(calc, ((1 + idx / 100) * (1 + d["juros"] / 100) - 1) * 100, np.nan)  # D-023, só para comparar
+    for c in ("r", "r_comp"):
+        d.loc[d["indexador"].eq("TAXA FIXA"), c] = d["juros"]  # taxa cheia (dicionário do BNDES, p. 1)
     # robustez "sem spread": só o custo financeiro (o indexador), como na relação Tesouro → BNDES
     d["r0"] = np.where(d["indexador"].eq("TAXA FIXA"), d["juros"], idx)
     prazo_ok = d["car"].notna() & d["amo"].notna() & (d["car"] >= 0) & (d["amo"] >= 0)
@@ -147,10 +162,11 @@ def calcula_chunk(ch: pd.DataFrame, base: str, tx: pd.DataFrame) -> pd.DataFrame
             s[tem.to_numpy()] = subsidio(d.loc[tem, "v_real"], d.loc[tem, "r"], b[tem], d.loc[tem, "car"], d.loc[tem, "amo"], teto)
             d[f"subs_{c}{suf}"] = s
             cols[f"subs_{c}{suf}"] = (f"subs_{c}{suf}", "sum")
-        s0 = np.zeros(len(d))
-        s0[tem.to_numpy()] = subsidio(d.loc[tem, "v_real"], d.loc[tem, "r0"], b[tem], d.loc[tem, "car"], d.loc[tem, "amo"])
-        d[f"subs_{c}_semspread"] = s0
-        cols[f"subs_{c}_semspread"] = (f"subs_{c}_semspread", "sum")
+        for col, suf in [("r0", "_semspread"), ("r_comp", "_comp")]:
+            s0 = np.zeros(len(d))
+            s0[tem.to_numpy()] = subsidio(d.loc[tem, "v_real"], d.loc[tem, col], b[tem], d.loc[tem, "car"], d.loc[tem, "amo"])
+            d[f"subs_{c}{suf}"] = s0
+            cols[f"subs_{c}{suf}"] = (f"subs_{c}{suf}", "sum")
         d[f"vb_{c}"] = np.where(tem, d["v_real"], 0.0)  # valor com benchmark (denominador da taxa de subsídio)
         d[f"vr_{c}"] = np.where(tem, d["v_real"] * d["r"], 0.0)  # para a taxa média do contrato
         d[f"vbb_{c}"] = np.where(tem, d["v_real"] * b, 0.0)  # para o custo de oportunidade médio
@@ -172,6 +188,85 @@ def calcula_tudo() -> pd.DataFrame:
     return agg
 
 
+# ----------------------------------------------------------------------------- conferência da TJ462 (D-027)
+def checa_tj462() -> pd.DataFrame:
+    """O 1% da TJ462 já está dentro de `juros`? Compara o `juros` de contratos TJ462 e TJLP do mesmo tipo.
+
+    Ideia: dentro de uma mesma célula (base × produto × instrumento × ano), contratos TJLP e TJ462
+    passam pelo mesmo canal e pagam o mesmo tipo de spread. Se o `juros` da TJ462 já trouxesse o
+    1% a.a. embutido, ele ficaria cerca de 1 p.p. acima do da TJLP. Se ficar perto de zero, o 1%
+    está no custo financeiro (o indexador), e somá-lo não conta nada duas vezes.
+    Só células com ao menos 20 contratos de cada indexador, 2009–2013 (anos da TJ462).
+    """
+    partes = []
+    for prefix, base, _ in BASES:
+        for ch in pd.read_csv(latest(prefix, "csv"), sep=";", encoding="latin-1", dtype=str, chunksize=500_000, keep_default_na=False,
+                              usecols=["data_da_contratacao", "valor_desembolsado_reais", "custo_financeiro", "juros", "produto",
+                                       "instrumento_financeiro", "modalidade_de_apoio"]):
+            cf = ch["custo_financeiro"].str.strip().str.upper()
+            ok = cf.isin(["TJ462", "TJLP"]) & ch["modalidade_de_apoio"].str.strip().str.upper().eq("REEMBOLSÁVEL")
+            ch = ch[ok]
+            partes.append(pd.DataFrame({
+                "indexador": cf[ok].to_numpy(), "ano": pd.to_numeric(ch["data_da_contratacao"].str[:4], errors="coerce").to_numpy(),
+                "celula": (base + " | " + ch["produto"].str.strip() + " | " + ch["instrumento_financeiro"].str.strip()).to_numpy(),
+                "juros": to_number(ch["juros"]).to_numpy(), "v": to_number(ch["valor_desembolsado_reais"]).fillna(0).to_numpy()}))
+    d = pd.concat(partes, ignore_index=True)
+    d = d[d["ano"].between(2009, 2013)]
+    g = d.groupby(["celula", "ano", "indexador"]).agg(n=("v", "size"), valor=("v", "sum"), juros_mediana=("juros", "median")).unstack("indexador")
+    g.columns = [f"{a}_{b}" for a, b in g.columns]
+    g = g.dropna()
+    g = g[(g["n_TJ462"] >= 20) & (g["n_TJLP"] >= 20)].reset_index()
+    g["dif_juros_pp"] = g["juros_mediana_TJ462"] - g["juros_mediana_TJLP"]
+    g["valor_tj462_total"] = d.loc[d["indexador"].eq("TJ462"), "v"].sum()
+    return g
+
+
+def dif_tj462(g: pd.DataFrame) -> dict:
+    """Resumo da conferência: diferença de `juros` TJ462 − TJLP (p.p.), mediana e ponderada pelo valor TJ462."""
+    return {"celulas": len(g), "mediana": float(g["dif_juros_pp"].median()),
+            "ponderada": float(np.average(g["dif_juros_pp"], weights=g["valor_TJ462"])),
+            "p25": float(g["dif_juros_pp"].quantile(.25)), "p75": float(g["dif_juros_pp"].quantile(.75)),
+            "cobre_pct": float(100 * g["valor_TJ462"].sum() / g["valor_tj462_total"].iloc[0])}
+
+
+# ----------------------------------------------------------------------------- calibração (D-027)
+def boletim_oficial() -> pd.DataFrame:
+    """Tabela I do Boletim de Subsídios do Tesouro ao BNDES (5º bim. 2026, p. 4), lida do PDF oficial.
+
+    Colunas (R$ correntes): equalização ao BNDES (a), à FINEP (b), total (c); implícito = "Empréstimo
+    da União ao BNDES" (e). Convertidas para R$ médios de 2024 pelo IPCA médio do ano (D-007),
+    a mesma régua do resto do projeto (o Boletim atualiza até 31/10/2026; não usamos essa coluna).
+    """
+    import re
+    import pypdf
+    f = latest("tesouro_boletim_subsidios_bndes_5bim2026", "pdf")
+    if f is None:
+        raise FileNotFoundError("Boletim do Tesouro não baixado: python -m src.download --only tesouro_boletim")
+    txt = pypdf.PdfReader(f).pages[3].extract_text()
+    if "Tabela I" not in txt:
+        raise ValueError("p. 4 do Boletim não traz a Tabela I")
+    num = lambda x: np.nan if x.strip() == "-" else float(x.replace(".", ""))  # noqa: E731
+    linhas = []
+    for m in re.finditer(r"^\s*(20\d\d)\s+(.+)$", txt, flags=re.M):
+        ano, resto = int(m.group(1)), m.group(2).split()
+        if ano > 2025 or len(resto) != 7:  # 2026 é parcial (até outubro)
+            continue
+        a, b, c, _, e, _, _ = resto
+        linhas.append({"ano": ano, "equalizacao_bndes": num(a), "equalizacao_finep": num(b), "equalizacao_total": num(c), "implicito_uniao_bndes": num(e)})
+    t = pd.DataFrame(linhas)
+    if not (t["ano"].min() == 2008 and t["ano"].max() == 2025 and len(t) == 18):
+        raise ValueError(f"Tabela I lida com anos {t['ano'].tolist()}")
+    # conferência com a fonte (T-30, conferido pelo Claude no PDF em 12/12): 2015
+    r15 = t.set_index("ano").loc[2015]
+    assert r15["equalizacao_bndes"] == 9_571_532_242 and r15["implicito_uniao_bndes"] == 18_969_018_983
+    fat = ipca_fatores()
+    idx = fat.groupby("ano")["indice"].mean()
+    t["fator_2024"] = t["ano"].map(idx[2024] / idx)
+    for c in ["equalizacao_bndes", "equalizacao_total", "implicito_uniao_bndes"]:
+        t[f"{c}_bi_2024"] = t[c] * t["fator_2024"] / 1e9
+    return t
+
+
 # ----------------------------------------------------------------------------- tabelas
 def _br(x: float, casas: int = 1) -> str:
     if pd.isna(x):
@@ -188,6 +283,7 @@ def resumo(d: pd.DataFrame, por: list[str] | None = None) -> pd.DataFrame:
         out[f"subs_{c}_bi"] = s[f"subs_{c}"] / 1e9
         out[f"teto_{c}_bi"] = s[f"subs_{c}_teto"] / 1e9
         out[f"semspread_{c}_bi"] = s[f"subs_{c}_semspread"] / 1e9
+        out[f"comp_{c}_bi"] = s[f"subs_{c}_comp"] / 1e9
         out[f"taxa_subs_{c}_pct"] = 100 * s[f"subs_{c}"] / s[f"vb_{c}"].replace(0, np.nan)
         out[f"cobertura_{c}_pct"] = 100 * s[f"vb_{c}"] / s["valor_real"].replace(0, np.nan)
         out[f"taxa_contrato_{c}_aa"] = s[f"vr_{c}"] / s[f"vb_{c}"].replace(0, np.nan)
@@ -213,7 +309,7 @@ def populacao_media() -> pd.Series:
     return p[p["ano"].between(*MANCHETE)].groupby("uf")["populacao"].mean()
 
 
-def relatorio(agg: pd.DataFrame) -> tuple[str, pd.DataFrame]:
+def relatorio(agg: pd.DataFrame, tj: dict, bol: pd.DataFrame) -> tuple[str, pd.DataFrame]:
     hoje = dt.date.today().isoformat()
     emp = agg[~agg["publico"]]
     calc = emp[emp["status"].eq("calculado")]
@@ -227,11 +323,14 @@ def relatorio(agg: pd.DataFrame) -> tuple[str, pd.DataFrame]:
     cob_idx = emp[~emp["indexador"].isin(CALCULAVEIS)].groupby("indexador")["valor_real"].sum().sort_values(ascending=False) / 1e9
     v_emp = emp["valor_real"].sum() / 1e9
     v_pub = agg.loc[agg["publico"], "valor_real"].sum() / 1e9
+    cob_d023 = 100 * calc.loc[calc["indexador"].isin(CALCULAVEIS_D023), "valor_real"].sum() / emp["valor_real"].sum()
+    cob_nova = 100 * calc["valor_real"].sum() / emp["valor_real"].sum()
 
     L = ["# T-12: custo fiscal (subsídio implícito) dos contratos do BNDES, 2002 a 2023", "",
          f"> Gerado por `src/fiscal_cost.py` em {hoje}. **DESCRITIVO**: uma estimativa contábil de quanto o crédito do BNDES custou ao "
          "Tesouro, não um efeito causal. Regras: D-001, D-001a (três cenários sempre juntos), D-004, D-007, D-011, D-014 e D-023. "
-         "Análise separada do modelo de emprego (D-011): aqui não há razão custo por emprego.", "",
+         "Análise separada do modelo de emprego (D-011): aqui não há razão custo por emprego. "
+         "**Atualizado na T-12b (D-027):** TJ462 entra como TJLP + 1% a.a. e o custo do contrato é o indexador **somado** aos juros; a seção 0 mostra o que mudou.", "",
          "## Resumo em uma tela", "",
          "**A pergunta.** Quanto o Tesouro deixou de ganhar ao emprestar, via BNDES, mais barato do que o próprio custo de captação? "
          "Analogia: um pai que pega dinheiro no banco a 12% ao ano e empresta ao filho a 7%. O custo para o pai é a diferença, "
@@ -265,6 +364,77 @@ def relatorio(agg: pd.DataFrame) -> tuple[str, pd.DataFrame]:
     L += ["", "Valores em R$ bi de 2024, empresas. \"Sem spread\" é robustez: a D-001 manda usar a taxa do contrato, que é a versão principal.", ""]
     L += [f"Período inteiro (2002–2023, só Selic e NTN-B têm cobertura antes de dez/2010): Selic R$ {_br(tot_all['subs_selic_bi'], 0)} bi; "
           f"NTN-B R$ {_br(tot_all['subs_ntnb_bi'], 0)} bi (este só desde dez/2004).", ""]
+
+    # 0. o que mudou (T-12b)
+    d023 = calc[calc["indexador"].isin(CALCULAVEIS_D023)]
+    L += ["## 0. O que mudou desde 03/12 (T-12b, D-027)", "",
+          "Duas mudanças, aprovadas pelo Leonardo em 12/12, ambas para seguir a definição do próprio BNDES em vez de uma escolha nossa:", "",
+          "1. **Soma em vez de composição.** O dicionário de dados do BNDES (p. 1) define o custo total do cliente como a **soma** do custo financeiro (o indexador) com os juros. "
+          "Até 03/12 nós **compúnhamos** as duas taxas, como se faz com juros sobre juros. Exemplo: TJLP de 6% e juros de 2% dão 8,00% na soma e 8,12% na composição. "
+          "A soma cobra um pouco **menos** do cliente, então o subsídio sobe um pouco.",
+          "2. **TJ462 volta para a conta** como TJLP + 1% a.a. (Circular BNDES nº 52/2009). Ela era 6% do valor e ficava fora por falta de definição verificada. "
+          "Quase toda é de 2009 a 2012, a fase mais subsidiada.", "",
+          f"**Conferência pedida pela D-027: o 1% já estava dentro de `juros`?** Não, pelo que os dados mostram. Comparamos contratos TJ462 e TJLP do mesmo canal "
+          f"(mesma base, produto, instrumento e ano; {tj['celulas']} células com pelo menos 20 contratos de cada, {_br(tj['cobre_pct'], 0)}% do valor TJ462). "
+          f"Se o 1% estivesse embutido, o `juros` da TJ462 ficaria cerca de 1 p.p. acima. A diferença mediana é de **{_br(tj['mediana'], 2)} p.p.** "
+          f"(ponderada pelo valor: {_br(tj['ponderada'], 2)} p.p.; metade das células entre {_br(tj['p25'], 2)} e {_br(tj['p75'], 2)} p.p.). "
+          "Ou seja, o spread é o mesmo, e o 1% está no indexador. Somá-lo não conta nada duas vezes. Detalhe: `data/processed/t12b_tj462_juros.csv`.", "",
+          f"**Cobertura.** Passa de {_br(cob_d023)}% para **{_br(cob_nova)}%** do valor reembolsável das empresas (2002–2023).", "",
+          "| Período | Cenário | Até 03/12 (composição, sem TJ462) | Efeito da soma | Efeito da TJ462 | Agora (T-12b) | Sem spread até 03/12 | Sem spread agora |",
+          "|---|---|---|---|---|---|---|---|"]
+    for a0, a1 in [(2011, 2017), (2018, 2023), MANCHETE]:
+        x0 = resumo(d023[d023["ano"].between(a0, a1)]).iloc[0]
+        x1 = resumo(calc[calc["ano"].between(a0, a1)]).iloc[0]
+        for c, nome in CENARIOS.items():
+            ant, soma_, novo = x0[f"comp_{c}_bi"], x0[f"subs_{c}_bi"], x1[f"subs_{c}_bi"]
+            L.append(f"| {a0}–{a1} | {nome} | {_br(ant, 1)} | {_br(soma_ - ant, 1)} | {_br(novo - soma_, 1)} | **{_br(novo, 1)}** | "
+                     f"{_br(x0[f'semspread_{c}_bi'], 1)} | {_br(x1[f'semspread_{c}_bi'], 1)} |")
+            csv.append({"tabela": "mudanca_t12b", "grupo": f"{a0}-{a1} {nome}", "anterior_bi": ant, "efeito_soma_bi": soma_ - ant,
+                        "efeito_tj462_bi": novo - soma_, "novo_bi": novo, "semspread_anterior_bi": x0[f"semspread_{c}_bi"], "semspread_novo_bi": x1[f"semspread_{c}_bi"]})
+    xm0, xm1 = resumo(d023[d023["ano"].between(*MANCHETE)]).iloc[0], resumo(man).iloc[0]
+    L += ["", f"**Em linguagem simples.** No cenário principal (DPMFi, 2011–2023), o subsídio líquido passa de R$ {_br(xm0['comp_dpmfi_bi'], 0)} bi "
+          f"para R$ {_br(xm1['subs_dpmfi_bi'], 0)} bi. A troca da composição pela soma acrescenta R$ {_br(xm0['subs_dpmfi_bi'] - xm0['comp_dpmfi_bi'], 0)} bi: "
+          "em cada contrato a diferença é de décimos de ponto percentual, mas ela se repete por anos em centenas de bilhões de reais. "
+          f"A TJ462 acrescenta R$ {_br(xm1['subs_dpmfi_bi'] - xm0['subs_dpmfi_bi'], 0)} bi (no cenário DPMFi, que só começa em 2011, fica de fora a TJ462 de 2009 e 2010). "
+          "Os números de 03/12 continuam no histórico do repositório; a partir daqui, valem os desta versão.", ""]
+
+    # calibração (D-027 (3))
+    nos = resumo(calc, ["ano"])
+    cal = bol.set_index("ano").join(nos[["subs_dpmfi_bi", "semspread_dpmfi_bi", "subs_selic_bi"]], how="left")
+    cal = cal.loc[MANCHETE[0]:MANCHETE[1]]
+    L += ["## Calibração: o nosso número ao lado do oficial (D-001, D-027)", "",
+          f"> **{ROTULO_CALIBRACAO[0].upper() + ROTULO_CALIBRACAO[1:]}.** Não é um teste de acerto: as duas contas medem elos diferentes da mesma corrente.", "",
+          "**O que é cada coluna.** O **implícito oficial** é o que o Tesouro publica no Boletim de Subsídios (Tabela I, \"Empréstimo da União ao BNDES\"): "
+          "quanto a União deixou de ganhar, **no ano**, por ter emprestado ao BNDES a uma taxa abaixo do próprio custo de captação. "
+          "O **nosso** é, para os contratos **assinados** naquele ano, o valor presente de toda a diferença entre o custo do Tesouro e a taxa cobrada da **empresa**. "
+          "Analogia: o oficial é a conta de luz de cada mês; o nosso é o custo de todos os aparelhos comprados naquele mês, pela vida útil deles. "
+          "A **equalização** (subsídio explícito do PSI) é paga à parte pelo Tesouro e não entra no implícito.", "",
+          "| Ano | Nosso, DPMFi (com spread) | Nosso, DPMFi sem spread | Implícito oficial (União → BNDES) | Equalização do PSI ao BNDES (explícito) |",
+          "|---|---|---|---|---|"]
+    for a, r in cal.iterrows():
+        L.append(f"| {a} | {_br(r['subs_dpmfi_bi'], 1)} | {_br(r['semspread_dpmfi_bi'], 1)} | {_br(r['implicito_uniao_bndes_bi_2024'], 1)} | {_br(r['equalizacao_bndes_bi_2024'], 1)} |")
+        csv.append({"tabela": "calibracao", "grupo": a, "nosso_dpmfi_bi": r["subs_dpmfi_bi"], "nosso_semspread_bi": r["semspread_dpmfi_bi"],
+                    "oficial_implicito_bi": r["implicito_uniao_bndes_bi_2024"], "oficial_equalizacao_bndes_bi": r["equalizacao_bndes_bi_2024"]})
+    for a0, a1 in [(2011, 2017), (2018, 2023), MANCHETE]:
+        z = cal.loc[a0:a1].sum()
+        L.append(f"| **{a0}–{a1}** | **{_br(z['subs_dpmfi_bi'], 0)}** | **{_br(z['semspread_dpmfi_bi'], 0)}** | **{_br(z['implicito_uniao_bndes_bi_2024'], 0)}** | **{_br(z['equalizacao_bndes_bi_2024'], 0)}** |")
+        csv.append({"tabela": "calibracao", "grupo": f"{a0}-{a1}", "nosso_dpmfi_bi": z["subs_dpmfi_bi"], "nosso_semspread_bi": z["semspread_dpmfi_bi"],
+                    "oficial_implicito_bi": z["implicito_uniao_bndes_bi_2024"], "oficial_equalizacao_bndes_bi": z["equalizacao_bndes_bi_2024"]})
+    zt = cal.sum()
+    L += ["", "R$ bi de 2024 (o oficial, em R$ correntes no Boletim, foi levado a 2024 pelo IPCA médio do ano, a mesma régua do nosso). "
+          "Fonte oficial: Boletim de Subsídios do Tesouro Nacional ao BNDES e à FINEP, 5º bimestre de 2026, Tabela I, p. 4 (`data/raw/`).", "",
+          f"**Leitura.** Em 2011–2023, o implícito oficial soma R$ {_br(zt['implicito_uniao_bndes_bi_2024'], 0)} bi; o nosso, R$ {_br(zt['subs_dpmfi_bi'], 0)} bi "
+          f"com spread e R$ {_br(zt['semspread_dpmfi_bi'], 0)} bi sem spread. De 2011 a 2014 as duas séries ficam na mesma faixa "
+          f"(R$ {_br(cal.loc[2011:2014, ['subs_dpmfi_bi', 'implicito_uniao_bndes_bi_2024']].min().min(), 0)} a "
+          f"{_br(cal.loc[2011:2014, ['subs_dpmfi_bi', 'implicito_uniao_bndes_bi_2024']].max().max(), 0)} bi por ano). "
+          f"De 2015 a 2017 o nosso cai (R$ {_br(cal.loc[2015:2017, 'subs_dpmfi_bi'].min(), 0)} a {_br(cal.loc[2015:2017, 'subs_dpmfi_bi'].max(), 0)} bi), "
+          f"porque olha só os contratos **novos**, que ficaram menores e mais caros, enquanto o oficial continua alto "
+          f"(R$ {_br(cal.loc[2015:2017, 'implicito_uniao_bndes_bi_2024'].min(), 0)} a {_br(cal.loc[2015:2017, 'implicito_uniao_bndes_bi_2024'].max(), 0)} bi), "
+          f"porque cobra juros sobre o **estoque** que a União já tinha emprestado ao BNDES. De 2018 em diante o oficial cai para poucos bilhões e o nosso fica negativo"]
+    L[-1] += (". Três motivos para não baterem: (1) o oficial é o fluxo de cada ano sobre o **estoque** emprestado ao BNDES (inclusive contratos antigos); "
+              "o nosso põe todo o custo futuro no ano da assinatura; (2) o oficial cobre só o dinheiro que o Tesouro emprestou ao BNDES, e não o FAT nem os recursos próprios do banco; "
+              "(3) depois de 2018 o nosso fica negativo porque o spread cobrado da empresa passa o custo do Tesouro, enquanto o oficial continua medindo o elo União → BNDES.")
+    L.append("")
 
     # 1. cobertura
     L += ["## 1. O que entrou na conta (cobertura)", "",
@@ -355,20 +525,19 @@ def relatorio(agg: pd.DataFrame) -> tuple[str, pd.DataFrame]:
           "o custo realizado foi menor; se subiu, maior. É o padrão de \"subsídio na concessão\".",
           "3. **Saldo (D-023).** Liberação inteira no mês da contratação, carência só com juros e amortização constante. A base não traz o cronograma "
           "real de liberações e pagamentos. O teto (seção 5) mostra o tamanho dessa premissa.",
-          "4. **Taxa do contrato.** (1 + indexador) × (1 + juros) − 1. Na TAXA FIXA, `juros` é tratado como a taxa cheia (premissa conferida nos dados: "
-          "a mediana segue as taxas do PSI, como 3% em 2013, e depois as de mercado; falta confirmação no dicionário do BNDES). "
+          "4. **Taxa do contrato (D-027).** Indexador + juros, somados, como define o dicionário do BNDES (p. 1). Na TAXA FIXA, `juros` é a taxa cheia "
+          "(confirmado no mesmo dicionário, p. 1, na T-30). TJ462 = TJLP + 1% a.a. "
           "O spread (`juros`) inclui a margem de risco do BNDES e, nas indiretas, a remuneração do banco repassador. Ele paga risco e trabalho, não é ganho do Tesouro, "
           "e por isso faz o subsídio parecer **menor** (e negativo na era da TLP). A versão sem spread (resumo e seção 5) mostra o tamanho disso.",
           "5. **Custo de oportunidade.** A DPMFi mede bem o custo do dinheiro que o Tesouro emprestou ao BNDES. Para recursos do FAT ou próprios do banco, "
           "é uma premissa (D-001a). A troca de metodologia da DPMFi em jan/2021 está marcada na tabela de juros.",
           "6. **Inflação esperada (D-023).** Focus do BCB, IPCA 12 meses à frente, usado para TLP, IPCA e NTN-B, mesmo em contratos longos.",
-          "7. **Cobertura (D-023).** TJ462, moeda estrangeira e outros códigos ficam fora (seção 1). TJ462 é quase todo de 2009 a 2012, a fase mais "
-          "subsidiada: o total de 2009–2012 está subestimado.",
+          f"7. **Cobertura (D-023, D-027).** Com a TJ462, a conta cobre {_br(cob_nova)}% do valor. Moeda estrangeira e outros códigos continuam fora (seção 1). "
+          "A conferência de que o 1% da TJ462 não está em `juros` usa só as células com contratos dos dois indexadores; nas demais, é premissa.",
           "8. **Risco de crédito não entra.** Calote e perdas esperadas não estão na conta; o spread cobrado em parte cobre esse risco.",
           "9. **UF do contrato.** Pode ser a sede do cliente, não o local do investimento (D-011).",
-          "10. **Calibração (D-001) ainda não feita.** Os números oficiais do Tesouro (Boletim de Subsídios) estão só em PDF e medem outra coisa "
-          "(o subsídio dos empréstimos do Tesouro ao BNDES e a equalização do PSI, ano a ano, não o subsídio na concessão de cada contrato). "
-          "A comparação de ordem de grandeza depende de extrair essa série (tarefa do Perplexity).", ""]
+          f"10. **Calibração (D-027).** Feita como {ROTULO_CALIBRACAO} (seção logo depois da 0). Ela mostra se a ordem de grandeza e o desenho no tempo fazem sentido; "
+          "não prova que o nosso número está certo.", ""]
     return "\n".join(L), pd.DataFrame(csv)
 
 
@@ -379,8 +548,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.refazer or not OUT_AGG.exists():
         agg = calcula_tudo()
         agg.to_csv(OUT_AGG, index=False, encoding="utf-8")
+        checa_tj462().to_csv(F_TJ462, index=False, encoding="utf-8")
     agg = pd.read_csv(OUT_AGG)
-    md, csv = relatorio(agg)
+    bol = boletim_oficial()
+    bol.to_csv(F_BOLETIM, index=False, encoding="utf-8")
+    md, csv = relatorio(agg, dif_tj462(pd.read_csv(F_TJ462)), bol)
     OUT_MD.write_text(md, encoding="utf-8")
     csv.to_csv(OUT_CSV, index=False, encoding="utf-8")
     print(f"ok: {OUT_MD.relative_to(ROOT)}, {OUT_CSV.relative_to(ROOT)}")

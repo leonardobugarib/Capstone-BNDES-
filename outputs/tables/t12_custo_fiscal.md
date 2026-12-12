@@ -1,6 +1,6 @@
 # T-12: custo fiscal (subsídio implícito) dos contratos do BNDES, 2002 a 2023
 
-> Gerado por `src/fiscal_cost.py` em 2026-12-03. **DESCRITIVO**: uma estimativa contábil de quanto o crédito do BNDES custou ao Tesouro, não um efeito causal. Regras: D-001, D-001a (três cenários sempre juntos), D-004, D-007, D-011, D-014 e D-023. Análise separada do modelo de emprego (D-011): aqui não há razão custo por emprego.
+> Gerado por `src/fiscal_cost.py` em 2026-12-12. **DESCRITIVO**: uma estimativa contábil de quanto o crédito do BNDES custou ao Tesouro, não um efeito causal. Regras: D-001, D-001a (três cenários sempre juntos), D-004, D-007, D-011, D-014 e D-023. Análise separada do modelo de emprego (D-011): aqui não há razão custo por emprego. **Atualizado na T-12b (D-027):** TJ462 entra como TJLP + 1% a.a. e o custo do contrato é o indexador **somado** aos juros; a seção 0 mostra o que mudou.
 
 ## Resumo em uma tela
 
@@ -8,27 +8,81 @@
 
 **Como.** Para cada contrato: (custo de oportunidade do Tesouro − taxa do contrato) × saldo devedor, mês a mês, trazido a valor presente na data da contratação. O custo de oportunidade tem três versões (D-001a): **DPMFi** (o custo médio a que o Tesouro emitiu dívida nos 12 meses anteriores; é a régua oficial do Tesouro e a principal), **Selic** (juro de curto prazo; costuma ser o teto) e **NTN-B de 5 anos** (juro real de longo prazo mais a inflação esperada).
 
-**Manchete (2011 a 2023, empresas, cenário DPMFi).** Contratos com R$ 1.291 bi desembolsados (R$ de 2024) geraram um subsídio de **R$ 61 bi**, ou **4,7% do valor emprestado**. Nos outros cenários: Selic R$ 2 bi (0,2%); NTN-B R$ 63 bi (4,9%).
+**Manchete (2011 a 2023, empresas, cenário DPMFi).** Contratos com R$ 1.370 bi desembolsados (R$ de 2024) geraram um subsídio de **R$ 70 bi**, ou **5,1% do valor emprestado**. Nos outros cenários: Selic R$ 9 bi (0,6%); NTN-B R$ 70 bi (5,1%).
 
-**Por que esse tamanho.** Em média, o contrato cobrava 8,7% ao ano, enquanto o Tesouro captava a 10,4% (DPMFi). O prazo médio foi de 9,6 anos, mas o saldo cai durante a amortização.
+**Por que esse tamanho.** Em média, o contrato cobrava 8,6% ao ano, enquanto o Tesouro captava a 10,5% (DPMFi). O prazo médio foi de 9,4 anos, mas o saldo cai durante a amortização.
 
 | Cenário | Subsídio 2011–2023 (R$ bi de 2024) | % do valor | Teto: saldo cheio até o fim (R$ bi) | Taxa média do contrato (% a.a.) | Custo de oportunidade médio (% a.a.) |
 |---|---|---|---|---|---|
-| DPMFi (principal) | 60,6 | 4,7 | 88,4 | 8,65 | 10,40 |
-| Selic | 2,2 | 0,2 | -1,2 | 8,65 | 9,43 |
-| NTN-B 5 anos | 62,7 | 4,9 | 91,9 | 8,65 | 10,45 |
+| DPMFi (principal) | 69,7 | 5,1 | 101,5 | 8,62 | 10,46 |
+| Selic | 8,5 | 0,6 | 7,9 | 8,62 | 9,47 |
+| NTN-B 5 anos | 70,5 | 5,1 | 103,0 | 8,62 | 10,47 |
 
 **Atenção: o total líquido esconde dois períodos opostos.** Até 2017 os contratos (PSI, TJLP) cobravam menos que o custo do Tesouro. A partir de 2018, com a TLP, a taxa do contrato passa a ficar **acima** do custo do Tesouro, porque inclui o spread: a margem que o BNDES e o banco repassador cobram pelo risco de calote e pelo trabalho. Esse spread não é lucro do Tesouro; é o preço do risco. Por isso mostramos também a versão **sem spread** (só o indexador contra o custo do Tesouro), que isola a parte que é política de juros.
 
 | Período | Desembolsado (R$ bi) | DPMFi | Selic | NTN-B | DPMFi sem spread | Selic sem spread | NTN-B sem spread |
 |---|---|---|---|---|---|---|---|
-| 2011–2017 | 947 | 106,8 | 73,0 | 103,0 | 162,1 | 130,9 | 159,2 |
-| 2018–2023 | 344 | -46,2 | -70,7 | -40,3 | -6,3 | -28,1 | -1,1 |
-| 2011–2023 | 1.291 | 60,6 | 2,2 | 62,7 | 155,8 | 102,9 | 158,1 |
+| 2011–2017 | 1.026 | 113,0 | 76,2 | 108,0 | 171,6 | 137,6 | 167,6 |
+| 2018–2023 | 344 | -43,3 | -67,7 | -37,5 | -6,3 | -28,1 | -1,1 |
+| 2011–2023 | 1.370 | 69,7 | 8,5 | 70,5 | 165,3 | 109,5 | 166,5 |
 
 Valores em R$ bi de 2024, empresas. "Sem spread" é robustez: a D-001 manda usar a taxa do contrato, que é a versão principal.
 
-Período inteiro (2002–2023, só Selic e NTN-B têm cobertura antes de dez/2010): Selic R$ 87 bi; NTN-B R$ 138 bi (este só desde dez/2004).
+Período inteiro (2002–2023, só Selic e NTN-B têm cobertura antes de dez/2010): Selic R$ 96 bi; NTN-B R$ 150 bi (este só desde dez/2004).
+
+## 0. O que mudou desde 03/12 (T-12b, D-027)
+
+Duas mudanças, aprovadas pelo Leonardo em 12/12, ambas para seguir a definição do próprio BNDES em vez de uma escolha nossa:
+
+1. **Soma em vez de composição.** O dicionário de dados do BNDES (p. 1) define o custo total do cliente como a **soma** do custo financeiro (o indexador) com os juros. Até 03/12 nós **compúnhamos** as duas taxas, como se faz com juros sobre juros. Exemplo: TJLP de 6% e juros de 2% dão 8,00% na soma e 8,12% na composição. A soma cobra um pouco **menos** do cliente, então o subsídio sobe um pouco.
+2. **TJ462 volta para a conta** como TJLP + 1% a.a. (Circular BNDES nº 52/2009). Ela era 6% do valor e ficava fora por falta de definição verificada. Quase toda é de 2009 a 2012, a fase mais subsidiada.
+
+**Conferência pedida pela D-027: o 1% já estava dentro de `juros`?** Não, pelo que os dados mostram. Comparamos contratos TJ462 e TJLP do mesmo canal (mesma base, produto, instrumento e ano; 20 células com pelo menos 20 contratos de cada, 33% do valor TJ462). Se o 1% estivesse embutido, o `juros` da TJ462 ficaria cerca de 1 p.p. acima. A diferença mediana é de **0,12 p.p.** (ponderada pelo valor: 0,34 p.p.; metade das células entre 0,00 e 0,43 p.p.). Ou seja, o spread é o mesmo, e o 1% está no indexador. Somá-lo não conta nada duas vezes. Detalhe: `data/processed/t12b_tj462_juros.csv`.
+
+**Cobertura.** Passa de 88,2% para **94,0%** do valor reembolsável das empresas (2002–2023).
+
+| Período | Cenário | Até 03/12 (composição, sem TJ462) | Efeito da soma | Efeito da TJ462 | Agora (T-12b) | Sem spread até 03/12 | Sem spread agora |
+|---|---|---|---|---|---|---|---|
+| 2011–2017 | DPMFi (principal) | 106,8 | 3,2 | 2,9 | **113,0** | 162,1 | 171,6 |
+| 2011–2017 | Selic | 73,0 | 3,4 | -0,1 | **76,2** | 130,9 | 137,6 |
+| 2011–2017 | NTN-B 5 anos | 103,0 | 3,3 | 1,7 | **108,0** | 159,2 | 167,6 |
+| 2018–2023 | DPMFi (principal) | -46,2 | 2,9 | 0,0 | **-43,3** | -6,3 | -6,3 |
+| 2018–2023 | Selic | -70,7 | 3,0 | 0,0 | **-67,7** | -28,1 | -28,1 |
+| 2018–2023 | NTN-B 5 anos | -40,3 | 2,8 | 0,0 | **-37,5** | -1,1 | -1,1 |
+| 2011–2023 | DPMFi (principal) | 60,6 | 6,1 | 2,9 | **69,7** | 155,8 | 165,3 |
+| 2011–2023 | Selic | 2,2 | 6,4 | -0,1 | **8,5** | 102,9 | 109,5 |
+| 2011–2023 | NTN-B 5 anos | 62,7 | 6,1 | 1,7 | **70,5** | 158,1 | 166,5 |
+
+**Em linguagem simples.** No cenário principal (DPMFi, 2011–2023), o subsídio líquido passa de R$ 61 bi para R$ 70 bi. A troca da composição pela soma acrescenta R$ 6 bi: em cada contrato a diferença é de décimos de ponto percentual, mas ela se repete por anos em centenas de bilhões de reais. A TJ462 acrescenta R$ 3 bi (no cenário DPMFi, que só começa em 2011, fica de fora a TJ462 de 2009 e 2010). Os números de 03/12 continuam no histórico do repositório; a partir daqui, valem os desta versão.
+
+## Calibração: o nosso número ao lado do oficial (D-001, D-027)
+
+> **Ordem de grandeza: o Tesouro mede o empréstimo da União ao BNDES; nós medimos a taxa cobrada da empresa.** Não é um teste de acerto: as duas contas medem elos diferentes da mesma corrente.
+
+**O que é cada coluna.** O **implícito oficial** é o que o Tesouro publica no Boletim de Subsídios (Tabela I, "Empréstimo da União ao BNDES"): quanto a União deixou de ganhar, **no ano**, por ter emprestado ao BNDES a uma taxa abaixo do próprio custo de captação. O **nosso** é, para os contratos **assinados** naquele ano, o valor presente de toda a diferença entre o custo do Tesouro e a taxa cobrada da **empresa**. Analogia: o oficial é a conta de luz de cada mês; o nosso é o custo de todos os aparelhos comprados naquele mês, pela vida útil deles. A **equalização** (subsídio explícito do PSI) é paga à parte pelo Tesouro e não entra no implícito.
+
+| Ano | Nosso, DPMFi (com spread) | Nosso, DPMFi sem spread | Implícito oficial (União → BNDES) | Equalização do PSI ao BNDES (explícito) |
+|---|---|---|---|---|
+| 2011 | 21,4 | 32,2 | 22,1 | 10,9 |
+| 2012 | 33,4 | 49,3 | 24,5 | 9,1 |
+| 2013 | 23,9 | 32,0 | 19,9 | 11,2 |
+| 2014 | 22,8 | 29,1 | 37,4 | 13,8 |
+| 2015 | 6,7 | 12,7 | 30,6 | 15,4 |
+| 2016 | 3,8 | 8,3 | 43,2 | 13,5 |
+| 2017 | 0,9 | 8,1 | 22,5 | 8,7 |
+| 2018 | -9,6 | -1,1 | 7,0 | 5,1 |
+| 2019 | -5,9 | 0,5 | 2,9 | 3,0 |
+| 2020 | -12,3 | -2,4 | 1,9 | 1,4 |
+| 2021 | -9,4 | -3,3 | 2,4 | 0,8 |
+| 2022 | -4,4 | -0,5 | 3,8 | 0,6 |
+| 2023 | -1,8 | 0,5 | 2,1 | 0,3 |
+| **2011–2017** | **113** | **172** | **200** | **83** |
+| **2018–2023** | **-43** | **-6** | **20** | **11** |
+| **2011–2023** | **70** | **165** | **220** | **94** |
+
+R$ bi de 2024 (o oficial, em R$ correntes no Boletim, foi levado a 2024 pelo IPCA médio do ano, a mesma régua do nosso). Fonte oficial: Boletim de Subsídios do Tesouro Nacional ao BNDES e à FINEP, 5º bimestre de 2026, Tabela I, p. 4 (`data/raw/`).
+
+**Leitura.** Em 2011–2023, o implícito oficial soma R$ 220 bi; o nosso, R$ 70 bi com spread e R$ 165 bi sem spread. De 2011 a 2014 as duas séries ficam na mesma faixa (R$ 20 a 37 bi por ano). De 2015 a 2017 o nosso cai (R$ 1 a 7 bi), porque olha só os contratos **novos**, que ficaram menores e mais caros, enquanto o oficial continua alto (R$ 22 a 43 bi), porque cobra juros sobre o **estoque** que a União já tinha emprestado ao BNDES. De 2018 em diante o oficial cai para poucos bilhões e o nosso fica negativo. Três motivos para não baterem: (1) o oficial é o fluxo de cada ano sobre o **estoque** emprestado ao BNDES (inclusive contratos antigos); o nosso põe todo o custo futuro no ano da assinatura; (2) o oficial cobre só o dinheiro que o Tesouro emprestou ao BNDES, e não o FAT nem os recursos próprios do banco; (3) depois de 2018 o nosso fica negativo porque o spread cobrado da empresa passa o custo do Tesouro, enquanto o oficial continua medindo o elo União → BNDES.
 
 ## 1. O que entrou na conta (cobertura)
 
@@ -36,15 +90,14 @@ Reembolsável de 2002 a 2023: R$ 2.979 bi desembolsados (R$ de 2024), dos quais 
 
 | Situação | R$ bi de 2024 | % |
 |---|---|---|
-| calculado | 2.246,6 | 88,2 |
-| fora: indexador sem fórmula | 299,7 | 11,8 |
+| calculado | 2.393,1 | 94,0 |
+| fora: indexador sem fórmula | 153,3 | 6,0 |
 | fora: taxa do indexador ausente no mês | 0,1 | 0,0 |
 
 Indexadores fora da conta (D-023: sem fórmula verificada; nenhum valor inventado):
 
 | Indexador | R$ bi de 2024 | % do valor das empresas |
 |---|---|---|
-| TJ462 | 146,4 | 5,75 |
 | US$ / CESTA | 135,3 | 5,32 |
 | CDI | 10,4 | 0,41 |
 | 104,5% DO CDI | 2,9 | 0,11 |
@@ -56,7 +109,7 @@ Indexadores fora da conta (D-023: sem fórmula verificada; nenhum valor inventad
 | TJ3 | 0,1 | 0,00 |
 | 90% DA SELIC | 0,0 | 0,00 |
 | TAXA REFERENCIAL (TR | 0,0 | 0,00 |
-| outros (16 códigos) | 0,0 | 0,00 |
+| FAN | 0,0 | 0,00 |
 
 As bases de operações não têm exportação (EXIM) nem Mercado de Capitais: esses itens só existem na base mensal de desembolsos (D-004, D-011).
 
@@ -66,28 +119,28 @@ O subsídio fica no ano em que o contrato foi assinado, mesmo que o custo se esp
 
 | Ano | Desembolsado (R$ bi) | Subsídio DPMFi (R$ bi) | Subsídio Selic (R$ bi) | Subsídio NTN-B (R$ bi) | % do valor, DPMFi | % Selic | % NTN-B |
 |---|---|---|---|---|---|---|---|
-| 2002 | 61,8 | — | 11,7 | — | — | 18,9 | — |
-| 2003 | 46,2 | — | 6,4 | — | — | 13,9 | — |
-| 2004 | 59,1 | — | 2,8 | — | — | 4,8 | — |
-| 2005 | 72,5 | — | 7,6 | 2,1 | — | 10,5 | 2,9 |
-| 2006 | 93,2 | — | 7,6 | 6,8 | — | 8,1 | 7,3 |
-| 2007 | 151,4 | — | 9,9 | 8,5 | — | 6,5 | 5,6 |
-| 2008 | 142,4 | — | 14,1 | 18,3 | — | 9,9 | 12,8 |
-| 2009 | 163,2 | — | 11,0 | 18,4 | — | 6,8 | 11,3 |
-| 2010 | 166,2 | — | 13,9 | 20,7 | — | 8,4 | 12,5 |
-| 2011 | 149,5 | 19,2 | 17,3 | 17,9 | 12,8 | 11,6 | 11,9 |
-| 2012 | 231,1 | 31,9 | 5,2 | 18,3 | 13,8 | 2,3 | 7,9 |
-| 2013 | 197,8 | 23,3 | 19,7 | 33,0 | 11,8 | 10,0 | 16,7 |
-| 2014 | 177,6 | 22,4 | 22,1 | 28,6 | 12,6 | 12,5 | 16,1 |
-| 2015 | 81,4 | 6,3 | 8,0 | 7,9 | 7,7 | 9,8 | 9,7 |
-| 2016 | 47,5 | 3,5 | 3,6 | 0,9 | 7,3 | 7,6 | 1,9 |
-| 2017 | 61,6 | 0,4 | -2,9 | -3,6 | 0,7 | -4,8 | -5,8 |
-| 2018 | 74,8 | -10,3 | -16,9 | -8,3 | -13,7 | -22,6 | -11,0 |
-| 2019 | 48,9 | -6,4 | -12,8 | -8,2 | -13,1 | -26,2 | -16,7 |
-| 2020 | 61,4 | -12,8 | -25,9 | -9,6 | -20,8 | -42,2 | -15,6 |
-| 2021 | 49,8 | -9,9 | -12,1 | -4,2 | -19,9 | -24,3 | -8,5 |
-| 2022 | 58,7 | -4,9 | -1,7 | -5,1 | -8,3 | -3,0 | -8,7 |
-| 2023 | 50,4 | -2,0 | -1,3 | -4,9 | -4,0 | -2,5 | -9,7 |
+| 2002 | 61,8 | — | 12,0 | — | — | 19,4 | — |
+| 2003 | 46,2 | — | 6,8 | — | — | 14,7 | — |
+| 2004 | 59,1 | — | 3,4 | — | — | 5,7 | — |
+| 2005 | 72,5 | — | 8,1 | 2,7 | — | 11,2 | 3,7 |
+| 2006 | 93,2 | — | 8,2 | 7,4 | — | 8,8 | 7,9 |
+| 2007 | 151,4 | — | 10,7 | 9,3 | — | 7,1 | 6,1 |
+| 2008 | 142,4 | — | 14,8 | 19,0 | — | 10,4 | 13,3 |
+| 2009 | 207,1 | — | 10,0 | 19,3 | — | 4,8 | 9,3 |
+| 2010 | 188,8 | — | 13,9 | 21,7 | — | 7,3 | 11,5 |
+| 2011 | 191,6 | 21,4 | 18,8 | 19,4 | 11,2 | 9,8 | 10,1 |
+| 2012 | 257,4 | 33,4 | 4,8 | 18,6 | 13,0 | 1,8 | 7,2 |
+| 2013 | 207,0 | 23,9 | 20,1 | 34,1 | 11,5 | 9,7 | 16,5 |
+| 2014 | 179,6 | 22,8 | 22,6 | 29,1 | 12,7 | 12,6 | 16,2 |
+| 2015 | 81,8 | 6,7 | 8,4 | 8,4 | 8,2 | 10,3 | 10,3 |
+| 2016 | 47,5 | 3,8 | 3,9 | 1,3 | 8,0 | 8,3 | 2,7 |
+| 2017 | 61,6 | 0,9 | -2,4 | -3,0 | 1,5 | -3,9 | -4,9 |
+| 2018 | 74,8 | -9,6 | -16,2 | -7,6 | -12,8 | -21,6 | -10,1 |
+| 2019 | 48,9 | -5,9 | -12,3 | -7,7 | -12,2 | -25,2 | -15,8 |
+| 2020 | 61,4 | -12,3 | -25,3 | -9,1 | -19,9 | -41,2 | -14,8 |
+| 2021 | 49,8 | -9,4 | -11,6 | -3,8 | -18,9 | -23,3 | -7,6 |
+| 2022 | 58,7 | -4,4 | -1,3 | -4,7 | -7,5 | -2,2 | -7,9 |
+| 2023 | 50,4 | -1,8 | -1,0 | -4,6 | -3,5 | -2,0 | -9,2 |
 
 Leitura: o subsídio se concentra em 2009 a 2015 (PSI, taxa fixa baixa, e TJLP bem abaixo do custo do Tesouro). Depois de 2018 a TLP aproxima a taxa do contrato do custo de mercado, e o subsídio cai perto de zero ou fica negativo. Ver o gráfico `outputs/figures/t12_subsidio_ano.png`.
 
@@ -98,44 +151,45 @@ Onde está o subsídio. Taxa fixa (PSI) e TJLP eram bem mais baratas que o custo
 | Indexador | Desembolsado (R$ bi) | Subsídio DPMFi (R$ bi) | Subsídio Selic (R$ bi) | Subsídio NTN-B (R$ bi) | % do valor, DPMFi | % Selic | % NTN-B | Taxa média do contrato (% a.a.) |
 |---|---|---|---|---|---|---|---|---|
 | TAXA FIXA | 504,7 | 66,9 | 55,6 | 70,7 | 13,3 | 11,0 | 14,0 | 6,05 |
-| TJLP | 481,0 | 39,2 | 14,0 | 30,8 | 8,2 | 2,9 | 6,4 | 9,16 |
-| IPCA | 6,6 | 0,3 | 0,1 | 0,3 | 4,4 | 1,3 | 4,3 | 9,33 |
-| SELIC | 90,0 | -8,3 | -9,4 | -7,1 | -9,2 | -10,4 | -7,9 | 13,75 |
-| TLP | 208,3 | -37,5 | -58,0 | -32,1 | -18,0 | -27,9 | -15,4 | 11,56 |
+| TJLP | 481,0 | 42,2 | 17,1 | 33,9 | 8,8 | 3,6 | 7,0 | 8,98 |
+| TJ462 | 79,8 | 2,9 | -0,1 | 1,7 | 3,7 | -0,1 | 2,1 | 10,21 |
+| IPCA | 6,6 | 0,3 | 0,1 | 0,3 | 5,0 | 1,9 | 4,9 | 9,13 |
+| SELIC | 90,0 | -7,5 | -8,6 | -6,3 | -8,4 | -9,6 | -7,0 | 13,39 |
+| TLP | 208,3 | -35,2 | -55,6 | -29,8 | -16,9 | -26,7 | -14,3 | 11,32 |
 
 ## 4. Ranking por UF (2011–2023, empresas)
 
-UF = a informada no contrato (não necessariamente onde o projeto acontece). Contratos com UF `IE` (não atribuível, D-011) ficam fora do ranking: R$ 2,7 bi de subsídio DPMFi sobre R$ 113 bi. Por habitante = subsídio total do período dividido pela população média do período (D-015).
+UF = a informada no contrato (não necessariamente onde o projeto acontece). Contratos com UF `IE` (não atribuível, D-011) ficam fora do ranking: R$ 4,7 bi de subsídio DPMFi sobre R$ 130 bi. Por habitante = subsídio total do período dividido pela população média do período (D-015).
 
 | UF | Posição | Desembolsado (R$ bi) | Subsídio DPMFi (R$ bi) | Subsídio DPMFi por habitante (R$) | % do valor, DPMFi | Selic (R$ bi) | NTN-B (R$ bi) |
 |---|---|---|---|---|---|---|---|
-| SP | 1 | 287,1 | 9,7 | 218 | 3,4 | 1,6 | 14,0 |
-| PA | 2 | 66,8 | 9,1 | 1.109 | 13,7 | -0,2 | 5,1 |
-| PR | 3 | 115,9 | 6,8 | 606 | 5,9 | 2,8 | 7,4 |
-| RS | 4 | 89,9 | 4,6 | 417 | 5,1 | 0,7 | 4,2 |
-| MG | 5 | 114,0 | 4,6 | 221 | 4,0 | -0,3 | 4,8 |
-| SC | 6 | 75,0 | 3,8 | 526 | 5,0 | 1,7 | 3,9 |
-| PE | 7 | 27,4 | 2,8 | 303 | 10,3 | 1,5 | 2,9 |
-| MS | 8 | 24,9 | 2,1 | 792 | 8,6 | 1,5 | 1,8 |
-| CE | 9 | 21,2 | 2,1 | 236 | 9,9 | 1,7 | 2,0 |
-| BA | 10 | 67,0 | 2,1 | 144 | 3,1 | -1,2 | 1,5 |
-| MT | 11 | 37,9 | 1,6 | 478 | 4,3 | 0,7 | 1,5 |
-| GO | 12 | 28,7 | 1,5 | 223 | 5,3 | 0,8 | 1,5 |
-| MA | 13 | 21,9 | 1,3 | 196 | 6,1 | 0,7 | 1,6 |
-| RJ | 14 | 87,2 | 1,1 | 66 | 1,3 | -2,8 | 2,5 |
-| ES | 15 | 16,0 | 0,9 | 233 | 5,6 | 0,3 | 0,9 |
-| RO | 16 | 12,9 | 0,8 | 493 | 6,5 | -0,4 | 1,1 |
-| RN | 17 | 27,9 | 0,6 | 191 | 2,3 | -1,2 | 1,0 |
-| AP | 18 | 2,9 | 0,5 | 625 | 16,1 | 0,2 | 0,4 |
-| DF | 19 | 7,9 | 0,4 | 157 | 5,7 | 0,3 | 0,7 |
-| TO | 20 | 8,0 | 0,4 | 245 | 4,6 | 0,2 | 0,5 |
-| AM | 21 | 6,2 | 0,3 | 84 | 5,3 | 0,2 | 0,3 |
-| PI | 22 | 15,2 | 0,2 | 66 | 1,4 | -1,0 | 0,4 |
-| SE | 23 | 2,9 | 0,1 | 60 | 4,6 | 0,1 | 0,2 |
-| AL | 24 | 4,4 | 0,1 | 33 | 2,4 | -0,2 | 0,1 |
-| RR | 25 | 0,5 | 0,0 | 40 | 4,4 | 0,0 | 0,0 |
-| PB | 26 | 6,5 | 0,0 | 0 | 0,0 | -0,6 | -0,2 |
-| AC | 27 | 1,4 | -0,0 | -34 | -2,1 | -0,1 | 0,0 |
+| SP | 1 | 305,5 | 11,6 | 260 | 3,8 | 3,0 | 15,7 |
+| PA | 2 | 67,6 | 9,6 | 1.160 | 14,1 | 0,2 | 5,6 |
+| PR | 3 | 120,8 | 7,3 | 646 | 6,0 | 3,1 | 7,8 |
+| MG | 4 | 119,1 | 5,2 | 250 | 4,3 | 0,1 | 5,4 |
+| RS | 5 | 94,7 | 5,1 | 461 | 5,4 | 1,0 | 4,5 |
+| SC | 6 | 78,1 | 4,0 | 564 | 5,2 | 2,0 | 4,1 |
+| PE | 7 | 30,0 | 3,0 | 327 | 10,1 | 1,6 | 3,1 |
+| BA | 8 | 70,7 | 2,6 | 181 | 3,7 | -0,8 | 2,0 |
+| MS | 9 | 25,4 | 2,3 | 835 | 8,9 | 1,6 | 1,9 |
+| CE | 10 | 22,8 | 2,2 | 248 | 9,7 | 1,8 | 2,2 |
+| RJ | 11 | 97,4 | 1,9 | 114 | 2,0 | -2,6 | 3,1 |
+| MT | 12 | 38,6 | 1,8 | 536 | 4,8 | 0,9 | 1,7 |
+| GO | 13 | 29,9 | 1,6 | 239 | 5,4 | 0,8 | 1,6 |
+| MA | 14 | 22,8 | 1,5 | 215 | 6,5 | 0,8 | 1,7 |
+| ES | 15 | 16,9 | 1,0 | 249 | 5,7 | 0,4 | 1,0 |
+| RO | 16 | 13,0 | 0,9 | 548 | 7,1 | -0,3 | 1,2 |
+| RN | 17 | 28,5 | 0,9 | 260 | 3,1 | -1,0 | 1,2 |
+| AP | 18 | 3,0 | 0,5 | 643 | 16,4 | 0,2 | 0,4 |
+| DF | 19 | 8,2 | 0,5 | 170 | 5,9 | 0,3 | 0,7 |
+| TO | 20 | 8,5 | 0,4 | 262 | 4,6 | 0,2 | 0,5 |
+| AM | 21 | 6,8 | 0,4 | 91 | 5,3 | 0,2 | 0,4 |
+| PI | 22 | 15,3 | 0,3 | 99 | 2,1 | -0,8 | 0,5 |
+| SE | 23 | 3,1 | 0,1 | 65 | 4,6 | 0,1 | 0,2 |
+| AL | 24 | 4,6 | 0,1 | 40 | 2,7 | -0,2 | 0,1 |
+| PB | 25 | 6,9 | 0,0 | 9 | 0,5 | -0,6 | -0,1 |
+| RR | 26 | 0,5 | 0,0 | 42 | 4,5 | 0,0 | 0,0 |
+| AC | 27 | 1,4 | -0,0 | -25 | -1,5 | -0,1 | 0,0 |
 
 ## 5. Robustez (2011–2023)
 
@@ -143,21 +197,21 @@ O teto mostra quanto a premissa do saldo pesa: se ninguém amortizasse antes do 
 
 | Versão | Desembolsado (R$ bi) | Subsídio DPMFi (R$ bi) | Subsídio Selic (R$ bi) | Subsídio NTN-B (R$ bi) |
 |---|---|---|---|---|
-| Principal (empresas; saldo cai na amortização) | 1.290,6 | 60,6 | 2,2 | 62,7 |
-| Teto: saldo cheio até o fim ("valor × prazo") | 1.290,6 | 88,4 | -1,2 | 91,9 |
-| Sem spread (só o indexador contra o custo do Tesouro) | 1.290,6 | 155,8 | 102,9 | 158,1 |
-| Com o setor público (D-004, robustez) | 1.486,1 | 96,4 | 21,6 | 95,8 |
-| Só o setor público | 195,5 | 35,7 | 19,4 | 33,1 |
+| Principal (empresas; saldo cai na amortização) | 1.370,4 | 69,7 | 8,5 | 70,5 |
+| Teto: saldo cheio até o fim ("valor × prazo") | 1.370,4 | 101,5 | 7,9 | 103,0 |
+| Sem spread (só o indexador contra o custo do Tesouro) | 1.370,4 | 165,3 | 109,5 | 166,5 |
+| Com o setor público (D-004, robustez) | 1.588,5 | 108,4 | 29,3 | 105,9 |
+| Só o setor público | 218,0 | 38,8 | 20,8 | 35,4 |
 
 ## 6. Premissas, falhas e limites
 
 1. **DESCRITIVO.** É uma estimativa do custo para o Tesouro, não o efeito do crédito na economia. Não há razão custo por emprego (D-011).
 2. **Visão na contratação (D-023).** As taxas do mês da contratação valem pela vida inteira do contrato. Se depois a Selic caiu, o custo realizado foi menor; se subiu, maior. É o padrão de "subsídio na concessão".
 3. **Saldo (D-023).** Liberação inteira no mês da contratação, carência só com juros e amortização constante. A base não traz o cronograma real de liberações e pagamentos. O teto (seção 5) mostra o tamanho dessa premissa.
-4. **Taxa do contrato.** (1 + indexador) × (1 + juros) − 1. Na TAXA FIXA, `juros` é tratado como a taxa cheia (premissa conferida nos dados: a mediana segue as taxas do PSI, como 3% em 2013, e depois as de mercado; falta confirmação no dicionário do BNDES). O spread (`juros`) inclui a margem de risco do BNDES e, nas indiretas, a remuneração do banco repassador. Ele paga risco e trabalho, não é ganho do Tesouro, e por isso faz o subsídio parecer **menor** (e negativo na era da TLP). A versão sem spread (resumo e seção 5) mostra o tamanho disso.
+4. **Taxa do contrato (D-027).** Indexador + juros, somados, como define o dicionário do BNDES (p. 1). Na TAXA FIXA, `juros` é a taxa cheia (confirmado no mesmo dicionário, p. 1, na T-30). TJ462 = TJLP + 1% a.a. O spread (`juros`) inclui a margem de risco do BNDES e, nas indiretas, a remuneração do banco repassador. Ele paga risco e trabalho, não é ganho do Tesouro, e por isso faz o subsídio parecer **menor** (e negativo na era da TLP). A versão sem spread (resumo e seção 5) mostra o tamanho disso.
 5. **Custo de oportunidade.** A DPMFi mede bem o custo do dinheiro que o Tesouro emprestou ao BNDES. Para recursos do FAT ou próprios do banco, é uma premissa (D-001a). A troca de metodologia da DPMFi em jan/2021 está marcada na tabela de juros.
 6. **Inflação esperada (D-023).** Focus do BCB, IPCA 12 meses à frente, usado para TLP, IPCA e NTN-B, mesmo em contratos longos.
-7. **Cobertura (D-023).** TJ462, moeda estrangeira e outros códigos ficam fora (seção 1). TJ462 é quase todo de 2009 a 2012, a fase mais subsidiada: o total de 2009–2012 está subestimado.
+7. **Cobertura (D-023, D-027).** Com a TJ462, a conta cobre 94,0% do valor. Moeda estrangeira e outros códigos continuam fora (seção 1). A conferência de que o 1% da TJ462 não está em `juros` usa só as células com contratos dos dois indexadores; nas demais, é premissa.
 8. **Risco de crédito não entra.** Calote e perdas esperadas não estão na conta; o spread cobrado em parte cobre esse risco.
 9. **UF do contrato.** Pode ser a sede do cliente, não o local do investimento (D-011).
-10. **Calibração (D-001) ainda não feita.** Os números oficiais do Tesouro (Boletim de Subsídios) estão só em PDF e medem outra coisa (o subsídio dos empréstimos do Tesouro ao BNDES e a equalização do PSI, ano a ano, não o subsídio na concessão de cada contrato). A comparação de ordem de grandeza depende de extrair essa série (tarefa do Perplexity).
+10. **Calibração (D-027).** Feita como ordem de grandeza: o Tesouro mede o empréstimo da União ao BNDES; nós medimos a taxa cobrada da empresa (seção logo depois da 0). Ela mostra se a ordem de grandeza e o desenho no tempo fazem sentido; não prova que o nosso número está certo.

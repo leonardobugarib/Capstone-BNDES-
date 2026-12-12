@@ -16,3 +16,4 @@ geobr
 openpyxl
 py7zr
 xlrd
+pypdf
