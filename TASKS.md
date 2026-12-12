@@ -6,11 +6,10 @@
 ## AGORA: reta final até 15/12 (plano de 12/12, D-026)
 | ID | Tarefa | Resp. | Pronta quando | Prazo | Status |
 |---|---|---|---|---|---|
-| T-34 | Decidir o que a T-28 e a T-30 abriram: (1) H5 salário: período (2006–2023 ou tentar 2002–2005 somando as faixas da tabela 1733) e medida (razão anual da D-020 ou salário médio mensal do IBGE); (2) T-12: incluir TJ462 como TJLP + 1% a.a.; soma ou composição do indexador com os juros; (3) como mostrar a calibração contra o Boletim | L | Decisões no DECISIONS (insumo: `handoffs/research_to_analysis.md`, entradas de 12/12) | 13/12 | A FAZER |
-| T-29 | H5 salário pelo CEMPRE (tabelas 1685 e 9509 já verificadas na T-28) | C | Linha nova em `t25_hipoteses.md` | 13/12 | Espera a T-34 |
-| T-12b | Aplicar a T-30 na T-12: TJ462, soma × composição e tabela de calibração contra o Boletim | C | Tabela de calibração em `t12_custo_fiscal.md` | 13/12 | Espera a T-34 |
-| T-32 | LightGBM + SHAP exploratório (D-026) | C | `outputs/tables/t32_lightgbm.md` + figuras | 13/12 | A FAZER |
-| T-33 | Painel interativo HoloViz/Panel: mapa, ranking, simulador de custo e distribuição (D-026) | C | `site/painel.html` | 13/12 | A FAZER |
+| T-29 | H5 salário = salário médio mensal do IBGE (CEMPRE, var. 10143; tabelas 1685 e 9509), 2006–2023, quebra 2022–2023 e versão até 2021 (D-027) | C | Linha nova em `t25_hipoteses.md`; Holm com 18 testes | 13/12 | A FAZER |
+| T-12b | Aplicar a D-027 na T-12: TJ462 = TJLP + 1% (conferido nos dados), indexador + juros somados, cobertura nova, diferença para o número anterior e calibração ao lado do Boletim | C | Tabela de calibração em `t12_custo_fiscal.md`, figura e `site_numeros.py` atualizados | 13/12 | A FAZER |
+| T-32 | Desempenho preditivo (exigido pelo edital): prever o crescimento do emprego e do PIB por UF, treino até 2016 e teste 2017–2023; 4 modelos (ingênuo, painel linear sem e com BNDES, LightGBM com BNDES); MAE e RMSE com intervalo por bootstrap por UF; SHAP só descritivo. PREDITIVO, não causal | C | `outputs/tables/t32_desempenho.md` + figura de erro por modelo | 13/12 | A FAZER |
+| T-33 | Painel interativo em um arquivo só (`site/painel.html`, sem servidor nem internet, abre no celular): mapa, ranking por região, simulador de custo fiscal e "e se o crédito seguisse a população?" (D-026, D-010) | C | `site/painel.html` + `outputs/tables/t33_painel_dados.csv` | 13/12 | A FAZER |
 | T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 | A FAZER |
 | T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-026) + site Quarto | C rascunha, L aprova | `site/` (relatório, slides e reprodutibilidade em Quarto; os slides ficaram em `site/apresentacao.qmd` para usar as mesmas variáveis) | 14/12 | RASCUNHO PRONTO 12/12: falta renderizar (Quarto não instalado nesta máquina), revisão do Leonardo e encaixar T-29, T-12b, T-13 e T-33 |
 | T-03 | Registrar o resultado da reunião de 19/11 no PROJECT_BRIEF | L | Nenhum A DEFINIR | já | A FAZER |
@@ -33,6 +32,7 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-34 | Decisões da T-28 e da T-30 aprovadas pelo Leonardo no chat com o Claude: D-027 (H5 salário = salário médio mensal do IBGE, 2006–2023; TJ462 = TJLP + 1%; indexador + juros somados; calibração lado a lado com o Boletim) e D-028 (formato do deck oficial) | 2026-12-12 |
 | T-31 | Mapas de crédito e subsídio por habitante por UF e tabela por região (DESCRITIVO; sessão na nuvem). `outputs/figures/t31_mapa_uf.png`, `outputs/tables/t31_uf_por_habitante.csv`, `t31_regioes.csv` (`src/mapa_uf.py`) | 2026-12-09 |
 | T-30 | Série anual oficial do subsídio ao BNDES (Boletim do Tesouro, 5º bim. 2026, Tabelas I e II, pp. 4 e 6; OSU), explícito × implícito, competência × caixa; TJ462 = TJLP + 1% a.a. (Circular BNDES 52/2009); `juros` na TAXA FIXA = custo total (dicionários do BNDES, p. 1). Pelo `perplexity_research` via MCP, conferido pelo Claude na fonte. `research/respostas_perplexity/2026-12-12_T30_subsidio_oficial.md`; handoff em `handoffs/research_to_analysis.md` | 2026-12-12 |
 | T-28 | CEMPRE para a H5: tabelas 1685 (2006–2021) e 9509 (2022–2024), variáveis 708, 662, 5944 e 10143; quebra em 2022; 2002–2005 só nas tabelas antigas (total = `..`, faixas com valor); a razão da D-020 não é o salário médio mensal do IBGE. Pelo `perplexity_research` via MCP, conferido pelo Claude na API. `research/respostas_perplexity/2026-12-12_T28_cempre.md`; S-014 | 2026-12-12 |

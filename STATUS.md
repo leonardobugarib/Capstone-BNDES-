@@ -69,7 +69,7 @@ Você aprovou as três recomendações: **D-020** (salário da H5 pelo CEMPRE do
 
 ## O que só você pode fazer
 1. Pendência antiga: T-03 (reunião de 19/11 no PROJECT_BRIEF).
-2. **T-34 (decisões, detalhe em `handoffs/research_to_analysis.md`, entradas de 12/12):** (a) H5 salário: 2006–2023 ou tentar 2002–2005; razão anual da D-020 ou salário médio mensal do IBGE. (b) Custo fiscal: incluir TJ462 como TJLP + 1%? Somar ou compor indexador e juros? (c) Como mostrar a calibração.
+2. ~~T-34~~ feita em 12/12: D-027 (H5 salário pelo salário médio mensal do IBGE; TJ462 = TJLP + 1%; indexador + juros somados; calibração lado a lado) e D-028 (deck executivo em Quarto).
 3. Pedir ao Perplexity a T-13 (revisão), com os handoffs de 03/12 e de 12/12 (T-11).
 4. **Monday** (o conector não está autorizado para o Claude):
    - `T-24 | Linha do tempo 2002-2023 (Perplexity) | Feito 30/11 | Perplexity | research/contexto_macro.md`
