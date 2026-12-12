@@ -21,6 +21,8 @@ import csv
 import datetime as dt
 import hashlib
 import json
+import shutil
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -274,7 +276,14 @@ def download(source: Source, today: str) -> Path:
     if isinstance(source.url, list):
         _download_json_blocks(source.url, dest)
     else:
-        _download_stream(source.url, dest)
+        try:
+            _download_stream(source.url, dest)
+        except requests.RequestException as e:
+            # o CDN do Tesouro às vezes não responde ao requests no tempo limite, mas responde ao curl (12/12)
+            if not shutil.which("curl"):
+                raise
+            print(f"  requests falhou ({e.__class__.__name__}); tentando com curl", file=sys.stderr)
+            subprocess.run(["curl", "-sSL", "-A", "Mozilla/5.0", "--max-time", "300", "-o", str(dest), source.url], check=True)
     _append_manifest({
         "id": source.id,
         "arquivo": dest.name,

@@ -1,6 +1,8 @@
 # src
-Scripts do pipeline, rodados nesta ordem:
-1. `download.py` – baixa os dados brutos (`python -m src.download`)
+Scripts do pipeline, rodados nesta ordem (cada passo só usa o que os anteriores produziram). O notebook `notebooks/00_reproduzir_tudo.ipynb` roda exatamente esta lista.
+
+1. **Dados brutos e tabelas de apoio**
+   - `download.py` – baixa os dados brutos (`python -m src.download`)
    - `profile_data.py` – raio-X dos dados brutos → `outputs/tables/data_profile.md` (`python -m src.profile_data`)
    - `reconcile.py` – conciliação do BNDES (D-004) -> `outputs/tables/conciliacao_bndes.md` (`python -m src.reconcile`)
    - `download_rais.py` – RAIS do FTP do MTE, agregada por UF x CNAE x natureza -> `data/processed/rais_uf_cnae_ano.csv` (2023 = arquivo Legado, D-013; `--refazer` reagrega; ~45 min para 2002-2023)
@@ -10,20 +12,28 @@ Scripts do pipeline, rodados nesta ordem:
 2. `merge_bases.py` – T-05: cruza BNDES x RAIS x IBGE por UF e ano, converte a CNAE 1.0 -> 2.0 -> `outputs/tables/t05_merges.md` (`python -m src.merge_bases`)
 3. `build_panel.py` – T-08: painel UF x ano -> `data/processed/painel_uf_ano.csv` + `outputs/tables/dicionario_painel.md` (`python -m src.build_panel`)
    - `descriptive_figures.py` – T-09: 3 gráficos descritivos em Seaborn -> `outputs/figures/t09_*.png` (`python -m src.descriptive_figures`)
-4. `analysis.py` – T-10: painel com efeitos fixos e defasagens 0 a 4 + estudo de evento TJLP→TLP (D-005) -> `outputs/tables/t10_modelos.md`, `t10_coeficientes.csv`, `outputs/figures/t10_estudo_evento.png` (`python -m src.analysis`; ~3 min com 9.999 repetições do bootstrap)
+4. **Modelos (ASSOCIAÇÃO)**
+   - `analysis.py` – T-10: painel com efeitos fixos e defasagens 0 a 4 + estudo de evento TJLP→TLP (D-005) -> `outputs/tables/t10_modelos.md`, `t10_coeficientes.csv`, `outputs/figures/t10_estudo_evento.png` (`python -m src.analysis`; ~3 min com 9.999 repetições do bootstrap)
    - `timeline.py` – T-24/D-019: eras do BNDES 2002-2023 (transcritas da pesquisa do Perplexity) -> `data/processed/linha_do_tempo.csv` (`python -m src.timeline`)
    - `hypotheses.py` – T-25/T-29: H4 setor, H5 produtividade e salário (CEMPRE, D-027), H6 focalização (D-016) e estudo de evento do PSI (D-017), com Holm -> `outputs/tables/t25_hipoteses.md`, `t25_coeficientes.csv` (`python -m src.hypotheses`; ~3 min com 9.999 repetições, inclui H7 e H8; roda depois de `analysis.py`, pois lê `t10_coeficientes.csv`)
    - `hypotheses_fase2.py` – T-26: H7 porte (base mensal por porte; robustez com a base de operações sem setor público) e H8 crise (D-025); chamado por `hypotheses.py`, que junta tudo na família de Holm (18 testes, com a H5 salário)
    - `t25_figures.py` – gráficos em Seaborn com as eras ao fundo -> `outputs/figures/t25_*.png` (`python -m src.t25_figures`)
    - `rais_municipio.py` – T-11 (a): RAIS por município × ano (vínculos em 31/12, público/privado), dos mesmos brutos da T-18 -> `data/processed/rais_mun_ano.csv` (`python -m src.rais_municipio`; ~25 min)
    - `robustness.py` – T-11: robustez da H1 e da H2 (município, D-002; setor público, D-004; com Mercado de Capitais, D-011; sem SP/RJ/DF; até 2021) -> `outputs/tables/t11_robustez.md`, `t11_robustez.csv` (`python -m src.robustness`; ~20 min; `--so-relatorio` só reescreve o texto). Usa o PIB dos Municípios (`download.py`, fonte `ibge_pib_municipios`)
-   - `perplexity_mcp.py` – cliente do servidor MCP da Perplexity (`.mcp.json`), para chamadas reprodutíveis de pesquisa (`python -m src.perplexity_mcp list`)
-   - `site_numeros.py` – T-14/T-15: lê `outputs/tables/` e escreve os números do site (`site/_variables.yml`), as tabelas curtas (`site/_gerado/`) e copia as figuras (`site/figuras/`). Depois: `quarto render site`
-   - `perplexity_md.py` – grava o JSON bruto da Perplexity em Markdown, sem editar a resposta (pergunta no fim) -> `research/respostas_perplexity/` (perguntas em `research/perguntas_perplexity/`)
-5. `fiscal_cost.py` – T-12/T-12b: subsídio implícito de cada contrato nos 3 cenários (D-001, D-001a, D-014, D-023, D-027: TJ462 = TJLP + 1%, indexador + juros somados, calibração contra o Boletim do Tesouro) -> `data/processed/t12_subsidio_agregado.csv`, `t12b_tj462_juros.csv`, `t12b_boletim_oficial.csv`, `outputs/tables/t12_custo_fiscal.md`, `t12_custo_fiscal.csv` (`python -m src.fiscal_cost --refazer`; ~2 min; precisa de `rates.py` com o Focus)
+5. **Custo fiscal (DESCRITIVO)**
+   - `fiscal_cost.py` – T-12/T-12b: subsídio implícito de cada contrato nos 3 cenários (D-001, D-001a, D-014, D-023, D-027: TJ462 = TJLP + 1%, indexador + juros somados, calibração contra o Boletim do Tesouro) -> `data/processed/t12_subsidio_agregado.csv`, `t12b_tj462_juros.csv`, `t12b_boletim_oficial.csv`, `outputs/tables/t12_custo_fiscal.md`, `t12_custo_fiscal.csv` (`python -m src.fiscal_cost --refazer`; ~2 min; precisa de `rates.py` com o Focus e de `timeline.py` para a figura)
    - `t12_figures.py` – gráfico do subsídio por ano, com as eras ao fundo e o implícito oficial do Tesouro (calibração, D-027) -> `outputs/figures/t12_subsidio_ano.png` (`python -m src.t12_figures`)
+   - `mapa_uf.py` – T-31: mapas de crédito e subsídio por habitante por UF e tabela por região (malha do IBGE) -> `outputs/figures/t31_mapa_uf.png`, `outputs/tables/t31_*.csv` (`python -m src.mapa_uf`)
+6. **Previsão (PREDITIVO)**
    - `t32_predicao.py` – T-32: desempenho preditivo fora do tempo (treino 2006–2016, teste 2017–2023), 4 modelos, bootstrap por UF e SHAP -> `outputs/tables/t32_desempenho.md`, `t32_desempenho.csv`, `outputs/figures/t32_*.png` (`python -m src.t32_predicao`; ~1 min)
-   - `mapa_uf.py` – T-31: mapas de crédito e subsídio por habitante por UF e tabela por região (malha do IBGE) -> `outputs/figures/t31_mapa_uf.png`, `outputs/tables/t31_*.csv` (`python -m src.mapa_uf`; roda depois de `fiscal_cost.py`)
-   - `t33_painel.py` – T-33: painel interativo em um arquivo só (Bokeh + CustomJS, sem servidor nem internet) -> `outputs/tables/t33_painel_dados.csv`, `site/painel.html` (`python -m src.t33_painel`; roda depois de `fiscal_cost.py`)
-   - `slides_figuras.py` – D-028: figuras de slide 16:9, uma mensagem cada, títulos escritos a partir dos números -> `site/figuras/slide_*.png` (`python -m src.slides_figuras`; roda depois de `hypotheses.py`, `fiscal_cost.py` e `t32_predicao.py`)
-   - `numeros_finais.py` – todos os números de slide, com rótulo e arquivo de origem -> `outputs/apresentacao/numeros_finais.md` (`python -m src.numeros_finais`; roda por último, junto com `site_numeros.py`)
+7. **Painel, site e apresentação** (por último: leem as saídas de tudo acima)
+   - `t33_painel.py` – T-33: painel interativo em um arquivo só (Bokeh + CustomJS, sem servidor nem internet) -> `outputs/tables/t33_painel_dados.csv`, `site/painel.html` (`python -m src.t33_painel`)
+   - `slides_figuras.py` – D-028: figuras de slide 16:9, uma mensagem cada, títulos escritos a partir dos números -> `site/figuras/slide_*.png` (`python -m src.slides_figuras`)
+   - `site_numeros.py` – T-14/T-15: lê `outputs/tables/` e escreve os números do site (`site/_variables.yml`), as tabelas curtas (`site/_gerado/`) e copia as figuras (`site/figuras/`). Depois: `quarto render site`
+   - `numeros_finais.py` – todos os números de slide, com rótulo e arquivo de origem -> `outputs/apresentacao/numeros_finais.md` (`python -m src.numeros_finais`)
+
+**Ferramentas fora do pipeline** (pesquisa; não geram resultados):
+- `perplexity_mcp.py` – cliente do servidor MCP da Perplexity (`.mcp.json`), para chamadas reprodutíveis de pesquisa (`python -m src.perplexity_mcp list`)
+- `perplexity_md.py` – grava o JSON bruto da Perplexity em Markdown, sem editar a resposta (pergunta no fim) -> `research/respostas_perplexity/` (perguntas em `research/perguntas_perplexity/`)
+
+**Testes:** `python -m pytest tests` (o teste do painel abre o Edge sem internet; no Colab ele é pulado).
