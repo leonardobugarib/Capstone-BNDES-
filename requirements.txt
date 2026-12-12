@@ -17,3 +17,6 @@ openpyxl
 py7zr
 xlrd
 pypdf
+lightgbm
+shap
+scikit-learn

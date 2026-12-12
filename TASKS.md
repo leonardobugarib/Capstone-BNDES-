@@ -6,7 +6,6 @@
 ## AGORA: reta final até 15/12 (plano de 12/12, D-026)
 | ID | Tarefa | Resp. | Pronta quando | Prazo | Status |
 |---|---|---|---|---|---|
-| T-32 | Desempenho preditivo (exigido pelo edital): prever o crescimento do emprego e do PIB por UF, treino até 2016 e teste 2017–2023; 4 modelos (ingênuo, painel linear sem e com BNDES, LightGBM com BNDES); MAE e RMSE com intervalo por bootstrap por UF; SHAP só descritivo. PREDITIVO, não causal | C | `outputs/tables/t32_desempenho.md` + figura de erro por modelo | 13/12 | A FAZER |
 | T-33 | Painel interativo em um arquivo só (`site/painel.html`, sem servidor nem internet, abre no celular): mapa, ranking por região, simulador de custo fiscal e "e se o crédito seguisse a população?" (D-026, D-010) | C | `site/painel.html` + `outputs/tables/t33_painel_dados.csv` | 13/12 | A FAZER |
 | T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 | A FAZER |
 | T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-026) + site Quarto | C rascunha, L aprova | `site/` (relatório, slides e reprodutibilidade em Quarto; os slides ficaram em `site/apresentacao.qmd` para usar as mesmas variáveis) | 14/12 | RASCUNHO PRONTO 12/12: falta renderizar (Quarto não instalado nesta máquina), revisão do Leonardo e encaixar T-29, T-12b, T-13 e T-33 |
@@ -30,6 +29,7 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-32 | Desempenho preditivo (PREDITIVO, não causal): treino 2006–2016, teste 2017–2023, 4 modelos. Emprego: o BNDES não muda o erro (c − b −0,10 p.p., IC cruza zero); PIB: reduz um pouco (−0,23 p.p., 5%), mas a média do estado erra menos que todos; LightGBM sobreajusta. SHAP só descritivo. `outputs/tables/t32_desempenho.md`, `figures/t32_erro_modelos.png`, `t32_shap.png` (`src/t32_predicao.py`) | 2026-12-12 |
 | T-12b | Custo fiscal com a D-027 (DESCRITIVO): indexador + juros somados, TJ462 = TJLP + 1% (o 1% não está em `juros`: diferença mediana de 0,12 p.p. contra TJLP no mesmo canal), cobertura 88% → 94%. 2011–2023, DPMFi: R$ 61 bi → **R$ 70 bi** (+R$ 113 bi até 2017; −R$ 43 bi depois; sem spread R$ 165 bi). Calibração ao lado do implícito oficial (Boletim do Tesouro, R$ 220 bi), como ordem de grandeza. `outputs/tables/t12_custo_fiscal.md`, figura, mapa da T-31 refeito com a malha do IBGE (`src/fiscal_cost.py`, `src/t12_figures.py`, `src/mapa_uf.py`) | 2026-12-12 |
 | T-29 | H5 salário (ASSOCIAÇÃO): salário médio mensal real do CEMPRE (D-027), 2007–2023: +0,01% por 1 p.p. do PIB (p 0,932; até 2021 +0,03%, p 0,696). Nulo. Holm com 18 testes: região passa (0,041); o 1º estágio "ao contrário" do PSI deixa de passar (0,053). `outputs/tables/t25_hipoteses.md` seção 2b (`src/hypotheses.py`) | 2026-12-12 |
 | T-34 | Decisões da T-28 e da T-30 aprovadas pelo Leonardo no chat com o Claude: D-027 (H5 salário = salário médio mensal do IBGE, 2006–2023; TJ462 = TJLP + 1%; indexador + juros somados; calibração lado a lado com o Boletim) e D-028 (formato do deck oficial) | 2026-12-12 |

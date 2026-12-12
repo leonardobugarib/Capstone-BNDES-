@@ -2,6 +2,40 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-12 (4) · T-32 (desempenho preditivo: o BNDES melhora a previsão?)
+**Data:** 2026-12-12
+**IDs das tarefas:** T-32 (C), reformulada pelo Leonardo em 12/12
+**Decisões usadas:** D-005 (variáveis do BNDES), D-013 (quebra da RAIS), D-017 (duas medidas de PIB), D-026 (LightGBM + SHAP exploratório, fora do tempo)
+**Commit / branch:** main
+**Pedido ao revisor:** entra na T-13. Olhar se o desenho fora do tempo vaza informação e se a leitura respeita o rótulo PREDITIVO.
+
+**O que foi feito**
+`src/t32_predicao.py`: crescimento (Δlog, em %) do emprego formal, do PIB pelo IPCA e do PIB em volume por UF. Treino 2006–2016, teste 2017–2023. Quatro modelos: (a) média do estado no treino; (b) MQO com efeito fixo de UF + crescimento do emprego e do PIB no ano anterior; (c) = (b) + desembolso em % do PIB, defasagens 0–4; (d) LightGBM com as variáveis de (c) e a média do estado (hiperparâmetros fixos e rasos, escolhidos antes de rodar). MAE e RMSE no teste; diferenças com IC 95% por bootstrap por UF (4.999 sorteios). SHAP para descrever o (d). Robustez: só defasagens 1–4; teste até 2021.
+
+**Principais resultados (PREDITIVO, não causal; MAE em p.p. de crescimento)**
+| Alvo | (a) ingênuo | (b) sem BNDES | (c) com BNDES | (d) LightGBM | c − b [IC 95%] |
+|---|---|---|---|---|---|
+| Emprego | 4,28 | 3,97 | 3,86 | 4,25 | −0,10 [−0,24; +0,07] |
+| PIB (IPCA) | **3,79** | 5,10 | 4,87 | 5,28 | −0,23 [−0,36; −0,12] |
+| PIB em volume | **2,46** | 3,16 | 3,11 | 3,39 | −0,05 [−0,10; −0,00] |
+
+- Emprego: o BNDES não muda o erro; o LightGBM erra mais que o linear sem o BNDES (sobreajuste).
+- PIB: o BNDES reduz um pouco o erro do linear (5% no IPCA; 2% no volume), o que se mantém sem a defasagem 0 e até 2021. Mas a média do estado erra menos que todos os modelos.
+- Leitura para a banca: "saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados".
+
+**Premissas adotadas**
+- Sem efeito fixo de ano (numa previsão real, o choque nacional do ano seguinte não é conhecido).
+- Defasagem 0 no principal porque é a variável da D-005.
+
+**Falhas / o que não funcionou**
+- **Vazamento achado depois de rodar:** a defasagem 0 é desembolso ÷ PIB **do mesmo ano**; nos alvos de PIB, ela carrega um pedaço do que se quer prever. A versão só com defasagens 1–4 dá a mesma conclusão (c − b no PIB: −0,21 [−0,36; −0,08]). Está escrito no relatório; não troquei o principal depois de ver o resultado.
+- Poucos dados (297 linhas de treino, 189 de teste); 2020 domina o RMSE de todos os modelos.
+- O linear (b) erra mais que o ingênuo no PIB: o crescimento do ano anterior parece atrapalhar fora da amostra (a dinâmica de 2006–2016, com a recessão de 2015–2016, não se repete).
+
+**Perguntas para o Leonardo**
+1. A manchete do slide pode ser "com ou sem o BNDES, o erro de previsão quase não muda (no máximo 5% menor)"? Ela vem do próprio gráfico.
+2. Mostrar o SHAP na banca? Recomendo só no apêndice: ele mostra que o LightGBM usa o BNDES e mesmo assim erra mais, o que é bom para explicar sobreajuste, mas pode confundir com "efeito".
+---
 ## 2026-12-12 (3) · T-29 (H5 salário) e T-12b (custo fiscal com TJ462, soma e calibração)
 **Data:** 2026-12-12
 **IDs das tarefas:** T-29, T-12b (C); decisões da T-34 registradas como D-027 e D-028
