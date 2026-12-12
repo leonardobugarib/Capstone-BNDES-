@@ -180,7 +180,7 @@ def main() -> int:
           "`slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`. Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(T), encoding="utf-8")
-    print(f"ok: {OUT.relative_to(ROOT)} ({len(L.linhas)} números)")
+    print(f"ok: {OUT.name} ({len(L.linhas)} números)")
     return 0
 
 
