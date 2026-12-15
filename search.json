@@ -1,0 +1,191 @@
+[
+  {
+    "objectID": "reprodutibilidade.html",
+    "href": "reprodutibilidade.html",
+    "title": "Dados e código",
+    "section": "",
+    "text": "Nenhum número deste site foi digitado à mão. O código em src/ baixa os dados públicos, monta as bases e gera as tabelas e as figuras em outputs/. O script src/site_numeros.py lê essas tabelas e escreve os números do site (site/_variables.yml). Se uma análise muda, roda-se o script de novo e o site se atualiza."
+  },
+  {
+    "objectID": "reprodutibilidade.html#regra-do-projeto",
+    "href": "reprodutibilidade.html#regra-do-projeto",
+    "title": "Dados e código",
+    "section": "",
+    "text": "Nenhum número deste site foi digitado à mão. O código em src/ baixa os dados públicos, monta as bases e gera as tabelas e as figuras em outputs/. O script src/site_numeros.py lê essas tabelas e escreve os números do site (site/_variables.yml). Se uma análise muda, roda-se o script de novo e o site se atualiza."
+  },
+  {
+    "objectID": "reprodutibilidade.html#como-refazer",
+    "href": "reprodutibilidade.html#como-refazer",
+    "title": "Dados e código",
+    "section": "Como refazer",
+    "text": "Como refazer\nO jeito mais simples: abrir o notebook notebooks/00_reproduzir_tudo.ipynb no Google Colab e mandar executar tudo. Ele clona o repositório, instala o requirements.txt e roda os scripts abaixo, nesta ordem, com os testes no fim (cerca de 2 horas do zero).\nNo computador, a partir da raiz do repositório:\n# 1. Dados brutos e tabelas de apoio\npython -m src.download             # dados brutos (BNDES, BCB, IBGE, CEMPRE, Tesouro)\npython -m src.profile_data         # raio-X dos dados brutos\npython -m src.reconcile            # conciliação do BNDES\npython -m src.download_rais        # RAIS do FTP do MTE (~45 min)\npython -m src.dpmfi                # custo de emissão da dívida (DPMFi)\npython -m src.rates                # tabela mensal de juros\n# 2 e 3. Cruzamento e painel estado × ano\npython -m src.merge_bases\npython -m src.build_panel\npython -m src.descriptive_figures\n# 4. Modelos (ASSOCIAÇÃO)\npython -m src.analysis             # H1 e H2 (T-10)\npython -m src.timeline             # eras da linha do tempo (T-24)\npython -m src.hypotheses           # H4 a H8, salário (H5) e PSI, Holm com 18 testes\npython -m src.t25_figures\npython -m src.rais_municipio       # RAIS por município (T-11, ~25 min)\npython -m src.robustness           # robustez (T-11, ~20 min)\n# 5. Custo fiscal (DESCRITIVO)\npython -m src.fiscal_cost --refazer  # subsídio contrato a contrato + calibração (T-12, T-12b)\npython -m src.t12_figures\npython -m src.mapa_uf              # mapas por estado (T-31)\n# 6. Previsão (PREDITIVO)\npython -m src.t32_predicao         # o BNDES melhora a previsão? (T-32)\n# 7. Painel, site e apresentação\npython -m src.t33_painel           # site/painel.html (T-33)\npython -m src.slides_figuras       # figuras de slide\npython -m src.site_numeros         # números, tabelas e figuras do site\npython -m src.numeros_finais       # números da apresentação, com a origem\nquarto render site                 # o site e os slides\npython -m pytest tests             # testes automáticos\nO que cada script faz está em src/README.md; onde está cada resultado, em outputs/README.md."
+  },
+  {
+    "objectID": "reprodutibilidade.html#onde-está-cada-resultado",
+    "href": "reprodutibilidade.html#onde-está-cada-resultado",
+    "title": "Dados e código",
+    "section": "Onde está cada resultado",
+    "text": "Onde está cada resultado\n\n\n\nResultado\nTabela completa\n\n\n\n\nH1 e H2, estudo de evento TJLP → TLP\noutputs/tables/t10_modelos.md\n\n\nHipóteses H4 a H8 (com o salário da H5) e PSI, correção de Holm\noutputs/tables/t25_hipoteses.md\n\n\nRobustez (município, setor público, etc.)\noutputs/tables/t11_robustez.md\n\n\nCusto fiscal nos três cenários, o que mudou na T-12b e a calibração com o Tesouro\noutputs/tables/t12_custo_fiscal.md\n\n\nCrédito e subsídio por habitante\noutputs/tables/t31_uf_por_habitante.csv, t31_regioes.csv\n\n\nTeste de previsão (T-32)\noutputs/tables/t32_desempenho.md\n\n\nPainel interativo (T-33) e os dados dele\npainel.html, outputs/tables/t33_painel_dados.csv\n\n\nNúmeros da apresentação, cada um com a origem\noutputs/apresentacao/numeros_finais.md\n\n\nCruzamento das bases (linhas antes e depois)\noutputs/tables/t05_merges.md"
+  },
+  {
+    "objectID": "reprodutibilidade.html#decisões",
+    "href": "reprodutibilidade.html#decisões",
+    "title": "Dados e código",
+    "section": "Decisões",
+    "text": "Decisões\nCada escolha de método tem um registro em DECISIONS.md, com a alternativa descartada e a data de aprovação. As fontes estão em research/source_register.csv, e as pesquisas de apoio, em research/."
+  },
+  {
+    "objectID": "relatorio.html",
+    "href": "relatorio.html",
+    "title": "Relatório: o crédito do BNDES, o emprego e o custo fiscal",
+    "section": "",
+    "text": "Rascunho (T-14). Pendência que pode mudar o texto: a revisão independente de todos os resultados (T-13). Já prontos e fora deste texto: o painel interativo (T-33: mapa, ranking, simulador de custo e “e se o crédito seguisse a população?”) e o teste de previsão (T-32, PREDITIVO: saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados)."
+  },
+  {
+    "objectID": "relatorio.html#emprego-e-pib-h1-e-h2",
+    "href": "relatorio.html#emprego-e-pib-h1-e-h2",
+    "title": "Relatório: o crédito do BNDES, o emprego e o custo fiscal",
+    "section": "4.1 Emprego e PIB (H1 e H2)",
+    "text": "4.1 Emprego e PIB (H1 e H2)\nO modelo. Comparamos cada estado com ele mesmo ao longo do tempo (efeito fixo de estado) e cada ano com a média do país naquele ano (efeito fixo de ano). A pergunta: nos anos em que um estado recebeu mais crédito que o normal para ele, o emprego cresceu mais nos quatro anos seguintes? O crédito entra com defasagens de 0 a 4 anos; a soma delas é o efeito acumulado (D-005).\nAnalogia: para saber se a propaganda aumenta as vendas de uma loja, não comparamos a loja grande com a pequena. Comparamos cada loja nos meses com mais e com menos propaganda, descontando o que aconteceu com todas as lojas no mesmo mês.\nA régua estatística. Com só 27 estados, a fórmula usual do erro-padrão tende a exagerar a precisão. Por isso o p-valor principal vem de um wild cluster bootstrap: reembaralhamos os resíduos de cada estado milhares de vezes e vemos com que frequência o acaso produz um número tão grande quanto o nosso.\nResultado.\n\n\n\n\n\n\n\n\n\nEfeito acumulado (1% do PIB, 4 anos)\np (bootstrap)\n\n\n\n\nEmprego formal (H1)\n+0,00%\n0,984\n\n\nPIB real, pelo IPCA (H2)\n+0,09%\n0,402\n\n\nPIB em volume (robustez da H2)\n+0,19%\n0,029\n\n\n\nEmprego e PIB não se movem com o crédito. O PIB em volume mostra um sinal pequeno, que não passa na correção para muitos testes (seção 4.2) e some quando o crédito é medido pela base de contratos (seção 4.3)."
+  },
+  {
+    "objectID": "relatorio.html#onde-o-efeito-poderia-estar-escondido-h4-a-h8",
+    "href": "relatorio.html#onde-o-efeito-poderia-estar-escondido-h4-a-h8",
+    "title": "Relatório: o crédito do BNDES, o emprego e o custo fiscal",
+    "section": "4.2 Onde o efeito poderia estar escondido (H4 a H8)",
+    "text": "4.2 Onde o efeito poderia estar escondido (H4 a H8)\nAntes de rodar, registramos cinco hipóteses alternativas (D-016, D-025). Se o crédito não aparece no emprego total do estado, talvez apareça:\n\nno setor que recebeu o dinheiro (H4);\nna produtividade e no salário, se o crédito comprou máquinas em vez de contratar gente (H5; o salário médio mensal real vem do CEMPRE do IBGE, 2007–2023, e dá +0,01%, p 0,932);\nno porte da empresa, porque micro, pequenas e médias dependem mais de crédito (H7);\nnos anos de crise, com o crédito funcionando como um amortecedor (H8: 2009, 2015, 2016 e 2020);\nno fim do PSI, o programa de juros subsidiados encerrado em 2015 (D-017).\n\n\nEfeito acumulado = variação em 4 anos para um desembolso de 1% do PIB do estado num ano (PSI: por +10 p.p. de exposição). Todos são ASSOCIAÇÃO.\n\n\n\n\n\n\n\n\n\nHipótese\nOnde procuramos o efeito\nEfeito acumulado\np (bootstrap)\np (Holm)\n\n\n\n\nH1\nEmprego formal do estado\n+0,00%\n0,984\n1,000\n\n\nH2\nPIB real do estado (IPCA)\n+0,09%\n0,402\n1,000\n\n\nH2\nPIB em volume (robustez)\n+0,19%\n0,029\n0,431\n\n\nH4\nEmprego do setor que recebeu o crédito\n+0,58%\n0,578\n1,000\n\n\nH5\nPIB por trabalhador\n+0,09%\n0,721\n1,000\n\n\nH5\nSalário médio mensal real (CEMPRE, 2007–2023)\n+0,01%\n0,932\n1,000\n\n\nH7\nEmprego: crédito a micro, pequenas e médias\n−1,12%\n0,275\n1,000\n\n\nH7\nEmprego: crédito a grandes\n+0,05%\n0,692\n1,000\n\n\nH8\nEmprego no ano de crise (a mais)\n−0,46%\n0,165\n1,000\n\n\nPSI\nEmprego após o fim do PSI\n+0,45%\n0,245\n1,000\n\n\n\nA correção de Holm. Fizemos 18 testes principais. Quem compra muitos bilhetes de rifa tem mais chance de ganhar algum por puro acaso. A correção de Holm sobe a régua de cada teste para compensar. Nenhum teste sobre emprego ou produção passa nela.\n\n\n\nEfeitos acumulados de todas as hipóteses, com intervalos de confiança."
+  },
+  {
+    "objectID": "relatorio.html#robustez-mudando-uma-escolha-de-cada-vez",
+    "href": "relatorio.html#robustez-mudando-uma-escolha-de-cada-vez",
+    "title": "Relatório: o crédito do BNDES, o emprego e o custo fiscal",
+    "section": "4.3 Robustez: mudando uma escolha de cada vez",
+    "text": "4.3 Robustez: mudando uma escolha de cada vez\nRefizemos o modelo principal mudando uma escolha por vez (T-11). A regra de leitura foi fixada antes de rodar: o resultado “muda” se a conclusão a 5% se inverte.\n\nEfeito acumulado e p de bootstrap por UF. “—”: não existe PIB em volume por município.\n\n\n\n\n\n\n\n\nVersão\nEmprego (H1)\nPIB pelo IPCA (H2)\nPIB em volume\n\n\n\n\nModelo principal (27 UFs)\n+0,00% (p 0,984)\n+0,09% (p 0,402)\n+0,19% (p 0,029)\n\n\nMunicípios como unidade\n−0,01% (p 0,648)\n+0,03% (p 0,086)\n—\n\n\nBase de operações, só empresas\n+0,01% (p 0,950)\n−0,03% (p 0,612)\n+0,16% (p 0,076)\n\n\nBase de operações, com setor público\n+0,02% (p 0,909)\n−0,02% (p 0,815)\n+0,15% (p 0,065)\n\n\nCom Mercado de Capitais\n−0,03% (p 0,860)\n+0,08% (p 0,397)\n+0,17% (p 0,029)\n\n\nSem SP, RJ e DF\n+0,02% (p 0,888)\n+0,08% (p 0,449)\n+0,17% (p 0,032)\n\n\nAté 2021\n+0,12% (p 0,575)\n+0,08% (p 0,398)\n+0,20% (p 0,023)\n\n\n\n\nEmprego e PIB (IPCA) não mudam em nenhum dos 14 testes. Com os 5.570 municípios como unidade, o emprego fica em −0,01% (p 0,648).\nO sinal do PIB em volume é frágil. O tamanho fica parecido, mas o p sobe para 0,065 a 0,076 quando o crédito é medido pelos contratos em vez dos desembolsos.\nSetor público. A base de desembolsos não separa empréstimos a estados e municípios. Na base de contratos, que separa, incluir ou não o setor público quase não mexe no número."
+  },
+  {
+    "objectID": "relatorio.html#tentativas-de-leitura-causal",
+    "href": "relatorio.html#tentativas-de-leitura-causal",
+    "title": "Relatório: o crédito do BNDES, o emprego e o custo fiscal",
+    "section": "4.4 Tentativas de leitura causal",
+    "text": "4.4 Tentativas de leitura causal\nUm painel com efeitos fixos não resolve o problema de o BNDES emprestar mais onde já se esperava crescimento. Para chegar mais perto de causa, usamos duas mudanças de política que atingiram estados de forma diferente:\n\nTroca da TJLP pela TLP (2018). A TLP encareceu o crédito. Estados que dependiam mais da TJLP deveriam ter perdido mais crédito. Não perderam: depois de 2018, seu crédito ficou +2,2% em relação ao esperado (p 0,842). Além disso, eles já andavam diferente antes de 2018 (teste de tendências, p &lt; 0,001).\nFim do PSI (2015). Estados que dependiam mais da taxa fixa do PSI ganharam crédito depois do fim do programa (+13% por +10 p.p. de exposição), o contrário do que o desenho precisa.\n\nSem esse “primeiro estágio” (a política mudar o crédito de forma diferente entre estados), o desenho não consegue dizer nada sobre emprego. Os dois são reportados como nulos, e por isso o projeto não faz afirmação causal sobre emprego ou PIB.\n\n\n\nEstudo de evento da troca TJLP → TLP."
+  },
+  {
+    "objectID": "relatorio.html#para-onde-vai-o-dinheiro-h6",
+    "href": "relatorio.html#para-onde-vai-o-dinheiro-h6",
+    "title": "Relatório: o crédito do BNDES, o emprego e o custo fiscal",
+    "section": "4.5 Para onde vai o dinheiro (H6)",
+    "text": "4.5 Para onde vai o dinheiro (H6)\nO resultado mais claro do projeto não é sobre efeito, e sim sobre distribuição.\n\nO crédito não vai para os estados mais pobres: a renda por habitante do ano anterior não explica o desembolso.\nEle segue a região (p 0,002; passa em Holm, 0,041). Com renda e crescimento iguais, o desembolso por habitante em relação ao Sudeste é +79% no Sul, −52% no Norte e −63% no Nordeste.\nHá um sinal, que não passa em Holm, de que o crédito vai para onde o PIB já vinha crescendo (p 0,007; Holm 0,112).\n\n\n2011–2023, R$ de 2024, cenário DPMFi. DESCRITIVO.\n\n\n\n\n\n\n\n\n\nRegião\nCrédito por habitante\nSubsídio por habitante\nFatia do crédito\nFatia da população\n\n\n\n\nSul\nR$ 9.936\nR$ 557\n24%\n14%\n\n\nCentro-Oeste\nR$ 6.466\nR$ 394\n8%\n8%\n\n\nSudeste\nR$ 6.251\nR$ 228\n43%\n42%\n\n\nNorte\nR$ 5.746\nR$ 668\n8%\n9%\n\n\nNordeste\nR$ 3.679\nR$ 195\n17%\n27%\n\n\n\nO Nordeste tem 27% da população e recebeu 17% do crédito; o Sul tem 14% da população e recebeu 24%."
+  },
+  {
+    "objectID": "relatorio.html#custo-fiscal-descritivo",
+    "href": "relatorio.html#custo-fiscal-descritivo",
+    "title": "Relatório: o crédito do BNDES, o emprego e o custo fiscal",
+    "section": "4.6 Custo fiscal (DESCRITIVO)",
+    "text": "4.6 Custo fiscal (DESCRITIVO)\nA conta. Para cada contrato: (custo de captação do Tesouro − taxa cobrada da empresa) × saldo devedor, mês a mês, trazido a valor presente na data da contratação (D-001, D-023). Analogia: um pai que pega dinheiro no banco a 12% ao ano e empresta ao filho a 7%; o custo para o pai é a diferença, enquanto o filho estiver devendo.\nO custo de captação tem três versões, mostradas sempre juntas (D-001a): o custo médio de emissão da dívida pública (DPMFi, a régua oficial do Tesouro e a principal), a Selic e a NTN-B de 5 anos.\n\nR$ bilhões de 2024, crédito reembolsável a empresas. DESCRITIVO.\n\n\n\n\n\n\n\n\n\n\nPeríodo\nDesembolsado\nSubsídio (DPMFi)\nSelic\nNTN-B\nSem spread (DPMFi)\n\n\n\n\n2011–2017\nR$ 1.026 bi\nR$ 113 bi\nR$ 76 bi\nR$ 108 bi\nR$ 172 bi\n\n\n2018–2023\nR$ 344 bi\n−R$ 43 bi\n−R$ 68 bi\n−R$ 37 bi\n−R$ 6 bi\n\n\n2011–2023\nR$ 1.370 bi\nR$ 70 bi\nR$ 9 bi\nR$ 70 bi\nR$ 165 bi\n\n\n\n\nManchete: R$ 70 bi em 2011–2023 (5,1% de R$ 1.370 bi emprestados). Em média, o contrato cobrava 8,6% ao ano, e o Tesouro captava a 10,5%.\nDuas fases opostas (D-024). Até 2017, PSI e TJLP cobravam bem menos que o custo do Tesouro. Desde 2018, com a TLP, o contrato mais o spread (a margem pelo risco e pelo trabalho do banco) passa a cobrar mais. O spread é o preço do risco, não lucro do Tesouro. Por isso mostramos também a versão sem spread: R$ 165 bi.\nPor habitante, os estados com mais subsídio são PA (R$ 1.160) e MS (R$ 835).\n\n\n\n\nSubsídio por ano de contratação, nos três cenários.\n\n\n\n\n\n\n\n\nCalibração (D-027): ordem de grandeza, não gabarito. O Tesouro mede o empréstimo da União ao BNDES; nós medimos a taxa cobrada da empresa. Em 2011–2023, o subsídio implícito oficial (Boletim de Subsídios do Tesouro, Tabela I, em R$ de 2024) soma R$ 220 bi (R$ 200 bi até 2017 e R$ 20 bi depois). O nosso soma R$ 70 bi com spread e R$ 165 bi sem spread. As duas contas contam a mesma história no tempo, mas não precisam bater: o oficial é o custo de cada ano sobre tudo o que a União já tinha emprestado ao BNDES; o nosso põe todo o custo futuro de cada contrato no ano em que ele foi assinado.\nO que mudou na T-12b. Seguimos a definição do próprio BNDES: o custo do contrato é o indexador somado aos juros (antes compúnhamos as duas taxas), e a TJ462 (TJLP + 1% ao ano) voltou para a conta. O total de 2011–2023 passou de R$ 61 bi para R$ 70 bi: a soma acrescenta R$ 6 bi e a TJ462, R$ 3 bi."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "O crédito do BNDES gera emprego? E quanto ele custa?",
+    "section": "",
+    "text": "Rascunho para revisão (T-14/T-15). Falta a revisão independente (T-13)."
+  },
+  {
+    "objectID": "index.html#a-resposta-em-três-frases",
+    "href": "index.html#a-resposta-em-três-frases",
+    "title": "O crédito do BNDES gera emprego? E quanto ele custa?",
+    "section": "A resposta em três frases",
+    "text": "A resposta em três frases\n\nEmprego e PIB. Nos anos em que um estado recebeu mais crédito do BNDES que o normal para ele, o emprego formal e o PIB não cresceram mais nos quatro anos seguintes: +0,00% de emprego e +0,09% de PIB para cada 1% do PIB emprestado. Não procuramos só no emprego total. Olhamos também o setor financiado, a produtividade, o porte da empresa, os anos de crise e o fim do PSI. Nenhum desses testes mostra efeito.\nPara onde vai o dinheiro. O crédito não segue a renda do estado; segue a região. Com renda e crescimento iguais, o Sul recebe +79% por habitante em relação ao Sudeste. É o único resultado que passa na régua mais exigente (Holm, 18 testes).\nQuanto custou. De 2011 a 2023, o crédito a empresas custou ao Tesouro R$ 70 bi (R$ de 2024), ou 5,1% do valor emprestado. O número líquido esconde duas fases: R$ 113 bi de subsídio até 2017 (PSI e TJLP) e −R$ 43 bi a partir de 2018 (TLP).\n\nTudo sobre emprego e PIB é associação, não causa. Os dois desenhos que poderiam dar uma resposta causal (o fim da TJLP em 2018 e o fim do PSI em 2015) não funcionaram, e o relatório explica por quê."
+  },
+  {
+    "objectID": "index.html#onde-ir",
+    "href": "index.html#onde-ir",
+    "title": "O crédito do BNDES gera emprego? E quanto ele custa?",
+    "section": "Onde ir",
+    "text": "Onde ir\n\nRelatório: a pergunta, os dados, o método, os resultados e os limites, em linguagem simples.\nApresentação: os slides da banca (20 minutos, 7 blocos).\nDados e código: de onde vem cada número e como refazer tudo.\n\n\n\n\nCrédito e subsídio por habitante, por estado (2011–2023, R$ de 2024)."
+  },
+  {
+    "objectID": "apresentacao.html#a-pergunta",
+    "href": "apresentacao.html#a-pergunta",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "A pergunta",
+    "text": "A pergunta\n\n\n\nO BNDES empresta a juros abaixo do custo do Tesouro.\nA diferença é um subsídio, pago por todos.\nA justificativa: o crédito gera investimento, emprego e crescimento onde é aplicado.\n\n\n\n\n\n\n\n\nNossa pergunta\nO crédito do BNDES anda junto com mais emprego e mais PIB nos estados que o recebem?\nE quanto ele custou ao Tesouro?\n\n\n\n\n\nDuas partes que não se misturam: efeito (emprego e PIB) e custo (subsídio por contrato). Não calculamos “custo por emprego”: com efeito zero, a razão não tem sentido."
+  },
+  {
+    "objectID": "apresentacao.html#duas-décadas-27-estados-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220726f622e6d756e69636970696f73203e7d7d-municípios",
+    "href": "apresentacao.html#duas-décadas-27-estados-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220726f622e6d756e69636970696f73203e7d7d-municípios",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "Duas décadas, 27 estados, 5.570 municípios",
+    "text": "Duas décadas, 27 estados, 5.570 municípios\n\n\n\n\n\n\n\nBase\nO que tiramos dela\n\n\n\n\nBNDES (dados abertos)\nCrédito a empresas por estado e município; taxa e prazo de cada contrato\n\n\nRAIS (MTE)\nEmpregos formais em 31/12\n\n\nIBGE\nPIB dos estados e dos municípios\n\n\nBCB e Tesouro\nJuros, inflação, custo da dívida pública\n\n\n\n\n2002–2023: R$ 3.288 bi em crédito (R$ de 2024).\nFora: exportação, doações e Mercado de Capitais.\n\n\nCuidados: o estado registrado nem sempre é onde o projeto gera emprego; a RAIS tem quebra em 2022 e 2023, por isso tudo é rodado também até 2021."
+  },
+  {
+    "objectID": "apresentacao.html#o-crédito-subiu-e-caiu-com-a-política",
+    "href": "apresentacao.html#o-crédito-subiu-e-caiu-com-a-política",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "O crédito subiu e caiu com a política",
+    "text": "O crédito subiu e caiu com a política\n\n\nPico em 2013 (PSI). Queda forte a partir de 2015 (recessão, fim do PSI) e TLP em 2018. Essa variação entre anos e estados é o que o modelo usa."
+  },
+  {
+    "objectID": "apresentacao.html#comparar-cada-estado-com-ele-mesmo",
+    "href": "apresentacao.html#comparar-cada-estado-com-ele-mesmo",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "Comparar cada estado com ele mesmo",
+    "text": "Comparar cada estado com ele mesmo\n\nEfeito fixo de estado: SP com SP, Acre com Acre.\nEfeito fixo de ano: desconta o que atingiu todos ao mesmo tempo (recessão, pandemia).\nPergunta: nos anos em que um estado recebeu mais crédito que o normal para ele, o emprego cresceu mais nos 4 anos seguintes?\n\n\n\n\n\n\n\nAnalogia: para saber se a propaganda vende, compare cada loja nos meses com e sem propaganda, não a loja grande com a pequena.\n\n\n\n\nDefasagens de 0 a 4 anos; a soma é o efeito acumulado. Isso é associação: o BNDES empresta onde já há projeto."
+  },
+  {
+    "objectID": "apresentacao.html#uma-régua-exigente",
+    "href": "apresentacao.html#uma-régua-exigente",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "Uma régua exigente",
+    "text": "Uma régua exigente\n\nSó 27 estados: o p-valor vem de um bootstrap que reembaralha cada estado milhares de vezes.\n18 testes ao mesmo tempo: correção de Holm. Quem compra muitos bilhetes de rifa ganha algum por acaso.\nRegras escritas antes de rodar, inclusive as hipóteses alternativas e o que conta como “o resultado mudou”.\nDuas tentativas de leitura causal: o fim da TJLP (2018) e o fim do PSI (2015).\n\n\nTudo registrado em DECISIONS.md antes de ver os resultados. Isso protege contra procurar até achar."
+  },
+  {
+    "objectID": "apresentacao.html#emprego-e-pib-não-se-movem-com-o-crédito",
+    "href": "apresentacao.html#emprego-e-pib-não-se-movem-com-o-crédito",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "Emprego e PIB não se movem com o crédito",
+    "text": "Emprego e PIB não se movem com o crédito\n\n\n\n\n\n\n\n\n1% do PIB emprestado num ano → 4 anos depois\nEfeito\np\n\n\n\n\nEmprego formal (H1)\n+0,00%\n0,984\n\n\nPIB real (H2)\n+0,09%\n0,402\n\n\nEmprego, com 5.570 municípios\n−0,01%\n0,648\n\n\n\n\nNada muda em 14 testes de robustez: municípios, setor público, Mercado de Capitais, sem SP/RJ/DF, até 2021.\n\n\nO PIB em volume mostra um sinal pequeno (+0,19%), mas não passa em Holm e some quando o crédito é medido pelos contratos. Dizer isso se perguntarem."
+  },
+  {
+    "objectID": "apresentacao.html#procuramos-o-efeito-em-seis-lugares",
+    "href": "apresentacao.html#procuramos-o-efeito-em-seis-lugares",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "Procuramos o efeito em seis lugares",
+    "text": "Procuramos o efeito em seis lugares\n\n\nSetor financiado, produtividade, porte (MPME −1,12%), crise (−0,46%), fim do PSI. Nenhum passa. Os desenhos causais falharam no primeiro estágio: a TLP não reduziu o crédito onde a TJLP pesava mais; o fim do PSI até aumentou o crédito onde ele pesava mais."
+  },
+  {
+    "objectID": "apresentacao.html#o-dinheiro-segue-a-região-não-a-renda",
+    "href": "apresentacao.html#o-dinheiro-segue-a-região-não-a-renda",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "O dinheiro segue a região, não a renda",
+    "text": "O dinheiro segue a região, não a renda\n\n\n\n\n\nCom renda e crescimento iguais, o Sul recebe +79% por habitante em relação ao Sudeste.\nO Nordeste tem 27% da população e recebeu 17% do crédito.\nÚnico resultado que passa em Holm (0,041).\n\n\n\nA renda do estado não explica o crédito. Há um sinal fraco de que o crédito vai para onde o PIB já crescia."
+  },
+  {
+    "objectID": "apresentacao.html#quanto-custou-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220637573746f2e746f74616c203e7d7d-em-20112023",
+    "href": "apresentacao.html#quanto-custou-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220637573746f2e746f74616c203e7d7d-em-20112023",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "Quanto custou: R$ 70 bi em 2011–2023",
+    "text": "Quanto custou: R$ 70 bi em 2011–2023\n\n\n\n\n\n5,1% do valor emprestado (R$ de 2024).\nR$ 113 bi até 2017 (PSI e TJLP).\n−R$ 43 bi desde 2018: com a TLP, o contrato cobra mais que o custo do Tesouro.\nSem o spread: R$ 165 bi.\n\n\n\nDESCRITIVO. Três cenários sempre juntos: DPMFi (principal), Selic R$ 9 bi, NTN-B R$ 70 bi. O spread paga risco e trabalho do banco, não é lucro do Tesouro. Calibração contra o Boletim do Tesouro em andamento (T-12b)."
+  },
+  {
+    "objectID": "apresentacao.html#painel-interativo",
+    "href": "apresentacao.html#painel-interativo",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "Painel interativo",
+    "text": "Painel interativo\n\n\n\n\n\n\nEm construção (T-33). O painel terá: mapa e ranking por estado; simulador de custo fiscal por cenário de juros e período; e a pergunta “e se o crédito seguisse a população?”.\n\n\n\n\nNão simulamos empregos: com efeito estimado em zero, um simulador de empregos seria enganoso (D-026).\nPlano B se o painel não estiver pronto: navegar o mapa e a tabela por região do relatório.\n\n\nTrocar este slide pelo link do painel quando a T-33 estiver pronta."
+  },
+  {
+    "objectID": "apresentacao.html#o-que-isso-muda-e-o-que-não-sabemos",
+    "href": "apresentacao.html#o-que-isso-muda-e-o-que-não-sabemos",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "O que isso muda, e o que não sabemos",
+    "text": "O que isso muda, e o que não sabemos\n\n\nImpacto\n\nSe o benefício em emprego não aparece, a justificativa do subsídio precisa ser outra.\nA distribuição regional do crédito é uma escolha de política, e hoje não segue a renda.\nDesde a TLP, o subsídio por contrato praticamente acabou.\n\n\nLimites\n\nAssociação, não causa.\nO estado registrado pode ser o da sede do cliente.\nSó emprego formal (RAIS).\nCusto fiscal é uma conta contábil com premissas (D-023).\n\n\n\nAusência de evidência não é evidência de ausência: se o efeito existe, é pequeno demais para aparecer no estado ou no município."
+  },
+  {
+    "objectID": "apresentacao.html#em-três-frases",
+    "href": "apresentacao.html#em-três-frases",
+    "title": "O crédito do BNDES gera emprego? E quanto custa?",
+    "section": "Em três frases",
+    "text": "Em três frases\n\nEmprego e PIB: nenhuma associação com o crédito do BNDES, em todos os lugares onde procuramos.\nDistribuição: o crédito segue a região (Sul), não a renda.\nCusto: R$ 70 bi em 2011–2023, concentrados no PSI e na TJLP.\n\n\n\n\n\n\n\nPergunta para o debate: se o emprego não aparece, para que e para onde deve ir o subsídio?\n\n\n\n\nAgradecer. Relatório, dados e código no site do projeto."
+  }
+]
