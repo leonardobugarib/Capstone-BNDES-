@@ -5,7 +5,7 @@ number-sections: true
 ---
 
 ::: {.callout-warning appearance="simple"}
-**Rascunho (T-14).** Pendências que podem mudar o texto: revisão independente de todos os resultados (T-13); painel interativo (T-33); modelo exploratório LightGBM + SHAP (T-32).
+**Rascunho (T-14).** Pendência que pode mudar o texto: a revisão independente de todos os resultados (T-13). Já prontos e fora deste texto: o [painel interativo](painel.html) (T-33: mapa, ranking, simulador de custo e "e se o crédito seguisse a população?") e o [teste de previsão](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/outputs/tables/t32_desempenho.md) (T-32, PREDITIVO: saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados).
 :::
 
 # Em uma página

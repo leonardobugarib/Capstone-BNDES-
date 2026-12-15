@@ -8,6 +8,8 @@ project:
     - relatorio.qmd
     - apresentacao.qmd
     - reprodutibilidade.qmd
+  resources:
+    - painel.html   # T-33: copiado tal como está para o site publicado
 
 lang: pt-BR
 
