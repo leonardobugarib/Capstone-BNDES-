@@ -1,0 +1,70 @@
+/*-- scss:defaults --*/
+// Tema próprio do deck da banca (D-028). Sóbrio e executivo: um azul-marinho, um laranja de destaque.
+$marinho: #0F1B33;
+$tinta: #1D2433;
+$cinza: #5B6474;
+$linha: #D9DDE3;
+$laranja: #E2652F;
+$azul: #2A73D6;
+
+$font-family-sans-serif: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+$presentation-font-size-root: 34px;
+$body-bg: #FFFFFF;
+$body-color: $tinta;
+$link-color: $azul;
+$presentation-heading-color: $marinho;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-font-weight: 700;
+$presentation-h2-font-size: 1.35em;
+$presentation-heading-line-height: 1.15;
+$presentation-heading-text-transform: none;
+$presentation-heading-letter-spacing: -0.01em;
+
+/*-- scss:rules --*/
+.reveal .slides section { text-align: left; }
+.reveal h2 { margin-bottom: 0.45em; max-width: 92%; }
+
+// Rótulo do bloco do roteiro, no topo de cada slide (substitui os slides de seção)
+.reveal .slides section { padding-top: 0.9em; }
+.reveal .bloco {
+  position: absolute; top: 0; left: 0;
+  display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: $laranja; margin-bottom: 0.6em;
+}
+.reveal .fonte { display: block; font-size: 0.38em; color: $cinza; margin-top: 0.8em; }
+.reveal .discreto { color: $cinza; }
+.reveal .destaque { color: $laranja; font-weight: 700; }
+.reveal ul { margin-left: 0.6em; }
+.reveal li { margin-bottom: 0.35em; line-height: 1.3; }
+.reveal li::marker { color: $laranja; }
+
+// Números grandes
+.reveal .kpis { display: flex; gap: 1.2em; margin-top: 0.8em; }
+.reveal .kpi { flex: 1; border-top: 4px solid $marinho; padding-top: 0.45em; }
+.reveal .kpi .n { display: block; font-size: 1.45em; font-weight: 700; color: $marinho; line-height: 1.05; white-space: nowrap; }
+.reveal .kpi .r { display: block; font-size: 0.5em; color: $cinza; margin-top: 0.4em; line-height: 1.3; }
+.reveal .kpi.laranja { border-top-color: $laranja; }
+.reveal .kpi.laranja .n { color: $laranja; }
+
+// Cartões de método
+.reveal .cartoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6em 1em; margin-top: 0.4em; }
+.reveal .cartao { border-left: 4px solid $azul; padding: 0.25em 0 0.25em 0.6em; }
+.reveal .cartao b { display: block; color: $marinho; font-size: 0.72em; }
+.reveal .cartao .d { display: block; font-size: 0.6em; color: $tinta; line-height: 1.35; margin-top: 0.15em; }
+.reveal .cartao.laranja { border-left-color: $laranja; }
+
+// Figura de slide: ocupa a área útil (as figuras já trazem título e fonte)
+.reveal .figura img { width: 100%; max-height: 600px; margin-top: 0.2em !important; object-fit: contain; margin: 0; box-shadow: none; }
+
+// Capa e fechamento
+.reveal .capa .titulo { display: block; font-weight: 700; margin-top: 2.2em; color: #FFFFFF; font-size: 1.9em; line-height: 1.1; max-width: 88%; }
+.reveal .capa p { color: #C9D2E3; }
+.reveal .capa .bloco { color: #F2A27E; }
+.reveal .capa .linha { width: 120px; height: 5px; background: $laranja; margin: 0.7em 0; }
+
+.reveal table { font-size: 0.55em; border-collapse: collapse; }
+.reveal table th { color: $marinho; border-bottom: 2px solid $marinho; }
+.reveal table td { border-bottom: 1px solid $linha; padding: 0.3em 0.6em; }
+
+.reveal .slide-number { color: $cinza; font-size: 0.45em; }
+.reveal .footer { color: $cinza; font-size: 0.4em; }
