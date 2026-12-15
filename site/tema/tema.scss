@@ -68,3 +68,7 @@ $presentation-heading-letter-spacing: -0.01em;
 
 .reveal .slide-number { color: $cinza; font-size: 0.45em; }
 .reveal .footer { color: $cinza; font-size: 0.4em; }
+
+// PDF de reserva: o rótulo do bloco não pode encostar no título
+html.print-pdf .reveal .slides section h2 { margin-top: 0.9em; }
+html.print-pdf .reveal .figura img { margin-top: 0.9em !important; max-height: 570px; }
