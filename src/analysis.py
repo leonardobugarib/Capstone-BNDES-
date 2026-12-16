@@ -42,8 +42,8 @@ SEED = 20261122
 ANO_TROCA, ANO_BASE_ES = 2018, 2017
 ES_INI = 2010  # janela do estudo de evento: 8 anos antes da troca
 
-ROTULO_Y = {"dlog_emprego": "Emprego formal (H1)", "dlog_emprego_privado": "Emprego privado",
-            "dlog_pib_real": "PIB real, IPCA (H2)", "dlog_pib_volume": "PIB em volume",
+ROTULO_Y = {"dlog_emprego": "Emprego formal", "dlog_emprego_privado": "Emprego privado",
+            "dlog_pib_real": "PIB real, IPCA", "dlog_pib_volume": "PIB em volume",
             "ln_emprego": "ln emprego formal", "ln_emprego_privado": "ln emprego privado",
             "ln_pib_real": "ln PIB real (IPCA)", "ln_pib_volume": "ln PIB em volume",
             "ln_desembolso_real": "ln desembolso real (BNDES)"}
@@ -408,7 +408,15 @@ def leitura(tab: pd.DataFrame, ex: dict, es: pd.DataFrame) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--reps", type=int, default=9999, help="repetições do wild bootstrap")
+    a.add_argument("--so-figura", action="store_true", help="só redesenha a figura a partir do CSV salvo (sem refazer o bootstrap)")
     args = a.parse_args(argv)
+    if args.so_figura:
+        c = pd.read_csv(OUT_CSV)
+        es = c[c["modelo"] == "estudo_evento"].copy()
+        es["regiao_ano"] = es["regiao_ano"].astype(bool)
+        figura_evento(es)
+        print(f"figura: {OUT_FIG}")
+        return 0
     p = carrega()
     tab, ex = modelo_painel(p, args.reps)
     es = pd.concat([estudo_evento(p), estudo_evento(p, fim=2021), estudo_evento(p, regiao_ano=True)], ignore_index=True)

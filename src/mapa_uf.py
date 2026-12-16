@@ -100,7 +100,7 @@ def main() -> int:
     desenha(axs[0], g, "cred_pc", [0, 1000, 2500, 5000, 7500, 1e9], AZUL, "Crédito por habitante (R$ de 2024)")
     desenha(axs[1], g, "pc_dpmfi", [0, 100, 250, 500, 750, 1e9], LARANJA, "Subsídio por habitante (R$ de 2024, cenário DPMFi)", negativo=True)
     fig.text(0.01, 0.01, "2011 a 2023, crédito reembolsável a empresas, UF informada no contrato (contratos \"IE\" fora). Linhas escuras: regiões. "
-             "Fonte: BNDES Dados Abertos, IBGE (malha e população); cálculo do projeto (T-12, T-12b).", fontsize=10, color=QUIETO)
+             "Fonte: BNDES Dados Abertos, IBGE (malha e população); cálculo do projeto.", fontsize=10, color=QUIETO)
     plt.tight_layout(rect=[0, 0.03, 1, 0.95])
     fig.savefig(FIG / "t31_mapa_uf.png", facecolor=FUNDO, dpi=150)
     plt.close(fig)

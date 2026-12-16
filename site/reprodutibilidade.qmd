@@ -26,23 +26,24 @@ python -m src.merge_bases
 python -m src.build_panel
 python -m src.descriptive_figures
 # 4. Modelos (ASSOCIAÇÃO)
-python -m src.analysis             # H1 e H2 (T-10)
-python -m src.timeline             # eras da linha do tempo (T-24)
-python -m src.hypotheses           # H4 a H8, salário (H5) e PSI, Holm com 18 testes
+python -m src.analysis             # emprego formal e PIB real, estudo de evento
+python -m src.timeline             # eras da linha do tempo
+python -m src.hypotheses           # hipóteses alternativas, salário e PSI, Holm com 18 testes
 python -m src.t25_figures
-python -m src.rais_municipio       # RAIS por município (T-11, ~25 min)
-python -m src.robustness           # robustez (T-11, ~20 min)
+python -m src.rais_municipio       # RAIS por município (~25 min)
+python -m src.robustness           # robustez (~20 min)
 # 5. Custo fiscal (DESCRITIVO)
-python -m src.fiscal_cost --refazer  # subsídio contrato a contrato + calibração (T-12, T-12b)
+python -m src.fiscal_cost --refazer  # subsídio contrato a contrato + calibração
 python -m src.t12_figures
-python -m src.mapa_uf              # mapas por estado (T-31)
+python -m src.mapa_uf              # mapas por estado
 # 6. Previsão (PREDITIVO)
-python -m src.t32_predicao         # o BNDES melhora a previsão? (T-32)
+python -m src.t32_predicao         # o BNDES melhora a previsão?
 # 7. Painel, site e apresentação
-python -m src.t33_painel           # site/painel.html (T-33)
-python -m src.prescritivo          # alocação de menor custo (T-35, PRESCRITIVO)
-python -m src.t36_fronteira        # fronteira de eficiência por estado (T-36)
-python -m src.t37_anticiclico      # o BNDES reage à economia do estado? (T-37)
+python -m src.t33_painel           # site/painel.html
+python -m src.prescritivo          # alocação de menor custo (PRESCRITIVO)
+python -m src.t36_fronteira        # fronteira de eficiência por estado
+python -m src.t37_anticiclico      # o BNDES reage à economia do estado?
+python -m src.t38_subsidio_porte --refazer  # subsídio por porte e forma de apoio
 python -m src.slides_figuras       # figuras do deck e do relatório
 python -m src.site_numeros         # números, tabelas e figuras do site
 python -m src.site_percurso        # tabelas de fontes e decisões
@@ -58,15 +59,16 @@ O que cada script faz está em `src/README.md`; onde está cada resultado, em `o
 
 | Resultado | Tabela completa |
 |---|---|
-| H1 e H2, estudo de evento TJLP → TLP | `outputs/tables/t10_modelos.md` |
-| Hipóteses H4 a H8 (com o salário da H5) e PSI, correção de Holm | `outputs/tables/t25_hipoteses.md` |
+| Emprego formal e PIB real, estudo de evento TJLP → TLP | `outputs/tables/t10_modelos.md` |
+| Hipóteses alternativas (setor, produtividade e salário, região, porte, crise) e PSI, correção de Holm | `outputs/tables/t25_hipoteses.md` |
 | Robustez (município, setor público, etc.) | `outputs/tables/t11_robustez.md` |
-| Custo fiscal nos três cenários, o que mudou na T-12b e a calibração com o Tesouro | `outputs/tables/t12_custo_fiscal.md` |
+| Custo fiscal nos três cenários, o que mudou desde a primeira versão e a calibração com o Tesouro | `outputs/tables/t12_custo_fiscal.md` |
 | Crédito e subsídio por habitante | `outputs/tables/t31_uf_por_habitante.csv`, `t31_regioes.csv` |
-| Teste de previsão (T-32) | `outputs/tables/t32_desempenho.md` |
-| Modelo prescritivo (T-35) | `outputs/tables/t35_prescritivo.md` |
-| Fronteira de eficiência (T-36) e reação ao ciclo (T-37) | `outputs/tables/t36_fronteira.md`, `t37_anticiclico.md` |
-| Painel interativo (T-33) e os dados dele | [`painel.html`](painel.html), `outputs/tables/t33_painel_dados.csv` |
+| Teste de previsão | `outputs/tables/t32_desempenho.md` |
+| Modelo prescritivo | `outputs/tables/t35_prescritivo.md` |
+| Fronteira de eficiência e reação ao ciclo | `outputs/tables/t36_fronteira.md`, `t37_anticiclico.md` |
+| Subsídio por porte e forma de apoio | `outputs/tables/t38_subsidio_porte.md` |
+| Painel interativo e os dados dele | [`painel.html`](painel.html), `outputs/tables/t33_painel_dados.csv` |
 | Números da apresentação, cada um com a origem | `outputs/apresentacao/numeros_finais.md` |
 | Cruzamento das bases (linhas antes e depois) | `outputs/tables/t05_merges.md` |
 

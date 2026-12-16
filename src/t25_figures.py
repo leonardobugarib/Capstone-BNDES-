@@ -51,7 +51,7 @@ def legenda_eras(eras: pd.DataFrame) -> str:
     itens = [f"{i + 1} {r['era']} ({r['inicio']}" + (f"–{r['fim']})" if r["fim"] > r["inicio"] else ")")
              for i, r in eras.reset_index(drop=True).iterrows()]
     meio = (len(itens) + 1) // 2
-    return "Eras (T-24): " + " · ".join(itens[:meio]) + " ·\n" + " · ".join(itens[meio:])
+    return "Eras: " + " · ".join(itens[:meio]) + " ·\n" + " · ".join(itens[meio:])
 
 
 def marca_quedas(ax) -> None:
@@ -89,7 +89,7 @@ def fig_desembolso(p: pd.DataFrame, eras: pd.DataFrame) -> None:
     fig.suptitle("Desembolso real do BNDES por era, 2002–2023", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.995)
     fig.text(0.01, 0.95, "DESCRITIVO. Crédito elegível (sem EXIM, não reembolsável e Mercado de Capitais), em R$ de 2024 pelo IPCA. "
              "Faixas numeradas = eras; triângulos = anos de queda do PIB anual (IBGE).\n" + legenda_eras(eras), fontsize=8.5, color=TINTA2, va="top")
-    fig.text(0.01, 0.01, "Fonte: BNDES (desembolsos mensais), IBGE; eras: pesquisa T-24 com fontes primárias (research/contexto_macro.md).",
+    fig.text(0.01, 0.01, "Fonte: BNDES (desembolsos mensais), IBGE; eras: linha do tempo do projeto, com fontes primárias (research/contexto_macro.md).",
              fontsize=7.5, color=TINTA2)
     fig.subplots_adjust(top=0.78, bottom=0.08, left=0.06, right=0.99, wspace=0.12)
     fig.savefig(FIG / "t25_desembolso_eras.png", dpi=200)

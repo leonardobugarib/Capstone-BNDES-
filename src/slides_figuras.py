@@ -138,16 +138,16 @@ def fig_eras(p: pd.DataFrame) -> None:
     eixo_limpo(ax)
     registra_texto("eras", f"O crédito do BNDES multiplicou por {br(a.max() / base, 1)} até {pico} e voltou ao nível do início dos anos 2000",
                    f"Desembolso de crédito elegível por ano, Brasil, R$ bi de 2024. Média 2002–2006: {bi(base)}; pico ({pico}): {bi(a.max())}; "
-                   f"média 2017–2023: {bi(depois)}. Faixas: eras de política (T-24). DESCRITIVO.".replace("R\\$", "R$"),
-                   "BNDES (desembolsos mensais), IPCA (D-007). Eras: linha do tempo da T-24 (D-019, D-022).")
+                   f"média 2017–2023: {bi(depois)}. Faixas: eras de política, da linha do tempo do projeto. DESCRITIVO.".replace("R\\$", "R$"),
+                   "BNDES (desembolsos mensais), IPCA. Eras: linha do tempo do projeto, com fontes primárias.")
     salva(fig, "slide_eras.png")
 
 
 # ----------------------------------------------------------------------------- 3. coeficientes
-ROT_COEF = [("H1-pib", "Emprego formal (H1)"), ("H2-pib", "PIB real, IPCA (H2)"), ("H2-vol", "PIB em volume (H2)"),
-            ("H4", "Emprego do setor financiado (H4)"), ("H5-ipca", "PIB por trabalhador formal (H5)"), ("H5-sal", "Salário médio real (H5)"),
-            ("H7-mpme", "Emprego: crédito a MPME (H7)"), ("H7-grande", "Emprego: crédito a grandes (H7)"),
-            ("H8", "Emprego no ano de crise (H8)")]
+ROT_COEF = [("H1-pib", "Emprego formal"), ("H2-pib", "PIB real, IPCA"), ("H2-vol", "PIB em volume"),
+            ("H4", "Emprego do setor financiado"), ("H5-ipca", "PIB por trabalhador formal"), ("H5-sal", "Salário médio real"),
+            ("H7-mpme", "Emprego: crédito a MPME"), ("H7-grande", "Emprego: crédito a grandes"),
+            ("H8", "Emprego no ano de crise")]
 
 
 def fig_coeficientes() -> None:
@@ -173,7 +173,7 @@ def fig_coeficientes() -> None:
     registra_texto("coeficientes", titulo,
                    f"Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para {len(f)} testes"
                    + (f"; {', '.join(sinal)} tem sinal fraco que não passa nela" if sinal else "") + ". ASSOCIAÇÃO, não causa.",
-                   "Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano (D-005, D-016, D-025, D-027).")
+                   "Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano; hipóteses registradas antes de rodar.")
     salva(fig, "slide_coeficientes.png")
 
 
@@ -205,8 +205,8 @@ def fig_custo_fases() -> None:
     ax.legend(loc="upper right")
     registra_texto("custo_fases", f"Subsídio estimado de {bi(com[0])} em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro",
                    "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida). "
-                   "Spread = margem pelo risco e pelo trabalho do banco. DESCRITIVO (D-024).",
-                   "BNDES (operações contratadas), Tesouro (DPMFi), BCB (TJLP, TLP, Focus); cálculo contrato a contrato (D-001, D-023, D-027).")
+                   "Spread = margem pelo risco e pelo trabalho do banco. DESCRITIVO.",
+                   "BNDES (operações contratadas), Tesouro (DPMFi), BCB (TJLP, TLP, Focus); cálculo contrato a contrato.")
     salva(fig, "slide_custo_fases.png")
 
 
@@ -233,7 +233,7 @@ def fig_desempenho() -> None:
     ax.legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.02))
     registra_texto("desempenho", f"Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo {br(max(ganho, 0))}% menos erro)",
                    "Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. "
-                   "PREDITIVO, não causal (T-32).",
+                   "PREDITIVO, não causal.",
                    "Painel UF × ano (BNDES, RAIS, IBGE). Modelos: média do estado; linear sem e com BNDES; LightGBM com BNDES.")
     salva(fig, "slide_desempenho.png")
 
@@ -264,7 +264,7 @@ def fig_regioes(p: pd.DataFrame) -> None:
     registra_texto("regioes", f"O {mais} tem {br(r.loc[mais, 'fatia_pop'])}% da população e recebe {br(r.loc[mais, 'fatia_cred'])}% do crédito; "
                    f"o {menos}, {br(r.loc[menos, 'fatia_pop'])}% e {br(r.loc[menos, 'fatia_cred'])}%",
                    f"Fatia de cada região na população e no crédito do BNDES, {PERIODO[0]}–{PERIODO[1]}. A região é a única variável que passa "
-                   "em Holm na H6 (para onde vai o dinheiro). DESCRITIVO.",
+                   "na correção de Holm no teste de para onde vai o dinheiro. DESCRITIVO.",
                    "BNDES (desembolsos por UF, base mensal); IBGE (Projeções da População 2024).")
     salva(fig, "slide_regioes.png")
 

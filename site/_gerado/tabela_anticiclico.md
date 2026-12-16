@@ -11,4 +11,4 @@
 | Robustez: sem efeito de ano (inclui o ciclo nacional) | PIB real do estado, t−1 | +2,01 | 0,002 | +0,98 a +3,05 |
 | Robustez: sem efeito de ano (inclui o ciclo nacional) | Emprego do estado, t−1 | +1,18 | 0,031 | +0,29 a +2,48 |
 
-: Variação do desembolso real do estado contra a economia do estado no(s) ano(s) anterior(es). Negativo = seguro (anticíclico); positivo = acompanha o ciclo. Efeitos fixos de UF e de ano, salvo onde indicado. DESCRITIVO (T-37). {.striped}
+: Variação do desembolso real do estado contra a economia do estado no(s) ano(s) anterior(es). Negativo = seguro (anticíclico); positivo = acompanha o ciclo. Efeitos fixos de UF e de ano, salvo onde indicado. DESCRITIVO. {.striped}

@@ -350,10 +350,10 @@ def monta_html(d: pd.DataFrame, geo: dict, gerado: str) -> str:
 <p style="margin:2px 0">Crédito reembolsável a empresas, 2002–2023, por estado, em R$ de 2024. Escolha o período, o cenário de juros e a região, e os números se refazem na hora.</p>
 <p style="margin:2px 0;color:#4B5664">Descritivo. O painel mostra distribuição e custo. Ele não mostra efeito do crédito sobre emprego ou PIB, que o projeto não encontrou.</p></div>""")
     rodape = Div(sizing_mode="stretch_width", text=f"""<div style="{ESTILO_DIV} font-size:0.82em;color:#4B5664;margin-top:24px;border-top:1px solid #E3E7EB;padding-top:10px">
-<b>Fontes e regras.</b> Crédito = desembolso de crédito elegível por UF, base mensal do BNDES (o mesmo do modelo; D-011). Subsídio = valor presente, na contratação,
-de (custo do Tesouro − taxa do contrato) × saldo devedor, contrato a contrato (D-001, D-023, D-027; TJLP, TJ462, taxa fixa, TLP, Selic e IPCA; 94% do valor);
-contratos sem UF ("IE") ficam fora. Cenários (D-001a): DPMFi = custo médio de emissão da dívida (principal, desde 2011, D-014); Selic; NTN-B 5 anos (desde 2005).
-Crédito e subsídio vêm de bases diferentes do BNDES: não divida um pelo outro (D-011). População: Projeções do IBGE, revisão 2024. Malha: IBGE.
+<b>Fontes e regras.</b> Crédito = desembolso de crédito elegível por UF, base mensal do BNDES (o mesmo do modelo). Subsídio = valor presente, na contratação,
+de (custo do Tesouro − taxa do contrato) × saldo devedor, contrato a contrato (TJLP, TJ462, taxa fixa, TLP, Selic e IPCA; 94% do valor);
+contratos sem UF ("IE") ficam fora. Cenários: DPMFi = custo médio de emissão da dívida (principal, desde 2011); Selic; NTN-B 5 anos (desde 2005).
+Crédito e subsídio vêm de bases diferentes do BNDES: não divida um pelo outro. População: Projeções do IBGE, revisão 2024. Malha: IBGE.
 Capstone BNDES · gerado por <code>src/t33_painel.py</code> em {gerado} · funciona sem internet.</div>""")
 
     controles = row(medida, cen, de, ate, regiao, sizing_mode="stretch_width", stylesheets=[InlineStyleSheet(css=CSS_FLEX)])

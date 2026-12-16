@@ -75,8 +75,8 @@ def main() -> int:
     for ax in axes:
         ax.set_xlabel("")
     fig.suptitle("Custo fiscal do crédito do BNDES por ano de contratação, 2002–2023", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.995)
-    fig.text(0.01, 0.95, "DESCRITIVO. Subsídio = valor presente, na contratação, de (custo de oportunidade − taxa do contrato) × saldo devedor "
-             "(D-001, D-023, D-027). Empresas; reembolsável; TJLP, TJ462, taxa fixa, TLP, Selic e IPCA; taxa = indexador + juros.\nSubsídio positivo = o Tesouro capta mais caro do que o "
+    fig.text(0.01, 0.95, "DESCRITIVO. Subsídio = valor presente, na contratação, de (custo de oportunidade − taxa do contrato) × saldo devedor. "
+             "Empresas; reembolsável; TJLP, TJ462, taxa fixa, TLP, Selic e IPCA; taxa = indexador + juros.\nSubsídio positivo = o Tesouro capta mais caro do que o "
              "contrato cobra. Faixas numeradas = eras; triângulos = anos de queda do PIB anual (IBGE).\n" + legenda_eras(eras), fontsize=8.2, color=TINTA2, va="top")
     fig.text(0.01, 0.012, "Fonte: BNDES (operações não automáticas e indiretas automáticas), BCB (Selic, TJLP, TLP, Focus), Tesouro (DPMFi, NTN-B), IBGE (IPCA).\n"
              "Oficial: Boletim de Subsídios do Tesouro ao BNDES, 5º bim. 2026, Tabela I (fluxo anual sobre o estoque emprestado ao BNDES; outra medida).",

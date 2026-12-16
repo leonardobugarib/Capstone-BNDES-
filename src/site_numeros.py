@@ -167,7 +167,7 @@ def tabela_prescritivo() -> str:
     L.append("| *Banda de absorção* | | " + " | ".join(RESTRICOES[x]["banda"] for x in pols) + " |")
     L.append("| *Piso por habitante* | | " + " | ".join(RESTRICOES[x]["piso_hab"] for x in pols) + " |")
     return ("\n".join(L) + "\n\n: Fatia de cada região no crédito, 2011–2023, em quatro políticas, com as restrições de cada uma. "
-            "A alocação estado a estado está em `outputs/tables/t35_prescritivo.md`. PRESCRITIVO (T-35, D-029). {.striped}\n")
+            "A alocação estado a estado está em `outputs/tables/t35_prescritivo.md`. PRESCRITIVO. {.striped}\n")
 
 
 def lista(xs: list[str]) -> str:
@@ -293,7 +293,7 @@ def tabela_fronteira() -> str:
     for q in QUADRANTES:
         L.append(f"| {q} | {', '.join(f.loc[f['quad_emprego'] == q, 'uf']) or '—'} | {', '.join(f.loc[f['quad_pib'] == q, 'uf']) or '—'} |")
     return "\n".join(L) + ("\n\n: Estados em cada quadrante, 2011–2023 (ordem decrescente de subsídio por R$ 1 mil). "
-                           "Régua = mediana das 27 UFs. DESCRITIVO (T-36). {.striped}\n")
+                           "Régua = mediana das 27 UFs. DESCRITIVO. {.striped}\n")
 
 
 def tabela_anticiclico() -> str:
@@ -304,7 +304,7 @@ def tabela_anticiclico() -> str:
     for _, r in t.iterrows():
         L.append(f"| {r['descricao']} | {nomes.get(r['teste'], r['teste'])} | {num(r['b'])} | {p(r['p_boot'])} | {num(r['ic_inf'])} a {num(r['ic_sup'])} |")
     return "\n".join(L) + ("\n\n: Variação do desembolso real do estado contra a economia do estado no(s) ano(s) anterior(es). Negativo = seguro "
-                           "(anticíclico); positivo = acompanha o ciclo. Efeitos fixos de UF e de ano, salvo onde indicado. DESCRITIVO (T-37). {.striped}\n")
+                           "(anticíclico); positivo = acompanha o ciclo. Efeitos fixos de UF e de ano, salvo onde indicado. DESCRITIVO. {.striped}\n")
 
 
 def atualiza_bloco_yaml(chave: str, bloco: dict) -> None:
@@ -334,12 +334,15 @@ def para_yaml(d: dict, nivel: int = 0) -> list[str]:
 # ----------------------------------------------------------------------------- tabelas
 def tabela_hipoteses() -> str:
     f = familia()
-    nomes = [("H1-pib", "H1", "Emprego formal do estado"), ("H2-pib", "H2", "PIB real do estado (IPCA)"),
-             ("H2-vol", "H2", "PIB em volume (robustez)"), ("H4", "H4", "Emprego do setor que recebeu o crédito"),
-             ("H5-ipca", "H5", "PIB estadual por trabalhador formal (indicador agregado)"), ("H5-sal", "H5", "Salário médio mensal real (CEMPRE, 2007–2023)"), ("H7-mpme", "H7", "Emprego: crédito a micro, pequenas e médias"),
-             ("H7-grande", "H7", "Emprego: crédito a grandes"), ("H8", "H8", "Emprego no ano de crise (a mais)"),
-             ("PSI:ln_emprego", "PSI", "Emprego após o fim do PSI, pela exposição à taxa fixa (proxy)")]
-    L = ["| Hipótese | Onde procuramos o efeito | Efeito acumulado | Intervalo de 95% | p (bootstrap) | p (Holm) |", "|---|---|---|---|---|---|"]
+    # O site mostra o nome do resultado, não o código interno da hipótese (os códigos ficam em outputs/tables/t25_hipoteses.md)
+    nomes = [("H1-pib", "Emprego formal", "Emprego formal do estado"), ("H2-pib", "PIB real", "PIB real do estado (IPCA)"),
+             ("H2-vol", "PIB real", "PIB em volume (robustez)"), ("H4", "Setor financiado", "Emprego do setor que recebeu o crédito"),
+             ("H5-ipca", "Produtividade", "PIB estadual por trabalhador formal (indicador agregado)"),
+             ("H5-sal", "Salário", "Salário médio mensal real (CEMPRE, 2007–2023)"),
+             ("H7-mpme", "Porte da empresa", "Emprego: crédito a micro, pequenas e médias"),
+             ("H7-grande", "Porte da empresa", "Emprego: crédito a grandes"), ("H8", "Anos de crise", "Emprego no ano de crise (a mais)"),
+             ("PSI:ln_emprego", "Fim do PSI", "Emprego após o fim do PSI, pela exposição à taxa fixa (proxy)")]
+    L = ["| Resultado | Onde procuramos o efeito | Efeito acumulado | Intervalo de 95% | p (bootstrap) | p (Holm) |", "|---|---|---|---|---|---|"]
     for i, h, nome in nomes:
         r = f.loc[i]
         L.append(f"| {h} | {nome} | {pct(r['b'])} | {pct(r['ic_lo'])} a {pct(r['ic_hi'])} | {p(r['p_boot'])} | {p(r['p_holm'])} |")
@@ -352,7 +355,7 @@ def tabela_robustez() -> str:
     t = pd.read_csv(TAB / "t11_robustez.csv")
     nomes = {"principal": "Modelo principal (27 UFs)", "a1": "Municípios como unidade", "b1": "Base de operações, só empresas",
              "b2": "Base de operações, com setor público", "c": "Com Mercado de Capitais", "d": "Sem SP, RJ e DF", "e": "Até 2021"}
-    L = ["| Versão | Emprego (H1) | PIB pelo IPCA (H2) | PIB em volume |", "|---|---|---|---|"]
+    L = ["| Versão | Emprego formal | PIB real (IPCA) | PIB em volume |", "|---|---|---|---|"]
     for i, nome in nomes.items():
         d = t[t["id"] == i].set_index("y")
         cel = []

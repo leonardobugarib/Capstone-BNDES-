@@ -14,7 +14,7 @@ Cada termo tem uma explicação curta e, quando ajuda, um exemplo. Os termos est
 : Banco público de fomento. Empresta a empresas a prazo longo, muitas vezes abaixo do custo de mercado. É o objeto deste projeto.
 
 **CEMPRE (Cadastro Central de Empresas)**
-: Registro anual do IBGE com empresas, pessoal ocupado e salário médio por estado. Fonte do salário na hipótese H5.
+: Registro anual do IBGE com empresas, pessoal ocupado e salário médio por estado. Fonte do salário médio usado no teste de produtividade e salário.
 
 **CNAE (Classificação Nacional de Atividades Econômicas)**
 : Código que diz o setor de cada empresa (indústria, agropecuária, serviços...). Serve para ligar o crédito do BNDES ao emprego do mesmo setor.
@@ -64,7 +64,7 @@ Cada termo tem uma explicação curta e, quando ajuda, um exemplo. Os termos est
 : A diferença entre o que o Tesouro paga para captar e o que o BNDES cobra da empresa, ao longo do contrato. Não aparece no Orçamento como despesa, por isso "implícito". Quem toma dinheiro a 12% ao ano e empresta a 7% arca com a diferença enquanto houver dívida. Neste projeto ele é uma estimativa, calculada contrato a contrato.
 
 **TJ462**
-: Código de uma taxa do BNDES igual a TJLP + 1% ao ano (Circular 52/2009). Estava fora da conta na primeira versão e foi incluída na T-12b.
+: Código de uma taxa do BNDES igual a TJLP + 1% ao ano (Circular 52/2009). Estava fora da conta na primeira versão e foi incluída na segunda versão do custo fiscal.
 
 **TJLP (Taxa de Juros de Longo Prazo)**
 : Taxa fixada pelo governo, de 1994 a 2017, usada nos contratos do BNDES. Ficou muito abaixo da Selic por anos, o que gerou a maior parte do subsídio.
@@ -78,7 +78,7 @@ Cada termo tem uma explicação curta e, quando ajuda, um exemplo. Os termos est
 ## Tipos de empresa e de operação
 
 **MPME (micro, pequena e média empresa)**
-: Classificação do BNDES por faturamento. A hipótese H7 separa o crédito a MPME do crédito a grandes empresas.
+: Classificação do BNDES por faturamento. O teste por porte separa o crédito a MPME do crédito a grandes empresas, e o custo fiscal é mostrado para cada porte.
 
 **Operação direta / indireta**
 : Direta: a empresa negocia com o próprio BNDES. Indireta: passa por um banco comercial (o "agente financeiro"), que assume o risco. As indiretas automáticas são as operações pequenas e padronizadas.

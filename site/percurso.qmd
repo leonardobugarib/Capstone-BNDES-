@@ -9,9 +9,9 @@ Esta página mostra o bastidor. O [relatório](relatorio.qmd) diz o que encontra
 
 | Etapa | Quando | O que foi feito | Onde está |
 |---|---|---|---|
-| **1. Pergunta e escopo** | Nov/2026, semanas 1–2 | Pergunta definida com o orientador; hipóteses escritas antes de rodar; o que entra e o que fica fora do crédito do BNDES | `PROJECT_BRIEF.md`, `DECISIONS.md` (D-001 a D-011) |
+| **1. Pergunta e escopo** | Nov/2026, semanas 1–2 | Pergunta definida com o orientador; hipóteses escritas antes de rodar; o que entra e o que fica fora do crédito do BNDES | `PROJECT_BRIEF.md`, `DECISIONS.md` |
 | **2. Dados** | Semanas 2–3 | 16 fontes públicas baixadas com data e soma de verificação; raio-X de cada arquivo; conciliação com os totais oficiais do BNDES; painel estado × ano com 594 linhas e zero chaves perdidas | `src/download.py`, `src/profile_data.py`, `src/reconcile.py`, `src/build_panel.py` |
-| **3. Modelos** | Semanas 3–4 | Painel com efeitos fixos (H1, H2); hipóteses alternativas H4 a H8; dois estudos de evento; robustez com 5.570 municípios; teste preditivo fora do tempo | `src/analysis.py`, `src/hypotheses.py`, `src/robustness.py`, `src/t32_predicao.py` |
+| **3. Modelos** | Semanas 3–4 | Painel com efeitos fixos (emprego formal e PIB real); hipóteses alternativas (setor, produtividade e salário, região, porte, crise); dois estudos de evento; robustez com 5.570 municípios; teste preditivo fora do tempo | `src/analysis.py`, `src/hypotheses.py`, `src/robustness.py`, `src/t32_predicao.py` |
 | **4. Custo fiscal** | Semanas 3–5 | Subsídio contrato a contrato em três cenários; calibração com o Boletim do Tesouro; correção da TJ462 e da regra de soma do BNDES | `src/fiscal_cost.py`, `src/dpmfi.py`, `src/rates.py` |
 | **5. Prescritivo, painel e site** | Semanas 5–6 | Modelo de alocação por programação linear; fronteira de eficiência e função de reação ao ciclo; painel interativo; este site, com todos os números gerados pelo código | `src/prescritivo.py`, `src/t36_fronteira.py`, `src/t37_anticiclico.py`, `src/t33_painel.py`, `src/site_numeros.py` |
 
@@ -21,15 +21,15 @@ Três mudanças de rumo vieram dos próprios resultados:
 
 1. **O plano previa "empregos por R$ 1 milhão".** Com o efeito estimado em zero, essa métrica perdeu o sentido. O projeto passou a medir o que os dados sustentam: custo fiscal auditável, distribuição do crédito e desempenho preditivo.
 2. **O simulador de empregos virou simulador de custo e distribuição.** O painel responde quanto custou e para onde foi o crédito.
-3. **O modelo prescritivo tem como objetivo a cobertura regional contra o custo fiscal (D-029).** Ele não estima efeito em emprego, porque não há um efeito estimado para usar.
+3. **O modelo prescritivo tem como objetivo a cobertura regional contra o custo fiscal, decidido antes de rodar o modelo.** Ele não estima efeito em emprego, porque não há um efeito estimado para usar.
 
-Depois da revisão independente da Perplexity (T-13), corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo foi atribuída à D-029, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em `research/respostas_perplexity/`.
+Depois da revisão independente da Perplexity, corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo passou a ser atribuída à decisão registrada, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em `research/respostas_perplexity/`.
 
 ## Regras que valeram do início ao fim
 
 - **Nenhum número digitado à mão.** Tudo o que está neste site sai de `outputs/`, gerado por `src/`. Se uma análise muda, o site muda sozinho.
 - **Rótulo em cada resultado:** DESCRITIVO, ASSOCIAÇÃO, PREDITIVO ou PRESCRITIVO. Nenhum resultado sobre emprego ou PIB é lido como causa.
-- **Hipóteses registradas antes de rodar** (D-016, D-025), com a regra do que conta como "o resultado mudou".
+- **Hipóteses registradas antes de rodar**, com a regra do que conta como "o resultado mudou".
 - **Decisão antes de código.** Nenhuma análise rodou sem uma decisão aprovada em `DECISIONS.md`.
 - **Dados brutos intocados**, com data de download e soma de verificação (`outputs/tables/download_manifest.csv`).
 - **Testes automáticos** em `tests/` para cada script de análise.
@@ -44,6 +44,8 @@ O que já se sabia antes de começarmos, e como o nosso resultado conversa com i
 {{< include _gerado/tabela_fontes.md >}}
 
 ## Decisões
+
+O projeto mantém um registro interno numerado de decisões e hipóteses: cada escolha de método ganha um número, a alternativa descartada e a data de aprovação, em [`DECISIONS.md`](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/DECISIONS.md). No resto do site falamos das escolhas pelo nome; os números aparecem só aqui e no repositório.
 
 {{< include _gerado/tabela_decisoes.md >}}
 

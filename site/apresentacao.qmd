@@ -263,7 +263,7 @@ O LightGBM erra mais no teste, o que é compatível com sobreajuste. A média hi
 [{{< var fig.prescritivo.legenda >}} Fonte: {{< var fig.prescritivo.fonte >}}]{.legenda}
 
 ::: notes
-O objetivo é o da D-029: cobertura regional contra custo fiscal. O modelo não estima efeito em emprego. Mesmo volume de crédito, taxa de subsídio de cada estado fixa, cada estado entre 50% e 150% do que tomou, piso de 70% da média por habitante. Resultado: {{< var presc.piso_hab.economia >}} a menos de subsídio, e o Nordeste passa de {{< var presc.hoje.nordeste >}} para {{< var presc.piso_hab.nordeste >}} do crédito.
+O objetivo foi decidido antes de rodar: cobertura regional contra custo fiscal. O modelo não estima efeito em emprego. Mesmo volume de crédito, taxa de subsídio de cada estado fixa, cada estado entre 50% e 150% do que tomou, piso de 70% da média por habitante. Resultado: {{< var presc.piso_hab.economia >}} a menos de subsídio, e o Nordeste passa de {{< var presc.hoje.nordeste >}} para {{< var presc.piso_hab.nordeste >}} do crédito.
 Levar cada região à sua fatia da população é inviável dentro dessa capacidade: o Nordeste teria de tomar cerca de 80% mais crédito. O gargalo é projeto elegível, não dinheiro.
 :::
 

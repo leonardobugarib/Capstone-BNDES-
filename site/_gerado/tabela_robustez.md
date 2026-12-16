@@ -1,4 +1,4 @@
-| Versão | Emprego (H1) | PIB pelo IPCA (H2) | PIB em volume |
+| Versão | Emprego formal | PIB real (IPCA) | PIB em volume |
 |---|---|---|---|
 | Modelo principal (27 UFs) | +0,00% (p 0,984) | +0,09% (p 0,402) | +0,19% (p 0,029) |
 | Municípios como unidade | −0,01% (p 0,648) | +0,03% (p 0,086) | — |

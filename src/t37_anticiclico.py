@@ -281,7 +281,7 @@ def figura(t: pd.DataFrame, nac: pd.DataFrame, lt: dict):
     registra_texto("anticiclico", titulo,
                    "Esquerda: Brasil, variação anual do desembolso real e do PIB em volume. Direita: painel UF × ano com efeitos fixos de UF e ano, "
                    "intervalo de 95% por bootstrap de UF. DESCRITIVO (função de reação, não causa).",
-                   "BNDES (desembolsos por UF, base mensal), IBGE (PIB em volume, IPCA), RAIS/MTE. Cálculo do projeto (t37).")
+                   "BNDES (desembolsos por UF, base mensal), IBGE (PIB em volume, IPCA), RAIS/MTE. Cálculo do projeto.")
     return salva(fig, OUT / "slide_anticiclico.png")
 
 

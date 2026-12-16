@@ -211,7 +211,7 @@ def figura(d: pd.DataFrame, r: dict):
                    f"Subsídio por R$ 1 mil emprestado (DPMFi) e crescimento médio anual, {PERIODO[0]}–{PERIODO[1]}. Linhas tracejadas: mediana "
                    f"das 27 UFs. DESCRITIVO, não causa: custo e crescimento não andam juntos (correlação de postos {br(r['rho_emprego'], 2)} "
                    f"no emprego, {br(r['rho_pib'], 2)} no PIB).",
-                   "BNDES (operações e desembolsos), Tesouro (DPMFi), RAIS/MTE, IBGE (PIB, IPCA). Cálculo do projeto (t12, t36).")
+                   "BNDES (operações e desembolsos), Tesouro (DPMFi), RAIS/MTE, IBGE (PIB, IPCA). Cálculo do projeto.")
     return salva(fig, OUT / "slide_fronteira.png")
 
 
