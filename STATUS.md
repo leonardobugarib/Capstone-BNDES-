@@ -2,6 +2,8 @@
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **sexta, 18/12**.
 
+**16/12 (5) (Claude no VS Code):** **T-38 subsídio por porte e forma de apoio (DESCRITIVO):** em 2011–2017, **44% do subsídio (R$ 49 bi) foi para grandes empresas em operações diretas**, o grupo em que a literatura acha efeito nulo; elas tinham 38% do crédito, e cada R$ 1 mil emprestado a elas custou R$ 127 (R$ 93 nas MPME via bancos). Onde a literatura acha efeito (MPME via bancos), 25% do subsídio; onde acha nulo, 51%; grandes, todas as formas, 74%. Desde 2018 todos os grupos pagam acima do custo do Tesouro. A soma bate com a T-12b ao centavo. **Site sem códigos internos:** D-0xx, T-xx, R-xx e H1…H8 saíram de tudo o que é público (só a página "Como chegamos aqui" mantém a tabela de decisões, com uma frase que explica o registro e link para o `DECISIONS.md`); um teste impede que voltem. **Deck:** três slides novos ("O que este trabalho traz de novo", "Os modelos, em uma tela", figura da T-38) e a conclusão virou cinco diretrizes ao BNDES; todos conferidos a 1280 × 720. **Relatório:** seções "O que este trabalho traz de novo", "Para quem foi o subsídio" e "Diretrizes para o BNDES". Site e deck autônomo refeitos e republicados.
+
 **16/12 (4) (Claude no VS Code):** D-030 aprovada pelo Leonardo. Os 8 itens M que faltavam da T-13 foram corrigidos (R-01, R-02, R-03, R-07, R-11, R-12, R-14, R-16); nenhum número de resultado mudou. A T-25 ganhou intervalos de 95% e a leitura "não se distingue de zero" no lugar de "nulo" (no emprego, de −0,36% a +0,37%); a H5 passou a se chamar PIB estadual por trabalhador formal; o estudo do PSI passou a se chamar exposição à taxa fixa (proxy). A T-12 mostra a fórmula, a taxa de desconto e um contrato de exemplo mês a mês. A T-32 documenta o SHAP e o bootstrap e mostra o erro por ano: sorteando os anos do teste, o ganho no PIB real passa a cruzar o zero. A T-35 traz a banda e o piso de cada política e a alocação das 27 UFs. Site, deck e deck autônomo refeitos e republicados. A T-13 está fechada.
 
 **16/12 (3) (Claude no VS Code):** correções R-05, R-06, R-10 e R-13 da revisão T-13 aplicadas no código e no site (nenhum número mudou). Reforma visual completa (proposta D-030): paleta nova conferida para daltonismo, fonte Public Sans em figuras, site, deck e painel, figuras sem título dentro da imagem (o título sai dos números e vai para o HTML) e letra contida. Deck reescrito em 7 blocos (pergunta e literatura, descritivo, associação, consequências, preditivo, prescritivo com o painel, conclusão) e também num HTML autônomo em `outputs/apresentacao/` (abre sem internet). Escrita revisada em todas as páginas; literatura regional (Ehrl, Pereira e Zanchi 2022; Ehrl e Portugal 2021; Wegelin 2014; Barboza, Furtado e Gabrielli 2019) no relatório e no deck. Falta: aprovar a D-030 e decidir os 8 itens M restantes da T-13.
@@ -46,6 +48,8 @@
 | Painel interativo (T-33) | 🟢 `site/painel.html` (Bokeh + CustomJS; Panel testado e descartado: 14,9 MB e CDN) | Claude |
 | Figuras de slide, números finais, notebook | 🟢 prontos; o deck (D-028) será refeito à parte | Claude |
 | Fronteira (T-36) e função de reação (T-37) | 🟢 feitas em 16/12: DESCRITIVO; integradas ao relatório e ao deck | Claude |
+| Subsídio por porte e forma de apoio (T-38) | 🟢 feito em 16/12: DESCRITIVO; 44% do subsídio de 2011–2017 foi para grandes em operações diretas | Claude |
+| Site sem códigos internos | 🟢 feito em 16/12: só a página do percurso mostra os números das decisões; teste automático | Claude |
 | Revisão independente (T-13) | 🟡 rodada 1 feita em 16/12: 3 A e 4 M corrigidos (R-05, R-06, R-10, R-13); 8 M abertos (`research/methodology_review.md`) | Perplexity → Claude |
 | Identidade visual e deck (D-030) | ✅ D-030 aprovada em 16/12 | Claude |
 
@@ -113,6 +117,7 @@ Ver `TASKS.md` (AGORA). Itens de 12/12 feitos (T-29, T-12b, T-32, T-33, figuras 
 | Hipóteses H4 a H6 e PSI | `outputs/tables/t25_hipoteses.md`, `outputs/figures/t25_coeficientes.png`, `t25_evento_psi.png` |
 | Desembolso por era | `outputs/figures/t25_desembolso_eras.png` |
 | Custo fiscal | `outputs/tables/t12_custo_fiscal.md`, `outputs/figures/t12_subsidio_ano.png` |
+| Subsídio por porte e forma de apoio | `outputs/tables/t38_subsidio_porte.md`, `site/figuras/slide_subsidio_porte.png` |
 | Linha do tempo | `research/contexto_macro.md` (resumo), `research/respostas_perplexity/2026-11-30_T24_linha_do_tempo.md` (integral; JSON bruto ao lado), `data/processed/linha_do_tempo.csv` |
 | Robustez H1/H2 | `outputs/tables/t11_robustez.md` |
 | Modelos H1/H2 e TLP | `outputs/tables/t10_modelos.md`, `outputs/figures/t10_estudo_evento.png` |

@@ -115,6 +115,24 @@
 | Dos quais resistem a emprego até 2021 e PIB em volume | PE, ES e RS | DESCRITIVO | `outputs/tables/t36_fronteira.csv` |
 | Correlação de postos subsídio × crescimento (emprego; PIB) | 0,13; 0,10 | DESCRITIVO | `outputs/tables/t36_fronteira.csv` |
 
+## Para quem foi o subsídio? (T-38, slide_subsidio_porte; DPMFi, empresas)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| 2011–2017, grandes · direta: % do crédito; subsídio (% do período); por R$ 1 mil | 38%; R$ 49,3 bi (44%); R$ 127 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: nulo)` |
+| 2011–2017, MPME · indireta automática: % do crédito; subsídio (% do período); por R$ 1 mil | 29%; R$ 28,0 bi (25%); R$ 93 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: positivo)` |
+| 2011–2017, grandes · indireta automática: % do crédito; subsídio (% do período); por R$ 1 mil | 23%; R$ 25,9 bi (23%); R$ 108 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: misto)` |
+| 2011–2017, grandes · indireta não automática: % do crédito; subsídio (% do período); por R$ 1 mil | 9%; R$ 8,5 bi (8%); R$ 95 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: nulo)` |
+| 2011–2017, MPME · direta: % do crédito; subsídio (% do período); por R$ 1 mil | 1%; R$ 1,1 bi (1%); R$ 162 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: misto)` |
+| 2011–2017, MPME · indireta não automática: % do crédito; subsídio (% do período); por R$ 1 mil | 0%; R$ 0,1 bi (0%); R$ 70 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: positivo)` |
+| 2018–2023, MPME · indireta não automática: % do crédito; subsídio (% do período); por R$ 1 mil | 0%; −R$ 0,0 bi (0%); −R$ 100 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: positivo)` |
+| 2018–2023, grandes · indireta não automática: % do crédito; subsídio (% do período); por R$ 1 mil | 1%; −R$ 0,4 bi (1%); −R$ 91 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: nulo)` |
+| 2018–2023, MPME · direta: % do crédito; subsídio (% do período); por R$ 1 mil | 3%; −R$ 1,2 bi (3%); −R$ 127 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: misto)` |
+| 2018–2023, grandes · indireta automática: % do crédito; subsídio (% do período); por R$ 1 mil | 16%; −R$ 2,6 bi (6%); −R$ 49 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: misto)` |
+| 2018–2023, MPME · indireta automática: % do crédito; subsídio (% do período); por R$ 1 mil | 28%; −R$ 10,0 bi (23%); −R$ 104 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: positivo)` |
+| 2018–2023, grandes · direta: % do crédito; subsídio (% do período); por R$ 1 mil | 52%; −R$ 29,1 bi (67%); −R$ 161 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: nulo)` |
+| 2011–2017: subsídio onde a literatura acha efeito positivo; nulo; misto | 25%; 51%; 24% | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (leitura da literatura: research/literature_review.md)` |
+
 ## Para onde o crédito deveria ir? (T-35, slide_prescritivo; 2011–2023, DPMFi)
 
 | Número | Valor | Rótulo | Origem |
@@ -126,4 +144,4 @@
 
 ## Figuras de slide (D-028)
 
-Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`). Painel: `site/painel.html` (`src/t33_painel.py`).
+Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`). Painel: `site/painel.html` (`src/t33_painel.py`).

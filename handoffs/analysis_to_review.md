@@ -2,6 +2,52 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-16 (4) · T-38 (subsídio por porte e forma de apoio), site sem códigos internos, deck e relatório com diretrizes
+**Data:** 2026-12-16
+**IDs das tarefas:** T-38 (nova), T-14/T-15 (site e deck)
+**Decisões usadas:** D-001, D-001a, D-014, D-023, D-024, D-027 (o cálculo da T-12b, sem mudança), D-029 (prescritivo, citado nas diretrizes)
+**Commit / branch:** main (`fd46353` T-38; `6eb1ed5` limpeza dos códigos; `1a2f6b4` deck; `45ad902` relatório; e o commit de documentação)
+**Pedido ao revisor:** (1) conferir se a leitura da literatura por grupo (coluna "o que a literatura acha") é fiel a `research/literature_review.md`, sobretudo os grupos "misto"; (2) ver se alguma das cinco diretrizes diz mais do que a evidência sustenta.
+
+**O que foi feito**
+1. **T-38 (`src/t38_subsidio_porte.py`).** `fiscal_cost.calcula_chunk` passou a aceitar as chaves de agregação (padrão: as da T-12) e a ler `porte_do_cliente` e `forma_de_apoio`. Porte: MPME = micro + pequena + média; grande = grande (classificação do BNDES). Forma: base não automática → `DIRETA` = direta, `INDIRETA` = indireta não automática; base automática = indireta automática. Agregado ano × porte × forma × público × status em `data/processed/t38_subsidio_porte_forma.csv`. Tabela (6 grupos + subtotais por porte e por forma + total) nos dois períodos e em 2011–2023, com crédito (R$ bi e %), subsídio (R$ bi e %), subsídio por R$ 1 mil, taxa média, custo do Tesouro, prazo e a leitura da literatura.
+2. **Limpeza de códigos internos** em `site/*.qmd`, notas do apresentador, `_variables.yml`, `_gerado/*.md`, títulos, legendas e rótulos das figuras (`slides_figuras`, `t36`, `t37`, `prescritivo`, `t12_figures`, `t25_figures`, `analysis`, `mapa_uf`) e no painel (`t33_painel`). Exceção: a página "Como chegamos aqui", que explica o registro numerado e mostra a tabela de decisões e o registro de fontes. `analysis.py --so-figura` redesenha o estudo de evento a partir do CSV salvo.
+3. **Deck:** "O que este trabalho traz de novo" (bloco 1), "Os modelos, em uma tela" (bloco 3: PanelOLS + bootstrap + Holm; estudo de evento; previsão com LightGBM; custo contrato a contrato; programação linear HiGHS), slide da T-38 (bloco 4) e as cinco diretrizes (bloco 7).
+4. **Relatório:** seções "O que este trabalho traz de novo", "Para quem foi o subsídio" (figura e tabela da T-38) e "Diretrizes para o BNDES"; linha "Para quem" no resumo. `numeros_finais.py` ganhou o bloco da T-38 (89 números).
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| T-38 × T-12b | soma dos 6 grupos = manchete: R$ 113,0 bi (2011–2017), −R$ 43,3 bi (2018–2023), R$ 69,7 bi (2011–2023); crédito idem; diferença 0 |
+| Agregado da T-12 com o código novo | refeito do zero e comparado com o salvo: 4.106 linhas, diferença máxima 0 |
+| Porte e forma sem classificação | nenhum contrato em "não informado" |
+| Cobertura por grupo (2011–2023) | 88% a 100%, exceto MPME em operação direta (69%: moeda estrangeira e indexadores sem fórmula) |
+| Números mudaram com a limpeza? | Não: CSVs de t36, t37, t35 e t33 regerados idênticos; só textos e rótulos |
+| Códigos no site renderizado | 0 em `site/_site/*.html`, exceto `percurso.html` (45); `search.json` só no percurso; deck autônomo só tem coincidências dentro de base64 |
+| Slides novos cabem na tela | conferidos a 1280 × 720 com o Edge sem cabeça (renderização do Quarto) |
+| Testes | 67 passam (novos: `test_t38.py`, `test_sem_codigos.py`) |
+
+**Principais resultados** (DESCRITIVO)
+- 2011–2017: grandes · direta 38% do crédito, 44% do subsídio (R$ 49,3 bi), R$ 127 por R$ 1 mil; MPME · indireta automática 29% e 25% (R$ 28,0 bi), R$ 93; grandes · indireta automática 23% e 23%; grandes · indireta não automática 9% e 8%; MPME · direta 1% e 1% (R$ 162 por R$ 1 mil, o maior).
+- Por leitura da literatura: positivo 25% do subsídio, nulo 51%, misto 24%. Grandes, todas as formas: 70% do crédito e 74% do subsídio.
+- 2018–2023: todos os grupos negativos; grandes · direta responde por 67% do excedente cobrado (−R$ 161 por R$ 1 mil).
+
+**Premissas adotadas**
+- O porte é o do BNDES na data do contrato; uma empresa média de um grupo grande conta como média.
+- A coluna da literatura é uma leitura de outros estudos (firma, município), não uma estimativa nossa. Grupos com evidência contraditória (grandes · indireta automática; MPME · direta) ficaram como "misto".
+- A figura da T-38 é 16:9 (8,4 × 4,725 pol), a pedido; as demais figuras de slide seguem `estilo.TAM`.
+- A diretriz 2 ("o custo veio de manter o PSI até 2015") se apoia no subsídio concentrado em 2011–2017; o cenário DPMFi não cobre 2009–2010 (D-014).
+
+**Falhas / o que não foi feito**
+- A verificação de "cabe na tela" foi feita no HTML renderizado pelo Quarto, aberto no Edge sem cabeça a 1280 × 720, e não pelo `quarto preview` interativo (mesmo HTML).
+- `tabela_fontes.md` (registro de fontes) mantém códigos no campo "uso"; aparece só na página do percurso, a exceção combinada.
+- `outputs/figures/t25_coeficientes.png` e `t31_mapa_uf.png` ainda têm códigos nos rótulos, mas não são usadas no site (o código do mapa já foi limpo; a figura sai limpa na próxima rodada do `mapa_uf`).
+
+**Perguntas para o Leonardo**
+1. A classificação "misto" para grandes em indireta automática (Finame de grandes) está boa, ou prefere "nulo" (pelo porte)? Muda a manchete de 51% para 74% no grupo "nulo".
+2. A T-38 merece uma decisão própria no `DECISIONS.md` (por exemplo, para registrar a regra de porte e forma)? Usei só decisões já aprovadas.
+
+---
 ## 2026-12-16 (3) · Os 8 itens M restantes da T-13 e D-030 aprovada
 **Data:** 2026-12-16
 **IDs das tarefas:** T-13 (fechada), T-25, T-12, T-32, T-35, T-14/T-15 (site e deck)

@@ -192,6 +192,24 @@ def bloco_ciclo(L: Lista) -> None:
           "outputs/tables/t36_fronteira.csv")
 
 
+def bloco_porte(L: Lista) -> None:
+    """T-38 (DESCRITIVO): subsídio por porte e forma de apoio, cenário DPMFi, empresas."""
+    t = pd.read_csv(TAB / "t38_subsidio_porte.csv")
+    s = "Para quem foi o subsídio? (T-38, slide_subsidio_porte; DPMFi, empresas)"
+    for per in ("2011-2017", "2018-2023"):
+        g = t[(t["periodo"] == per) & (t["nivel"] == "grupo")].sort_values("subsidio_bi", ascending=False)
+        for _, z in g.iterrows():
+            L.add(s, f"{per.replace('-', '–')}, {z['porte'].upper() if z['porte'] == 'mpme' else 'grandes'} · {z['forma']}: "
+                  "% do crédito; subsídio (% do período); por R$ 1 mil",
+                  f"{_br(z['credito_pct'], 0)}%; {bi(z['subsidio_bi'], 1)} ({_br(z['subsidio_pct'], 0)}%); "
+                  f"{'−' if z['por_mil'] < 0 else ''}R$ {_br(abs(z['por_mil']), 0)}", "DESCRITIVO",
+                  f"outputs/tables/t38_subsidio_porte.csv (literatura: {z['literatura']})")
+    c = t[(t["periodo"] == "2011-2017") & (t["nivel"] == "grupo")].groupby("literatura")["subsidio_pct"].sum()
+    L.add(s, "2011–2017: subsídio onde a literatura acha efeito positivo; nulo; misto",
+          f"{_br(c['positivo'], 0)}%; {_br(c['nulo'], 0)}%; {_br(c['misto'], 0)}%", "DESCRITIVO",
+          "outputs/tables/t38_subsidio_porte.csv (leitura da literatura: research/literature_review.md)")
+
+
 def bloco_prescritivo(L: Lista) -> None:
     """T-35 (D-029), PRESCRITIVO."""
     from src.site_numeros import prescritivo_vars
@@ -208,7 +226,7 @@ def bloco_prescritivo(L: Lista) -> None:
 def main() -> int:
     L = Lista()
     for f in (bloco_dados, bloco_hipoteses, bloco_robustez, bloco_custo, bloco_previsao, bloco_distribuicao, bloco_ciclo,
-              bloco_prescritivo):
+              bloco_porte, bloco_prescritivo):
         f(L)
     hoje = dt.date.today().strftime("%d/%m/%Y")
     T = ["# Números finais da apresentação", "",
@@ -223,7 +241,7 @@ def main() -> int:
         T.append(f"| {nome} | {valor} | {rot} | `{origem}` |" if "`" not in origem else f"| {nome} | {valor} | {rot} | {origem} |")
     T += ["", "## Figuras de slide (D-028)", "", "Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, "
           "`slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` "
-          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
+          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(T), encoding="utf-8")
     print(f"ok: {OUT.name} ({len(L.linhas)} números)")
