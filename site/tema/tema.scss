@@ -86,3 +86,16 @@ $presentation-heading-letter-spacing: -0.012em;
 
 // PDF de reserva
 html.print-pdf .reveal .figura img { max-height: 430px; }
+
+// Slide "Os modelos, em uma tela": tabela de 5 colunas, letra menor, modelo em negrito, rótulo em cor
+.reveal .modelos table { font-size: 0.6em; width: 100%; margin-top: 0.2em; }
+.reveal .modelos table th, .reveal .modelos table td { padding: 0.5em 0.6em; vertical-align: top; line-height: 1.38; }
+.reveal .modelos table td:first-child { font-weight: 600; color: $tinta; width: 21%; }
+.reveal .modelos table td:nth-child(2) { width: 17%; }
+.reveal .modelos table td:nth-child(3) { width: 24%; color: $texto2; }
+.reveal .modelos table td:last-child { width: 11%; color: $acento; font-weight: 600; }
+
+// Diretrizes: cada item com a evidência em meia linha, abaixo
+.reveal .diretrizes ol { margin-top: 0.1em; }
+.reveal .diretrizes .slides li, .reveal .diretrizes li { margin-bottom: 0.5em !important; font-size: 0.8em; line-height: 1.35; }
+.reveal .diretrizes .ev { display: block; font-size: 0.78em; color: $texto2; margin-top: 0.1em; }

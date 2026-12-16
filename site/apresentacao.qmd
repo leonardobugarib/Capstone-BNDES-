@@ -121,6 +121,35 @@ O usuário da análise é quem formula a política: Tesouro, BNDES, Ministério 
 Se perguntarem "mas há estudos que acham efeito": há, em empresas pequenas. As grandes levam a maior parte do dinheiro e não mostram efeito. Um efeito pequeno numa fatia pequena, somado a zero na fatia grande, dá um total por estado perto de zero, que é o que encontramos.
 :::
 
+## O que este trabalho traz de novo
+
+[1 · Pergunta e objetivos]{.bloco}
+
+::: cartoes
+::: cartao
+**Todos os estados, por duas décadas**
+[Painel de {{< var painel.ufs >}} estados em {{< var painel.anos >}}, com as hipóteses escritas antes de rodar e checagem em {{< var rob.municipios >}} municípios. Nenhum estudo publicado usa o painel estadual.]{.d}
+:::
+::: cartao
+**Custo contrato a contrato, calibrado**
+[O subsídio de cada contrato em três cenários de juros, lado a lado com o número oficial do Tesouro ({{< var custo.oficial >}} em 2011–2023).]{.d}
+:::
+::: cartao
+**Para quem vai, por habitante**
+[Crédito e subsídio por habitante em cada estado, e o subsídio por porte da empresa e forma de apoio.]{.d}
+:::
+::: {.cartao .custo}
+**Prescritivo sem efeito inventado**
+[Uma regra de alocação que reduz o custo sem supor que o crédito gere emprego, porque esse efeito não apareceu.]{.d}
+:::
+:::
+
+[A literatura mede a firma e o município, e quase nunca o custo. Aqui estão o estado, o custo e uma regra de decisão.]{.fonte}
+
+::: notes
+Quatro contribuições. (1) A escala: todos os estados, 22 anos, com regras registradas antes de rodar. (2) O custo calculado contrato a contrato com os dados abertos do BNDES, e comparado com o do Tesouro: medem elos diferentes, mas a ordem de grandeza e o desenho no tempo batem. (3) A distribuição: quanto cada estado e cada tipo de empresa recebe. (4) Um modelo prescritivo que não depende de um efeito que não encontramos.
+:::
+
 ## Quatro bases públicas, cruzadas por estado e ano
 
 [2 · O que os dados mostram]{.bloco}
@@ -202,6 +231,27 @@ Frase: "ser anticíclico foi uma escolha de política em 2009, não uma regra". 
 "Primeiro estágio": a mudança de política deveria ter mexido mais no crédito dos estados mais expostos. Não mexeu, então esses desenhos não dizem nada sobre emprego. Por isso não fazemos afirmação causal.
 :::
 
+## Os modelos, em uma tela {.modelos}
+
+[3 · O crédito gera emprego?]{.bloco}
+
+| Modelo | Pergunta | O que faz, em uma frase | Resultado | Rótulo |
+|---|---|---|---|---|
+| Painel com efeitos fixos (PanelOLS, do linearmodels), bootstrap e Holm | O crédito anda junto com emprego, PIB e salário? | Compara cada estado com ele mesmo, ano a ano, e sobe a régua porque são {{< var holm.testes >}} testes | Emprego {{< var h1.efeito >}} (de {{< var h1.ic >}}); nenhuma medida passa em Holm | Associação |
+| Estudo de evento: TJLP → TLP (2018) e fim do PSI (2015) | Uma mudança de regra mexeu no crédito dos estados mais expostos? | Compara estados mais e menos expostos, antes e depois da mudança | Sem primeiro estágio: TLP {{< var tlp.primeiro_estagio >}} (p {{< var tlp.p >}}); PSI no sentido contrário | Tentativa causal, sem leitura causal |
+| Previsão fora do tempo: média do estado, linear sem e com BNDES, LightGBM | Saber o crédito melhora a previsão do crescimento? | Treina até 2016 e mede o erro em 2017–2023; o LightGBM é gradient boosting, da mesma família do XGBoost | Emprego: nada ({{< var prev.emp_mae >}}); PIB: {{< var prev.pib_mae_pct >}} menos erro, e a média do estado ainda ganha | Preditivo |
+| Custo contrato a contrato, em três cenários de juros | Quanto o Tesouro deixou de ganhar? | Para cada contrato, (custo do Tesouro − taxa cobrada) × saldo devedor, mês a mês, a valor presente | {{< var custo.total >}} em 2011–2023 (DPMFi), {{< var custo.ate2017 >}} só até 2017 | Descritivo |
+| Programação linear (HiGHS) | Como distribuir o mesmo crédito com menos custo? | Escolhe quanto cada estado recebe para gastar o mínimo de subsídio, com piso por habitante | {{< var presc.piso_hab.economia >}} a menos de subsídio | Prescritivo |
+
+::: notes
+Uma linha por modelo, do mais simples ao mais aplicado.
+Painel: "efeito fixo" quer dizer comparar o estado com ele mesmo; o bootstrap mede a incerteza com só 27 estados; Holm sobe a régua porque fizemos muitos testes.
+Estudo de evento: é a tentativa de ler causa. Só funciona se a mudança de regra mexer no crédito dos mais expostos (o "primeiro estágio"). Não mexeu, nem na TLP nem no fim do PSI.
+Previsão: o LightGBM é um conjunto de árvores de decisão, a mesma família do XGBoost. Errou mais que o modelo linear no teste.
+Custo: a única conta que não depende de modelo estatístico; depende das premissas de juros, que mostramos em três cenários.
+Prescritivo: programação linear resolvida com o HiGHS, um otimizador de código aberto.
+:::
+
 ## {{< var fig.coeficientes.titulo >}} {.figura}
 
 [3 · O crédito gera emprego?]{.bloco}
@@ -226,6 +276,20 @@ Não encontrar efeito não prova que ele não existe. Se existe, é pequeno dema
 
 ::: notes
 O total líquido esconde duas fases. Até 2017, PSI e TJLP cobravam bem menos que o custo do Tesouro. Desde 2018, com a TLP, o contrato mais o spread passa a cobrar mais. Sem o spread: {{< var custo.semspread >}}. Outros cenários: Selic {{< var custo.selic >}}; NTN-B {{< var custo.ntnb >}}.
+:::
+
+## {{< var fig.subsidio_porte.titulo >}} {.figura}
+
+[4 · Consequências: custo e eficiência]{.bloco}
+
+![](figuras/slide_subsidio_porte.png){fig-alt="Parte de cada grupo de porte e forma de apoio no crédito e no subsídio do BNDES em 2011–2017, com o que a literatura acha de cada grupo."}
+
+[{{< var fig.subsidio_porte.legenda >}} Fonte: {{< var fig.subsidio_porte.fonte >}}]{.legenda}
+
+::: notes
+Em 2011–2017, as grandes empresas em operações diretas levaram {{< var porte.gd_cred_pct >}} do crédito e {{< var porte.gd_sub_pct >}} do subsídio ({{< var porte.gd_sub_bi >}}). Cada R$ 1 mil emprestado a elas custou {{< var porte.gd_por_mil >}}, contra {{< var porte.mpme_auto_por_mil >}} nas MPME atendidas por bancos: prazo mais longo e taxa mais baixa.
+Onde a literatura acha efeito (MPME via bancos): {{< var porte.pos_sub_pct >}} do subsídio. Onde ela acha efeito nulo (grandes, direta ou indireta não automática): {{< var porte.nulo_sub_pct >}}.
+Isso ajuda a entender o nulo no estado: a maior parte do subsídio foi para onde ninguém acha efeito. A coluna da literatura resume outros estudos, não é uma estimativa nossa.
 :::
 
 ## {{< var fig.fronteira.titulo >}} {.figura}
@@ -279,18 +343,21 @@ O painel soma só contratos com estado definido, por isso mostra um total um pou
 Sem internet: abrir painel.html direto no navegador.
 :::
 
-## O que isso muda na decisão
+## O que isso muda na decisão: cinco diretrizes ao BNDES {.diretrizes}
 
 [7 · Conclusão]{.bloco}
 
-1. Antes de reabrir crédito subsidiado, exigir uma meta de impacto mensurável e uma avaliação desenhada desde o início, por exemplo com sorteio ou critério de corte entre projetos elegíveis.
-2. Se o objetivo é desenvolvimento regional, um piso de crédito por habitante custaria {{< var presc.piso_hab.economia >}} a menos que a alocação atual. Levar o Nordeste à sua fatia exige mais projetos lá, não mais dinheiro.
-3. Desde a TLP, os contratos cobram acima do custo do Tesouro. Reabrir o subsídio é uma decisão a justificar com metas.
+1. **Concentrar o subsídio onde a literatura acha efeito.** [{{< var porte.gd_sub_pct >}} do subsídio de 2011–2017 foi para grandes em operações diretas; {{< var porte.pos_sub_pct >}}, para MPME via bancos.]{.ev}
+2. **Crédito de crise com data para acabar.** [Em 2009 o desembolso subiu {{< var ciclo.a2009.desembolso >}} por escolha de governo; o subsídio de {{< var custo.ate2017 >}} veio depois, com o PSI mantido até 2015.]{.ev}
+3. **Avaliação desenhada antes de emprestar.** [Nenhum dos 48 estudos revisados fecha a conta de custo-benefício; os nossos dois desenhos causais ficaram sem primeiro estágio.]{.ev}
+4. **Publicar o custo por contrato como indicador.** [Dá para fazer com os dados abertos do BNDES: o painel deste trabalho é o protótipo.]{.ev}
+5. **Piso por habitante, se o objetivo for regional.** [Custaria {{< var presc.piso_hab.economia >}} a menos de subsídio que a alocação de 2011–2023.]{.ev}
 
 [Limites: associação, não causa; 27 estados; o estado do contrato pode ser o da sede do cliente; só emprego formal, com quebra da RAIS em 2022–2023; o custo é uma estimativa com premissas registradas e cobre 94% do valor.]{.fonte}
 
 ::: notes
 Sobre o plano inicial: prometemos "empregos por R$ 1 milhão" e um simulador de empregos. Com efeito estimado em zero, essas métricas perderiam o sentido. O produto passou a ser custo fiscal auditável, distribuição, previsão e uma regra de alocação.
+Sobre as diretrizes: (1) vem da tabela de porte e forma de apoio e da literatura; (2) da reação ao ciclo: em 2009 o BNDES amorteceu a crise por decisão de governo, em 2015–16 não amorteceu; o custo veio de manter juros subsidiados por anos depois da crise; (3) é o pedido de Barboza et al. (2023); (4) o painel mostra que é viável; (5) é o resultado do modelo prescritivo. Desde a TLP os contratos cobram acima do custo do Tesouro: reabrir o subsídio é decisão a justificar com metas.
 :::
 
 ## Encerramento {.capa background-color="#F3F5F7"}
