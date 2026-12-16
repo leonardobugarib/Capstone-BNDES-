@@ -279,7 +279,7 @@ ul.task-list li input[type="checkbox"] {
 <td><strong>1. Pergunta e escopo</strong></td>
 <td>Nov/2026, semanas 1–2</td>
 <td>Pergunta definida com o orientador; hipóteses escritas antes de rodar; o que entra e o que fica fora do crédito do BNDES</td>
-<td><code>PROJECT_BRIEF.md</code>, <code>DECISIONS.md</code> (D-001 a D-011)</td>
+<td><code>PROJECT_BRIEF.md</code>, <code>DECISIONS.md</code></td>
 </tr>
 <tr class="even">
 <td><strong>2. Dados</strong></td>
@@ -290,7 +290,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><strong>3. Modelos</strong></td>
 <td>Semanas 3–4</td>
-<td>Painel com efeitos fixos (H1, H2); hipóteses alternativas H4 a H8; dois estudos de evento; robustez com 5.570 municípios; teste preditivo fora do tempo</td>
+<td>Painel com efeitos fixos (emprego formal e PIB real); hipóteses alternativas (setor, produtividade e salário, região, porte, crise); dois estudos de evento; robustez com 5.570 municípios; teste preditivo fora do tempo</td>
 <td><code>src/analysis.py</code>, <code>src/hypotheses.py</code>, <code>src/robustness.py</code>, <code>src/t32_predicao.py</code></td>
 </tr>
 <tr class="even">
@@ -314,16 +314,16 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li><strong>O plano previa “empregos por R$ 1 milhão”.</strong> Com o efeito estimado em zero, essa métrica perdeu o sentido. O projeto passou a medir o que os dados sustentam: custo fiscal auditável, distribuição do crédito e desempenho preditivo.</li>
 <li><strong>O simulador de empregos virou simulador de custo e distribuição.</strong> O painel responde quanto custou e para onde foi o crédito.</li>
-<li><strong>O modelo prescritivo tem como objetivo a cobertura regional contra o custo fiscal (D-029).</strong> Ele não estima efeito em emprego, porque não há um efeito estimado para usar.</li>
+<li><strong>O modelo prescritivo tem como objetivo a cobertura regional contra o custo fiscal, decidido antes de rodar o modelo.</strong> Ele não estima efeito em emprego, porque não há um efeito estimado para usar.</li>
 </ol>
-<p>Depois da revisão independente da Perplexity (T-13), corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo foi atribuída à D-029, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em <code>research/respostas_perplexity/</code>.</p>
+<p>Depois da revisão independente da Perplexity, corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo passou a ser atribuída à decisão registrada, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em <code>research/respostas_perplexity/</code>.</p>
 </section>
 <section id="regras-que-valeram-do-início-ao-fim" class="level2">
 <h2 class="anchored" data-anchor-id="regras-que-valeram-do-início-ao-fim">Regras que valeram do início ao fim</h2>
 <ul>
 <li><strong>Nenhum número digitado à mão.</strong> Tudo o que está neste site sai de <code>outputs/</code>, gerado por <code>src/</code>. Se uma análise muda, o site muda sozinho.</li>
 <li><strong>Rótulo em cada resultado:</strong> DESCRITIVO, ASSOCIAÇÃO, PREDITIVO ou PRESCRITIVO. Nenhum resultado sobre emprego ou PIB é lido como causa.</li>
-<li><strong>Hipóteses registradas antes de rodar</strong> (D-016, D-025), com a regra do que conta como “o resultado mudou”.</li>
+<li><strong>Hipóteses registradas antes de rodar</strong>, com a regra do que conta como “o resultado mudou”.</li>
 <li><strong>Decisão antes de código.</strong> Nenhuma análise rodou sem uma decisão aprovada em <code>DECISIONS.md</code>.</li>
 <li><strong>Dados brutos intocados</strong>, com data de download e soma de verificação (<code>outputs/tables/download_manifest.csv</code>).</li>
 <li><strong>Testes automáticos</strong> em <code>tests/</code> para cada script de análise.</li>
@@ -482,6 +482,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="decisões" class="level2">
 <h2 class="anchored" data-anchor-id="decisões">Decisões</h2>
+<p>O projeto mantém um registro interno numerado de decisões e hipóteses: cada escolha de método ganha um número, a alternativa descartada e a data de aprovação, em <a href="https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/DECISIONS.md"><code>DECISIONS.md</code></a>. No resto do site falamos das escolhas pelo nome; os números aparecem só aqui e no repositório.</p>
 <table class="table-striped caption-top table">
 <caption>24 decisões registradas em <code>DECISIONS.md</code>. Nenhuma análise rodou sem a decisão que a sustenta.</caption>
 <colgroup>

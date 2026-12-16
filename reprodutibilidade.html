@@ -308,30 +308,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.build_panel</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.descriptive_figures</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Modelos (ASSOCIAÇÃO)</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.analysis             <span class="co"># H1 e H2 (T-10)</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.timeline             <span class="co"># eras da linha do tempo (T-24)</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.hypotheses           <span class="co"># H4 a H8, salário (H5) e PSI, Holm com 18 testes</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.analysis             <span class="co"># emprego formal e PIB real, estudo de evento</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.timeline             <span class="co"># eras da linha do tempo</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.hypotheses           <span class="co"># hipóteses alternativas, salário e PSI, Holm com 18 testes</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t25_figures</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.rais_municipio       <span class="co"># RAIS por município (T-11, ~25 min)</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.robustness           <span class="co"># robustez (T-11, ~20 min)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.rais_municipio       <span class="co"># RAIS por município (~25 min)</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.robustness           <span class="co"># robustez (~20 min)</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Custo fiscal (DESCRITIVO)</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.fiscal_cost <span class="at">--refazer</span>  <span class="co"># subsídio contrato a contrato + calibração (T-12, T-12b)</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.fiscal_cost <span class="at">--refazer</span>  <span class="co"># subsídio contrato a contrato + calibração</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t12_figures</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.mapa_uf              <span class="co"># mapas por estado (T-31)</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.mapa_uf              <span class="co"># mapas por estado</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Previsão (PREDITIVO)</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t32_predicao         <span class="co"># o BNDES melhora a previsão? (T-32)</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t32_predicao         <span class="co"># o BNDES melhora a previsão?</span></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 7. Painel, site e apresentação</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t33_painel           <span class="co"># site/painel.html (T-33)</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.prescritivo          <span class="co"># alocação de menor custo (T-35, PRESCRITIVO)</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t36_fronteira        <span class="co"># fronteira de eficiência por estado (T-36)</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t37_anticiclico      <span class="co"># o BNDES reage à economia do estado? (T-37)</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.slides_figuras       <span class="co"># figuras do deck e do relatório</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.site_numeros         <span class="co"># números, tabelas e figuras do site</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.site_percurso        <span class="co"># tabelas de fontes e decisões</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.numeros_finais       <span class="co"># números da apresentação, com a origem</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render site                 <span class="co"># o site e os slides</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.apresentacao_offline <span class="co"># apresentação em um arquivo HTML que abre sem internet</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests             <span class="co"># testes automáticos</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t33_painel           <span class="co"># site/painel.html</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.prescritivo          <span class="co"># alocação de menor custo (PRESCRITIVO)</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t36_fronteira        <span class="co"># fronteira de eficiência por estado</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t37_anticiclico      <span class="co"># o BNDES reage à economia do estado?</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t38_subsidio_porte <span class="at">--refazer</span>  <span class="co"># subsídio por porte e forma de apoio</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.slides_figuras       <span class="co"># figuras do deck e do relatório</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.site_numeros         <span class="co"># números, tabelas e figuras do site</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.site_percurso        <span class="co"># tabelas de fontes e decisões</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.numeros_finais       <span class="co"># números da apresentação, com a origem</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render site                 <span class="co"># o site e os slides</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.apresentacao_offline <span class="co"># apresentação em um arquivo HTML que abre sem internet</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests             <span class="co"># testes automáticos</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <p>O que cada script faz está em <code>src/README.md</code>; onde está cada resultado, em <code>outputs/README.md</code>.</p>
 </section>
 <section id="onde-está-cada-resultado" class="level2">
@@ -345,11 +346,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>H1 e H2, estudo de evento TJLP → TLP</td>
+<td>Emprego formal e PIB real, estudo de evento TJLP → TLP</td>
 <td><code>outputs/tables/t10_modelos.md</code></td>
 </tr>
 <tr class="even">
-<td>Hipóteses H4 a H8 (com o salário da H5) e PSI, correção de Holm</td>
+<td>Hipóteses alternativas (setor, produtividade e salário, região, porte, crise) e PSI, correção de Holm</td>
 <td><code>outputs/tables/t25_hipoteses.md</code></td>
 </tr>
 <tr class="odd">
@@ -357,7 +358,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>outputs/tables/t11_robustez.md</code></td>
 </tr>
 <tr class="even">
-<td>Custo fiscal nos três cenários, o que mudou na T-12b e a calibração com o Tesouro</td>
+<td>Custo fiscal nos três cenários, o que mudou desde a primeira versão e a calibração com o Tesouro</td>
 <td><code>outputs/tables/t12_custo_fiscal.md</code></td>
 </tr>
 <tr class="odd">
@@ -365,26 +366,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>outputs/tables/t31_uf_por_habitante.csv</code>, <code>t31_regioes.csv</code></td>
 </tr>
 <tr class="even">
-<td>Teste de previsão (T-32)</td>
+<td>Teste de previsão</td>
 <td><code>outputs/tables/t32_desempenho.md</code></td>
 </tr>
 <tr class="odd">
-<td>Modelo prescritivo (T-35)</td>
+<td>Modelo prescritivo</td>
 <td><code>outputs/tables/t35_prescritivo.md</code></td>
 </tr>
 <tr class="even">
-<td>Fronteira de eficiência (T-36) e reação ao ciclo (T-37)</td>
+<td>Fronteira de eficiência e reação ao ciclo</td>
 <td><code>outputs/tables/t36_fronteira.md</code>, <code>t37_anticiclico.md</code></td>
 </tr>
 <tr class="odd">
-<td>Painel interativo (T-33) e os dados dele</td>
-<td><a href="painel.html"><code>painel.html</code></a>, <code>outputs/tables/t33_painel_dados.csv</code></td>
+<td>Subsídio por porte e forma de apoio</td>
+<td><code>outputs/tables/t38_subsidio_porte.md</code></td>
 </tr>
 <tr class="even">
+<td>Painel interativo e os dados dele</td>
+<td><a href="painel.html"><code>painel.html</code></a>, <code>outputs/tables/t33_painel_dados.csv</code></td>
+</tr>
+<tr class="odd">
 <td>Números da apresentação, cada um com a origem</td>
 <td><code>outputs/apresentacao/numeros_finais.md</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Cruzamento das bases (linhas antes e depois)</td>
 <td><code>outputs/tables/t05_merges.md</code></td>
 </tr>
