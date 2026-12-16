@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2f26042ee04390a409193c36bb3e8631.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a541ff8b89d7054bfcea07c051637a02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -77,11 +77,12 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Procurar"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -98,20 +99,39 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Início</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./relatorio.html" aria-current="page"> 
-<span class="menu-text">Relatório</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./apresentacao.html"> 
 <span class="menu-text">Apresentação</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./relatorio.html"> 
+<span class="menu-text">Relatório</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./painel.html"> 
+<span class="menu-text">Painel interativo</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./percurso.html"> 
+<span class="menu-text">Como chegamos aqui</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./reprodutibilidade.html"> 
 <span class="menu-text">Dados e código</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./glossario.html"> 
+<span class="menu-text">Glossário</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/leonardobugarib/Capstone-BNDES-"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Repositório</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -120,16 +140,91 @@ ul.task-list li input[type="checkbox"] {
             <div id="quarto-search" class="" title="Procurar"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Sumário</a></li><li class="breadcrumb-item"><a href="./relatorio.html">Relatório</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Seção">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Sumário</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Início</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apresentacao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Apresentação</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./relatorio.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Relatório</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./painel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Painel interativo</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Bastidores</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./percurso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Como chegamos aqui</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reprodutibilidade.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dados e código</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossário</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Nesta página</h2>
    
-  <ul>
+  <ul class="collapse">
   <li><a href="#em-uma-página" id="toc-em-uma-página" class="nav-link active" data-scroll-target="#em-uma-página"><span class="header-section-number">1</span> Em uma página</a></li>
   <li><a href="#a-pergunta-e-por-que-ela-importa" id="toc-a-pergunta-e-por-que-ela-importa" class="nav-link" data-scroll-target="#a-pergunta-e-por-que-ela-importa"><span class="header-section-number">2</span> A pergunta e por que ela importa</a></li>
   <li><a href="#dados" id="toc-dados" class="nav-link" data-scroll-target="#dados"><span class="header-section-number">3</span> Dados</a></li>
@@ -141,6 +236,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#tentativas-de-leitura-causal" id="toc-tentativas-de-leitura-causal" class="nav-link" data-scroll-target="#tentativas-de-leitura-causal"><span class="header-section-number">4.4</span> Tentativas de leitura causal</a></li>
   <li><a href="#para-onde-vai-o-dinheiro-h6" id="toc-para-onde-vai-o-dinheiro-h6" class="nav-link" data-scroll-target="#para-onde-vai-o-dinheiro-h6"><span class="header-section-number">4.5</span> Para onde vai o dinheiro (H6)</a></li>
   <li><a href="#custo-fiscal-descritivo" id="toc-custo-fiscal-descritivo" class="nav-link" data-scroll-target="#custo-fiscal-descritivo"><span class="header-section-number">4.6</span> Custo fiscal (DESCRITIVO)</a></li>
+  <li><a href="#o-bndes-melhora-a-previsão-preditivo" id="toc-o-bndes-melhora-a-previsão-preditivo" class="nav-link" data-scroll-target="#o-bndes-melhora-a-previsão-preditivo"><span class="header-section-number">4.7</span> O BNDES melhora a previsão? (PREDITIVO)</a></li>
+  <li><a href="#para-onde-o-crédito-deveria-ir-prescritivo" id="toc-para-onde-o-crédito-deveria-ir-prescritivo" class="nav-link" data-scroll-target="#para-onde-o-crédito-deveria-ir-prescritivo"><span class="header-section-number">4.8</span> Para onde o crédito deveria ir? (PRESCRITIVO)</a></li>
   </ul></li>
   <li><a href="#limitações" id="toc-limitações" class="nav-link" data-scroll-target="#limitações"><span class="header-section-number">5</span> Limitações</a></li>
   <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">6</span> Conclusão</a></li>
@@ -151,10 +248,10 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Sumário</a></li><li class="breadcrumb-item"><a href="./relatorio.html">Relatório</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Relatório: o crédito do BNDES, o emprego e o custo fiscal</h1>
-<p class="subtitle lead">Rascunho para revisão · números gerados em 12/12/2026</p>
+<p class="subtitle lead">Números gerados pelo código em 12/12/2026</p>
 </div>
 
 
@@ -171,16 +268,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-simple callout-warning">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Rascunho (T-14).</strong> Pendência que pode mudar o texto: a revisão independente de todos os resultados (T-13). Já prontos e fora deste texto: o <a href="painel.html">painel interativo</a> (T-33: mapa, ranking, simulador de custo e “e se o crédito seguisse a população?”) e o <a href="https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/outputs/tables/t32_desempenho.md">teste de previsão</a> (T-32, PREDITIVO: saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados).</p>
-</div>
-</div>
-</div>
 <section id="em-uma-página" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Em uma página</h1>
 <p><strong>A pergunta.</strong> Os desembolsos do BNDES estão associados a mais emprego formal e mais PIB nos estados que os recebem? E quanto esse crédito custou ao Tesouro?</p>
@@ -635,6 +722,97 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
+<section id="o-bndes-melhora-a-previsão-preditivo" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="o-bndes-melhora-a-previsão-preditivo"><span class="header-section-number">4.7</span> O BNDES melhora a previsão? (PREDITIVO)</h2>
+<p>O edital pede o <strong>desempenho</strong> do modelo. Com um efeito estimado em zero, a pergunta certa é: saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele? Treinamos quatro modelos com os anos de 2006 a 2016 e testamos de 2017 a 2023 (fora do tempo): a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figuras/slide_desempenho.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Erro de previsão por modelo, teste 2017–2023."><img src="figuras/slide_desempenho.png" class="img-fluid figure-img" alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume. Incluir o BNDES reduz pouco o erro; a média do estado prevê o PIB melhor que todos."></a></p>
+<figcaption>Erro de previsão por modelo, teste 2017–2023.</figcaption>
+</figure>
+</div>
+<p>Incluir o crédito do BNDES reduz o erro de previsão do emprego em cerca de 0,1 ponto percentual, com intervalo que passa por zero, e no máximo 5% no PIB. O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em <code>outputs/tables/t32_desempenho.md</code>.</p>
+</section>
+<section id="para-onde-o-crédito-deveria-ir-prescritivo" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="para-onde-o-crédito-deveria-ir-prescritivo"><span class="header-section-number">4.8</span> Para onde o crédito deveria ir? (PRESCRITIVO)</h2>
+<p>Um modelo prescritivo responde “o que fazer”. A tentação é mandar o crédito “para onde gera mais emprego”. Mas o painel não encontrou esse efeito, e otimizar um número que os dados não mostram seria inventar. O que sobra como objetivo honesto é o que a política diz querer, <strong>cobertura regional</strong>, contra o que ela custa, o <strong>subsídio</strong>.</p>
+<p>O modelo (programação linear, <code>src/prescritivo.py</code>, D-029) redistribui o mesmo volume de crédito de 2011–2023 entre os estados com três regras: a taxa de subsídio de cada estado fica fixa (é a mistura histórica de contratos dele); nenhum estado recebe mais que 150% nem menos que 50% do que tomou (capacidade de absorção); e todo estado recebe pelo menos 70% da média nacional por habitante (piso). Analogia: um distribuidor que precisa atender todas as regiões com o mesmo caminhão, gastando o mínimo de combustível.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figuras/slide_prescritivo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Fatia de cada região em quatro políticas."><img src="figuras/slide_prescritivo.png" class="img-fluid figure-img" alt="Barras por região com a fatia da população, a fatia do crédito hoje e a fatia na alocação de menor custo com piso por habitante; ao lado, o subsídio total em cada política."></a></p>
+<figcaption>Fatia de cada região em quatro políticas.</figcaption>
+</figure>
+</div>
+<table class="table-striped caption-top table">
+<caption>Fatia de cada região no crédito, 2011–2023, em quatro políticas. PRESCRITIVO (T-35, D-029).</caption>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Região</th>
+<th style="text-align: right;">População</th>
+<th style="text-align: right;">Hoje (observado)</th>
+<th style="text-align: right;">Siga a população</th>
+<th style="text-align: right;">Menor custo, piso por habitante</th>
+<th style="text-align: right;">Menor custo, piso por região</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Norte</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;">7%</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;">7%</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr class="even">
+<td>Nordeste</td>
+<td style="text-align: right;">27%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">27%</td>
+<td style="text-align: right;">19%</td>
+<td style="text-align: right;">27%</td>
+</tr>
+<tr class="odd">
+<td>Centro-Oeste</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">16%</td>
+<td style="text-align: right;">8%</td>
+</tr>
+<tr class="even">
+<td>Sudeste</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">41%</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">46%</td>
+<td style="text-align: right;">42%</td>
+</tr>
+<tr class="odd">
+<td>Sul</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">24%</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">14%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Hoje</strong>, o estado que mais recebe por habitante recebe 11 vezes o que recebe o que menos recebe. O subsídio é R$ 65 bi.</li>
+<li><strong>Garantir um piso por habitante</strong> a todo estado custa R$ 6 bi <strong>a menos</strong> (R$ 59 bi), e a razão entre o maior e o menor cai para 6. O Nordeste sobe de 15% para 19% do crédito.</li>
+<li><strong>Fazer cada região receber a sua fatia da população</strong> (o Nordeste com 27%) é <strong>inviável</strong> dentro da banda de absorção: o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. Só fecha se a demanda por projetos lá dobrar. A restrição não é dinheiro, é projeto elegível. Com essa demanda, custaria R$ 58 bi, R$ 7 bi a menos que hoje.</li>
+<li><strong>Limites:</strong> taxas de subsídio fixas (a mistura de contratos mudaria com a realocação); sem efeito em emprego ou PIB (coerente com os resultados); período já passado (é um “e se”, não uma previsão). Sensibilidade em <code>outputs/tables/t35_sensibilidade.csv</code>.</li>
+</ul>
+</section>
 </section>
 <section id="limitações" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Limitações</h1>
@@ -735,6 +913,24 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -749,6 +945,12 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
@@ -1141,10 +1343,10 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Capstone · PADS Insper · Leonardo Bugarib · orientação Prof.&nbsp;Michel Fornaciali</p>
+</div>   
     <div class="nav-footer-center">
-<p>Capstone · dados do BNDES, MTE (RAIS), IBGE, BCB e Tesouro Nacional · números gerados por src/site_numeros.py</p>
+<p>Dados do BNDES, MTE (RAIS), IBGE, BCB e Tesouro Nacional · números gerados por src/site_numeros.py</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
@@ -1187,4 +1389,5 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

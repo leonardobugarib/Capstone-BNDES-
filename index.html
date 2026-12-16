@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2f26042ee04390a409193c36bb3e8631.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a541ff8b89d7054bfcea07c051637a02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -77,11 +77,12 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Procurar"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
+<body class="nav-sidebar docked nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -102,16 +103,35 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Início</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./relatorio.html"> 
-<span class="menu-text">Relatório</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./apresentacao.html"> 
 <span class="menu-text">Apresentação</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./relatorio.html"> 
+<span class="menu-text">Relatório</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./painel.html"> 
+<span class="menu-text">Painel interativo</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./percurso.html"> 
+<span class="menu-text">Como chegamos aqui</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./reprodutibilidade.html"> 
 <span class="menu-text">Dados e código</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./glossario.html"> 
+<span class="menu-text">Glossário</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/leonardobugarib/Capstone-BNDES-"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Repositório</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -120,16 +140,91 @@ ul.task-list li input[type="checkbox"] {
             <div id="quarto-search" class="" title="Procurar"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Sumário</a></li><li class="breadcrumb-item"><a href="./index.html">Início</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Seção">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Sumário</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Início</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apresentacao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Apresentação</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./relatorio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relatório</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./painel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Painel interativo</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Bastidores</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./percurso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Como chegamos aqui</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reprodutibilidade.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dados e código</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossário</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Sumário</a></li><li class="breadcrumb-item"><a href="./index.html">Início</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">O crédito do BNDES gera emprego? E quanto ele custa?</h1>
 <p class="subtitle lead">Capstone · 27 estados e 5.570 municípios, 2002–2023</p>
@@ -149,32 +244,60 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Rascunho para revisão (T-14/T-15).</strong> Falta a revisão independente (T-13).</p>
-</div>
-</div>
-</div>
 <section id="a-resposta-em-três-frases" class="level2">
 <h2 class="anchored" data-anchor-id="a-resposta-em-três-frases">A resposta em três frases</h2>
 <ol type="1">
-<li><strong>Emprego e PIB.</strong> Nos anos em que um estado recebeu mais crédito do BNDES que o normal para ele, o emprego formal e o PIB <strong>não</strong> cresceram mais nos quatro anos seguintes: +0,00% de emprego e +0,09% de PIB para cada 1% do PIB emprestado. Não procuramos só no emprego total. Olhamos também o setor financiado, a produtividade, o porte da empresa, os anos de crise e o fim do PSI. Nenhum desses testes mostra efeito.</li>
-<li><strong>Para onde vai o dinheiro.</strong> O crédito não segue a renda do estado; segue a <strong>região</strong>. Com renda e crescimento iguais, o Sul recebe +79% por habitante em relação ao Sudeste. É o único resultado que passa na régua mais exigente (Holm, 18 testes).</li>
-<li><strong>Quanto custou.</strong> De 2011 a 2023, o crédito a empresas custou ao Tesouro <strong>R$ 70 bi</strong> (R$ de 2024), ou 5,1% do valor emprestado. O número líquido esconde duas fases: R$ 113 bi de subsídio até 2017 (PSI e TJLP) e −R$ 43 bi a partir de 2018 (TLP).</li>
+<li><p><strong>Emprego e PIB.</strong> Nos anos em que um estado recebeu mais crédito do BNDES que o normal para ele, o emprego formal e o PIB <strong>não</strong> cresceram mais nos quatro anos seguintes: +0,00% de emprego e +0,09% de PIB para cada 1% do PIB emprestado. Não procuramos só no emprego total. Olhamos também o setor financiado, a produtividade, o porte da empresa, os anos de crise e o fim do PSI. Nenhum desses testes mostra efeito.</p></li>
+<li><p><strong>Para onde vai o dinheiro.</strong> O crédito não segue a renda do estado; segue a <strong>região</strong>. Com renda e crescimento iguais, o Sul recebe +79% por habitante em relação ao Sudeste. É o único resultado que passa na régua mais exigente (Holm, 18 testes).</p></li>
+<li><p><strong>Quanto custou.</strong> De 2011 a 2023, o crédito a empresas custou ao Tesouro <strong>R$ 70 bi</strong> (R$ de 2024), ou 5,1% do valor emprestado. O número líquido esconde duas fases: R$ 113 bi de subsídio até 2017 (PSI e TJLP) e −R$ 43 bi a partir de 2018 (TLP).</p></li>
+<li><p><strong>O que fazer.</strong> Garantir um piso de crédito por habitante a todo estado custaria R$ 6 bi a menos em subsídio do que a alocação atual. Fazer cada região receber a sua fatia da população só fecha se a demanda por projetos no Nordeste dobrar: a restrição não é dinheiro, é projeto.</p></li>
 </ol>
 <p>Tudo sobre emprego e PIB é <strong>associação</strong>, não causa. Os dois desenhos que poderiam dar uma resposta causal (o fim da TJLP em 2018 e o fim do PSI em 2015) não funcionaram, e o relatório explica por quê.</p>
 </section>
-<section id="onde-ir" class="level2">
-<h2 class="anchored" data-anchor-id="onde-ir">Onde ir</h2>
-<ul>
-<li><a href="./relatorio.html"><strong>Relatório</strong></a>: a pergunta, os dados, o método, os resultados e os limites, em linguagem simples.</li>
-<li><a href="./apresentacao.html"><strong>Apresentação</strong></a>: os slides da banca (20 minutos, 7 blocos).</li>
-<li><a href="./reprodutibilidade.html"><strong>Dados e código</strong></a>: de onde vem cada número e como refazer tudo.</li>
-</ul>
+<section id="sumário" class="level2">
+<h2 class="anchored" data-anchor-id="sumário">Sumário</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Página</th>
+<th>Para quem</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="./apresentacao.html"><strong>Apresentação</strong></a></td>
+<td>A banca: 17 slides, 20 minutos, com o painel dentro</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><a href="./relatorio.html"><strong>Relatório</strong></a></td>
+<td>Quem quer entender: pergunta, dados, método, resultados, custo, prescritivo e limites</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><a href="painel.html"><strong>Painel interativo</strong></a></td>
+<td>Quem quer mexer: mapa, ranking, simulador de custo fiscal e “e se o crédito seguisse a população?”</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><a href="./percurso.html"><strong>Como chegamos aqui</strong></a></td>
+<td>Quem avalia o processo: etapas, fontes, decisões, o que mudou no caminho</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><a href="./reprodutibilidade.html"><strong>Dados e código</strong></a></td>
+<td>Quem quer refazer: a ordem dos scripts e o notebook no Colab</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><a href="./glossario.html"><strong>Glossário</strong></a></td>
+<td>Todo mundo: PSI, TJLP, TLP, DPMFi, Holm, efeito fixo… em português simples</td>
+</tr>
+</tbody>
+</table>
+<p>Cada número carrega um rótulo: <strong>DESCRITIVO</strong> (o que aconteceu), <strong>ASSOCIAÇÃO</strong> (anda junto, não é causa), <strong>PREDITIVO</strong> (o que o modelo prevê) ou <strong>PRESCRITIVO</strong> (o que fazer, dado um objetivo).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="figuras/t31_mapa_uf.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Crédito e subsídio por habitante, por estado (2011–2023, R$ de 2024)."><img src="figuras/t31_mapa_uf.png" class="img-fluid figure-img" alt="Dois mapas do Brasil por estado. À esquerda, crédito do BNDES por habitante: mais alto nos três estados do Sul, em MS, MT, RO e PA; mais baixo em RR, AM, AC e parte do Nordeste. À direita, subsídio por habitante: mais alto no Pará e no Mato Grosso do Sul; zero ou negativo no Acre."></a></p>
@@ -260,6 +383,24 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -274,6 +415,12 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
@@ -666,10 +813,10 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Capstone · PADS Insper · Leonardo Bugarib · orientação Prof.&nbsp;Michel Fornaciali</p>
+</div>   
     <div class="nav-footer-center">
-<p>Capstone · dados do BNDES, MTE (RAIS), IBGE, BCB e Tesouro Nacional · números gerados por src/site_numeros.py</p>
+<p>Dados do BNDES, MTE (RAIS), IBGE, BCB e Tesouro Nacional · números gerados por src/site_numeros.py</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
@@ -712,4 +859,5 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
