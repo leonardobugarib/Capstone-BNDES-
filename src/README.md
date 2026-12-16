@@ -28,8 +28,12 @@ Scripts do pipeline, rodados nesta ordem (cada passo só usa o que os anteriores
    - `t32_predicao.py` – T-32: desempenho preditivo fora do tempo (treino 2006–2016, teste 2017–2023), 4 modelos, bootstrap por UF e SHAP -> `outputs/tables/t32_desempenho.md`, `t32_desempenho.csv`, `outputs/figures/t32_*.png` (`python -m src.t32_predicao`; ~1 min)
 7. **Painel, site e apresentação** (por último: leem as saídas de tudo acima)
    - `t33_painel.py` – T-33: painel interativo em um arquivo só (Bokeh + CustomJS, sem servidor nem internet) -> `outputs/tables/t33_painel_dados.csv`, `site/painel.html` (`python -m src.t33_painel`)
+   - `prescritivo.py` – T-35 (D-029, PRESCRITIVO): programação linear (scipy/HiGHS) que realoca o crédito de 2011–2023 ao menor subsídio com piso por habitante e por região -> `outputs/tables/t35_prescritivo.md`, `t35_*.csv`, `site/figuras/slide_prescritivo.png` (`python -m src.prescritivo`; lê `t33_painel_dados.csv`)
+   - `t36_fronteira.py` – T-36 (DESCRITIVO): fronteira de eficiência por UF, subsídio por R$ 1 mil (T-12b) × crescimento do emprego e do PIB, quadrantes pela mediana -> `outputs/tables/t36_fronteira.md`, `t36_fronteira.csv`, `site/figuras/slide_fronteira.png` (`python -m src.t36_fronteira`)
+   - `t37_anticiclico.py` – T-37 (DESCRITIVO): função de reação, desembolso da UF contra PIB e emprego em t−1 e t−2 (efeitos fixos de UF e ano, bootstrap por UF) e série nacional com as recessões -> `outputs/tables/t37_anticiclico.md`, `t37_*.csv`, `site/figuras/slide_anticiclico.png` (`python -m src.t37_anticiclico`; ~1 min)
    - `slides_figuras.py` – D-028: figuras de slide 16:9, uma mensagem cada, títulos escritos a partir dos números -> `site/figuras/slide_*.png` (`python -m src.slides_figuras`)
    - `site_numeros.py` – T-14/T-15: lê `outputs/tables/` e escreve os números do site (`site/_variables.yml`), as tabelas curtas (`site/_gerado/`) e copia as figuras (`site/figuras/`). Depois: `quarto render site`
+   - `site_percurso.py` – tabelas da página "Como chegamos aqui" (fontes e decisões, lidas de `research/source_register.csv` e `DECISIONS.md`) -> `site/_gerado/tabela_fontes.md`, `tabela_decisoes.md` (`python -m src.site_percurso`)
    - `numeros_finais.py` – todos os números de slide, com rótulo e arquivo de origem -> `outputs/apresentacao/numeros_finais.md` (`python -m src.numeros_finais`)
 
 **Ferramentas fora do pipeline** (pesquisa; não geram resultados):
