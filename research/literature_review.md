@@ -33,6 +33,23 @@
 | "Lending and regional growth in Brazil: the development bank BNDES versus private and public banks", *Estudos Econômicos* (USP). [SciELO](https://www.scielo.br/j/ee/a/6jG7x98h68WyTC4VGNmvSnj/) | GMM sistêmico, painel de municípios | 2007–2016 | **Fato:** o crédito livre dos **bancos comerciais públicos** tem o maior efeito sobre o PIB per capita municipal, concentrado nos municípios mais populosos; o resumo descreve a atuação do BNDES como **não cíclica**. (Página completa não pôde ser lida; conferir na T-13.) | O estudo mais próximo do nosso desenho (painel regional) não coloca o BNDES como o crédito que mais move o PIB local. |
 | Revista Econômica do Nordeste, BNB e Desenbahia nos municípios da Bahia, 2010–2018. [BNB](https://bnb.gov.br/revista/ren/article/download/1616/2209/10532) | Painel municipal | Bahia | Efeitos positivos sobre emprego por estabelecimento; heterogêneos no semiárido. | Bancos regionais, não BNDES; mostra que o efeito local existe quando o crédito é pequeno e local. |
 
+
+## 2b. Complemento: estudos regionais localizados pela pesquisa automática (16/12)
+
+Nota completa, com cada afirmação ligada à fonte: `research_notes/Literatura sobre efeitos do BNDES/pib_regional_macro.md`. A T-13 deve conferir as magnitudes antes de qualquer uma ir para a fala.
+
+| Estudo | Unidade / período | Resultado | Leitura para nós |
+|---|---|---|---|
+| Ehrl, Pereira & Zanchi (2022), "Lending and regional growth in Brazil: the development bank BNDES versus private and public banks", *Estudos Econômicos* 52(3); versão Ipea TD 2573 (2020). [SciELO](https://new.scielo.br/j/ee/a/6jG7x98h68WyTC4VGNmvSnj/?lang=en) | GMM sistêmico, 3.360 municípios, 2007–2016 | Crédito **indireto** do BNDES: ≈ +3,1% de PIB per capita por R$ 10 mil per capita (significativo); crédito **direto**: não significativo. Efeitos maiores em municípios pequenos. Custo-benefício do TD: indireto positivo, direto negativo. | O estudo mais próximo do nosso desenho. Acha efeito na parte do crédito que vai a MPME via bancos; nada na parte direta (grandes). Coerente com o nosso nulo no total do estado. |
+| Wegelin (2014), Prêmio Tesouro Nacional. [STN](https://premios.tesouro.gov.br/stn2014/monografias/STN_Tema2_1lugar.pdf) | PSM, 5.560 municípios, 2006–2011 | +0,3 a +0,5 p.p. a.a. de PIB; **zero** no índice Firjan de emprego e renda; R$ 0,29 de PIB por R$ 1; retorno líquido ao Tesouro ≈ −76%. | Efeito no PIB pequeno, **nenhum no emprego**, e custo maior que o retorno. |
+| Ehrl & Portugal (2021), "Distribuição de crédito e crescimento no Nordeste: BNDES e BNB 2010–2019", Ipea TD 2678. [BNDES bib](https://web.bndes.gov.br/bib/jspui/bitstream/1408/25508/1/FCLiv_216236_Distribui%c3%a7%c3%a3o%20de%20cr%c3%a9dito%20e%20crescimento%20no%20Nordeste.pdf) | 1.790 municípios do Nordeste | Efeito agregado **não significativo** para BNDES e BNB. | Nulo regional publicado pelo Ipea. |
+| Corseuil, Machado, Roitman & Ulyssea (2023), "Firm-level and local labor market effects of a large credit shock", Ipea TD 2924. [BNDES bib](https://web.bndes.gov.br/bib/jspui/bitstream/1408/24286/1/FCFol_216088_Firm-level%20and%20local%20labor_.pdf) | IV shift-share, 545 microrregiões, Cartão BNDES | Emprego formal +6,7% a +10,3% por +1% de crédito, sensível à especificação. | Efeito grande e instável, só para o Cartão (MPME). |
+| Bazzi, Muendler, Oliveira & Rauch (2023), "Credit supply shocks and firm dynamics: evidence from Brazil", NBER WP 31721 | Choques locais de crédito a MPME | Mais entrada e saída de firmas; **sem efeito no emprego formal de curto prazo**. | Realocação entre firmas, não emprego novo. |
+| Coleman & Feler (2015), "Bank ownership, lending, and local economic performance during the 2008–2009 financial crisis", *JME* 71 | DiD, municípios, bancos públicos federais (BB e CEF, não o BNDES) | Localidades com mais bancos públicos tiveram PIB +2,3% a +4,1% em 2008–10, emprego formal fraco; versão publicada aponta custo de produtividade. | "Amorteceu" não é "foi eficiente". |
+| Barboza, Furtado & Gabrielli (2019), BNDES | Nacional | Desembolso/PIB: 2,9% (2008) → 4,1–4,3% (2009–10); 2,3% (2015) → 1,1% (2017): anticíclico em 2009, pró-cíclico em 2015–17. | Bate com a nossa T-37. |
+
+**O que a literatura regional diz, em uma frase:** o efeito aparece no crédito **indireto** a empresas pequenas, em municípios pequenos, e sobretudo no PIB; no emprego agregado ele é fraco ou nulo; e nenhum estudo publicado usa o painel UF × ano.
+
 ## 3. Custo fiscal
 
 | Fonte | O que diz | Leitura para nós |
@@ -55,6 +72,6 @@
 
 ## Perguntas em aberto
 
-1. Ler o texto completo de *Estudos Econômicos* (GMM municipal) e confirmar o coeficiente do BNDES. (T-13)
-2. Conferir se há estudo com painel **estadual** (UF × ano) publicado; nesta busca não apareceu nenhum.
+1. ~~Ler o texto completo de *Estudos Econômicos*~~ Feito na seção 2b (Ehrl, Pereira & Zanchi 2022): confirmar as magnitudes na T-13.
+2. Painel **estadual** (UF × ano): nenhum encontrado em duas buscas independentes. É um ponto a dizer na banca.
 3. Maitino (2018) e Zanchi (2019): localizar e resumir (citados na revisão de Barboza et al.).
