@@ -16,9 +16,10 @@ Os desembolsos do BNDES estão associados a mais emprego formal e mais PIB nos e
 - **Distribuição.** O crédito segue a região, e não a renda do estado. Com renda e crescimento iguais, o Sul recebe {{< var h6.sul >}} por habitante em relação ao Sudeste.
 - **Ciclo.** O BNDES agiu como seguro em 2009 e fez o contrário em 2015–2016. Entre estados, o desembolso não reage à economia local.
 - **Custo.** Estimamos um subsídio implícito de {{< var custo.total >}} (R$ de 2024) em 2011–2023, {{< var custo.pct >}} do valor emprestado: {{< var custo.ate2017 >}} até 2017 e {{< var custo.desde2018 >}} a partir de 2018. É uma estimativa do que o Tesouro deixou de ganhar, e não um gasto do Orçamento.
+- **Para quem.** Em 2011–2017, {{< var porte.gd_sub_pct >}} do subsídio foi para grandes empresas em operações diretas, o grupo em que a literatura não acha efeito; {{< var porte.pos_sub_pct >}} foi para micro, pequenas e médias atendidas por bancos, onde ela acha.
 - **Prescrição.** Com o mesmo volume de crédito, um piso por habitante para todo estado custaria {{< var presc.piso_hab.economia >}} a menos em subsídio do que a distribuição atual.
 
-Os resultados sobre emprego e PIB são associação. O BNDES empresta mais onde já há projetos, e nenhum modelo de painel elimina esse viés. Tentamos dois desenhos mais próximos de causa, e nenhum passou no teste mínimo (@sec-causal).
+Os resultados sobre emprego e PIB são associação. O BNDES empresta mais onde já há projetos, e nenhum modelo de painel elimina esse viés. Tentamos dois desenhos mais próximos de causa, e nenhum passou no teste mínimo (@sec-causal). As cinco diretrizes que saem do trabalho estão na @sec-diretrizes.
 
 # A pergunta
 
@@ -43,7 +44,16 @@ Barboza, Pessoa, Roitman e Ribeiro (2023) revisaram 48 estudos causais sobre o B
 - **Ciclo.** Barboza, Furtado e Gabrielli (2019) descrevem o desembolso subindo em 2009 e caindo em 2015–2017, o mesmo padrão que encontramos na @sec-ciclo.
 - **Custo.** Nenhum dos 48 estudos faz uma análise de custo-benefício completa, e nenhum usa um painel de todos os estados. Os autores da revisão pedem contas de custo e avaliações desenhadas desde o início.
 
-O nosso resultado é coerente com essa literatura. Um efeito pequeno numa parte pequena do crédito, somado a zero na parte grande, dá um total por estado perto de zero. O projeto acrescenta o painel de todos os estados, o custo calculado contrato a contrato e a distribuição regional por habitante. A revisão completa, com as fontes, está em [`research/literature_review.md`](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/research/literature_review.md).
+O nosso resultado é coerente com essa literatura. Um efeito pequeno numa parte pequena do crédito, somado a zero na parte grande, dá um total por estado perto de zero. O que o projeto acrescenta está na @sec-novo. A revisão completa, com as fontes, está em [`research/literature_review.md`](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/research/literature_review.md).
+
+# O que este trabalho traz de novo {#sec-novo}
+
+A literatura mede a firma e o município, e quase nunca o custo. Este trabalho acrescenta quatro coisas:
+
+1. **Todos os estados, por duas décadas.** Um painel de {{< var painel.ufs >}} estados em {{< var painel.anos >}}, com as hipóteses e a regra de "o resultado mudou" escritas antes de rodar, e uma checagem com {{< var rob.municipios >}} municípios. Em duas buscas independentes, não achamos estudo publicado com o painel estadual.
+2. **O custo contrato a contrato, calibrado.** O subsídio de cada contrato do BNDES, em três cenários de custo de captação, posto ao lado do número oficial do Tesouro ({{< var custo.oficial >}} em 2011–2023). Os dois medem elos diferentes da cadeia, mas contam a mesma história no tempo.
+3. **Para quem vai, por habitante.** Crédito e subsídio por habitante em cada estado e região, e o subsídio por porte da empresa e por forma de apoio (@sec-porte). É a ponte entre o nosso resultado e o da literatura.
+4. **Um prescritivo sem efeito inventado.** Uma regra de alocação que reduz o custo fiscal sem supor que o crédito gere emprego, porque esse efeito não apareceu (@sec-prescritivo).
 
 # Dados
 
@@ -173,6 +183,20 @@ O custo de captação tem três versões, sempre mostradas juntas: o custo médi
 **Mudanças em relação à primeira versão.** Seguimos a definição do BNDES, em que o custo do contrato é o indexador somado aos juros, e incluímos a TJ462 (TJLP + 1% ao ano). O total de 2011–2023 passou de {{< var custo.anterior >}} para {{< var custo.total >}}: a soma acrescenta {{< var custo.efeito_soma >}} e a TJ462, {{< var custo.efeito_tj462 >}}.
 :::
 
+## Para quem foi o subsídio {#sec-porte}
+
+A literatura acha efeito em micro, pequenas e médias empresas (MPME) atendidas por bancos repassadores, e efeito nulo em grandes empresas, sobretudo nas operações diretas (@sec-literatura). Separamos o mesmo cálculo contrato a contrato por **porte** (a classificação do próprio BNDES, pela receita) e por **forma de apoio**: *direta* (o BNDES empresta à empresa), *indireta não automática* (um banco repassa, com análise do BNDES caso a caso) e *indireta automática* (o banco repassa por linhas padronizadas, como Finame e BNDES Automático).
+
+![{{< var fig.subsidio_porte.titulo >}}](figuras/slide_subsidio_porte.png){fig-alt="Barras horizontais com a parte de cada grupo de porte e forma de apoio no crédito e no subsídio em 2011–2017; ao lado, o que a literatura acha de cada grupo: efeito nulo para grandes em operação direta, positivo para MPME via bancos."}
+
+{{< include _gerado/tabela_porte.md >}}
+
+- **Em 2011–2017, {{< var porte.gd_sub_pct >}} do subsídio ({{< var porte.gd_sub_bi >}}) foi para grandes empresas em operações diretas**, com {{< var porte.gd_cred_pct >}} do crédito. Receberam mais subsídio que crédito porque cada R$ 1 mil emprestado a elas custou {{< var porte.gd_por_mil >}}, contra {{< var porte.mpme_auto_por_mil >}} nas MPME atendidas por bancos: o prazo é mais longo e a taxa, mais baixa.
+- **Onde a literatura acha efeito** (MPME via bancos): {{< var porte.pos_sub_pct >}} do subsídio. **Onde ela acha efeito nulo** (grandes, em operação direta ou indireta não automática): {{< var porte.nulo_sub_pct >}}. As grandes empresas, somadas todas as formas, ficaram com {{< var porte.grandes_sub_pct >}}.
+- **Desde 2018 todos os grupos pagam acima do custo do Tesouro**, e as grandes em operação direta respondem por {{< var porte.gd_excedente_2018 >}} desse excedente.
+
+Isso ajuda a ler o nosso nulo: a maior parte do subsídio foi para onde ninguém acha efeito. A última coluna da tabela resume outros estudos, com outros desenhos; não é uma estimativa nossa de efeito. DESCRITIVO. Detalhe, com as taxas, os prazos e a cobertura de cada grupo, em `outputs/tables/t38_subsidio_porte.md`.
+
 ## Onde o subsídio foi caro e a economia cresceu pouco
 
 Para cada estado, comparamos o subsídio por R$ 1 mil emprestado em 2011–2023 (cenário DPMFi) com o crescimento médio anual do emprego formal e do PIB real. A mediana de cada eixo ({{< var ciclo.fronteira.mediana_sub >}} por R$ 1 mil; {{< var ciclo.fronteira.mediana_emp >}} ao ano no emprego; {{< var ciclo.fronteira.mediana_pib >}} no PIB) divide os estados em quatro grupos.
@@ -228,6 +252,18 @@ Com dados públicos de duas décadas, não encontramos associação entre o cré
 Isso não prova que o crédito não tenha efeito. Mostra que, se o efeito existe, ele é pequeno demais para aparecer no estado ou no município, ou está fora do que a RAIS mede. O que os dados mostram com clareza é para onde o dinheiro foi, mais para o Sul que para o Nordeste e não para os estados mais pobres, e quanto custou: {{< var custo.total >}} em 2011–2023, concentrados na fase do PSI e da TJLP.
 
 Para quem desenha a política, a pergunta que fica é qual a justificativa do subsídio se o benefício em emprego não aparece nos dados, e se ele está indo para onde se quer.
+
+# Diretrizes para o BNDES {#sec-diretrizes}
+
+Cinco diretrizes saem do trabalho, cada uma com a evidência que a sustenta:
+
+1. **Concentrar o subsídio onde a literatura acha efeito.** Em 2011–2017, {{< var porte.gd_sub_pct >}} do subsídio foi para grandes empresas em operações diretas, onde os estudos acham efeito nulo, e {{< var porte.pos_sub_pct >}} para MPME atendidas por bancos, onde acham efeito positivo (@sec-porte).
+2. **Crédito de crise com data para acabar.** Em 2009 o desembolso subiu {{< var ciclo.a2009.desembolso >}}, por escolha de governo; em 2015–2016 caiu junto com o PIB. O subsídio de {{< var custo.ate2017 >}} veio dos anos seguintes à crise, com o PSI mantido até 2015 (@sec-ciclo, @sec-custo).
+3. **Avaliação desenhada antes de emprestar.** Nenhum dos 48 estudos revisados fecha a conta de custo-benefício, e os nossos dois desenhos causais ficaram sem primeiro estágio. Sorteio ou critério de corte entre projetos elegíveis permitiria medir o efeito (@sec-causal).
+4. **Publicar o custo por contrato como indicador.** A conta deste trabalho usa só dados abertos do BNDES e do Tesouro; o [painel](painel.html) é o protótipo de um indicador que o banco poderia publicar todo ano.
+5. **Piso por habitante, se o objetivo for regional.** Com o mesmo volume de crédito, um piso por habitante custaria {{< var presc.piso_hab.economia >}} a menos de subsídio que a alocação de 2011–2023 (@sec-prescritivo).
+
+Desde a TLP, os contratos cobram acima do custo do Tesouro. Reabrir o subsídio é uma decisão a justificar com metas e com estas diretrizes.
 
 # Apêndice: decisões e reprodutibilidade
 
