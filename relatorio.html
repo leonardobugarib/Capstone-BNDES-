@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a541ff8b89d7054bfcea07c051637a02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-33422dc2f5e51b83684d70d015a28f81.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -900,7 +900,7 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Erro de previsão por modelo, teste 2017–2023.</figcaption>
 </figure>
 </div>
-<p>Incluir o crédito do BNDES reduz o erro de previsão do emprego em cerca de 0,1 ponto percentual, com intervalo que passa por zero, e no máximo 5% no PIB. O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em <code>outputs/tables/t32_desempenho.md</code>.</p>
+<p>No emprego, a resposta depende da métrica. Pelo erro típico (MAE), incluir o crédito do BNDES muda o erro em −0,10 p.p. (intervalo de −0,24 a +0,07, que passa por zero). Pelo RMSE, que pesa mais os erros grandes, a mudança é −0,25 p.p. (intervalo de −0,37 a −0,09): o BNDES ajuda a evitar alguns erros grandes, mas não o erro típico. No PIB real, o erro típico cai 5% (−0,23 p.p.). O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em <code>outputs/tables/t32_desempenho.md</code>.</p>
 </section>
 <section id="para-onde-o-crédito-deveria-ir-prescritivo" class="level2" data-number="5.9">
 <h2 data-number="5.9" class="anchored" data-anchor-id="para-onde-o-crédito-deveria-ir-prescritivo"><span class="header-section-number">5.9</span> Para onde o crédito deveria ir? (PRESCRITIVO)</h2>
@@ -1081,7 +1081,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/leonardobugarib\.github\.io\/Capstone-BNDES-\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the

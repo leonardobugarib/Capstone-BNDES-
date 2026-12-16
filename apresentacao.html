@@ -416,7 +416,7 @@
 <p><span class="bloco">4 · Resultados e avaliação</span></p>
 
 <img data-src="figuras/slide_desempenho.png" alt="Erro médio de previsão por modelo: o crédito do BNDES quase não reduz o erro; a média do estado prevê o PIB melhor que todos." class="r-stretch"><aside class="notes">
-<p>Este é o desempenho do modelo. Emprego: incluir o BNDES reduz o erro em 0,10 p.p., com intervalo que passa por zero. PIB: até 5% menos erro. O LightGBM se ajusta demais aos dados de treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos. Leitura: PREDITIVO, não causal. Coerente com o nulo do painel.</p>
+<p>Este é o desempenho do modelo. Emprego: pelo erro típico (MAE), o BNDES muda o erro em −0,10 p.p., intervalo passa por zero; pelo RMSE (erros grandes), −0,25 p.p., intervalo não passa por zero. A conclusão depende da métrica. PIB: 5% menos erro típico. O LightGBM se ajusta demais aos dados de treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos. Leitura: PREDITIVO, não causal. Coerente com o nulo do painel.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1025,7 +1025,7 @@
         }
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp('/' + window.location.host + '/');
+            var filterRegex = new RegExp("https:\/\/leonardobugarib\.github\.io\/Capstone-BNDES-\/");
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }

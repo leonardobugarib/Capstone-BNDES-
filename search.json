@@ -256,7 +256,7 @@
     "href": "relatorio.html#o-bndes-melhora-a-previsão-preditivo",
     "title": "Relatório: o crédito do BNDES, o emprego e o custo fiscal",
     "section": "5.8 O BNDES melhora a previsão? (PREDITIVO)",
-    "text": "5.8 O BNDES melhora a previsão? (PREDITIVO)\nO edital pede o desempenho do modelo. Com um efeito estimado em zero, a pergunta certa é: saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele? Treinamos quatro modelos com os anos de 2006 a 2016 e testamos de 2017 a 2023 (fora do tempo): a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.\n\n\n\nErro de previsão por modelo, teste 2017–2023.\n\n\nIncluir o crédito do BNDES reduz o erro de previsão do emprego em cerca de 0,1 ponto percentual, com intervalo que passa por zero, e no máximo 5% no PIB. O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em outputs/tables/t32_desempenho.md.",
+    "text": "5.8 O BNDES melhora a previsão? (PREDITIVO)\nO edital pede o desempenho do modelo. Com um efeito estimado em zero, a pergunta certa é: saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele? Treinamos quatro modelos com os anos de 2006 a 2016 e testamos de 2017 a 2023 (fora do tempo): a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.\n\n\n\nErro de previsão por modelo, teste 2017–2023.\n\n\nNo emprego, a resposta depende da métrica. Pelo erro típico (MAE), incluir o crédito do BNDES muda o erro em −0,10 p.p. (intervalo de −0,24 a +0,07, que passa por zero). Pelo RMSE, que pesa mais os erros grandes, a mudança é −0,25 p.p. (intervalo de −0,37 a −0,09): o BNDES ajuda a evitar alguns erros grandes, mas não o erro típico. No PIB real, o erro típico cai 5% (−0,23 p.p.). O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em outputs/tables/t32_desempenho.md.",
     "crumbs": [
       "Início",
       "Sumário",
@@ -436,7 +436,7 @@
     "href": "apresentacao.html#section-4",
     "title": "BNDES: crédito, emprego e custo fiscal",
     "section": "",
-    "text": "4 · Resultados e avaliação\n\n\nEste é o desempenho do modelo. Emprego: incluir o BNDES reduz o erro em 0,10 p.p., com intervalo que passa por zero. PIB: até 5% menos erro. O LightGBM se ajusta demais aos dados de treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos. Leitura: PREDITIVO, não causal. Coerente com o nulo do painel.",
+    "text": "4 · Resultados e avaliação\n\n\nEste é o desempenho do modelo. Emprego: pelo erro típico (MAE), o BNDES muda o erro em −0,10 p.p., intervalo passa por zero; pelo RMSE (erros grandes), −0,25 p.p., intervalo não passa por zero. A conclusão depende da métrica. PIB: 5% menos erro típico. O LightGBM se ajusta demais aos dados de treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos. Leitura: PREDITIVO, não causal. Coerente com o nulo do painel.",
     "crumbs": [
       "Início",
       "Sumário",
