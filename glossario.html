@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-33422dc2f5e51b83684d70d015a28f81.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e5f22bb9ffbcabadc781963e2c8e647a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,6 +77,7 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
+<link rel="stylesheet" href="tema/fontes.css">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
@@ -252,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Cada termo tem uma explicação curta e, quando ajuda, uma analogia. Os termos estão em ordem alfabética dentro de cada grupo.</p>
+<p>Cada termo tem uma explicação curta e, quando ajuda, um exemplo. Os termos estão em ordem alfabética dentro de cada grupo.</p>
 <section id="instituições-e-bases-de-dados" class="level2">
 <h2 class="anchored" data-anchor-id="instituições-e-bases-de-dados">Instituições e bases de dados</h2>
 <dl>
@@ -331,7 +332,7 @@ A margem que o banco cobra acima do custo do dinheiro, para pagar o risco de cal
 </dd>
 <dt><strong>Subsídio implícito</strong></dt>
 <dd>
-A diferença entre o que o Tesouro paga para captar e o que o BNDES cobra da empresa, ao longo do contrato. Não aparece no orçamento como despesa, por isso “implícito”. Analogia: um pai que pega dinheiro no banco a 12% e empresta ao filho a 7% paga a diferença enquanto o filho dever.
+A diferença entre o que o Tesouro paga para captar e o que o BNDES cobra da empresa, ao longo do contrato. Não aparece no Orçamento como despesa, por isso “implícito”. Quem toma dinheiro a 12% ao ano e empresta a 7% arca com a diferença enquanto houver dívida. Neste projeto ele é uma estimativa, calculada contrato a contrato.
 </dd>
 <dt><strong>TJ462</strong></dt>
 <dd>
@@ -373,7 +374,7 @@ O dinheiro efetivamente liberado no ano. É diferente do valor contratado, que p
 <dl>
 <dt><strong>Associação (vs.&nbsp;causa)</strong></dt>
 <dd>
-Dois fatores andam juntos. Não quer dizer que um cause o outro. Todo resultado sobre emprego e PIB neste projeto é associação. Analogia: sorveterias vendem mais nos dias em que há mais afogamentos; a causa é o calor, não o sorvete.
+Dois fatores andam juntos. Não quer dizer que um cause o outro. Todo resultado sobre emprego e PIB neste projeto é associação. Sorveterias vendem mais nos dias com mais afogamentos, e a causa dos dois é o calor.
 </dd>
 <dt><strong>Bootstrap</strong></dt>
 <dd>
@@ -381,7 +382,7 @@ Técnica para medir a incerteza reembaralhando os próprios dados milhares de ve
 </dd>
 <dt><strong>Correção de Holm</strong></dt>
 <dd>
-Quando se fazem muitos testes, algum “dá certo” por acaso. Holm aperta a régua de cada teste conforme o número de testes. Analogia: quem compra muitos bilhetes de rifa ganha algum, e isso não é sorte especial. Aqui são 18 testes.
+Quando se fazem muitos testes, algum “dá certo” por acaso. Holm aperta a régua de cada teste conforme o número de testes, como quem desconfia de quem ganhou uma rifa depois de comprar muitos bilhetes. Aqui são 18 testes.
 </dd>
 <dt><strong>Defasagem (lag)</strong></dt>
 <dd>
@@ -389,7 +390,7 @@ O efeito pode demorar. Testamos o crédito de 0 a 4 anos antes do resultado.
 </dd>
 <dt><strong>Efeitos fixos de estado e de ano</strong></dt>
 <dd>
-O modelo compara cada estado com ele mesmo ao longo do tempo (efeito fixo de estado) e desconta o que aconteceu com todos no mesmo ano, como uma crise (efeito fixo de ano). Analogia: para saber se a propaganda vende, compare cada loja nos meses com e sem propaganda, não a loja grande com a pequena.
+O modelo compara cada estado com ele mesmo ao longo do tempo (efeito fixo de estado) e desconta o que aconteceu com todos no mesmo ano, como uma crise (efeito fixo de ano). Para saber se a propaganda vende, compara-se cada loja nos meses com e sem propaganda, em vez de comparar a loja grande com a pequena.
 </dd>
 <dt><strong>Estudo de evento</strong></dt>
 <dd>
@@ -406,6 +407,14 @@ Modelo de aprendizado de máquina baseado em árvores de decisão. Usado só com
 <dt><strong>MAE (erro médio absoluto)</strong></dt>
 <dd>
 Em média, quantos pontos percentuais a previsão erra. Quanto menor, melhor.
+</dd>
+<dt><strong>Previsão antecipada e estimativa do ano corrente</strong></dt>
+<dd>
+A previsão antecipada usa só o que se sabe antes de o ano começar. A estimativa do ano corrente (<em>nowcast</em>) usa também dados do próprio ano, como o desembolso do BNDES, que só se conhece no fim dele. No teste preditivo, as duas versões aparecem lado a lado.
+</dd>
+<dt><strong>RMSE (raiz do erro quadrático médio)</strong></dt>
+<dd>
+Outra medida de erro de previsão. Pesa mais os erros grandes, como os de 2020.
 </dd>
 <dt><strong>p-valor</strong></dt>
 <dd>

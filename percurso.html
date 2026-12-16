@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-33422dc2f5e51b83684d70d015a28f81.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e5f22bb9ffbcabadc781963e2c8e647a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,6 +77,7 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
+<link rel="stylesheet" href="tema/fontes.css">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
@@ -301,20 +302,21 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><strong>5. Prescritivo, painel e site</strong></td>
 <td>Semanas 5–6</td>
-<td>Modelo de alocação por programação linear; painel interativo; este site, com todos os números gerados pelo código</td>
-<td><code>src/prescritivo.py</code>, <code>src/t33_painel.py</code>, <code>src/site_numeros.py</code></td>
+<td>Modelo de alocação por programação linear; fronteira de eficiência e função de reação ao ciclo; painel interativo; este site, com todos os números gerados pelo código</td>
+<td><code>src/prescritivo.py</code>, <code>src/t36_fronteira.py</code>, <code>src/t37_anticiclico.py</code>, <code>src/t33_painel.py</code>, <code>src/site_numeros.py</code></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="o-que-mudou-no-caminho" class="level2">
 <h2 class="anchored" data-anchor-id="o-que-mudou-no-caminho">O que mudou no caminho</h2>
-<p>Um projeto honesto muda de rumo quando os dados mandam. Três mudanças importantes:</p>
+<p>Três mudanças de rumo vieram dos próprios resultados:</p>
 <ol type="1">
-<li><strong>O plano prometia “empregos por R$ 1 milhão”.</strong> Quando o efeito estimado deu zero, essa métrica perdeu o sentido. Mostrá-la seria enganoso. O projeto passou a medir o que os dados sustentam: custo fiscal auditável, distribuição do crédito e desempenho preditivo.</li>
-<li><strong>O simulador de empregos virou simulador de custo e distribuição.</strong> Pelo mesmo motivo. O painel responde “quanto custou” e “para onde foi”, não “quantos empregos a mais”.</li>
-<li><strong>O modelo prescritivo não otimiza emprego.</strong> Ele otimiza o que a política diz querer (cobertura regional) contra o que ela custa (subsídio). Otimizar um efeito que os dados não mostram seria otimizar um número inventado.</li>
+<li><strong>O plano previa “empregos por R$ 1 milhão”.</strong> Com o efeito estimado em zero, essa métrica perdeu o sentido. O projeto passou a medir o que os dados sustentam: custo fiscal auditável, distribuição do crédito e desempenho preditivo.</li>
+<li><strong>O simulador de empregos virou simulador de custo e distribuição.</strong> O painel responde quanto custou e para onde foi o crédito.</li>
+<li><strong>O modelo prescritivo tem como objetivo a cobertura regional contra o custo fiscal (D-029).</strong> Ele não estima efeito em emprego, porque não há um efeito estimado para usar.</li>
 </ol>
+<p>Depois da revisão independente da Perplexity (T-13), corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo foi atribuída à D-029, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em <code>research/respostas_perplexity/</code>.</p>
 </section>
 <section id="regras-que-valeram-do-início-ao-fim" class="level2">
 <h2 class="anchored" data-anchor-id="regras-que-valeram-do-início-ao-fim">Regras que valeram do início ao fim</h2>
@@ -325,6 +327,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Decisão antes de código.</strong> Nenhuma análise rodou sem uma decisão aprovada em <code>DECISIONS.md</code>.</li>
 <li><strong>Dados brutos intocados</strong>, com data de download e soma de verificação (<code>outputs/tables/download_manifest.csv</code>).</li>
 <li><strong>Testes automáticos</strong> em <code>tests/</code> para cada script de análise.</li>
+<li><strong>Uma identidade visual</strong> para figuras, site, apresentação e painel (<code>src/estilo.py</code>, <code>site/tema/</code>), com a fonte Public Sans (licença SIL OFL) servida pelo próprio site.</li>
 </ul>
 </section>
 <section id="literatura" class="level2">
@@ -480,7 +483,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="decisões" class="level2">
 <h2 class="anchored" data-anchor-id="decisões">Decisões</h2>
 <table class="table-striped caption-top table">
-<caption>23 decisões registradas em <code>DECISIONS.md</code>. Nenhuma análise rodou sem a decisão que a sustenta.</caption>
+<caption>24 decisões registradas em <code>DECISIONS.md</code>. Nenhuma análise rodou sem a decisão que a sustenta.</caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -608,6 +611,11 @@ ul.task-list li input[type="checkbox"] {
 <td>D-029 - Modelo prescritivo de alocação (T-35)</td>
 <td>o prescritivo otimiza cobertura regional contra custo fiscal, não emprego, porque o painel não encontrou efeito em emprego ou PIB.</td>
 <td>APROVADA</td>
+</tr>
+<tr class="even">
+<td>D-030 - Identidade visual única e nova ordem da apresentação</td>
+<td>uma paleta, uma fonte e uma ordem de apresentação que vai da pergunta à prescrição, com o deck também num arquivo que abre sem internet.</td>
+<td>PROPOSTA</td>
 </tr>
 </tbody>
 </table>

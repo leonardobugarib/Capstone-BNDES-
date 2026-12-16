@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-33422dc2f5e51b83684d70d015a28f81.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e5f22bb9ffbcabadc781963e2c8e647a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,6 +112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <style>html{ scroll-behavior: smooth; }</style>
 
 
+<link rel="stylesheet" href="tema/fontes.css">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
@@ -321,11 +322,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t32_predicao         <span class="co"># o BNDES melhora a previsão? (T-32)</span></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 7. Painel, site e apresentação</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t33_painel           <span class="co"># site/painel.html (T-33)</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.slides_figuras       <span class="co"># figuras de slide</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.site_numeros         <span class="co"># números, tabelas e figuras do site</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.numeros_finais       <span class="co"># números da apresentação, com a origem</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render site                 <span class="co"># o site e os slides</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests             <span class="co"># testes automáticos</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.prescritivo          <span class="co"># alocação de menor custo (T-35, PRESCRITIVO)</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t36_fronteira        <span class="co"># fronteira de eficiência por estado (T-36)</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.t37_anticiclico      <span class="co"># o BNDES reage à economia do estado? (T-37)</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.slides_figuras       <span class="co"># figuras do deck e do relatório</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.site_numeros         <span class="co"># números, tabelas e figuras do site</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.site_percurso        <span class="co"># tabelas de fontes e decisões</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.numeros_finais       <span class="co"># números da apresentação, com a origem</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render site                 <span class="co"># o site e os slides</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.apresentacao_offline <span class="co"># apresentação em um arquivo HTML que abre sem internet</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests             <span class="co"># testes automáticos</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <p>O que cada script faz está em <code>src/README.md</code>; onde está cada resultado, em <code>outputs/README.md</code>.</p>
 </section>
 <section id="onde-está-cada-resultado" class="level2">
@@ -361,6 +367,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td>Teste de previsão (T-32)</td>
 <td><code>outputs/tables/t32_desempenho.md</code></td>
+</tr>
+<tr class="odd">
+<td>Modelo prescritivo (T-35)</td>
+<td><code>outputs/tables/t35_prescritivo.md</code></td>
+</tr>
+<tr class="even">
+<td>Fronteira de eficiência (T-36) e reação ao ciclo (T-37)</td>
+<td><code>outputs/tables/t36_fronteira.md</code>, <code>t37_anticiclico.md</code></td>
 </tr>
 <tr class="odd">
 <td>Painel interativo (T-33) e os dados dele</td>
