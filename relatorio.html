@@ -237,10 +237,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#tentativas-de-leitura-causal" id="toc-tentativas-de-leitura-causal" class="nav-link" data-scroll-target="#tentativas-de-leitura-causal"><span class="header-section-number">5.4</span> Tentativas de leitura causal</a></li>
   <li><a href="#para-onde-vai-o-dinheiro-h6" id="toc-para-onde-vai-o-dinheiro-h6" class="nav-link" data-scroll-target="#para-onde-vai-o-dinheiro-h6"><span class="header-section-number">5.5</span> Para onde vai o dinheiro (H6)</a></li>
   <li><a href="#quando-o-bndes-empresta-descritivo" id="toc-quando-o-bndes-empresta-descritivo" class="nav-link" data-scroll-target="#quando-o-bndes-empresta-descritivo"><span class="header-section-number">5.6</span> Quando o BNDES empresta? (DESCRITIVO)</a></li>
-  <li><a href="#onde-o-subsídio-merece-explicação-descritivo" id="toc-onde-o-subsídio-merece-explicação-descritivo" class="nav-link" data-scroll-target="#onde-o-subsídio-merece-explicação-descritivo"><span class="header-section-number">5.7</span> Onde o subsídio merece explicação (DESCRITIVO)</a></li>
-  <li><a href="#custo-fiscal-descritivo" id="toc-custo-fiscal-descritivo" class="nav-link" data-scroll-target="#custo-fiscal-descritivo"><span class="header-section-number">5.8</span> Custo fiscal (DESCRITIVO)</a></li>
-  <li><a href="#o-bndes-melhora-a-previsão-preditivo" id="toc-o-bndes-melhora-a-previsão-preditivo" class="nav-link" data-scroll-target="#o-bndes-melhora-a-previsão-preditivo"><span class="header-section-number">5.9</span> O BNDES melhora a previsão? (PREDITIVO)</a></li>
-  <li><a href="#para-onde-o-crédito-deveria-ir-prescritivo" id="toc-para-onde-o-crédito-deveria-ir-prescritivo" class="nav-link" data-scroll-target="#para-onde-o-crédito-deveria-ir-prescritivo"><span class="header-section-number">5.10</span> Para onde o crédito deveria ir? (PRESCRITIVO)</a></li>
+  <li><a href="#custo-fiscal-descritivo" id="toc-custo-fiscal-descritivo" class="nav-link" data-scroll-target="#custo-fiscal-descritivo"><span class="header-section-number">5.7</span> Custo fiscal (DESCRITIVO)</a></li>
+  <li><a href="#o-bndes-melhora-a-previsão-preditivo" id="toc-o-bndes-melhora-a-previsão-preditivo" class="nav-link" data-scroll-target="#o-bndes-melhora-a-previsão-preditivo"><span class="header-section-number">5.8</span> O BNDES melhora a previsão? (PREDITIVO)</a></li>
+  <li><a href="#para-onde-o-crédito-deveria-ir-prescritivo" id="toc-para-onde-o-crédito-deveria-ir-prescritivo" class="nav-link" data-scroll-target="#para-onde-o-crédito-deveria-ir-prescritivo"><span class="header-section-number">5.9</span> Para onde o crédito deveria ir? (PRESCRITIVO)</a></li>
   </ul></li>
   <li><a href="#limitações" id="toc-limitações" class="nav-link" data-scroll-target="#limitações"><span class="header-section-number">6</span> Limitações</a></li>
   <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">7</span> Conclusão</a></li>
@@ -254,7 +253,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Sumário</a></li><li class="breadcrumb-item"><a href="./relatorio.html">Relatório</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Relatório: o crédito do BNDES, o emprego e o custo fiscal</h1>
-<p class="subtitle lead">Números gerados pelo código em 12/12/2026</p>
+<p class="subtitle lead">Números gerados pelo código em 16/12/2026</p>
 </div>
 
 
@@ -663,36 +662,163 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="quando-o-bndes-empresta-descritivo" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="quando-o-bndes-empresta-descritivo"><span class="header-section-number">5.6</span> Quando o BNDES empresta? (DESCRITIVO)</h2>
-<p>Se o crédito não aparece no emprego nem no PIB, uma defesa comum do BNDES é outra: ele seria um <strong>seguro na crise</strong>, emprestando mais quando a economia vai mal. Testamos isso de dois jeitos (T-37, <code>src/t37_anticiclico.py</code>).</p>
+<p>Duas perguntas sobre o <strong>comportamento</strong> do crédito, não sobre o seu efeito. As duas são descrição: mostram o que anda junto, não o que causa o quê.</p>
+<p><strong>1. O BNDES age como seguro na crise?</strong> Um banco de desenvolvimento costuma ser defendido como “anticíclico”: emprestaria mais quando a economia vai mal, como um seguro que paga quando a casa pega fogo. Testamos isso de dois jeitos.</p>
+<ul>
+<li><strong>Entre estados (painel, T-37).</strong> A variação do desembolso de um estado num ano contra o crescimento do PIB e do emprego do mesmo estado no ano anterior, com efeitos fixos de estado e de ano. O efeito de ano tira o ciclo do país inteiro: a pergunta passa a ser “quando um estado vai <strong>pior que o resto do país</strong>, ele recebe mais no ano seguinte?”. <strong>Não há reação clara.</strong> O coeficiente do PIB é +0,13 (p 0,814; intervalo de −1,04 a +1,20) e o do emprego, −0,50 (p 0,502). Com dois anos de defasagem, com o PIB em volume e só até 2021, o quadro não muda.</li>
+<li><strong>No país inteiro.</strong> Em <strong>2009</strong> o BNDES agiu como seguro: o desembolso cresceu +58% com o PIB em −0,2% (PSI e aportes do Tesouro). Em <strong>2015 e 2016</strong> fez o contrário: o desembolso caiu −33% e −48%, junto com o PIB (−3,6% e −3,3%), no fim do PSI e no ajuste fiscal. Em <strong>2020</strong>, +8%. Na média de 2004–2023, sem o efeito de ano, o desembolso cresce <strong>menos</strong> depois de um ano de PIB fraco (+2,01, p 0,002): mais acompanhou o ciclo do que o amorteceu. Esse número mistura o ciclo com as eras de política (o fim do PSI coincide com a recessão), por isso é descrição, não regra.</li>
+</ul>
+<p><strong>Leitura:</strong> o BNDES não é um seguro automático. Ser anticíclico foi uma escolha de política em crises específicas (2009), não um padrão.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/slide_anticiclico.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Desembolso e PIB do Brasil, com as recessões sombreadas, e a reação do desembolso de cada estado à economia do estado no ano anterior."><img src="figuras/slide_anticiclico.png" class="img-fluid figure-img" alt="Série nacional do desembolso do BNDES e do PIB de 2002 a 2023 com as recessões de 2009, 2015-16 e 2020 sombreadas, e o coeficiente da reação do desembolso estadual ao PIB e ao emprego do ano anterior, ambos indistinguíveis de zero."></a></p>
-<figcaption>Desembolso e PIB do Brasil, com as recessões sombreadas, e a reação do desembolso de cada estado à economia do estado no ano anterior.</figcaption>
+<p><a href="figuras/slide_anticiclico.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Brasil ano a ano e reação do desembolso de cada estado à economia local."><img src="figuras/slide_anticiclico.png" class="img-fluid figure-img" alt="À esquerda, dois painéis de barras de 2003 a 2023 com a variação anual do desembolso do BNDES e do PIB do Brasil, com os anos de queda do PIB sombreados: o desembolso sobe muito em 2009 e cai forte em 2015 e 2016. À direita, coeficientes com intervalos de 95%: PIB e emprego do estado no ano anterior perto de zero; sem efeito de ano, o coeficiente do PIB é positivo."></a></p>
+<figcaption>Brasil ano a ano e reação do desembolso de cada estado à economia local.</figcaption>
 </figure>
 </div>
+<table class="table-striped caption-top table">
+<caption>Variação do desembolso real do estado contra a economia do estado no(s) ano(s) anterior(es). Negativo = seguro (anticíclico); positivo = acompanha o ciclo. Efeitos fixos de UF e de ano, salvo onde indicado. DESCRITIVO (T-37).</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Especificação</th>
+<th>Coeficiente</th>
+<th>Estimativa</th>
+<th>p (bootstrap)</th>
+<th>IC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Principal: PIB e emprego em t−1</td>
+<td>PIB real do estado, t−1</td>
+<td>+0,13</td>
+<td>0,814</td>
+<td>−1,04 a +1,20</td>
+</tr>
+<tr class="even">
+<td>Principal: PIB e emprego em t−1</td>
+<td>Emprego do estado, t−1</td>
+<td>−0,50</td>
+<td>0,502</td>
+<td>−2,12 a +2,02</td>
+</tr>
+<tr class="odd">
+<td>Com t−1 e t−2 (soma das duas defasagens)</td>
+<td>PIB real, t−1 + t−2</td>
+<td>−1,10</td>
+<td>0,215</td>
+<td>−2,69 a +0,43</td>
+</tr>
+<tr class="even">
+<td>Com t−1 e t−2 (soma das duas defasagens)</td>
+<td>Emprego, t−1 + t−2</td>
+<td>−0,94</td>
+<td>0,575</td>
+<td>−6,33 a +1,80</td>
+</tr>
+<tr class="odd">
+<td>Robustez: PIB em volume</td>
+<td>PIB em volume, t−1</td>
+<td>+0,69</td>
+<td>0,518</td>
+<td>−1,79 a +2,93</td>
+</tr>
+<tr class="even">
+<td>Robustez: PIB em volume</td>
+<td>Emprego do estado, t−1</td>
+<td>−0,53</td>
+<td>0,516</td>
+<td>−2,36 a +2,12</td>
+</tr>
+<tr class="odd">
+<td>Robustez: até 2021 (quebra da RAIS)</td>
+<td>PIB real do estado, t−1</td>
+<td>+0,05</td>
+<td>0,931</td>
+<td>−1,25 a +1,37</td>
+</tr>
+<tr class="even">
+<td>Robustez: até 2021 (quebra da RAIS)</td>
+<td>Emprego do estado, t−1</td>
+<td>−0,42</td>
+<td>0,543</td>
+<td>−2,00 a +2,09</td>
+</tr>
+<tr class="odd">
+<td>Robustez: sem efeito de ano (inclui o ciclo nacional)</td>
+<td>PIB real do estado, t−1</td>
+<td>+2,01</td>
+<td>0,002</td>
+<td>+0,98 a +3,05</td>
+</tr>
+<tr class="even">
+<td>Robustez: sem efeito de ano (inclui o ciclo nacional)</td>
+<td>Emprego do estado, t−1</td>
+<td>+1,18</td>
+<td>0,031</td>
+<td>+0,29 a +2,48</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Onde o subsídio foi caro e a economia cresceu pouco? (fronteira de eficiência, T-36).</strong> Para cada estado, o subsídio por R$ 1 mil emprestado em 2011–2023 (cenário DPMFi) contra o crescimento médio anual do emprego formal e do PIB real. A mediana de cada eixo (R$ 52 por R$ 1 mil; 2,1% ao ano no emprego; 2,6% no PIB) divide os estados em quatro grupos.</p>
 <ul>
-<li><strong>Entre os estados, não há reação:</strong> o desembolso de um estado não responde ao PIB nem ao emprego do estado no ano anterior (coeficientes +0,13 e −0,50, p de bootstrap 0,81 e 0,50).</li>
-<li><strong>No país, o seguro foi uma escolha em crises específicas, não uma regra.</strong> Em 2009 o desembolso subiu 58% com o PIB parado (PSI e aportes do Tesouro); em 2020, subiu 8%. Em 2015 e 2016 fez o contrário: caiu 33% e 48% junto com o PIB (fim do PSI e ajuste fiscal).</li>
+<li><strong>PE, DF, ES e RS</strong> ficam no quadrante “caro e cresce pouco” no emprego e no PIB ao mesmo tempo. Com o emprego só até 2021 e com o PIB em volume, ficam PE, ES e RS; DF sai.</li>
+<li><strong>Custo e crescimento não andam juntos:</strong> a correlação de postos é 0,13 no emprego e 0,10 no PIB. Estados caros não cresceram nem mais nem menos que os baratos, o que bate com o nulo das seções anteriores.</li>
+<li><strong>Não é causa.</strong> Um estado pode crescer por causa de soja, petróleo ou minério, sem relação com o BNDES. O quadrante “caro e cresce pouco” não prova desperdício: é <strong>onde o subsídio merece explicação</strong>. Analogia: numa rede de lojas, quem dá muito desconto e vende pouco não está necessariamente errando, mas é a primeira loja que o gerente visita.</li>
 </ul>
-<p><strong>Leitura:</strong> o BNDES agiu como seguro em 2009 e em 2020 porque o governo decidiu assim, não porque o banco reaja automaticamente à economia dos estados. O custo desse seguro está na seção seguinte.</p>
-</section>
-<section id="onde-o-subsídio-merece-explicação-descritivo" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="onde-o-subsídio-merece-explicação-descritivo"><span class="header-section-number">5.7</span> Onde o subsídio merece explicação (DESCRITIVO)</h2>
-<p>Para cada estado, o gráfico cruza o que o subsídio custou por R$ 1 mil emprestado com o quanto a economia do estado cresceu por ano (T-36, <code>src/t36_fronteira.py</code>). A mediana de cada eixo divide os 27 estados em quatro grupos.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/slide_fronteira.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Subsídio por R$ 1 mil emprestado × crescimento médio anual, por estado."><img src="figuras/slide_fronteira.png" class="img-fluid figure-img" alt="Dispersão dos 27 estados: subsídio por R$ 1 mil emprestado no eixo horizontal e crescimento médio anual do emprego no vertical, com medianas formando quatro quadrantes."></a></p>
+<p><a href="figuras/slide_fronteira.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Subsídio por R$ 1 mil emprestado × crescimento médio anual, por estado."><img src="figuras/slide_fronteira.png" class="img-fluid figure-img" alt="Dois gráficos de dispersão, um para o emprego formal e outro para o PIB real, com os 27 estados coloridos por região. O eixo horizontal é o subsídio por R$ 1 mil emprestado; o vertical, o crescimento médio anual. Linhas na mediana formam quatro quadrantes; o quadrante caro e cresce pouco está sombreado e os estados dentro dele têm rótulo em negrito."></a></p>
 <figcaption>Subsídio por R$ 1 mil emprestado × crescimento médio anual, por estado.</figcaption>
 </figure>
 </div>
-<ul>
-<li><strong>Caro e cresce pouco, no emprego e no PIB ao mesmo tempo:</strong> PE, DF, ES e RS (PE, ES e RS resistem a todas as conferências).</li>
-<li><strong>Não há padrão entre custo e crescimento:</strong> correlação de postos de 0,13 no emprego e 0,10 no PIB. Estados caros não cresceram nem mais nem menos que os baratos, o que é coerente com o nulo do painel.</li>
-<li>Isto <strong>não é causa</strong>. Um estado pode crescer por soja, petróleo ou minério. O gráfico diz só onde alguém deveria perguntar: é a primeira loja que o gerente visita.</li>
-</ul>
+<table class="table-striped caption-top table">
+<caption>Estados em cada quadrante, 2011–2023 (ordem decrescente de subsídio por R$ 1 mil). Régua = mediana das 27 UFs. DESCRITIVO (T-36).</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quadrante</th>
+<th>Emprego formal</th>
+<th>PIB real (IPCA)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>caro e cresce pouco</td>
+<td>PE, RO, PR, DF, ES, RS</td>
+<td>PE, CE, DF, ES, RS, AM</td>
+</tr>
+<tr class="even">
+<td>caro e cresce muito</td>
+<td>AP, PA, CE, MS, MA, GO, AM</td>
+<td>AP, PA, MS, RO, MA, PR, GO</td>
+</tr>
+<tr class="odd">
+<td>barato e cresce pouco</td>
+<td>SE, MG, SP, BA, RN, RJ, PB</td>
+<td>SE, MG, SP, BA, RN, RJ, PB</td>
+</tr>
+<tr class="even">
+<td>barato e cresce muito</td>
+<td>SC, MT, TO, RR, AL, PI, AC</td>
+<td>SC, MT, TO, RR, AL, PI, AC</td>
+</tr>
+</tbody>
+</table>
+<p>Detalhe, conferências e limites em <code>outputs/tables/t36_fronteira.md</code> e <code>outputs/tables/t37_anticiclico.md</code>.</p>
 </section>
-<section id="custo-fiscal-descritivo" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="custo-fiscal-descritivo"><span class="header-section-number">5.8</span> Custo fiscal (DESCRITIVO)</h2>
+<section id="custo-fiscal-descritivo" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="custo-fiscal-descritivo"><span class="header-section-number">5.7</span> Custo fiscal (DESCRITIVO)</h2>
 <p><strong>A conta.</strong> Para cada contrato: (custo de captação do Tesouro − taxa cobrada da empresa) × saldo devedor, mês a mês, trazido a valor presente na data da contratação (D-001, D-023). Analogia: um pai que pega dinheiro no banco a 12% ao ano e empresta ao filho a 7%; o custo para o pai é a diferença, enquanto o filho estiver devendo.</p>
 <p>O custo de captação tem três versões, mostradas sempre juntas (D-001a): o custo médio de emissão da dívida pública (<strong>DPMFi</strong>, a régua oficial do Tesouro e a principal), a <strong>Selic</strong> e a <strong>NTN-B</strong> de 5 anos.</p>
 <table class="table-striped caption-top table">
@@ -765,8 +891,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="o-bndes-melhora-a-previsão-preditivo" class="level2" data-number="5.9">
-<h2 data-number="5.9" class="anchored" data-anchor-id="o-bndes-melhora-a-previsão-preditivo"><span class="header-section-number">5.9</span> O BNDES melhora a previsão? (PREDITIVO)</h2>
+<section id="o-bndes-melhora-a-previsão-preditivo" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="o-bndes-melhora-a-previsão-preditivo"><span class="header-section-number">5.8</span> O BNDES melhora a previsão? (PREDITIVO)</h2>
 <p>O edital pede o <strong>desempenho</strong> do modelo. Com um efeito estimado em zero, a pergunta certa é: saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele? Treinamos quatro modelos com os anos de 2006 a 2016 e testamos de 2017 a 2023 (fora do tempo): a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -776,8 +902,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>Incluir o crédito do BNDES reduz o erro de previsão do emprego em cerca de 0,1 ponto percentual, com intervalo que passa por zero, e no máximo 5% no PIB. O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em <code>outputs/tables/t32_desempenho.md</code>.</p>
 </section>
-<section id="para-onde-o-crédito-deveria-ir-prescritivo" class="level2" data-number="5.10">
-<h2 data-number="5.10" class="anchored" data-anchor-id="para-onde-o-crédito-deveria-ir-prescritivo"><span class="header-section-number">5.10</span> Para onde o crédito deveria ir? (PRESCRITIVO)</h2>
+<section id="para-onde-o-crédito-deveria-ir-prescritivo" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="para-onde-o-crédito-deveria-ir-prescritivo"><span class="header-section-number">5.9</span> Para onde o crédito deveria ir? (PRESCRITIVO)</h2>
 <p>Um modelo prescritivo responde “o que fazer”. A tentação é mandar o crédito “para onde gera mais emprego”. Mas o painel não encontrou esse efeito, e otimizar um número que os dados não mostram seria inventar. O que sobra como objetivo honesto é o que a política diz querer, <strong>cobertura regional</strong>, contra o que ela custa, o <strong>subsídio</strong>.</p>
 <p>O modelo (programação linear, <code>src/prescritivo.py</code>, D-029) redistribui o mesmo volume de crédito de 2011–2023 entre os estados com três regras: a taxa de subsídio de cada estado fica fixa (é a mistura histórica de contratos dele); nenhum estado recebe mais que 150% nem menos que 50% do que tomou (capacidade de absorção); e todo estado recebe pelo menos 70% da média nacional por habitante (piso). Analogia: um distribuidor que precisa atender todas as regiões com o mesmo caminhão, gastando o mínimo de combustível.</p>
 <div class="quarto-figure quarto-figure-center">
