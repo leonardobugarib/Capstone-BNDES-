@@ -257,6 +257,15 @@ def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> 
     L += ["", "**Como ler o erro.** MAE = quanto o modelo erra, em média, o crescimento de um estado num ano, em pontos percentuais (p.p.). "
           "Ex.: MAE de 2,0 quer dizer que, se o emprego cresceu 3%, o modelo costuma dizer algo entre 1% e 5%. "
           "RMSE é parecido, mas pesa mais os erros grandes (como 2020).", ""]
+    L += ["**Dois exercícios (revisão T-13, R-10).** A versão principal usa o desembolso do BNDES **do próprio ano** que se quer prever. "
+          "Esse número só se conhece no fim do ano, então ela mede quanto o crédito ajuda a estimar o ano corrente (*nowcast*), não a prever "
+          "com antecedência. A **previsão antecipada** (*ex ante*) é a versão que usa só os desembolsos dos 4 anos anteriores (seção 3). "
+          "Nela, a diferença de erro com e sem o BNDES (MAE, c − b) é: "
+          + "; ".join(f"{nome}: {_pp(r['dif'])} p.p. [{_pp(r['ic_baixo'])}; {_pp(r['ic_alto'])}]"
+                      for y, nome in ALVOS.items()
+                      for _, r in boot[(boot["alvo"] == y) & (boot["versao"] == "so_defasadas") & (boot["metrica"] == "mae")
+                                       & (boot["comparacao"] == "c − b")].iterrows())
+          + ".", ""]
     for y, nome in ALVOS.items():
         e = res[(res["alvo"] == y) & (res["versao"] == "principal")].set_index("modelo")
         b = boot[(boot["alvo"] == y) & (boot["versao"] == "principal") & (boot["metrica"] == "mae")]
@@ -283,7 +292,7 @@ def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> 
         for _, r in bb.iterrows():
             L.append(f"| {nome} | {rot[r['comparacao']]} | {r['metrica'].upper()} | {_pp(r['dif'])} | [{_pp(r['ic_baixo'])}; {_pp(r['ic_alto'])}] | {_br(100 * r['prob_menor'], 0)}% |")
     L += ["", "## 3. Robustez (MAE, diferença c − b e d − b)", "",
-          "- **Só defasagens 1 a 4:** tira o desembolso do próprio ano. É a previsão mais honesta (só usa o que se sabe antes do ano começar).",
+          "- **Só defasagens 1 a 4 (previsão antecipada):** tira o desembolso do próprio ano e usa só o que se sabe antes de o ano começar.",
           "- **Teste até 2021:** tira 2022–2023, anos de quebra da RAIS (D-013).", "",
           "| Resultado | Versão | MAE (b) | MAE (c) | MAE (d) | c − b [IC 95%] | d − b [IC 95%] |", "|---|---|---|---|---|---|---|"]
     for y, nome in ALVOS.items():

@@ -11,7 +11,7 @@ Regras (D-001, D-001a, D-004, D-007, D-011, D-014, D-023):
   só reembolsável, contratado de 2002 a 2023. Principal = empresas; setor público = robustez.
 - Visão na contratação: taxas do mês da contratação, fixas pela vida do contrato.
 - Valor = valor desembolsado, liberado no mês da contratação. Saldo cheio na carência (só juros)
-  e amortização constante depois. Teto (robustez) = saldo cheio até o fim ("valor × prazo").
+  e amortização constante depois. Contrafactual com saldo cheio até o fim ("valor × prazo"), na robustez; não é limite superior.
 - Taxa do contrato = indexador + juros, **somados** (D-027, definição do dicionário do BNDES, p. 1;
   até 03/12 era a composição (1 + indexador) × (1 + juros) − 1, guardada ao lado para comparar).
   TAXA FIXA: `juros` é a taxa cheia. TLP e IPCA viram nominais com o Focus (IPCA esperado 12 meses).
@@ -338,19 +338,21 @@ def relatorio(agg: pd.DataFrame, tj: dict, bol: pd.DataFrame) -> tuple[str, pd.D
          "**Atualizado na T-12b (D-027):** TJ462 entra como TJLP + 1% a.a. e o custo do contrato é o indexador **somado** aos juros; a seção 0 mostra o que mudou.", "",
          "## Resumo em uma tela", "",
          "**A pergunta.** Quanto o Tesouro deixou de ganhar ao emprestar, via BNDES, mais barato do que o próprio custo de captação? "
-         "Analogia: um pai que pega dinheiro no banco a 12% ao ano e empresta ao filho a 7%. O custo para o pai é a diferença, "
-         "5% ao ano sobre o saldo, enquanto o filho estiver devendo.", "",
+         "Um exemplo simples: quem toma dinheiro a 12% ao ano e empresta a 7% arca com a diferença, "
+         "5% ao ano sobre o saldo, enquanto houver dívida.", "",
          "**Como.** Para cada contrato: (custo de oportunidade do Tesouro − taxa do contrato) × saldo devedor, mês a mês, "
          "trazido a valor presente na data da contratação. O custo de oportunidade tem três versões (D-001a): "
          "**DPMFi** (o custo médio a que o Tesouro emitiu dívida nos 12 meses anteriores; é a régua oficial do Tesouro e a principal), "
-         "**Selic** (juro de curto prazo; costuma ser o teto) e **NTN-B de 5 anos** (juro real de longo prazo mais a inflação esperada).", "",
+         "**Selic** (juro de curto prazo) e **NTN-B de 5 anos** (juro real de longo prazo mais a inflação esperada).", "",
          f"**Manchete ({MANCHETE[0]} a {MANCHETE[1]}, empresas, cenário DPMFi).** Contratos com R$ {_br(tot['valor_bi'], 0)} bi desembolsados "
-         f"(R$ de 2024) geraram um subsídio de **R$ {_br(tot['subs_dpmfi_bi'], 0)} bi**, ou **{_br(tot['taxa_subs_dpmfi_pct'])}% do valor emprestado**. "
+         f"(R$ de 2024) geraram, pela nossa estimativa, um subsídio implícito de **R$ {_br(tot['subs_dpmfi_bi'], 0)} bi**, ou "
+         f"**{_br(tot['taxa_subs_dpmfi_pct'])}% do valor emprestado**. É uma estimativa: quanto o Tesouro deixou de ganhar, dado o custo de captação "
+         "do cenário. Não é um gasto do Orçamento observado nem o custo que a União registra pelo empréstimo ao BNDES (esse aparece na calibração). "
          f"Nos outros cenários: Selic R$ {_br(tot['subs_selic_bi'], 0)} bi ({_br(tot['taxa_subs_selic_pct'])}%); "
          f"NTN-B R$ {_br(tot['subs_ntnb_bi'], 0)} bi ({_br(tot['taxa_subs_ntnb_pct'])}%).", "",
          f"**Por que esse tamanho.** Em média, o contrato cobrava {_br(tot['taxa_contrato_dpmfi_aa'])}% ao ano, enquanto o Tesouro captava a "
          f"{_br(tot['bench_dpmfi_aa'])}% (DPMFi). O prazo médio foi de {_br(tot['prazo_dpmfi_anos'])} anos, mas o saldo cai durante a amortização.", "",
-         "| Cenário | Subsídio 2011–2023 (R$ bi de 2024) | % do valor | Teto: saldo cheio até o fim (R$ bi) | Taxa média do contrato (% a.a.) | Custo de oportunidade médio (% a.a.) |",
+         "| Cenário | Subsídio 2011–2023 (R$ bi de 2024) | % do valor | Saldo cheio até o fim, contrafactual (R$ bi) | Taxa média do contrato (% a.a.) | Custo de oportunidade médio (% a.a.) |",
          "|---|---|---|---|---|---|"]
     for c, nome in CENARIOS.items():
         L.append(f"| {nome} | {_br(tot[f'subs_{c}_bi'], 1)} | {_br(tot[f'taxa_subs_{c}_pct'])} | {_br(tot[f'teto_{c}_bi'], 1)} | "
@@ -511,17 +513,18 @@ def relatorio(agg: pd.DataFrame, tj: dict, bol: pd.DataFrame) -> tuple[str, pd.D
     todos = pd.concat([man, pub])
     rb = pd.DataFrame({
         "Principal (empresas; saldo cai na amortização)": resumo(man).iloc[0],
-        "Teto: saldo cheio até o fim (\"valor × prazo\")": resumo(man).iloc[0].rename(lambda k: k),
+        "Saldo cheio até o fim (\"valor × prazo\"), contrafactual": resumo(man).iloc[0].rename(lambda k: k),
         "Sem spread (só o indexador contra o custo do Tesouro)": resumo(man).iloc[0],
         "Com o setor público (D-004, robustez)": resumo(todos).iloc[0],
         "Só o setor público": resumo(pub).iloc[0] if len(pub) else np.nan,
     }).T
     for c in CENARIOS:
-        rb.loc["Teto: saldo cheio até o fim (\"valor × prazo\")", f"subs_{c}_bi"] = rb.loc["Teto: saldo cheio até o fim (\"valor × prazo\")", f"teto_{c}_bi"]
-        rb.loc["Teto: saldo cheio até o fim (\"valor × prazo\")", f"taxa_subs_{c}_pct"] = np.nan
+        rb.loc["Saldo cheio até o fim (\"valor × prazo\"), contrafactual", f"subs_{c}_bi"] = rb.loc["Saldo cheio até o fim (\"valor × prazo\"), contrafactual", f"teto_{c}_bi"]
+        rb.loc["Saldo cheio até o fim (\"valor × prazo\"), contrafactual", f"taxa_subs_{c}_pct"] = np.nan
         rb.loc["Sem spread (só o indexador contra o custo do Tesouro)", f"subs_{c}_bi"] = rb.loc["Sem spread (só o indexador contra o custo do Tesouro)", f"semspread_{c}_bi"]
     L += [f"## 5. Robustez ({MANCHETE[0]}–{MANCHETE[1]})", "",
-          "O teto mostra quanto a premissa do saldo pesa: se ninguém amortizasse antes do fim, o subsídio seria maior. "
+          "A linha do saldo cheio até o fim mostra quanto pesa a premissa do saldo. É um contrafactual, não um limite superior: ela muda o peso "
+          "de cada mês, e como há contratos com subsídio negativo, o total líquido pode subir ou cair (no cenário Selic, cai). "
           "O setor público (estados e municípios) entra só como teste (D-004).", ""]
     L += tabela_md(rb, "Versão", COLS3[:4])
     L.append("")
@@ -534,7 +537,7 @@ def relatorio(agg: pd.DataFrame, tj: dict, bol: pd.DataFrame) -> tuple[str, pd.D
           "2. **Visão na contratação (D-023).** As taxas do mês da contratação valem pela vida inteira do contrato. Se depois a Selic caiu, "
           "o custo realizado foi menor; se subiu, maior. É o padrão de \"subsídio na concessão\".",
           "3. **Saldo (D-023).** Liberação inteira no mês da contratação, carência só com juros e amortização constante. A base não traz o cronograma "
-          "real de liberações e pagamentos. O teto (seção 5) mostra o tamanho dessa premissa.",
+          "real de liberações e pagamentos. O contrafactual com saldo cheio (seção 5) mostra o peso dessa premissa.",
           "4. **Taxa do contrato (D-027).** Indexador + juros, somados, como define o dicionário do BNDES (p. 1). Na TAXA FIXA, `juros` é a taxa cheia "
           "(confirmado no mesmo dicionário, p. 1, na T-30). TJ462 = TJLP + 1% a.a. "
           "O spread (`juros`) inclui a margem de risco do BNDES e, nas indiretas, a remuneração do banco repassador. Ele paga risco e trabalho, não é ganho do Tesouro, "

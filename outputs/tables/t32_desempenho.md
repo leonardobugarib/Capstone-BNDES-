@@ -13,6 +13,8 @@
 
 **Como ler o erro.** MAE = quanto o modelo erra, em média, o crescimento de um estado num ano, em pontos percentuais (p.p.). Ex.: MAE de 2,0 quer dizer que, se o emprego cresceu 3%, o modelo costuma dizer algo entre 1% e 5%. RMSE é parecido, mas pesa mais os erros grandes (como 2020).
 
+**Dois exercícios (revisão T-13, R-10).** A versão principal usa o desembolso do BNDES **do próprio ano** que se quer prever. Esse número só se conhece no fim do ano, então ela mede quanto o crédito ajuda a estimar o ano corrente (*nowcast*), não a prever com antecedência. A **previsão antecipada** (*ex ante*) é a versão que usa só os desembolsos dos 4 anos anteriores (seção 3). Nela, a diferença de erro com e sem o BNDES (MAE, c − b) é: Emprego formal: −0,08 p.p. [−0,23; +0,13]; PIB real (IPCA): −0,21 p.p. [−0,37; −0,07]; PIB em volume: −0,06 p.p. [−0,12; −0,00].
+
 - **Emprego formal:** pelo MAE (o erro típico), o BNDES no modelo linear **não muda** o erro de forma distinguível de zero (−0,10 p.p., IC 95% [−0,24; +0,07]); o LightGBM com o BNDES erra **mais** que o linear sem ele. Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é −0,25 p.p. (IC 95% [−0,37; −0,09]), distinguível de zero: **a conclusão depende da métrica** (o BNDES ajuda a evitar alguns erros grandes, mas não o erro típico). MAE: (a) 4,28 p.p.; (b) 3,97; (c) 3,86; (d) 4,25.
 - **PIB real (IPCA):** pelo MAE (o erro típico), o BNDES no modelo linear **reduz um pouco** o erro (−0,23 p.p., IC 95% [−0,36; −0,12], ou 5% do erro sem ele); o LightGBM com o BNDES não se distingue do linear sem ele. **Nenhum modelo bate o ingênuo** (a média do estado: 3,79 p.p.). Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é −0,27 p.p. (IC 95% [−0,41; −0,14]), distinguível de zero. MAE: (a) 3,79 p.p.; (b) 5,10; (c) 4,87; (d) 5,28.
 - **PIB em volume:** pelo MAE (o erro típico), o BNDES no modelo linear **reduz um pouco** o erro (−0,05 p.p., IC 95% [−0,10; −0,00], ou 2% do erro sem ele); o LightGBM com o BNDES não se distingue do linear sem ele. **Nenhum modelo bate o ingênuo** (a média do estado: 2,46 p.p.). Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é −0,08 p.p. (IC 95% [−0,15; −0,02]), distinguível de zero. MAE: (a) 2,46 p.p.; (b) 3,16; (c) 3,11; (d) 3,39.
@@ -69,7 +71,7 @@ Diferença = erro do primeiro modelo − erro do segundo. **Negativa = o primeir
 
 ## 3. Robustez (MAE, diferença c − b e d − b)
 
-- **Só defasagens 1 a 4:** tira o desembolso do próprio ano. É a previsão mais honesta (só usa o que se sabe antes do ano começar).
+- **Só defasagens 1 a 4 (previsão antecipada):** tira o desembolso do próprio ano e usa só o que se sabe antes de o ano começar.
 - **Teste até 2021:** tira 2022–2023, anos de quebra da RAIS (D-013).
 
 | Resultado | Versão | MAE (b) | MAE (c) | MAE (d) | c − b [IC 95%] | d − b [IC 95%] |

@@ -4,15 +4,15 @@
 
 ## Resumo em uma tela
 
-**A pergunta.** Quanto o Tesouro deixou de ganhar ao emprestar, via BNDES, mais barato do que o próprio custo de captação? Analogia: um pai que pega dinheiro no banco a 12% ao ano e empresta ao filho a 7%. O custo para o pai é a diferença, 5% ao ano sobre o saldo, enquanto o filho estiver devendo.
+**A pergunta.** Quanto o Tesouro deixou de ganhar ao emprestar, via BNDES, mais barato do que o próprio custo de captação? Um exemplo simples: quem toma dinheiro a 12% ao ano e empresta a 7% arca com a diferença, 5% ao ano sobre o saldo, enquanto houver dívida.
 
-**Como.** Para cada contrato: (custo de oportunidade do Tesouro − taxa do contrato) × saldo devedor, mês a mês, trazido a valor presente na data da contratação. O custo de oportunidade tem três versões (D-001a): **DPMFi** (o custo médio a que o Tesouro emitiu dívida nos 12 meses anteriores; é a régua oficial do Tesouro e a principal), **Selic** (juro de curto prazo; costuma ser o teto) e **NTN-B de 5 anos** (juro real de longo prazo mais a inflação esperada).
+**Como.** Para cada contrato: (custo de oportunidade do Tesouro − taxa do contrato) × saldo devedor, mês a mês, trazido a valor presente na data da contratação. O custo de oportunidade tem três versões (D-001a): **DPMFi** (o custo médio a que o Tesouro emitiu dívida nos 12 meses anteriores; é a régua oficial do Tesouro e a principal), **Selic** (juro de curto prazo) e **NTN-B de 5 anos** (juro real de longo prazo mais a inflação esperada).
 
-**Manchete (2011 a 2023, empresas, cenário DPMFi).** Contratos com R$ 1.370 bi desembolsados (R$ de 2024) geraram um subsídio de **R$ 70 bi**, ou **5,1% do valor emprestado**. Nos outros cenários: Selic R$ 9 bi (0,6%); NTN-B R$ 70 bi (5,1%).
+**Manchete (2011 a 2023, empresas, cenário DPMFi).** Contratos com R$ 1.370 bi desembolsados (R$ de 2024) geraram, pela nossa estimativa, um subsídio implícito de **R$ 70 bi**, ou **5,1% do valor emprestado**. É uma estimativa: quanto o Tesouro deixou de ganhar, dado o custo de captação do cenário. Não é um gasto do Orçamento observado nem o custo que a União registra pelo empréstimo ao BNDES (esse aparece na calibração). Nos outros cenários: Selic R$ 9 bi (0,6%); NTN-B R$ 70 bi (5,1%).
 
 **Por que esse tamanho.** Em média, o contrato cobrava 8,6% ao ano, enquanto o Tesouro captava a 10,5% (DPMFi). O prazo médio foi de 9,4 anos, mas o saldo cai durante a amortização.
 
-| Cenário | Subsídio 2011–2023 (R$ bi de 2024) | % do valor | Teto: saldo cheio até o fim (R$ bi) | Taxa média do contrato (% a.a.) | Custo de oportunidade médio (% a.a.) |
+| Cenário | Subsídio 2011–2023 (R$ bi de 2024) | % do valor | Saldo cheio até o fim, contrafactual (R$ bi) | Taxa média do contrato (% a.a.) | Custo de oportunidade médio (% a.a.) |
 |---|---|---|---|---|---|
 | DPMFi (principal) | 69,7 | 5,1 | 101,5 | 8,62 | 10,46 |
 | Selic | 8,5 | 0,6 | 7,9 | 8,62 | 9,47 |
@@ -193,12 +193,12 @@ UF = a informada no contrato (não necessariamente onde o projeto acontece). Con
 
 ## 5. Robustez (2011–2023)
 
-O teto mostra quanto a premissa do saldo pesa: se ninguém amortizasse antes do fim, o subsídio seria maior. O setor público (estados e municípios) entra só como teste (D-004).
+A linha do saldo cheio até o fim mostra quanto pesa a premissa do saldo. É um contrafactual, não um limite superior: ela muda o peso de cada mês, e como há contratos com subsídio negativo, o total líquido pode subir ou cair (no cenário Selic, cai). O setor público (estados e municípios) entra só como teste (D-004).
 
 | Versão | Desembolsado (R$ bi) | Subsídio DPMFi (R$ bi) | Subsídio Selic (R$ bi) | Subsídio NTN-B (R$ bi) |
 |---|---|---|---|---|
 | Principal (empresas; saldo cai na amortização) | 1.370,4 | 69,7 | 8,5 | 70,5 |
-| Teto: saldo cheio até o fim ("valor × prazo") | 1.370,4 | 101,5 | 7,9 | 103,0 |
+| Saldo cheio até o fim ("valor × prazo"), contrafactual | 1.370,4 | 101,5 | 7,9 | 103,0 |
 | Sem spread (só o indexador contra o custo do Tesouro) | 1.370,4 | 165,3 | 109,5 | 166,5 |
 | Com o setor público (D-004, robustez) | 1.588,5 | 108,4 | 29,3 | 105,9 |
 | Só o setor público | 218,0 | 38,8 | 20,8 | 35,4 |
@@ -207,7 +207,7 @@ O teto mostra quanto a premissa do saldo pesa: se ninguém amortizasse antes do 
 
 1. **DESCRITIVO.** É uma estimativa do custo para o Tesouro, não o efeito do crédito na economia. Não há razão custo por emprego (D-011).
 2. **Visão na contratação (D-023).** As taxas do mês da contratação valem pela vida inteira do contrato. Se depois a Selic caiu, o custo realizado foi menor; se subiu, maior. É o padrão de "subsídio na concessão".
-3. **Saldo (D-023).** Liberação inteira no mês da contratação, carência só com juros e amortização constante. A base não traz o cronograma real de liberações e pagamentos. O teto (seção 5) mostra o tamanho dessa premissa.
+3. **Saldo (D-023).** Liberação inteira no mês da contratação, carência só com juros e amortização constante. A base não traz o cronograma real de liberações e pagamentos. O contrafactual com saldo cheio (seção 5) mostra o peso dessa premissa.
 4. **Taxa do contrato (D-027).** Indexador + juros, somados, como define o dicionário do BNDES (p. 1). Na TAXA FIXA, `juros` é a taxa cheia (confirmado no mesmo dicionário, p. 1, na T-30). TJ462 = TJLP + 1% a.a. O spread (`juros`) inclui a margem de risco do BNDES e, nas indiretas, a remuneração do banco repassador. Ele paga risco e trabalho, não é ganho do Tesouro, e por isso faz o subsídio parecer **menor** (e negativo na era da TLP). A versão sem spread (resumo e seção 5) mostra o tamanho disso.
 5. **Custo de oportunidade.** A DPMFi mede bem o custo do dinheiro que o Tesouro emprestou ao BNDES. Para recursos do FAT ou próprios do banco, é uma premissa (D-001a). A troca de metodologia da DPMFi em jan/2021 está marcada na tabela de juros.
 6. **Inflação esperada (D-023).** Focus do BCB, IPCA 12 meses à frente, usado para TLP, IPCA e NTN-B, mesmo em contratos longos.

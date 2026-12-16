@@ -185,6 +185,10 @@ def previsao_vars() -> dict:
             r = b[(b["alvo"] == alvo) & (b["metrica"] == m)].iloc[0]
             out[f"{k}_{m}"] = num(r["dif"]) + " p.p."
             out[f"{k}_{m}_ic"] = f"{num(r['ic_baixo'])} a {num(r['ic_alto'])}"
+        x = t[(t["tabela"] == "bootstrap") & (t["versao"] == "so_defasadas") & (t["comparacao"] == "c − b")
+              & (t["alvo"] == alvo) & (t["metrica"] == "mae")].iloc[0]
+        out[f"{k}_exante"] = num(x["dif"]) + " p.p."
+        out[f"{k}_exante_ic"] = f"{num(x['ic_baixo'])} a {num(x['ic_alto'])}"
         r = b[(b["alvo"] == alvo) & (b["metrica"] == "mae")].iloc[0]
         out[f"{k}_mae_pct"] = _br(100 * -r["dif"] / e.loc[(alvo, "b"), "mae"], 0) + "%"
     return out

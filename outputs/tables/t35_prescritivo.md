@@ -2,10 +2,10 @@
 
 > Rótulo: **PRESCRITIVO**. Período 2011–2023, cenário DPMFi, R$ de 2024. Gerado por `src/prescritivo.py` a partir de `t33_painel_dados.csv`.
 
-## A pergunta e por que ela é esta
-O painel (T-25) não encontrou associação entre o crédito e o emprego ou o PIB dos estados. Por isso o modelo **não** otimiza empregos: seria otimizar um número que os dados não mostram. Ele otimiza o que a política diz querer (cobertura regional) contra o que ela custa (subsídio).
+## A pergunta
+O objetivo é o definido na D-029: cumprir uma meta de cobertura regional (crédito por habitante) ao menor custo fiscal (subsídio implícito). O modelo não estima efeitos em emprego ou PIB e não supõe que esses efeitos sejam zero. Ele responde só quanto custa cada regra de distribuição.
 
-Analogia: é a conta de um distribuidor que precisa atender todas as regiões com o mesmo caminhão, gastando o mínimo de combustível. Ninguém fica sem entrega, mas a rota muda.
+O painel (T-25) não encontrou associação distinguível de zero entre o crédito e o emprego ou o PIB dos estados, de modo que não há um efeito estimado para pôr no objetivo.
 
 ## Premissas
 

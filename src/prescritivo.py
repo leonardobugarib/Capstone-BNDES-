@@ -3,10 +3,9 @@
 Pergunta: com o mesmo volume de crédito de 2011–2023, como distribuí-lo entre as UFs para
 cumprir uma meta de cobertura por habitante ao menor custo fiscal possível?
 
-Por que não "maximizar emprego": o painel (T-25) não encontrou associação entre crédito e
-emprego ou PIB. Otimizar empregos seria otimizar um número que os dados não mostram. O que
-sobra como objetivo defensável é o que a política diz querer (cobertura regional) e o que ela
-custa (subsídio implícito). Isso é programação linear: uma receita de bolo com restrições.
+Objetivo (D-029): cobertura regional contra custo fiscal. O modelo não estima efeitos em emprego
+ou PIB e não supõe que sejam zero; o nulo do painel (T-25) é contexto, não justificativa.
+Resolvido por programação linear (scipy/HiGHS).
 
 Premissas (todas registradas em outputs/tables/t35_prescritivo.md):
 1. A taxa de subsídio de cada UF (subsídio ÷ crédito, 2011–2023, cenário DPMFi) é tratada
@@ -150,12 +149,12 @@ def escreve_md(uf: pd.DataFrame, resumo: pd.DataFrame, sens: pd.DataFrame, reg: 
     linhas = ["# T-35: para onde o crédito deveria ir? Um modelo PRESCRITIVO de alocação (D-029)", "",
               f"> Rótulo: **PRESCRITIVO**. Período {PERIODO[0]}–{PERIODO[1]}, cenário DPMFi, R$ de 2024. "
               "Gerado por `src/prescritivo.py` a partir de `t33_painel_dados.csv`.", "",
-              "## A pergunta e por que ela é esta",
-              "O painel (T-25) não encontrou associação entre o crédito e o emprego ou o PIB dos estados. "
-              "Por isso o modelo **não** otimiza empregos: seria otimizar um número que os dados não mostram. "
-              "Ele otimiza o que a política diz querer (cobertura regional) contra o que ela custa (subsídio).", "",
-              "Analogia: é a conta de um distribuidor que precisa atender todas as regiões com o mesmo caminhão, "
-              "gastando o mínimo de combustível. Ninguém fica sem entrega, mas a rota muda.", "",
+              "## A pergunta",
+              "O objetivo é o definido na D-029: cumprir uma meta de cobertura regional (crédito por habitante) ao menor custo fiscal "
+              "(subsídio implícito). O modelo não estima efeitos em emprego ou PIB e não supõe que esses efeitos sejam zero. Ele responde "
+              "só quanto custa cada regra de distribuição.", "",
+              "O painel (T-25) não encontrou associação distinguível de zero entre o crédito e o emprego ou o PIB "
+              "dos estados, de modo que não há um efeito estimado para pôr no objetivo.", "",
               "## Premissas", "",
               f"1. A taxa de subsídio de cada UF (subsídio ÷ crédito) fica fixa: é a mistura histórica de contratos do estado.",
               f"2. Absorção: cada UF recebe entre {1-DELTA:.0%} e {1+DELTA:.0%} do que tomou de fato.",
