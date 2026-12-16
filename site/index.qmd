@@ -4,22 +4,27 @@ subtitle: "Capstone · 27 estados e {{< var rob.municipios >}} municípios, {{< 
 toc: false
 ---
 
-::: {.callout-note appearance="simple"}
-**Rascunho para revisão (T-14/T-15).** Falta a revisão independente (T-13).
-:::
-
 ## A resposta em três frases
 
 1. **Emprego e PIB.** Nos anos em que um estado recebeu mais crédito do BNDES que o normal para ele, o emprego formal e o PIB **não** cresceram mais nos quatro anos seguintes: {{< var h1.efeito >}} de emprego e {{< var h2.efeito >}} de PIB para cada 1% do PIB emprestado. Não procuramos só no emprego total. Olhamos também o setor financiado, a produtividade, o porte da empresa, os anos de crise e o fim do PSI. Nenhum desses testes mostra efeito.
 2. **Para onde vai o dinheiro.** O crédito não segue a renda do estado; segue a **região**. Com renda e crescimento iguais, o Sul recebe {{< var h6.sul >}} por habitante em relação ao Sudeste. É o único resultado que passa na régua mais exigente (Holm, {{< var holm.testes >}} testes).
 3. **Quanto custou.** De 2011 a 2023, o crédito a empresas custou ao Tesouro **{{< var custo.total >}}** (R$ de 2024), ou {{< var custo.pct >}} do valor emprestado. O número líquido esconde duas fases: {{< var custo.ate2017 >}} de subsídio até 2017 (PSI e TJLP) e {{< var custo.desde2018 >}} a partir de 2018 (TLP).
 
+4. **O que fazer.** Garantir um piso de crédito por habitante a todo estado custaria {{< var presc.piso_hab.economia >}} a menos em subsídio do que a alocação atual. Fazer cada região receber a sua fatia da população só fecha se a demanda por projetos no Nordeste dobrar: a restrição não é dinheiro, é projeto.
+
 Tudo sobre emprego e PIB é **associação**, não causa. Os dois desenhos que poderiam dar uma resposta causal (o fim da TJLP em 2018 e o fim do PSI em 2015) não funcionaram, e o relatório explica por quê.
 
-## Onde ir
+## Sumário
 
-- [**Relatório**](relatorio.qmd): a pergunta, os dados, o método, os resultados e os limites, em linguagem simples.
-- [**Apresentação**](apresentacao.qmd): os slides da banca (20 minutos, 7 blocos).
-- [**Dados e código**](reprodutibilidade.qmd): de onde vem cada número e como refazer tudo.
+| | Página | Para quem |
+|---|---|---|
+| 1 | [**Apresentação**](apresentacao.qmd) | A banca: 17 slides, 20 minutos, com o painel dentro |
+| 2 | [**Relatório**](relatorio.qmd) | Quem quer entender: pergunta, dados, método, resultados, custo, prescritivo e limites |
+| 3 | [**Painel interativo**](painel.html) | Quem quer mexer: mapa, ranking, simulador de custo fiscal e "e se o crédito seguisse a população?" |
+| 4 | [**Como chegamos aqui**](percurso.qmd) | Quem avalia o processo: etapas, fontes, decisões, o que mudou no caminho |
+| 5 | [**Dados e código**](reprodutibilidade.qmd) | Quem quer refazer: a ordem dos scripts e o notebook no Colab |
+| 6 | [**Glossário**](glossario.qmd) | Todo mundo: PSI, TJLP, TLP, DPMFi, Holm, efeito fixo... em português simples |
+
+Cada número carrega um rótulo: **DESCRITIVO** (o que aconteceu), **ASSOCIAÇÃO** (anda junto, não é causa), **PREDITIVO** (o que o modelo prevê) ou **PRESCRITIVO** (o que fazer, dado um objetivo).
 
 ![Crédito e subsídio por habitante, por estado (2011–2023, R$ de 2024).](figuras/t31_mapa_uf.png){fig-alt="Dois mapas do Brasil por estado. À esquerda, crédito do BNDES por habitante: mais alto nos três estados do Sul, em MS, MT, RO e PA; mais baixo em RR, AM, AC e parte do Nordeste. À direita, subsídio por habitante: mais alto no Pará e no Mato Grosso do Sul; zero ou negativo no Acre."}

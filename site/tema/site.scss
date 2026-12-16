@@ -1,0 +1,27 @@
+/*-- scss:defaults --*/
+// Tema do site: mesma paleta do deck (tema.scss). Sóbrio, institucional.
+$marinho: #0F1B33;
+$laranja: #E2652F;
+$azul: #2A73D6;
+$cinza: #5B6474;
+$font-family-sans-serif: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+$body-color: #1D2433;
+$link-color: $azul;
+$headings-color: $marinho;
+$headings-font-weight: 700;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 4px solid $laranja; }
+.navbar-brand { font-weight: 700; letter-spacing: -0.01em; }
+h1.title { font-size: 2.2rem; line-height: 1.15; margin-bottom: 0.3rem; }
+.subtitle { color: $cinza; font-size: 1.1rem; }
+h2 { margin-top: 2.2rem; padding-bottom: 0.3rem; border-bottom: 1px solid #D9DDE3; }
+.sidebar-navigation .sidebar-item-text { font-size: 0.95rem; }
+table { font-size: 0.92rem; }
+thead th { color: $marinho; border-bottom: 2px solid $marinho !important; }
+.callout { border-left-color: $laranja; }
+dl dt { color: $marinho; margin-top: 0.9rem; }
+dl dd { margin-left: 0; color: #1D2433; }
+.figure-caption, .quarto-figure figcaption { color: $cinza; font-size: 0.85rem; }
+a.nav-link:hover { color: $laranja !important; }

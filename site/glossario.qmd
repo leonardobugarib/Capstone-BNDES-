@@ -1,0 +1,140 @@
+---
+title: "Glossário"
+subtitle: "As siglas do governo, do BNDES e do método, em português simples"
+---
+
+Cada termo tem uma explicação curta e, quando ajuda, uma analogia. Os termos estão em ordem alfabética dentro de cada grupo.
+
+## Instituições e bases de dados
+
+**BCB (Banco Central do Brasil)**
+: Autoridade monetária. Publica a Selic, a TJLP, a TLP e as séries de juros que usamos como custo de captação.
+
+**BNDES (Banco Nacional de Desenvolvimento Econômico e Social)**
+: Banco público de fomento. Empresta a empresas a prazo longo, muitas vezes abaixo do custo de mercado. É o objeto deste projeto.
+
+**CEMPRE (Cadastro Central de Empresas)**
+: Registro anual do IBGE com empresas, pessoal ocupado e salário médio por estado. Fonte do salário na hipótese H5.
+
+**CNAE (Classificação Nacional de Atividades Econômicas)**
+: Código que diz o setor de cada empresa (indústria, agropecuária, serviços...). Serve para ligar o crédito do BNDES ao emprego do mesmo setor.
+
+**Dados abertos do BNDES**
+: Portal público com cada contrato do banco: valor, taxa, prazo, indexador, porte da empresa, estado e município. Base do custo fiscal e da distribuição.
+
+**eSocial**
+: Sistema que substituiu o envio da RAIS a partir de 2022 e 2023. Causa uma quebra na série de emprego, por isso tudo também é rodado até 2021.
+
+**IBGE (Instituto Brasileiro de Geografia e Estatística)**
+: Órgão de estatística. Fonte do PIB dos estados, da população, do IPCA e do CEMPRE.
+
+**MTE (Ministério do Trabalho e Emprego)**
+: Publica a RAIS. Fonte do emprego formal.
+
+**RAIS (Relação Anual de Informações Sociais)**
+: Declaração anual obrigatória das empresas com todos os vínculos de trabalho formal. Usamos o número de vínculos ativos em 31 de dezembro, por estado, município e setor.
+
+**SIDRA**
+: Banco de tabelas do IBGE na internet. De lá saem o PIB estadual, a população e o CEMPRE.
+
+**Tesouro Nacional**
+: Caixa da União. Publica o custo de emissão da dívida pública e o Boletim de Subsídios, usado como calibração.
+
+## Juros e política de crédito
+
+**DPMFi (Dívida Pública Mobiliária Federal interna)**
+: A dívida do governo em títulos vendidos no Brasil. O **custo médio de emissão da DPMFi** é a régua principal do custo fiscal: quanto o Tesouro paga para captar o dinheiro que empresta ao BNDES.
+
+**IPCA (Índice Nacional de Preços ao Consumidor Amplo)**
+: A inflação oficial. Todos os valores do projeto são corrigidos pelo IPCA para reais de 2024, para que R$ 1 de 2005 e R$ 1 de 2023 valham a mesma coisa.
+
+**NTN-B (Nota do Tesouro Nacional, série B)**
+: Título público que paga inflação mais uma taxa fixa. A NTN-B de 5 anos é um dos três cenários de custo de captação.
+
+**PSI (Programa de Sustentação do Investimento)**
+: Programa de 2009 a 2015, criado na crise global, em que o BNDES emprestou a juros fixos muito abaixo do mercado, com o Tesouro cobrindo a diferença. É a fase mais cara do custo fiscal.
+
+**Selic**
+: Taxa básica de juros da economia, definida pelo Banco Central. Segundo cenário de custo de captação.
+
+**Spread**
+: A margem que o banco cobra acima do custo do dinheiro, para pagar o risco de calote e o trabalho de emprestar. Mostramos o custo fiscal com e sem spread, porque o spread não é lucro do Tesouro.
+
+**Subsídio implícito**
+: A diferença entre o que o Tesouro paga para captar e o que o BNDES cobra da empresa, ao longo do contrato. Não aparece no orçamento como despesa, por isso "implícito". Analogia: um pai que pega dinheiro no banco a 12% e empresta ao filho a 7% paga a diferença enquanto o filho dever.
+
+**TJ462**
+: Código de uma taxa do BNDES igual a TJLP + 1% ao ano (Circular 52/2009). Estava fora da conta na primeira versão e foi incluída na T-12b.
+
+**TJLP (Taxa de Juros de Longo Prazo)**
+: Taxa fixada pelo governo, de 1994 a 2017, usada nos contratos do BNDES. Ficou muito abaixo da Selic por anos, o que gerou a maior parte do subsídio.
+
+**TLP (Taxa de Longo Prazo)**
+: Substituiu a TJLP em 2018. Acompanha a NTN-B de 5 anos, ou seja, o custo de mercado do Tesouro. Com ela, o subsídio por contrato praticamente acaba.
+
+**UF (Unidade da Federação)**
+: Os 26 estados e o Distrito Federal. A unidade principal da análise.
+
+## Tipos de empresa e de operação
+
+**MPME (micro, pequena e média empresa)**
+: Classificação do BNDES por faturamento. A hipótese H7 separa o crédito a MPME do crédito a grandes empresas.
+
+**Operação direta / indireta**
+: Direta: a empresa negocia com o próprio BNDES. Indireta: passa por um banco comercial (o "agente financeiro"), que assume o risco. As indiretas automáticas são as operações pequenas e padronizadas.
+
+**Desembolso**
+: O dinheiro efetivamente liberado no ano. É diferente do valor contratado, que pode ser liberado em parcelas ao longo de vários anos.
+
+## Método
+
+**Associação (vs. causa)**
+: Dois fatores andam juntos. Não quer dizer que um cause o outro. Todo resultado sobre emprego e PIB neste projeto é associação. Analogia: sorveterias vendem mais nos dias em que há mais afogamentos; a causa é o calor, não o sorvete.
+
+**Bootstrap**
+: Técnica para medir a incerteza reembaralhando os próprios dados milhares de vezes. Aqui, reembaralha os estados, porque 27 é pouco para confiar nas fórmulas de livro.
+
+**Correção de Holm**
+: Quando se fazem muitos testes, algum "dá certo" por acaso. Holm aperta a régua de cada teste conforme o número de testes. Analogia: quem compra muitos bilhetes de rifa ganha algum, e isso não é sorte especial. Aqui são 18 testes.
+
+**Defasagem (lag)**
+: O efeito pode demorar. Testamos o crédito de 0 a 4 anos antes do resultado.
+
+**Efeitos fixos de estado e de ano**
+: O modelo compara cada estado com ele mesmo ao longo do tempo (efeito fixo de estado) e desconta o que aconteceu com todos no mesmo ano, como uma crise (efeito fixo de ano). Analogia: para saber se a propaganda vende, compare cada loja nos meses com e sem propaganda, não a loja grande com a pequena.
+
+**Estudo de evento**
+: Olha o que muda antes e depois de uma data, como a troca da TJLP pela TLP em 2018, comparando quem era mais exposto à mudança com quem era menos.
+
+**Fora do tempo (validação out-of-time)**
+: Treinar o modelo com os anos antigos (até 2016) e testar nos anos novos (2017 a 2023). Evita que o modelo "cole" do futuro.
+
+**LightGBM**
+: Modelo de aprendizado de máquina baseado em árvores de decisão. Usado só como teste de previsão, nunca como causa.
+
+**MAE (erro médio absoluto)**
+: Em média, quantos pontos percentuais a previsão erra. Quanto menor, melhor.
+
+**p-valor**
+: A chance de ver um resultado tão forte quanto o observado se, na verdade, não houvesse efeito nenhum. Abaixo de 5% costuma-se dizer "significativo". Aqui, com Holm, a régua é mais dura.
+
+**Painel**
+: Tabela em que cada linha é um estado em um ano. 27 estados × 22 anos = 594 linhas.
+
+**Primeiro estágio**
+: Em um desenho causal, a prova de que a mudança de política de fato mexeu no crédito dos mais expostos. Sem primeiro estágio não há como seguir para o efeito. Foi o que aconteceu em 2015 e em 2018.
+
+**Programação linear**
+: Método de otimização: encontrar a melhor distribuição de um recurso dado um objetivo (menor custo) e regras (pisos e tetos). Usado no modelo prescritivo.
+
+**Prescritivo, preditivo, descritivo**
+: Descritivo: o que aconteceu. Preditivo: o que o modelo consegue prever. Prescritivo: o que fazer, dado um objetivo e restrições. Cada número do projeto carrega um desses rótulos.
+
+**Robustez**
+: Refazer a análise mudando uma escolha de cada vez (município em vez de estado, sem São Paulo, só até 2021...) para ver se a conclusão muda.
+
+**SHAP**
+: Técnica que explica quais variáveis mais pesaram na previsão de um modelo de aprendizado de máquina.
+
+**Variação em log**
+: Diferença dos logaritmos de um ano para o outro. Para variações pequenas é quase a taxa de crescimento: 0,03 ≈ +3%.

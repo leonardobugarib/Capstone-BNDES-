@@ -1,12 +1,8 @@
 ---
 title: "Relatório: o crédito do BNDES, o emprego e o custo fiscal"
-subtitle: "Rascunho para revisão · números gerados em {{< var gerado >}}"
+subtitle: "Números gerados pelo código em {{< var gerado >}}"
 number-sections: true
 ---
-
-::: {.callout-warning appearance="simple"}
-**Rascunho (T-14).** Pendência que pode mudar o texto: a revisão independente de todos os resultados (T-13). Já prontos e fora deste texto: o [painel interativo](painel.html) (T-33: mapa, ranking, simulador de custo e "e se o crédito seguisse a população?") e o [teste de previsão](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/outputs/tables/t32_desempenho.md) (T-32, PREDITIVO: saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados).
-:::
 
 # Em uma página
 
@@ -140,6 +136,29 @@ O custo de captação tem três versões, mostradas sempre juntas (D-001a): o cu
 
 **O que mudou na T-12b.** Seguimos a definição do próprio BNDES: o custo do contrato é o indexador **somado** aos juros (antes compúnhamos as duas taxas), e a TJ462 (TJLP + 1% ao ano) voltou para a conta. O total de 2011–2023 passou de {{< var custo.anterior >}} para {{< var custo.total >}}: a soma acrescenta {{< var custo.efeito_soma >}} e a TJ462, {{< var custo.efeito_tj462 >}}.
 :::
+
+## O BNDES melhora a previsão? (PREDITIVO)
+
+O edital pede o **desempenho** do modelo. Com um efeito estimado em zero, a pergunta certa é: saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele? Treinamos quatro modelos com os anos de 2006 a 2016 e testamos de 2017 a 2023 (fora do tempo): a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.
+
+![Erro de previsão por modelo, teste 2017–2023.](figuras/slide_desempenho.png){fig-alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume. Incluir o BNDES reduz pouco o erro; a média do estado prevê o PIB melhor que todos."}
+
+Incluir o crédito do BNDES reduz o erro de previsão do emprego em cerca de 0,1 ponto percentual, com intervalo que passa por zero, e no máximo 5% no PIB. O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em `outputs/tables/t32_desempenho.md`.
+
+## Para onde o crédito deveria ir? (PRESCRITIVO)
+
+Um modelo prescritivo responde "o que fazer". A tentação é mandar o crédito "para onde gera mais emprego". Mas o painel não encontrou esse efeito, e otimizar um número que os dados não mostram seria inventar. O que sobra como objetivo honesto é o que a política diz querer, **cobertura regional**, contra o que ela custa, o **subsídio**.
+
+O modelo (programação linear, `src/prescritivo.py`, D-029) redistribui o mesmo volume de crédito de 2011–2023 entre os estados com três regras: a taxa de subsídio de cada estado fica fixa (é a mistura histórica de contratos dele); nenhum estado recebe mais que 150% nem menos que 50% do que tomou (capacidade de absorção); e todo estado recebe pelo menos 70% da média nacional por habitante (piso). Analogia: um distribuidor que precisa atender todas as regiões com o mesmo caminhão, gastando o mínimo de combustível.
+
+![Fatia de cada região em quatro políticas.](figuras/slide_prescritivo.png){fig-alt="Barras por região com a fatia da população, a fatia do crédito hoje e a fatia na alocação de menor custo com piso por habitante; ao lado, o subsídio total em cada política."}
+
+{{< include _gerado/tabela_prescritivo.md >}}
+
+- **Hoje**, o estado que mais recebe por habitante recebe {{< var presc.hoje.razao >}} vezes o que recebe o que menos recebe. O subsídio é {{< var presc.hoje.subsidio >}}.
+- **Garantir um piso por habitante** a todo estado custa {{< var presc.piso_hab.economia >}} **a menos** ({{< var presc.piso_hab.subsidio >}}), e a razão entre o maior e o menor cai para {{< var presc.piso_hab.razao >}}. O Nordeste sobe de {{< var presc.hoje.nordeste >}} para {{< var presc.piso_hab.nordeste >}} do crédito.
+- **Fazer cada região receber a sua fatia da população** (o Nordeste com {{< var presc.pop.nordeste >}}) é **inviável** dentro da banda de absorção: o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. Só fecha se a demanda por projetos lá dobrar. A restrição não é dinheiro, é projeto elegível. Com essa demanda, custaria {{< var presc.piso_reg.subsidio >}}, {{< var presc.piso_reg.economia >}} a menos que hoje.
+- **Limites:** taxas de subsídio fixas (a mistura de contratos mudaria com a realocação); sem efeito em emprego ou PIB (coerente com os resultados); período já passado (é um "e se", não uma previsão). Sensibilidade em `outputs/tables/t35_sensibilidade.csv`.
 
 # Limitações
 

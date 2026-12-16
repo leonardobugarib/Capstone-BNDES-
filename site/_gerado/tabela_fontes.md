@@ -1,0 +1,20 @@
+| Fonte | Órgão | O que usamos | Nível | Período | Ressalva principal |
+|---|---|---|---|---|---|
+| [Dados abertos do BNDES - operações contratadas (não automáticas e indiretas automáticas)](https://dadosabertos.bndes.gov.br/dataset/operacoes-financiamento) | BNDES | tratamento e custo fiscal | operação (subcrédito) com UF e município | 2002-2026 | 18% do valor das não automáticas tem uf = IE (não atribuível) |
+| [Dados abertos do BNDES - desembolsos mensais](https://dadosabertos.bndes.gov.br/dataset/desembolsos-mensais) | BNDES | tratamento (exposição por UF) | município/UF | 1995-2026 | não tem natureza do cliente nem modalidade |
+| RAIS | MTE | resultado | município por CNAE | 1985-2024 (2024 em layout novo) | FTP público, sem Google Cloud |
+| Novo CAGED | MTE | resultado | município | 2020- | quebra com o CAGED antigo em 2020 |
+| PIB dos Municípios | IBGE | resultado (robustez) | município | 2002-2021 | defasagem maior que a estadual |
+| [Contas Regionais - PIB por UF](https://apisidra.ibge.gov.br/values/t/5938/n3/all/v/37/p/all?formato=json) | IBGE | resultado | UF | 2002-2023 | baixado e conferido: 27 UFs em 22 anos, sem nulos |
+| [Estimativas de população por UF](https://apisidra.ibge.gov.br/values/t/6579/n3/all/v/9324/p/all?formato=json) | IBGE | denominador (per capita) | UF | 2001-2026 | faltam 2007, 2010, 2022 e 2023 (anos de Censo/Contagem) |
+| [Séries do BCB (SGS): Selic, TJLP, IPCA](https://api.bcb.gov.br/dados/serie/bcdata.sgs.{4390|256|433}/dados) | BCB | custo fiscal e deflator | nacional | 2000-2026 | nome da 4390 confirmado no portal de dados abertos do BCB |
+| [TLP (parcela real pré-fixada) - SGS 27572](https://api.bcb.gov.br/dados/serie/bcdata.sgs.27572/dados) | BCB | custo fiscal (operações em TLP) | nacional | 2018-01 a 2026-11 | começa exatamente em jan/2018 e os valores batem com a NTN-B de 5 anos |
+| [Taxas dos títulos ofertados pelo Tesouro Direto (NTN-B)](https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv) | Tesouro Nacional | custo fiscal (cenário NTN-B da D-001a) | nacional | 2004-12 a 2026-11 | baixado: 178 mil linhas, 24 vencimentos de IPCA+ |
+| [Boletim de Subsídios do Tesouro ao BNDES e à FINEP](https://www.tesourotransparente.gov.br/ckan/dataset/6d99f766-54ec-4dcf-9376-0b297df3ab17) | Tesouro Nacional | custo fiscal (calibração) | nacional | 2008- | PDFs |
+| Custo médio das emissões em oferta pública da DPMFi nos últimos 12 meses (Tabela 4.2 do RMD) | Tesouro Nacional | custo fiscal (benchmark principal da D-001a) | nacional | dez/2010 a dez/2025 (edição dez/2025); nova metodologia desde jan/2021 | nome oficial confirmado no texto do RMD de ago/2026 (13,96% a.a. |
+| [Base dos Dados - RAIS tratada (BigQuery)](https://basedosdados.org/dataset/3e7c4d58-96ba-448e-b053-d385a829ef00) | Base dos Dados / MTE | resultado (alternativa) | município por CNAE | A DEFINIR | exige projeto no Google Cloud |
+| [Cadastro Central de Empresas — CEMPRE / SIDRA](https://sidra.ibge.gov.br/pesquisa/cempre/tabelas) | IBGE | H5 salário (D-020; T-29) | Brasil; Grandes Regiões; UF; municípios conforme tabela | 2006–2021 na tabela 1685; 2022–2024 na 9509; 2002–2005 só nas tabelas antigas 1733-1735 (total×total = ..) | Quebra declarada em 2022 |
+| [Orçamento de Subsídios da União (OSU 2026), anexo estatístico](https://www.gov.br/planejamento/pt-br/assuntos/avaliacao-de-politicas-publicas/orcamento-de-subsidios-da-uniao/osu_2026-anexos-publicacao_enviado.xlsx/@@download/file) | Ministério do Planejamento e Orçamento | calibração da T-12 (T-30), conferência do Boletim S-007 | nacional | ver anexo | Citada pelo Perplexity na T-30 (2025: PSI R$ 193,634 mi |
+| [Circular BNDES nº 52/2009 (TJ-462)](https://www.leasingabel.com.br/wp-content/uploads/2017/05/BNDES-Circular-no-052-2009.pdf) | BNDES (cópia publicada pela ABEL) | T-12: definição de TJ462 (T-30) | nacional | 28/05/2009 | Cópia de terceiro (associação de leasing), não do site do BNDES |
+
+: 16 fontes, todas públicas. Registro completo em `research/source_register.csv`. {.striped}

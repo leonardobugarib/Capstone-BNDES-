@@ -135,6 +135,46 @@ def variaveis() -> dict:
     return v
 
 
+def prescritivo_vars() -> dict:
+    """Números da T-35 (D-029) para o site: políticas de alocação e fatias por região."""
+    r = pd.read_csv(TAB / "t35_prescritivo.csv")
+    pol = {"hoje": "Hoje (observado)", "pop": "Siga a população", "piso_hab": "Menor custo, piso por habitante",
+           "piso_reg": "Menor custo, piso por região"}
+    out = {}
+    sub_hoje = r["subsidio"].sum()
+    for k, nome in pol.items():
+        sub = (r[f"subsidio::{nome}"]).sum()
+        pc = r[f"pc::{nome}"]
+        out[k] = {"subsidio": bi(sub / 1e9), "economia": bi((sub_hoje - sub) / 1e9),
+                  "razao": _br(pc.max() / pc.min(), 0),
+                  "nordeste": _br(r.loc[r["regiao"] == "Nordeste", f"credito::{nome}"].sum() / r[f"credito::{nome}"].sum() * 100, 0) + "%",
+                  "sul": _br(r.loc[r["regiao"] == "Sul", f"credito::{nome}"].sum() / r[f"credito::{nome}"].sum() * 100, 0) + "%"}
+    return out
+
+
+def tabela_prescritivo() -> str:
+    r = pd.read_csv(TAB / "t35_prescritivo.csv")
+    pols = ["Hoje (observado)", "Siga a população", "Menor custo, piso por habitante", "Menor custo, piso por região"]
+    L = ["| Região | População | " + " | ".join(pols) + " |", "|---|" + "---:|" * (len(pols) + 1)]
+    for reg in ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"]:
+        m = r["regiao"] == reg
+        cel = [f"{_br(r.loc[m, f'credito::{p}'].sum() / r[f'credito::{p}'].sum() * 100, 0)}%" for p in pols]
+        L.append(f"| {reg} | {_br(r.loc[m, 'pop'].sum() / r['pop'].sum() * 100, 0)}% | " + " | ".join(cel) + " |")
+    return "\n".join(L) + "\n\n: Fatia de cada região no crédito, 2011–2023, em quatro políticas. PRESCRITIVO (T-35, D-029). {.striped}\n"
+
+
+def atualiza_bloco_yaml(chave: str, bloco: dict) -> None:
+    """Substitui (ou acrescenta) um bloco de primeiro nível em _variables.yml sem refazer o resto.
+
+    Serve para rodar só uma parte (ex.: o prescritivo) numa máquina sem data/processed.
+    """
+    import re
+    arq = SITE / "_variables.yml"
+    txt = arq.read_text(encoding="utf-8") if arq.exists() else ""
+    txt = re.sub(rf"^{chave}:\n(?:[ \t]+.*\n?)*", "", txt, flags=re.M)
+    arq.write_text(txt.rstrip("\n") + "\n" + "\n".join(para_yaml({chave: bloco})) + "\n", encoding="utf-8")
+
+
 def para_yaml(d: dict, nivel: int = 0) -> list[str]:
     """YAML simples (só dicionários e textos), sem depender de pyyaml."""
     L = []
@@ -195,13 +235,21 @@ def tabela_regioes() -> str:
 
 
 def main() -> int:
+    import sys
     GER.mkdir(parents=True, exist_ok=True)
+    if "--so-prescritivo" in sys.argv:
+        atualiza_bloco_yaml("presc", prescritivo_vars())
+        (GER / "tabela_prescritivo.md").write_text(tabela_prescritivo(), encoding="utf-8")
+        print("ok: bloco presc e tabela_prescritivo.md")
+        return 0
     (SITE / "figuras").mkdir(parents=True, exist_ok=True)
     v = variaveis()
+    v["presc"] = prescritivo_vars()
     cab = ["# Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.", ""]
     (SITE / "_variables.yml").write_text("\n".join(cab + para_yaml(v)) + "\n", encoding="utf-8")
     for nome, txt in (("tabela_hipoteses.md", tabela_hipoteses()), ("tabela_robustez.md", tabela_robustez()),
-                      ("tabela_custo.md", tabela_custo()), ("tabela_regioes.md", tabela_regioes())):
+                      ("tabela_custo.md", tabela_custo()), ("tabela_regioes.md", tabela_regioes()),
+                      ("tabela_prescritivo.md", tabela_prescritivo())):
         (GER / nome).write_text(txt, encoding="utf-8")
     for fig in FIGS_SITE:
         shutil.copy2(FIG / fig, SITE / "figuras" / fig)

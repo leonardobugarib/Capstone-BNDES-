@@ -1,6 +1,8 @@
-# Onde estamos (atualizado em 2026-12-12)
+# Onde estamos (atualizado em 2026-12-16)
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
+
+**16/12 (Claude no chat):** modelo prescritivo (T-35) rodado a partir de `t33_painel_dados.csv`; site reorganizado (sumário, "Como chegamos aqui", glossário, menu lateral, tema próprio); relatório com seções PREDITIVO e PRESCRITIVO; deck com slide do prescritivo. Apresentação confirmada para sexta, 18/12. Pendentes: D-029 no DECISIONS.md, Opção B (fronteira de eficiência) e função de reação anticíclica (precisam do painel em data/processed), revisão T-13, GitHub Pages (Settings → Pages → gh-pages).
 
 ## Em uma frase
 **12/12 (5):** **Previsão (T-32, PREDITIVO):** saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados (no emprego, nada; no PIB, no máximo 5% menos erro, e a média histórica do estado prevê melhor que todos os modelos). **Painel (T-33):** `site/painel.html`, um arquivo de 2 MB que abre sem servidor, sem internet e no celular (mapa, ranking, simulador de custo nos 3 cenários e "e se o crédito seguisse a população?"). Também prontos: 6 figuras de slide em `site/figuras/slide_*.png`, todos os números de slide com origem em `outputs/apresentacao/numeros_finais.md` e o notebook `notebooks/00_reproduzir_tudo.ipynb` (Colab).

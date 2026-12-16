@@ -226,6 +226,17 @@ Cenários: Selic {{< var custo.selic >}}; NTN-B {{< var custo.ntnb >}}.
 Se perguntarem: com a TJ462 e a regra de soma do BNDES, o número passou de {{< var custo.anterior >}} para {{< var custo.total >}}.
 :::
 
+## {.figura}
+
+[5 · Demonstração e prescrição]{.bloco}
+
+![](figuras/slide_prescritivo.png){fig-alt="Fatia de cada região em três políticas e o subsídio total de cada uma; garantir um piso por habitante custa R$ 6 bi a menos."}
+
+::: notes
+PRESCRITIVO (D-029). Programação linear: mesmo volume de crédito, taxa de subsídio de cada estado fixa, cada estado entre 50% e 150% do que tomou, piso de 70% da média por habitante. Resultado: {{< var presc.piso_hab.economia >}} a menos de subsídio e o Nordeste de {{< var presc.hoje.nordeste >}} para {{< var presc.piso_hab.nordeste >}}.
+Ponto forte para a banca: fazer cada região receber a sua fatia da população é INVIÁVEL dentro da capacidade de absorção; o Nordeste teria de tomar 80% mais crédito. A restrição não é dinheiro, é projeto elegível. Por que não otimizar emprego: seria otimizar um efeito que os dados não mostram.
+:::
+
 ## {background-iframe="painel.html" background-interactive="true"}
 
 ::: notes
@@ -244,7 +255,7 @@ Plano B sem internet: abrir painel.html direto no navegador.
 
 - **Para quem decide** (Tesouro, BNDES, Ministério do Planejamento): {{< var custo.ate2017 >}} de subsídio em 2011–2017 sem associação detectável com emprego, PIB ou salário nos estados.
 - **Recomendação 1:** antes de reabrir crédito subsidiado, exigir uma meta de impacto mensurável e um desenho de avaliação desde o início (por exemplo, sorteio ou critério de corte entre projetos elegíveis).
-- **Recomendação 2:** acompanhar a distribuição com o painel. Hoje o crédito segue a região, não a renda. Se o objetivo é desenvolvimento regional, isso é uma escolha a revisar.
+- **Recomendação 2:** se o objetivo é desenvolvimento regional, um piso de crédito por habitante custa {{< var presc.piso_hab.economia >}} a menos que a alocação atual. Levar o Nordeste à sua fatia da população exige dobrar a demanda por projetos lá, não mais dinheiro.
 - **Desde a TLP**, o subsídio por contrato praticamente acabou: a política atual já cobra o custo do Tesouro.
 
 ::: notes
@@ -261,13 +272,15 @@ Sobre o plano inicial: prometemos "empregos por R$ 1 milhão" e um simulador de 
 - **Só emprego formal** (RAIS), com quebra de série em 2022–2023.
 - **O custo fiscal é uma conta contábil** com premissas registradas (carência, amortização, taxas do mês da contratação); cobre 94% do valor.
 
-## Em três frases
+## Em quatro frases
 
 [7 · Conclusão e próximos passos]{.bloco}
 
 1. **Efeito:** o crédito do BNDES não aparece associado a emprego, PIB ou salário dos estados em nenhum dos lugares onde procuramos, e quase não melhora a previsão.
 2. **Distribuição:** o dinheiro segue a região (Sul e Centro-Oeste), não a renda.
 3. **Custo:** {{< var custo.total >}} em 2011–2023, concentrados no PSI e na TJLP.
+
+4. **Prescrição:** com o mesmo dinheiro, um piso por habitante a todo estado custa {{< var presc.piso_hab.economia >}} a menos. O gargalo do Nordeste é demanda por projetos, não orçamento.
 
 [Próximos passos: dados por empresa (CNPJ, RAIS identificada) para um desenho causal; atualizar o painel a cada nova base do BNDES; revisão independente de todos os números.]{.fonte}
 

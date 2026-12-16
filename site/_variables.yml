@@ -113,3 +113,28 @@ regiao:
     cred_pc: "R$ 9.936"
     share: "24%"
     share_pop: "14%"
+presc:
+  hoje:
+    subsidio: "R$ 65 bi"
+    economia: "R$ 0 bi"
+    razao: "11"
+    nordeste: "15%"
+    sul: "24%"
+  pop:
+    subsidio: "R$ 66 bi"
+    economia: "−R$ 1 bi"
+    razao: "1"
+    nordeste: "27%"
+    sul: "14%"
+  piso_hab:
+    subsidio: "R$ 59 bi"
+    economia: "R$ 6 bi"
+    razao: "6"
+    nordeste: "19%"
+    sul: "12%"
+  piso_reg:
+    subsidio: "R$ 58 bi"
+    economia: "R$ 7 bi"
+    razao: "3"
+    nordeste: "27%"
+    sul: "14%"

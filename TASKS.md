@@ -7,6 +7,7 @@
 | ID | Tarefa | Resp. | Pronta quando | Prazo | Status |
 |---|---|---|---|---|---|
 | T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 | A FAZER |
+| T-35 | Modelo PRESCRITIVO de alocação (programação linear): menor custo fiscal com piso por habitante e por região | C | `src/prescritivo.py`, `outputs/tables/t35_prescritivo.md`, `site/figuras/slide_prescritivo.png`, seção no relatório e slide | 16/12 | FEITA em 16/12 (pelo Claude no chat). Falta registrar a D-029 no DECISIONS.md |
 | T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-026) + site Quarto | C rascunha, L aprova | Deck executivo em Quarto (D-028) em `site/apresentacao.qmd`, tema em `site/tema/` | 14/12 | Relatório e site atualizados com T-29 e T-12b em 12/12. Insumos do deck prontos: `site/figuras/slide_*.png`, `outputs/apresentacao/numeros_finais.md`, `site/painel.html`. O deck será refeito à parte (D-028). Quarto 1.11.9 instalado e site renderizado sem avisos em 15/12; publicado no ramo `gh-pages` (`quarto publish gh-pages site`). Para o link https://leonardobugarib.github.io/Capstone-BNDES-/ funcionar, o Leonardo precisa tornar o repositório público e ativar Settings → Pages → `gh-pages` |
 | T-03 | Registrar o resultado da reunião de 19/11 no PROJECT_BRIEF | L | Nenhum A DEFINIR | já | A FAZER |
 

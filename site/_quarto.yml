@@ -1,5 +1,6 @@
 # Site do Capstone (D-008: Quarto -> HTML, publicado no GitHub Pages).
 # Os números vêm de _variables.yml, gerado por `python -m src.site_numeros`.
+# As tabelas de fontes e decisões vêm de `python -m src.site_percurso`.
 project:
   type: website
   output-dir: _site
@@ -7,7 +8,9 @@ project:
     - index.qmd
     - relatorio.qmd
     - apresentacao.qmd
+    - percurso.qmd
     - reprodutibilidade.qmd
+    - glossario.qmd
   resources:
     - painel.html   # T-33: copiado tal como está para o site publicado
 
@@ -15,24 +18,63 @@ lang: pt-BR
 
 website:
   title: "BNDES: crédito, emprego e custo fiscal"
+  description: "Capstone PADS Insper. O crédito do BNDES gera emprego? Quanto custa? Para onde vai?"
   navbar:
+    background: "#0F1B33"
+    foreground: "#FFFFFF"
     left:
       - href: index.qmd
         text: Início
-      - href: relatorio.qmd
-        text: Relatório
       - href: apresentacao.qmd
         text: Apresentação
+      - href: relatorio.qmd
+        text: Relatório
+      - href: painel.html
+        text: Painel interativo
+      - href: percurso.qmd
+        text: Como chegamos aqui
       - href: reprodutibilidade.qmd
         text: Dados e código
+      - href: glossario.qmd
+        text: Glossário
+    right:
+      - icon: github
+        href: https://github.com/leonardobugarib/Capstone-BNDES-
+        text: Repositório
+  sidebar:
+    style: docked
+    collapse-level: 1
+    contents:
+      - section: "Sumário"
+        contents:
+          - text: "Início"
+            href: index.qmd
+          - text: "Apresentação"
+            href: apresentacao.qmd
+          - text: "Relatório"
+            href: relatorio.qmd
+          - text: "Painel interativo"
+            href: painel.html
+      - section: "Bastidores"
+        contents:
+          - text: "Como chegamos aqui"
+            href: percurso.qmd
+          - text: "Dados e código"
+            href: reprodutibilidade.qmd
+          - text: "Glossário"
+            href: glossario.qmd
   page-footer:
-    center: "Capstone · dados do BNDES, MTE (RAIS), IBGE, BCB e Tesouro Nacional · números gerados por src/site_numeros.py"
+    left: "Capstone · PADS Insper · Leonardo Bugarib · orientação Prof. Michel Fornaciali"
+    center: "Dados do BNDES, MTE (RAIS), IBGE, BCB e Tesouro Nacional · números gerados por src/site_numeros.py"
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, tema/site.scss]
     toc: true
     toc-title: "Nesta página"
+    toc-depth: 2
     number-sections: false
     fig-align: center
     lightbox: true
+    smooth-scroll: true
+    link-external-newwindow: true

@@ -1,0 +1,10 @@
+alfa,delta,viavel,subsidio_bi,economia_bi,mensagem
+0.5,0.25,False,,,The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+0.5,0.5,False,,,The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+0.5,1.0,True,56.19877027998784,8.750796343710167,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+0.7,0.25,False,,,The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+0.7,0.5,False,,,The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+0.7,1.0,True,58.06734187636685,6.882224747331161,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+0.9,0.25,False,,,The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+0.9,0.5,False,,,The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+0.9,1.0,True,63.30207701435417,1.6474896093438338,Optimization terminated successfully. (HiGHS Status 7: Optimal)
