@@ -1,6 +1,8 @@
 # Onde estamos (atualizado em 2026-12-16)
 
-> Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **15/12**.
+> Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **sexta, 18/12**.
+
+**16/12 (2) (Claude no VS Code):** D-029 registrada e T-35 fechada. **T-36 fronteira de eficiência (DESCRITIVO):** PE, DF, ES e RS foram "caros e cresceram pouco" no emprego e no PIB (PE, ES e RS resistem às conferências); custo e crescimento não andam juntos (correlação 0,13 e 0,10). **T-37 função de reação (DESCRITIVO):** entre estados, o desembolso não reage à economia local (PIB t−1 +0,13, p 0,81; emprego −0,50, p 0,50); no país, o BNDES foi seguro em 2009 (+58%) e não em 2015–16 (−33% e −48%); na média, mais acompanha o ciclo do que amortece. Seção "Quando o BNDES empresta?" no relatório e dois slides novos no deck. **T-13 (revisão da Perplexity):** 16 problemas, 3 de gravidade A, todos corrigidos sem mudar nenhum número (frase da TLP no cenário NTN-B; ponte R$ 70 bi × R$ 65 bi = contratos com UF `IE`; emprego na T-32 depende da métrica: MAE não, RMSE sim). 12 de gravidade M ficaram abertos (lista em `research/methodology_review.md`). Site republicado no `gh-pages`.
 
 **16/12 (Claude no chat):** modelo prescritivo (T-35) rodado a partir de `t33_painel_dados.csv`; site reorganizado (sumário, "Como chegamos aqui", glossário, menu lateral, tema próprio); relatório com seções PREDITIVO e PRESCRITIVO; deck com slide do prescritivo. Apresentação confirmada para sexta, 18/12. Pendentes: D-029 no DECISIONS.md, Opção B (fronteira de eficiência) e função de reação anticíclica (precisam do painel em data/processed), revisão T-13, GitHub Pages (Settings → Pages → gh-pages).
 
@@ -39,7 +41,8 @@
 | Previsão (T-32) | 🟢 feita em 12/12: o BNDES quase não melhora a previsão; LightGBM sobreajusta | Claude |
 | Painel interativo (T-33) | 🟢 `site/painel.html` (Bokeh + CustomJS; Panel testado e descartado: 14,9 MB e CDN) | Claude |
 | Figuras de slide, números finais, notebook | 🟢 prontos; o deck (D-028) será refeito à parte | Claude |
-| Revisão independente (T-13) | ⚪ handoffs prontos (entradas de 12/12 em `analysis_to_review.md`) | Perplexity |
+| Fronteira (T-36) e função de reação (T-37) | 🟢 feitas em 16/12: DESCRITIVO; integradas ao relatório e ao deck | Claude |
+| Revisão independente (T-13) | 🟡 rodada 1 feita em 16/12: 3 A corrigidos; 12 M abertos (`research/methodology_review.md`) | Perplexity → Claude |
 
 ## O que os testes mostram (detalhe em `outputs/tables/t25_hipoteses.md`)
 Todos são **ASSOCIAÇÃO**. Fizemos 18 testes principais (D-025 e D-027: uma família só para H1 a H8, o salário da H5 e o PSI), por isso usamos a correção de Holm (sobe a régua para não confundir sorte com efeito).

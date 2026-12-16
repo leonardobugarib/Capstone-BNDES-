@@ -2,6 +2,55 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-16 · T-36 (fronteira de eficiência), T-37 (função de reação anticíclica), integração no site e correções da T-13
+**Data:** 2026-12-16
+**IDs das tarefas:** T-35 (fechada: D-029 registrada), T-36, T-37, T-13 (rodada 1), T-14/T-15 (site e deck)
+**Decisões usadas:** D-001a, D-005, D-007, D-011, D-013, D-014, D-015, D-022, D-023, D-027, D-028, D-029
+**Commit / branch:** main (`bed03fe` D-029; `a00ad97` T-36; `1308106` T-37 e testes; `14af2fd` site; `918c7a0` T-13)
+**Pedido ao revisor:** (1) conferir se algum texto da T-36 ou da T-37 sugere causa; (2) dizer se a regra de leitura da T-37, fixada antes de rodar, é razoável; (3) rodada 2 da T-13 só sobre os itens M que o Leonardo mandar corrigir.
+
+**O que foi feito**
+1. **D-029** registrada no `DECISIONS.md` (tabela e detalhamento), como aprovada pelo Leonardo em 16/12; T-35 marcada como feita; tabela de decisões do site regenerada (`src/site_percurso.py`).
+2. **T-36** (`src/t36_fronteira.py`): para cada UF, subsídio por R$ 1 mil emprestado (2011–2023, DPMFi, empresas; = 10 × "% do valor, DPMFi" do ranking por UF da T-12b, mesma base no numerador e no denominador) contra o crescimento médio anual de 2010 para 2023 do emprego formal e do PIB real (IPCA). Quadrantes pela mediana das 27 UFs (regra fixada antes: a UF exatamente na mediana fica no lado "barato"/"cresce muito"). Figura `site/figuras/slide_fronteira.png`, tabela `outputs/tables/t36_fronteira.md` (+ `.csv`).
+3. **T-37** (`src/t37_anticiclico.py`): Δln desembolso real da UF em t contra Δln PIB real e Δln emprego em t−1 (e t−1 + t−2), efeitos fixos de UF e de ano. p por wild cluster bootstrap restrito por UF (Webb, 9.999), como na T-10/T-25; IC 95% por bootstrap de pares por UF (1.999). Robustez: PIB em volume, até 2021, sem efeito de ano. Complemento nacional: desembolso total e soma do PIB em volume das UFs, com 2009, 2015–16 e 2020 sombreados. Figura `site/figuras/slide_anticiclico.png`, tabelas `outputs/tables/t37_anticiclico.md`, `t37_anticiclico.csv`, `t37_nacional.csv`.
+4. **Site:** seção "Quando o BNDES empresta?" no relatório, antes do custo fiscal, com as duas figuras e as duas tabelas; deck com slide `.figura` do anticíclico no bloco 2 (depois das eras) e da fronteira no bloco 4 (antes do mapa). Números novos no bloco `ciclo` de `src/site_numeros.py` (e `prev`, para a correção R-09); nada digitado à mão. `src/numeros_finais.py` ganhou T-35, T-36 e T-37 (76 números). `src/README.md` e o notebook de reprodução passaram a incluir `prescritivo`, `t36_fronteira`, `t37_anticiclico` e `site_percurso`.
+5. **T-13:** pergunta com o texto integral dos quatro arquivos (t25, t12, t32, t35) enviada ao `perplexity_reason` (nome do aluno trocado por "o aluno" no que saiu da máquina). Resposta integral em `research/respostas_perplexity/2026-12-16_T13_revisao_resultados.md` (JSON bruto ao lado). Registro com status em `research/methodology_review.md`.
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| T-36: merge subsídio (27 UFs do ranking, sem `IE`) × painel | 27 × 27, nenhuma chave sem par (o script para se faltar) |
+| T-36: R$ por mil = 10 × % do valor da T-12 | igual (teste) |
+| T-36: crescimento médio = (emprego 2023 ÷ 2010)^(1/13) − 1 | igual (teste, SP) |
+| T-37: regressão com dummies recupera coeficiente conhecido em dado simulado | −0,70 (teste) |
+| T-37: N | 540 (27 × 2004–2023); 513 com t−2; 486 até 2021 |
+| T-37: anos de queda da soma do PIB em volume das UFs | 2009, 2015, 2016, 2020 = lista da D-022 (teste) |
+| Ponte T-12 × T-35 (R-08) | R$ 69,65 bi = R$ 4,70 bi (UF `IE`) + R$ 64,95 bi (UFs); resíduo < R$ 1 mil (teste) |
+| Correções da T-13 mudaram números? | Não: `t12_custo_fiscal.csv` e `t32_desempenho.csv` idênticos; `t35_prescritivo.csv` difere em 3e-16 (ponto flutuante) |
+| Testes | 56 passam (`python -m pytest tests`) |
+| Quarto | `quarto render site` sem avisos; nenhuma variável pendente (`?var`) no HTML |
+| Slides novos cabem na tela | conferido no HTML renderizado com o Edge headless em 1280×720 e 1920×1080 (título, figura, rodapé e navegação visíveis) |
+
+**Principais resultados**
+- **T-36 (DESCRITIVO):** "caro e cresce pouco" no emprego e no PIB: **PE, DF, ES e RS**; com o emprego até 2021 e o PIB em volume, ficam PE, ES e RS (DF sai). Medianas: R$ 51,7 por R$ 1 mil; emprego 2,11% a.a.; PIB 2,58% a.a. Correlação de postos custo × crescimento: 0,13 (emprego) e 0,10 (PIB). Não é causa: mostra onde o subsídio merece explicação.
+- **T-37 (DESCRITIVO, função de reação):** pela regra fixada antes de rodar, **não há reação anticíclica clara entre os estados**: PIB t−1 +0,13 (p 0,814; IC −1,04 a +1,20), emprego t−1 −0,50 (p 0,502). Nenhuma robustez com efeito de ano muda isso. **Sem efeito de ano**, PIB t−1 = +2,01 (p 0,002): na média nacional, depois de um ano de PIB fraco o desembolso cresce menos (acompanha o ciclo), mas isso mistura o ciclo com as eras de política. Nacional: 2009 +58% com PIB −0,2%; 2015 −33% e 2016 −48% com PIB −3,6% e −3,3%; 2020 +8% com PIB −3,3%.
+
+**Premissas adotadas**
+- T-36: denominador do subsídio = valor dos contratos com custo calculado (não o desembolso da base mensal); com a base mensal no denominador, Spearman 0,81 com a ordem usada. Crescimento pelo PIB real IPCA (D-007).
+- T-37: o efeito fixo de ano tira o ciclo nacional (pergunta entre estados); o nacional fica no gráfico e na especificação sem efeito de ano. "PIB do Brasil" no gráfico = soma do PIB em volume das UFs (aproximação; confere com a lista de recessões da D-022). Fora da família de Holm (não estava entre as hipóteses registradas).
+- Variações do gráfico nacional em % = exp(Δln) − 1 (2016: −48%, não −65%).
+
+**Falhas / o que não foi feito**
+- **Itens M da T-13 sem correção** (todos de redação, rótulo ou tabela a mais; nenhum muda número): R-01 (linguagem "nulo" × "efeito zero" e ICs na t25), R-02 (H5 "produtividade" é PIB estadual ÷ emprego formal), R-03 (estudo de evento do "PSI" mede exposição a taxa fixa), R-05 ("teto" não é limite superior do líquido), R-06 (manchete do custo como estimativa de subsídio implícito, não gasto observado), R-07 (taxa de desconto explícita e contrato de exemplo mês a mês), R-10 (T-32 principal é nowcast; defasagens 1–4 como previsão ex ante), R-11 ("sinal clássico de sobreajuste" e unidade do SHAP), R-12 (uma janela só; choques comuns de ano), R-13 (objetivo da T-35 atribuído à D-029, não ao nulo), R-14 (banda de absorção em cada linha da T-35), R-16 (alocação por UF no `.md` da T-35).
+- O revisor leu só os relatórios, não o código: a revisão não reproduz estimativas.
+- Os comandos em segundo plano do terminal não rodaram nesta máquina (saíram sem executar); a chamada à Perplexity foi feita em primeiro plano (1 min 42 s).
+- `quarto preview` não foi aberto (sessão sem janela); a conferência visual foi feita no HTML renderizado com o Edge headless.
+
+**Perguntas para o Leonardo**
+1. Quais itens M da T-13 corrigir antes de sexta (18/12)? Recomendo R-05, R-06 e R-13 (só texto, mudam como a banca lê manchetes) e R-10 (um rótulo).
+2. O título do slide anticíclico ("O BNDES não é um seguro automático: foi em 2009, não em 2015–16, e não reage à economia de cada estado") é a mensagem que você quer?
+3. Na fronteira, prefere destacar os 4 estados (PE, DF, ES, RS) ou só os 3 que resistem às conferências?
+---
 ## 2026-12-12 (6) · Insumos do deck (D-028): figuras de slide, números finais e notebook de reprodução
 **Data:** 2026-12-12
 **IDs das tarefas:** T-14/T-15 (insumos), reprodutibilidade
