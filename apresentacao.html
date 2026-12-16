@@ -380,7 +380,7 @@
 <h2>Nenhuma das 9 medidas passa na régua: o crédito não aparece associado a emprego, PIB ou salário</h2>
 <p><span class="bloco">3 · O crédito gera emprego?</span></p>
 
-<img data-src="figuras/slide_coeficientes.png" alt="Efeitos acumulados de nove medidas, todos próximos de zero, com intervalos de 95%." class="r-stretch"><p><span class="legenda">Efeito acumulado com intervalo de 95% (erro agrupado por UF). Régua: correção de Holm para 18 testes; PIB em volume (H2) tem sinal fraco que não passa nela. ASSOCIAÇÃO, não causa. Fonte: Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano (D-005, D-016, D-025, D-027).</span></p>
+<img data-src="figuras/slide_coeficientes.png" alt="Efeitos acumulados de nove medidas, todos próximos de zero, com intervalos de 95%." class="r-stretch"><p><span class="legenda">Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para 18 testes; PIB em volume (H2) tem sinal fraco que não passa nela. ASSOCIAÇÃO, não causa. Fonte: Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano (D-005, D-016, D-025, D-027).</span></p>
 <aside class="notes">
 <p>Emprego +0,00% (p 0,984); PIB +0,09% (p 0,402); salário +0,01%. O PIB em volume tem um sinal fraco (+0,19%, p 0,029) que não passa em Holm (0,431) e cai quando o crédito é medido pelos contratos. Robustez: 0 de 14 testes mudam a conclusão, inclusive com 5.570 municípios. Não encontrar efeito não prova que ele não existe. Se existe, é pequeno demais para aparecer no estado ou no município.</p>
 <style type="text/css">
@@ -439,7 +439,7 @@
 
 <img data-src="figuras/slide_desempenho.png" alt="Erro médio de previsão por modelo para emprego, PIB real e PIB em volume." class="r-stretch"><p><span class="legenda">Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. PREDITIVO, não causal (T-32). Fonte: Painel UF × ano (BNDES, RAIS, IBGE). Modelos: média do estado; linear sem e com BNDES; LightGBM com BNDES.</span></p>
 <aside class="notes">
-<p>Emprego: pelo erro típico (MAE), o BNDES muda o erro em −0,10 p.p., com intervalo que passa por zero; pelo RMSE, que pesa os erros grandes, −0,25 p.p.. A conclusão depende da métrica. PIB: 5% menos erro típico. Este modelo usa o desembolso do próprio ano, então estima o ano corrente. Usando só os quatro anos anteriores (previsão antecipada), a diferença no emprego é −0,08 p.p. (−0,23 a +0,13). O LightGBM se ajusta demais ao treino. A média histórica do estado prevê o PIB melhor que todos.</p>
+<p>Emprego: pelo erro típico (MAE), o BNDES muda o erro em −0,10 p.p., com intervalo que passa por zero; pelo RMSE, que pesa os erros grandes, −0,25 p.p.. A conclusão depende da métrica. PIB: 5% menos erro típico. Este modelo usa o desembolso do próprio ano, então estima o ano corrente. Usando só os quatro anos anteriores (previsão antecipada), a diferença no emprego é −0,08 p.p. (−0,23 a +0,13). O LightGBM erra mais no teste, o que é compatível com sobreajuste. A média histórica do estado prevê o PIB melhor que todos. Vale para uma janela só (teste em 2017–2023); sorteando os anos do teste, o ganho no PIB passa por zero (−0,57 a +0,05).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -595,20 +595,22 @@
 </section>
 <section id="todas-as-hipóteses" class="slide level2" data-visibility="uncounted">
 <h2>Todas as hipóteses</h2>
-<table class="table-striped caption-top">
-<caption>Efeito acumulado = variação em 4 anos para um desembolso de 1% do PIB do estado num ano (PSI: por +10 p.p. de exposição). Todos são ASSOCIAÇÃO.</caption>
+<table class="table-striped caption-top" style="width:100%;">
+<caption>Efeito acumulado = variação no mesmo ano e nos quatro seguintes para um desembolso de 1% do PIB do estado num ano (PSI: por +10 p.p. de exposição à taxa fixa). Um intervalo que inclui o zero quer dizer que o resultado não se distingue de zero, e não que o efeito seja zero. Todos são ASSOCIAÇÃO.</caption>
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Hipótese</th>
 <th>Onde procuramos o efeito</th>
 <th>Efeito acumulado</th>
+<th>Intervalo de 95%</th>
 <th>p (bootstrap)</th>
 <th>p (Holm)</th>
 </tr>
@@ -618,6 +620,7 @@
 <td>H1</td>
 <td>Emprego formal do estado</td>
 <td>+0,00%</td>
+<td>−0,36% a +0,37%</td>
 <td>0,984</td>
 <td>1,000</td>
 </tr>
@@ -625,6 +628,7 @@
 <td>H2</td>
 <td>PIB real do estado (IPCA)</td>
 <td>+0,09%</td>
+<td>−0,16% a +0,34%</td>
 <td>0,402</td>
 <td>1,000</td>
 </tr>
@@ -632,6 +636,7 @@
 <td>H2</td>
 <td>PIB em volume (robustez)</td>
 <td>+0,19%</td>
+<td>+0,06% a +0,32%</td>
 <td>0,029</td>
 <td>0,431</td>
 </tr>
@@ -639,13 +644,15 @@
 <td>H4</td>
 <td>Emprego do setor que recebeu o crédito</td>
 <td>+0,58%</td>
+<td>−0,44% a +1,61%</td>
 <td>0,578</td>
 <td>1,000</td>
 </tr>
 <tr class="odd">
 <td>H5</td>
-<td>PIB por trabalhador</td>
+<td>PIB estadual por trabalhador formal (indicador agregado)</td>
 <td>+0,09%</td>
+<td>−0,41% a +0,59%</td>
 <td>0,721</td>
 <td>1,000</td>
 </tr>
@@ -653,6 +660,7 @@
 <td>H5</td>
 <td>Salário médio mensal real (CEMPRE, 2007–2023)</td>
 <td>+0,01%</td>
+<td>−0,17% a +0,19%</td>
 <td>0,932</td>
 <td>1,000</td>
 </tr>
@@ -660,6 +668,7 @@
 <td>H7</td>
 <td>Emprego: crédito a micro, pequenas e médias</td>
 <td>−1,12%</td>
+<td>−3,13% a +0,89%</td>
 <td>0,275</td>
 <td>1,000</td>
 </tr>
@@ -667,6 +676,7 @@
 <td>H7</td>
 <td>Emprego: crédito a grandes</td>
 <td>+0,05%</td>
+<td>−0,30% a +0,40%</td>
 <td>0,692</td>
 <td>1,000</td>
 </tr>
@@ -674,13 +684,15 @@
 <td>H8</td>
 <td>Emprego no ano de crise (a mais)</td>
 <td>−0,46%</td>
+<td>−1,15% a +0,22%</td>
 <td>0,165</td>
 <td>1,000</td>
 </tr>
 <tr class="even">
 <td>PSI</td>
-<td>Emprego após o fim do PSI</td>
+<td>Emprego após o fim do PSI, pela exposição à taxa fixa (proxy)</td>
 <td>+0,45%</td>
+<td>−0,36% a +1,26%</td>
 <td>0,245</td>
 <td>1,000</td>
 </tr>
