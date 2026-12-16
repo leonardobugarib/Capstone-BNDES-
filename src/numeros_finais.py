@@ -161,14 +161,54 @@ def bloco_distribuicao(L: Lista) -> None:
               F33 + " / painel (botão \"E se o crédito seguisse a população?\")")
 
 
+def bloco_ciclo(L: Lista) -> None:
+    """T-37 (função de reação) e T-36 (fronteira de eficiência), DESCRITIVO."""
+    from src.site_numeros import lista, num
+    from src.t36_fronteira import resumo as resumo36
+    t = pd.read_csv(TAB / "t37_anticiclico.csv")
+    nac = pd.read_csv(TAB / "t37_nacional.csv").set_index("ano")
+    s = "Quando o BNDES empresta? (T-37, slide_anticiclico)"
+    for a in (2009, 2015, 2016, 2020):
+        L.add(s, f"{a}: variação do desembolso real × do PIB em volume (Brasil)",
+              f"{num(nac.loc[a, 'var_desembolso'], 0)}% × {num(nac.loc[a, 'var_pib_volume'], 1)}%", "DESCRITIVO", "outputs/tables/t37_nacional.csv")
+    for e, k, nome in [("t1", "pib_l1", "Reação ao PIB do estado em t−1"), ("t1", "emp_l1", "Reação ao emprego do estado em t−1"),
+                       ("t12", "pib_l1+l2", "Reação ao PIB, t−1 + t−2"), ("sem_ano", "pib_l1", "Reação ao PIB em t−1, sem efeito de ano")]:
+        r = t[(t["espec"] == e) & (t["teste"] == k)].iloc[0]
+        L.add(s, f"{nome} [IC 95%] (p)", f"{num(r['b'])} [{num(r['ic_inf'])}; {num(r['ic_sup'])}] (p {p_(r['p_boot'])})", "DESCRITIVO",
+              f"outputs/tables/t37_anticiclico.csv (`espec = {e}`, `teste = {k}`)")
+    f = pd.read_csv(TAB / "t36_fronteira.csv").set_index("uf")
+    r = resumo36(f)
+    s = "Fronteira de eficiência (T-36, slide_fronteira; 2011–2023, DPMFi)"
+    L.add(s, "Medianas: subsídio por R$ 1 mil; crescimento do emprego; do PIB real",
+          f"R$ {_br(r['mediana_sub'], 1)}; {_br(r['mediana_emp'], 2)}%; {_br(r['mediana_pib'], 2)}%", "DESCRITIVO", "outputs/tables/t36_fronteira.csv")
+    L.add(s, "Caros e crescem pouco no emprego e no PIB", lista(r["ambos"]), "DESCRITIVO", "outputs/tables/t36_fronteira.csv")
+    L.add(s, "Dos quais resistem a emprego até 2021 e PIB em volume", lista(r["firmes"]), "DESCRITIVO", "outputs/tables/t36_fronteira.csv")
+    L.add(s, "Correlação de postos subsídio × crescimento (emprego; PIB)", f"{_br(r['rho_emprego'], 2)}; {_br(r['rho_pib'], 2)}", "DESCRITIVO",
+          "outputs/tables/t36_fronteira.csv")
+
+
+def bloco_prescritivo(L: Lista) -> None:
+    """T-35 (D-029), PRESCRITIVO."""
+    from src.site_numeros import prescritivo_vars
+    v = prescritivo_vars()
+    s = "Para onde o crédito deveria ir? (T-35, slide_prescritivo; 2011–2023, DPMFi)"
+    nomes = {"hoje": "Hoje (observado)", "pop": "Siga a população", "piso_hab": "Menor custo, piso por habitante",
+             "piso_reg": "Menor custo, piso por região (absorção ±100%)"}
+    for k, nome in nomes.items():
+        x = v[k]
+        L.add(s, f"{nome}: subsídio; economia vs. hoje; máx ÷ mín por habitante; fatia do Nordeste",
+              f"{x['subsidio']}; {x['economia']}; {x['razao']}; {x['nordeste']}", "PRESCRITIVO", "outputs/tables/t35_prescritivo.csv")
+
+
 def main() -> int:
     L = Lista()
-    for f in (bloco_dados, bloco_hipoteses, bloco_robustez, bloco_custo, bloco_previsao, bloco_distribuicao):
+    for f in (bloco_dados, bloco_hipoteses, bloco_robustez, bloco_custo, bloco_previsao, bloco_distribuicao, bloco_ciclo,
+              bloco_prescritivo):
         f(L)
     hoje = dt.date.today().strftime("%d/%m/%Y")
     T = ["# Números finais da apresentação", "",
          f"> Gerado por `src/numeros_finais.py` em {hoje}. **Não edite à mão**: rode o script depois de qualquer análise. "
-         "Cada número traz o rótulo (DESCRITIVO, ASSOCIAÇÃO ou PREDITIVO) e o arquivo de onde saiu. "
+         "Cada número traz o rótulo (DESCRITIVO, ASSOCIAÇÃO, PREDITIVO ou PRESCRITIVO) e o arquivo de onde saiu. "
          "p = p-valor do bootstrap por UF; Holm = p corrigido pelo número de testes. Valores em R$ de 2024.", ""]
     secao = None
     for sec, nome, valor, rot, origem in L.linhas:
@@ -177,7 +217,8 @@ def main() -> int:
             secao = sec
         T.append(f"| {nome} | {valor} | {rot} | `{origem}` |" if "`" not in origem else f"| {nome} | {valor} | {rot} | {origem} |")
     T += ["", "## Figuras de slide (D-028)", "", "Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, "
-          "`slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`. Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
+          "`slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` "
+          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(T), encoding="utf-8")
     print(f"ok: {OUT.name} ({len(L.linhas)} números)")

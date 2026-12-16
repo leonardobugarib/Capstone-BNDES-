@@ -1,6 +1,6 @@
 # Números finais da apresentação
 
-> Gerado por `src/numeros_finais.py` em 12/12/2026. **Não edite à mão**: rode o script depois de qualquer análise. Cada número traz o rótulo (DESCRITIVO, ASSOCIAÇÃO ou PREDITIVO) e o arquivo de onde saiu. p = p-valor do bootstrap por UF; Holm = p corrigido pelo número de testes. Valores em R$ de 2024.
+> Gerado por `src/numeros_finais.py` em 16/12/2026. **Não edite à mão**: rode o script depois de qualquer análise. Cada número traz o rótulo (DESCRITIVO, ASSOCIAÇÃO, PREDITIVO ou PRESCRITIVO) e o arquivo de onde saiu. p = p-valor do bootstrap por UF; Holm = p corrigido pelo número de testes. Valores em R$ de 2024.
 
 
 ## Dados
@@ -90,6 +90,37 @@
 | Sul: crédito por habitante; fatia do crédito × fatia da população | R$ 16.852; 24% × 14% | DESCRITIVO | `data/processed/painel_uf_ano.csv (slide_regioes, slide_mapa, painel)` |
 | Sul: se o crédito seguisse a população | −R$ 202 bi (−41%) | DESCRITIVO | `outputs/tables/t33_painel_dados.csv / painel (botão "E se o crédito seguisse a população?")` |
 
+## Quando o BNDES empresta? (T-37, slide_anticiclico)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| 2009: variação do desembolso real × do PIB em volume (Brasil) | +58% × −0,2% | DESCRITIVO | `outputs/tables/t37_nacional.csv` |
+| 2015: variação do desembolso real × do PIB em volume (Brasil) | −33% × −3,6% | DESCRITIVO | `outputs/tables/t37_nacional.csv` |
+| 2016: variação do desembolso real × do PIB em volume (Brasil) | −48% × −3,3% | DESCRITIVO | `outputs/tables/t37_nacional.csv` |
+| 2020: variação do desembolso real × do PIB em volume (Brasil) | +8% × −3,3% | DESCRITIVO | `outputs/tables/t37_nacional.csv` |
+| Reação ao PIB do estado em t−1 [IC 95%] (p) | +0,13 [−1,04; +1,20] (p 0,814) | DESCRITIVO | outputs/tables/t37_anticiclico.csv (`espec = t1`, `teste = pib_l1`) |
+| Reação ao emprego do estado em t−1 [IC 95%] (p) | −0,50 [−2,12; +2,02] (p 0,502) | DESCRITIVO | outputs/tables/t37_anticiclico.csv (`espec = t1`, `teste = emp_l1`) |
+| Reação ao PIB, t−1 + t−2 [IC 95%] (p) | −1,10 [−2,69; +0,43] (p 0,215) | DESCRITIVO | outputs/tables/t37_anticiclico.csv (`espec = t12`, `teste = pib_l1+l2`) |
+| Reação ao PIB em t−1, sem efeito de ano [IC 95%] (p) | +2,01 [+0,98; +3,05] (p 0,002) | DESCRITIVO | outputs/tables/t37_anticiclico.csv (`espec = sem_ano`, `teste = pib_l1`) |
+
+## Fronteira de eficiência (T-36, slide_fronteira; 2011–2023, DPMFi)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Medianas: subsídio por R$ 1 mil; crescimento do emprego; do PIB real | R$ 51,7; 2,11%; 2,58% | DESCRITIVO | `outputs/tables/t36_fronteira.csv` |
+| Caros e crescem pouco no emprego e no PIB | PE, DF, ES e RS | DESCRITIVO | `outputs/tables/t36_fronteira.csv` |
+| Dos quais resistem a emprego até 2021 e PIB em volume | PE, ES e RS | DESCRITIVO | `outputs/tables/t36_fronteira.csv` |
+| Correlação de postos subsídio × crescimento (emprego; PIB) | 0,13; 0,10 | DESCRITIVO | `outputs/tables/t36_fronteira.csv` |
+
+## Para onde o crédito deveria ir? (T-35, slide_prescritivo; 2011–2023, DPMFi)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Hoje (observado): subsídio; economia vs. hoje; máx ÷ mín por habitante; fatia do Nordeste | R$ 65 bi; R$ 0 bi; 11; 15% | PRESCRITIVO | `outputs/tables/t35_prescritivo.csv` |
+| Siga a população: subsídio; economia vs. hoje; máx ÷ mín por habitante; fatia do Nordeste | R$ 66 bi; −R$ 1 bi; 1; 27% | PRESCRITIVO | `outputs/tables/t35_prescritivo.csv` |
+| Menor custo, piso por habitante: subsídio; economia vs. hoje; máx ÷ mín por habitante; fatia do Nordeste | R$ 59 bi; R$ 6 bi; 6; 19% | PRESCRITIVO | `outputs/tables/t35_prescritivo.csv` |
+| Menor custo, piso por região (absorção ±100%): subsídio; economia vs. hoje; máx ÷ mín por habitante; fatia do Nordeste | R$ 58 bi; R$ 7 bi; 3; 27% | PRESCRITIVO | `outputs/tables/t35_prescritivo.csv` |
+
 ## Figuras de slide (D-028)
 
-Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`. Painel: `site/painel.html` (`src/t33_painel.py`).
+Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`). Painel: `site/painel.html` (`src/t33_painel.py`).

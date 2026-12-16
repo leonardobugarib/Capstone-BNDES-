@@ -11,7 +11,7 @@ refazer uma análise. Este script lê as tabelas geradas pelo pipeline e escreve
 
 Rode de novo sempre que um resultado mudar. Depois: `quarto render site`.
 
-Insumos: `outputs/tables/` (t10, t11, t12, t25, t31) e `data/processed/painel_uf_ano.csv`.
+Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t35, t36, t37) e `data/processed/painel_uf_ano.csv`.
 Uso: python -m src.site_numeros
 """
 
@@ -163,6 +163,62 @@ def tabela_prescritivo() -> str:
     return "\n".join(L) + "\n\n: Fatia de cada região no crédito, 2011–2023, em quatro políticas. PRESCRITIVO (T-35, D-029). {.striped}\n"
 
 
+def lista(xs: list[str]) -> str:
+    """['PE', 'DF', 'ES'] -> 'PE, DF e ES'."""
+    xs = list(xs)
+    return "nenhum" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " e " + xs[-1]
+
+
+def num(x: float, casas: int = 2) -> str:
+    """Número com sinal explícito (+0,13; −0,50)."""
+    return ("−" if x < 0 else "+") + _br(abs(x), casas)
+
+
+def ciclo_vars() -> dict:
+    """Números da T-36 (fronteira de eficiência) e da T-37 (função de reação), para o site e o deck."""
+    from src.t36_fronteira import resumo as resumo36
+    f = pd.read_csv(TAB / "t36_fronteira.csv").set_index("uf")
+    r36 = resumo36(f)
+    t = pd.read_csv(TAB / "t37_anticiclico.csv")
+    nac = pd.read_csv(TAB / "t37_nacional.csv").set_index("ano")
+
+    def coef(e: str, k: str) -> dict:
+        r = t[(t["espec"] == e) & (t["teste"] == k)].iloc[0]
+        return {"b": num(r["b"]), "p": p(r["p_boot"]), "ic": f"{num(r['ic_inf'])} a {num(r['ic_sup'])}"}
+
+    v = {"fronteira": {"ambos": lista(r36["ambos"]), "n_ambos": str(len(r36["ambos"])), "firmes": lista(r36["firmes"]),
+                       "sai": lista(sorted(set(r36["ambos"]) - set(r36["firmes"]))),
+                       "mediana_sub": "R$ " + _br(r36["mediana_sub"], 0), "mediana_emp": _br(r36["mediana_emp"], 1) + "%",
+                       "mediana_pib": _br(r36["mediana_pib"], 1) + "%", "rho_emp": _br(r36["rho_emprego"], 2),
+                       "rho_pib": _br(r36["rho_pib"], 2), "uf_max": f.index[0], "sub_max": "R$ " + _br(f["sub_mil"].iloc[0], 0)},
+         "reacao": {"pib": coef("t1", "pib_l1"), "emp": coef("t1", "emp_l1"), "pib12": coef("t12", "pib_l1+l2"),
+                    "emp12": coef("t12", "emp_l1+l2"), "sem_ano": coef("sem_ano", "pib_l1")}}
+    for a in (2009, 2015, 2016, 2020):
+        v[f"a{a}"] = {"desembolso": num(nac.loc[a, "var_desembolso"], 0) + "%", "pib": num(nac.loc[a, "var_pib_volume"], 1) + "%"}
+    return v
+
+
+def tabela_fronteira() -> str:
+    from src.t36_fronteira import QUADRANTES
+    f = pd.read_csv(TAB / "t36_fronteira.csv")
+    L = ["| Quadrante | Emprego formal | PIB real (IPCA) |", "|---|---|---|"]
+    for q in QUADRANTES:
+        L.append(f"| {q} | {', '.join(f.loc[f['quad_emprego'] == q, 'uf']) or '—'} | {', '.join(f.loc[f['quad_pib'] == q, 'uf']) or '—'} |")
+    return "\n".join(L) + ("\n\n: Estados em cada quadrante, 2011–2023 (ordem decrescente de subsídio por R$ 1 mil). "
+                           "Régua = mediana das 27 UFs. DESCRITIVO (T-36). {.striped}\n")
+
+
+def tabela_anticiclico() -> str:
+    t = pd.read_csv(TAB / "t37_anticiclico.csv")
+    nomes = {"pib_l1": "PIB real do estado, t−1", "emp_l1": "Emprego do estado, t−1", "pib_l1+l2": "PIB real, t−1 + t−2",
+             "emp_l1+l2": "Emprego, t−1 + t−2", "vol_l1": "PIB em volume, t−1"}
+    L = ["| Especificação | Coeficiente | Estimativa | p (bootstrap) | IC 95% |", "|---|---|---|---|---|"]
+    for _, r in t.iterrows():
+        L.append(f"| {r['descricao']} | {nomes.get(r['teste'], r['teste'])} | {num(r['b'])} | {p(r['p_boot'])} | {num(r['ic_inf'])} a {num(r['ic_sup'])} |")
+    return "\n".join(L) + ("\n\n: Variação do desembolso real do estado contra a economia do estado no(s) ano(s) anterior(es). Negativo = seguro "
+                           "(anticíclico); positivo = acompanha o ciclo. Efeitos fixos de UF e de ano, salvo onde indicado. DESCRITIVO (T-37). {.striped}\n")
+
+
 def atualiza_bloco_yaml(chave: str, bloco: dict) -> None:
     """Substitui (ou acrescenta) um bloco de primeiro nível em _variables.yml sem refazer o resto.
 
@@ -245,11 +301,13 @@ def main() -> int:
     (SITE / "figuras").mkdir(parents=True, exist_ok=True)
     v = variaveis()
     v["presc"] = prescritivo_vars()
+    v["ciclo"] = ciclo_vars()
     cab = ["# Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.", ""]
     (SITE / "_variables.yml").write_text("\n".join(cab + para_yaml(v)) + "\n", encoding="utf-8")
     for nome, txt in (("tabela_hipoteses.md", tabela_hipoteses()), ("tabela_robustez.md", tabela_robustez()),
                       ("tabela_custo.md", tabela_custo()), ("tabela_regioes.md", tabela_regioes()),
-                      ("tabela_prescritivo.md", tabela_prescritivo())):
+                      ("tabela_prescritivo.md", tabela_prescritivo()), ("tabela_fronteira.md", tabela_fronteira()),
+                      ("tabela_anticiclico.md", tabela_anticiclico())):
         (GER / nome).write_text(txt, encoding="utf-8")
     for fig in FIGS_SITE:
         shutil.copy2(FIG / fig, SITE / "figuras" / fig)

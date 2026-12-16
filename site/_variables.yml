@@ -1,6 +1,6 @@
 # Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.
 
-gerado: "12/12/2026"
+gerado: "16/12/2026"
 tlp:
   primeiro_estagio: "+2,2%"
   p: "0,842"
@@ -138,3 +138,49 @@ presc:
     razao: "3"
     nordeste: "27%"
     sul: "14%"
+ciclo:
+  fronteira:
+    ambos: "PE, DF, ES e RS"
+    n_ambos: "4"
+    firmes: "PE, ES e RS"
+    sai: "DF"
+    mediana_sub: "R$ 52"
+    mediana_emp: "2,1%"
+    mediana_pib: "2,6%"
+    rho_emp: "0,13"
+    rho_pib: "0,10"
+    uf_max: "AP"
+    sub_max: "R$ 164"
+  reacao:
+    pib:
+      b: "+0,13"
+      p: "0,814"
+      ic: "−1,04 a +1,20"
+    emp:
+      b: "−0,50"
+      p: "0,502"
+      ic: "−2,12 a +2,02"
+    pib12:
+      b: "−1,10"
+      p: "0,215"
+      ic: "−2,69 a +0,43"
+    emp12:
+      b: "−0,94"
+      p: "0,575"
+      ic: "−6,33 a +1,80"
+    sem_ano:
+      b: "+2,01"
+      p: "0,002"
+      ic: "+0,98 a +3,05"
+  a2009:
+    desembolso: "+58%"
+    pib: "−0,2%"
+  a2015:
+    desembolso: "−33%"
+    pib: "−3,6%"
+  a2016:
+    desembolso: "−48%"
+    pib: "−3,3%"
+  a2020:
+    desembolso: "+8%"
+    pib: "−3,3%"
