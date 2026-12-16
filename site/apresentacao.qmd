@@ -92,6 +92,35 @@ Três perguntas: (1) o crédito anda junto com mais emprego e PIB? (2) quanto cu
 Deixar claro desde já a disciplina dos rótulos. Isso protege contra a pergunta "isso é causal?".
 :::
 
+## A literatura acha efeito nas pequenas e zero nas grandes. E no total?
+
+[1 · Problema e objetivo]{.bloco}
+
+::: cartoes
+::: cartao
+**Firmas pequenas: efeito positivo**
+[+1,4% a +5,8% de empregos em MPME com Cartão, Finame e Automático (avaliações do BNDES, IPEA e Sebrae).]{.d}
+:::
+::: cartao
+**Grandes empresas: efeito nulo**
+[O BNDES financia quem se financiaria de outra forma (Lazzarini et al., 2015; Bonomo, Brito e Martins, 2015).]{.d}
+:::
+::: {.cartao .laranja}
+**Agregado: quase ninguém mediu**
+[Só 2 estudos agregados em 48 revisados; R$ 0,46 de investimento novo por R$ 1 emprestado (Barboza e Vasconcelos, 2019).]{.d}
+:::
+::: {.cartao .laranja}
+**Custo: ninguém fechou a conta**
+[Nenhum dos 48 estudos faz custo-benefício completo (Barboza et al., 2023).]{.d}
+:::
+:::
+
+[É nesse espaço vazio que este projeto entra: todos os estados, duas décadas, custo contrato a contrato.]{.fonte}
+
+::: notes
+Barboza, Pessoa, Roitman e Ribeiro (2023), Brazilian Journal of Political Economy: revisão sistemática de 48 estudos causais. Se a banca perguntar "mas há estudos que acham efeito": sim, em firmas pequenas; as grandes levam a maior parte do dinheiro e não mostram efeito. O nosso nulo é o que se espera no total do estado.
+:::
+
 ## Quatro bases públicas, cruzadas por estado e ano
 
 [2 · Dados e análise exploratória]{.bloco}

@@ -1,17 +1,60 @@
-# Revisão de Literatura
-> Responsável: Perplexity. Toda afirmação precisa de um ID de fonte do `source_register.csv` ou de citação completa com URL.
-> Separe: **Fato** (o que a fonte diz) / **Interpretação** / **Relevância para nós**.
+# Revisão de Literatura: o que já se sabe sobre os efeitos do BNDES
 
-## 1. Efeitos do BNDES sobre o emprego
-| Artigo | Método | Dados / período | Principal resultado | Relevância |
+> Preenchida em 16/12/2026 (Claude, a pedido do Leonardo), com busca direta nas fontes. Separação: **Fato** (o que a fonte diz) / **Leitura** (o que isso significa para nós). Cada estudo tem URL. A revisão independente do Perplexity (T-13) deve conferir esta página.
+
+## Resumo em cinco linhas
+
+1. No nível da **firma**, o crédito do BNDES a **micro, pequenas e médias empresas** (Cartão BNDES, Finame, BNDES Automático) tem efeito positivo e repetido sobre emprego e investimento, da ordem de **+1,4% a +5,8% de empregos** em relação a firmas parecidas sem apoio.
+2. No nível da firma, para **grandes empresas** (operações não automáticas, Finem, empresas de capital aberto), o efeito é **nulo** na maioria dos estudos: o BNDES financia quem conseguiria crédito de outra forma.
+3. No nível **agregado** (município, estado, país), há **poucos estudos**, e os que existem encontram efeitos pequenos, mistos ou concentrados em casos específicos (usinas, parques eólicos); a revisão sistemática mais recente conta só dois estudos agregados em 48.
+4. Nenhum dos 48 estudos faz análise **custo-benefício** completa; só um estima o custo do apoio. O custo fiscal oficial (Tesouro) acumulado de 2008 a 2025 é de **R$ 373 bi** atualizados.
+5. **Leitura para o Capstone:** um efeito positivo e pequeno em firmas pequenas, com efeito nulo nas grandes (que levam a maior parte do dinheiro), é compatível com um efeito **invisível no total do estado**. O nosso nulo não contradiz a literatura; ele mostra o que ela já sugeria no nível em que a política é decidida.
+
+## 1. Efeitos do BNDES sobre o emprego (nível da firma)
+
+| Estudo | Método | Dados / período | Resultado principal | Leitura para nós |
 |---|---|---|---|---|
+| Barboza, Pessoa, Roitman & Ribeiro (2023), "What have we learned about national development banks? Evidence from Brazil", *Brazilian Journal of Political Economy* 43(3). [SciELO](https://www.scielo.br/j/rep/a/hxMy6FsPF4SncsJ5tTXHpVr/?lang=en) | Revisão sistemática de 48 estudos causais (de 70 mapeados) | Emprego: 7 estudos | **Fato:** em firmas financiadas, Ribeiro & De Negri (2009), Coelho & De Negri (2010), Maffioli et al. (2017) e Tabajara (2019) são positivos; Gonçalves (2013), sobre financiamento não automático a firmas maiores, é **nulo**. A evidência favorável é mais forte nos instrumentos não restritos a grandes empresas. | É a referência que a banca pode conhecer. Confirma: efeito em MPME, nulo em grandes. |
+| BNDES/Sebrae, "Avaliação do impacto de instrumentos de apoio do BNDES e do Sebrae a micro e pequenas empresas". [PDF](https://api-lai.sebrae.com.br/ArquivosPortalLai/Comum/Programas,%20Projetos%20e%20Resultados/Avaliacao-Impacto-BNDES+SEBRAE.pdf) | Pareamento + diferenças em diferenças | MPE, Cartão BNDES, Automático, Finame | **Fato:** apoio isolado do BNDES: **+4,6% a +5,8% de empregos** na primeira abordagem; **+1,4% a +2,6%** na abordagem mais exigente. | A ordem de grandeza do efeito firma a firma é de poucos pontos percentuais. |
+| Martini, Maciel, Neves & Machado (IPEA/BNDES), "Assessment of BNDES credit products in the 2008–2015 period". [IPEA](https://repositorio.ipea.gov.br/bitstreams/09369d46-c319-46ed-ab11-1dd2095f79cd/download) | Pareamento por escore de propensão + diferenças em diferenças | Cartão, Finame, Automático, Finem; 2008–2015 (expansão do banco) | **Fato:** efeitos positivos em investimento, emprego e receita; mais fortes nos produtos de aquisição isolada de bens (Cartão e Finame). | A própria avaliação do BNDES acha efeito nas linhas automáticas, não no Finem (grandes projetos). |
+| Grimaldi et al. (2018), "Uma solução automatizada para avaliações quantitativas de impacto: primeiros resultados do MARVIm", BNDES Textos para Discussão 128. [PDF](https://core.ac.uk/download/335072005.pdf) | Pareamento + diferenças em diferenças automatizado | MPME, Finame e Cartão; base Serasa | **Fato:** efeitos sobre faturamento, emprego e investimento das MPME apoiadas. | Mesma direção. |
+| Silva, Saccaro & Faciroli (IPEA, 2026), "Efeito do Programa BNDES Giro no nível de emprego de firmas de micro, pequeno e médio porte", TD 3177. [IPEA](https://repositorio.ipea.gov.br/server/api/core/bitstreams/4d6a102f-682d-499f-8739-6c90b96c86d2/content) | Avaliação de impacto | BNDES Giro, 2017–2018, MPME | Estudo recente sobre capital de giro e emprego em MPME. | Mostra que a literatura continua no nível da firma e nas MPME. |
+| Favro et al., "Efeito do crédito do BNDES para a geração de empregos agroindustriais no Brasil", *Rev. Econ. Sociol. Rural*. [SciELO](https://www.scielo.br/j/resr/a/6d58wVZnt9ps78hTGRXBBvN/) | PSM + DID, microdados RAIS × BNDES | Agroindústria, 2008–2010 | **Fato:** efeito positivo e significativo no crescimento do emprego das firmas financiadas. | Firma, setor específico. |
+| Lazzarini, Musacchio, Bandeira-de-Mello & Marcon (2015), "What do state-owned development banks do? Evidence from BNDES, 2002–09", *World Development* 66. [Harvard DASH](https://dash.harvard.edu/bitstream/1/15786565/1/lazzarini,musacchio,bandeira-de-mello,marcon_what-do-development-banks-do.pdf) | Painel de empresas de capital aberto | 2002–2009 | **Fato:** empréstimos e participações do BNDES **não têm efeito consistente** sobre desempenho e investimento das firmas, exceto redução de despesa financeira pelo subsídio; o BNDES **subsidia firmas que poderiam se financiar de outras fontes**. | O principal estudo "nulo", de autor do Insper. Grandes empresas: sem efeito. |
+| Bonomo, Brito & Martins (2015), "The after crisis government-driven credit expansion in Brazil: a firm level analysis", *JIMF* 55. [EconPapers](https://econpapers.repec.org/RePEc:eee:jimfin:v:55:y:2015:i:c:p:111-134); [BCB WP 378](https://www.bcb.gov.br/pec/wps/ingl/wps378.pdf) | Painel de ~1 milhão de firmas, 2004–2012 | Crédito direcionado pós-crise (PSI) | **Fato:** firmas **maiores, mais antigas e menos arriscadas** foram as que mais se beneficiaram; efeito sobre investimento **insignificante** para empresas de capital aberto. | Explica o nosso nulo: a maior parte do dinheiro foi para quem não precisava. |
 
-## 2. Efeitos do BNDES sobre PIB / produtividade / investimento
+## 2. Efeitos sobre PIB, investimento e crescimento regional (nível agregado)
 
-## 3. Custo fiscal do BNDES (subsídios, empréstimos do Tesouro)
+| Estudo | Método | Unidade / período | Resultado principal | Leitura para nós |
+|---|---|---|---|---|
+| Barboza et al. (2023), revisão citada acima | Revisão | 9 estudos de PIB, "mostly regional or municipal" | **Fato:** Barbosa-Filho (2011) acha efeito **nulo no Nordeste**; Zanchi (2019) é misto (indireto positivo, direto nulo); Wegelin (2014) estima **R$ 0,29 de PIB por R$ 1 desembolsado**; Martini et al. (2018), parques eólicos, +7,1% a +9,4% no PIB per capita municipal. **Só dois estudos são agregados** (Maitino 2018; Barboza & Vasconcelos 2019). | Agregado é o espaço vazio da literatura. É onde o Capstone entra. |
+| Barboza & Vasconcelos (2019), "Measuring the aggregate effects of the Brazilian Development Bank on investment", *NAJEF* 47. [EconPapers](https://econpapers.repec.org/RePEc:eee:ecofin:v:47:y:2019:i:c:p:223-236) | VAR bayesiano grande, dados nacionais | Brasil, 2002–2016 | **Fato:** efeito positivo e significativo sobre o investimento agregado, **menor do que esperam os entusiastas**, com evidência de **substituição de fontes**: **R$ 0,46 de investimento adicional por R$ 1 emprestado** (R$ 0,73 no Finame). Os autores perguntam se o banco poderia usar os recursos com mais eficiência. | Um real emprestado vira menos de meio real de investimento novo. Com efeito no emprego menor ainda, o agregado por estado fica abaixo do que 27 observações conseguem detectar. |
+| Wegelin (2014), "O impacto da política de crédito do BNDES no desenvolvimento econômico e social dos municípios brasileiros", 1º lugar Prêmio Tesouro Nacional. [PDF](https://premios.tesouro.gov.br/stn2014/monografias/STN_Tema2_1lugar.pdf) | Painel de municípios, 2000–2012 | Município | Efeito positivo sobre PIB e PIB per capita dos municípios tratados; **R$ 0,29 de PIB por R$ 1**. | Único estudo com algum custo; efeito pequeno. |
+| "Lending and regional growth in Brazil: the development bank BNDES versus private and public banks", *Estudos Econômicos* (USP). [SciELO](https://www.scielo.br/j/ee/a/6jG7x98h68WyTC4VGNmvSnj/) | GMM sistêmico, painel de municípios | 2007–2016 | **Fato:** o crédito livre dos **bancos comerciais públicos** tem o maior efeito sobre o PIB per capita municipal, concentrado nos municípios mais populosos; o resumo descreve a atuação do BNDES como **não cíclica**. (Página completa não pôde ser lida; conferir na T-13.) | O estudo mais próximo do nosso desenho (painel regional) não coloca o BNDES como o crédito que mais move o PIB local. |
+| Revista Econômica do Nordeste, BNB e Desenbahia nos municípios da Bahia, 2010–2018. [BNB](https://bnb.gov.br/revista/ren/article/download/1616/2209/10532) | Painel municipal | Bahia | Efeitos positivos sobre emprego por estabelecimento; heterogêneos no semiárido. | Bancos regionais, não BNDES; mostra que o efeito local existe quando o crédito é pequeno e local. |
 
-## 4. Métodos para efeitos regionais de política de crédito
+## 3. Custo fiscal
 
-## 5. Lacunas que nosso Capstone pode preencher
+| Fonte | O que diz | Leitura para nós |
+|---|---|---|
+| Tesouro Nacional, "Boletim de Subsídios do Tesouro Nacional no âmbito do PSI e dos empréstimos ao BNDES", 3º bimestre de 2025, Tabela I. [PDF](https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/52599_1721972/Boletim%20de%20Subs%C3%ADdios%20do%20Tesouro%20Nacional%20ao%20BNDES%20e%20a%20FINEP%20-%203%C2%BA%20Bimestre%202025.pdf) | **Fato:** acumulado 2008–2025, atualizado pelo IPCA: **R$ 109 bi** de subsídios financeiros (equalização do PSI) + **R$ 264 bi** de subsídios creditícios (empréstimos da União ao BNDES abaixo do custo da DPMFi) = **R$ 373 bi**. A equalização do PSI vai até 2041. Em 2024 o subsídio creditício caiu a R$ 1,05 bi/ano. | É a régua oficial. Mede outro elo (União → BNDES); o nosso mede BNDES → empresa. Ordens de grandeza compatíveis (nosso R$ 220 bi oficiais em 2011–2023 na calibração). |
+| Barboza et al. (2023) | **Fato:** nenhum dos 48 estudos faz custo-benefício completo; só Wegelin (2014) estima o custo do apoio. Os autores pedem avaliações de custo-benefício e desenhos de avaliação desde o início. | É exatamente o que o Capstone faz (custo contrato a contrato) e recomenda (avaliação desenhada desde o início). |
+| Lazzarini et al. (2015) | **Fato:** o único efeito consistente nas firmas de capital aberto é a redução de despesa financeira (o subsídio vira lucro). | O subsídio chegou às grandes como transferência, não como investimento novo. |
 
-## Perguntas em aberto para o Leonardo
+## 4. Métodos usados pela literatura
+
+- **Firma:** pareamento por escore de propensão + diferenças em diferenças (BNDES, IPEA, Sebrae); painel de firmas com efeitos fixos (Lazzarini; Bonomo); regressão descontínua (Sztutman & Aldrighi 2019, único caso); nenhum experimento aleatório.
+- **Agregado:** painel de municípios com efeitos fixos ou GMM (Wegelin; *Estudos Econômicos*); VAR bayesiano nacional (Barboza & Vasconcelos).
+- **Modelo de efeitos econômicos do BNDES** (insumo-produto): o banco publica "empregos gerados ou mantidos" por desembolso para ativos fixos ([BNDES, 2014–2022](https://web.bndes.gov.br/bib/jspui/bitstream/1408/23485/1/PRFol_215955_Emprego.pdf)). É uma conta de multiplicadores que **assume** que todo o investimento é adicional; Barboza & Vasconcelos mostram que menos da metade é.
+
+## 5. Como o nosso resultado conversa com a literatura
+
+- **Não há contradição.** A literatura acha efeito em MPME e nulo em grandes. As grandes levam a maior parte do dinheiro. Um efeito positivo pequeno numa fatia pequena do crédito, somado a zero na fatia grande, dá um total por estado perto de zero. É o que encontramos, com 18 testes e 5.570 municípios.
+- **O que a literatura não tinha:** (a) um painel de todos os estados por duas décadas, com rótulo honesto de associação; (b) o custo fiscal contrato a contrato, em três cenários, calibrado contra o Tesouro; (c) a distribuição regional por habitante; (d) um modelo prescritivo que não depende de um efeito que não existe.
+- **Para que serve o BNDES, então?** A literatura dá três respostas defensáveis: (1) alivia restrição de crédito de **empresas pequenas**, com efeito real; (2) sustenta o **investimento agregado** em parte (R$ 0,46 por R$ 1), substituindo fontes privadas no resto; (3) **transfere renda** para grandes empresas via despesa financeira menor. A pergunta que o Capstone deixa para a banca: as respostas 2 e 3 valem R$ 373 bi?
+
+## Perguntas em aberto
+
+1. Ler o texto completo de *Estudos Econômicos* (GMM municipal) e confirmar o coeficiente do BNDES. (T-13)
+2. Conferir se há estudo com painel **estadual** (UF × ano) publicado; nesta busca não apareceu nenhum.
+3. Maitino (2018) e Zanchi (2019): localizar e resumir (citados na revisão de Barboza et al.).

@@ -28,6 +28,16 @@ Este projeto testa essa justificativa com dados públicos, em duas partes que **
 
 A razão "custo por emprego gerado" não é calculada. Com efeito estimado em zero, ela não tem sentido; e as duas réguas medem coisas diferentes (desembolso por estado × contrato).
 
+# O que a literatura já sabia
+
+Quarenta e oito estudos causais sobre o BNDES foram revisados por Barboza, Pessoa, Roitman e Ribeiro (2023). O que eles mostram, em três linhas:
+
+- **Em firmas pequenas e médias** (Cartão BNDES, Finame, BNDES Automático), o crédito tem efeito positivo e repetido: de +1,4% a +5,8% de empregos em relação a firmas parecidas sem apoio (avaliações do BNDES, IPEA e Sebrae).
+- **Em grandes empresas**, o efeito é nulo: o BNDES financia quem conseguiria crédito de outra forma (Lazzarini et al., 2015, *World Development*; Bonomo, Brito e Martins, 2015, *JIMF*). No agregado, cada R$ 1 emprestado vira R$ 0,46 de investimento novo (Barboza e Vasconcelos, 2019).
+- **No nível agregado** (município, estado, país), há pouquíssimos estudos, nenhum faz custo-benefício completo, e os autores pedem exatamente isso: contas de custo e avaliações desenhadas desde o início.
+
+O nosso resultado nulo **não contradiz** essa literatura. Um efeito pequeno numa fatia pequena do crédito, somado a zero na fatia grande, dá um total por estado perto de zero. O que o Capstone acrescenta é o que faltava: o painel de todos os estados, o custo contrato a contrato e a distribuição regional. A revisão completa, com as fontes, está em [`research/literature_review.md`](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/research/literature_review.md).
+
 # Dados
 
 | Base | O que usamos | Fonte |

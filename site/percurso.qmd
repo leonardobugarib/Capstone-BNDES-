@@ -32,6 +32,10 @@ Um projeto honesto muda de rumo quando os dados mandam. Três mudanças importan
 - **Dados brutos intocados**, com data de download e soma de verificação (`outputs/tables/download_manifest.csv`).
 - **Testes automáticos** em `tests/` para cada script de análise.
 
+## Literatura
+
+O que já se sabia antes de começarmos, e como o nosso resultado conversa com isso, está em [`research/literature_review.md`](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/research/literature_review.md) e resumido no [relatório](relatorio.qmd#o-que-a-literatura-já-sabia).
+
 ## Fontes
 
 {{< include _gerado/tabela_fontes.md >}}
