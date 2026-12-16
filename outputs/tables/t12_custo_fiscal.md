@@ -1,6 +1,6 @@
 # T-12: custo fiscal (subsídio implícito) dos contratos do BNDES, 2002 a 2023
 
-> Gerado por `src/fiscal_cost.py` em 2026-12-12. **DESCRITIVO**: uma estimativa contábil de quanto o crédito do BNDES custou ao Tesouro, não um efeito causal. Regras: D-001, D-001a (três cenários sempre juntos), D-004, D-007, D-011, D-014 e D-023. Análise separada do modelo de emprego (D-011): aqui não há razão custo por emprego. **Atualizado na T-12b (D-027):** TJ462 entra como TJLP + 1% a.a. e o custo do contrato é o indexador **somado** aos juros; a seção 0 mostra o que mudou.
+> Gerado por `src/fiscal_cost.py` em 2026-12-16. **DESCRITIVO**: uma estimativa contábil de quanto o crédito do BNDES custou ao Tesouro, não um efeito causal. Regras: D-001, D-001a (três cenários sempre juntos), D-004, D-007, D-011, D-014 e D-023. Análise separada do modelo de emprego (D-011): aqui não há razão custo por emprego. **Atualizado na T-12b (D-027):** TJ462 entra como TJLP + 1% a.a. e o custo do contrato é o indexador **somado** aos juros; a seção 0 mostra o que mudou.
 
 ## Resumo em uma tela
 
@@ -146,7 +146,7 @@ Leitura: o subsídio se concentra em 2009 a 2015 (PSI, taxa fixa baixa, e TJLP b
 
 ## 3. Por indexador (2011–2023)
 
-Onde está o subsídio. Taxa fixa (PSI) e TJLP eram bem mais baratas que o custo do Tesouro; a TLP foi desenhada para acompanhar o custo de mercado (por isso, no cenário NTN-B, o subsídio da TLP fica perto de zero, como a D-001a previa).
+Onde está o subsídio. Taxa fixa (PSI) e TJLP eram bem mais baratas que o custo do Tesouro. A TLP foi desenhada para acompanhar o custo de mercado (a NTN-B). Por isso, no cenário NTN-B, o subsídio da TLP **sem o spread** (só o indexador contra a NTN-B) fica perto de zero (−R$ 1,3 bi), como a D-001a previa. **Com o spread** (a margem de risco e de trabalho do banco, somada à TLP), o contrato cobra mais que a NTN-B e o subsídio fica negativo: −R$ 29,8 bi (−14,3% do valor). Revisão T-13 (R-04), 16/12.
 
 | Indexador | Desembolsado (R$ bi) | Subsídio DPMFi (R$ bi) | Subsídio Selic (R$ bi) | Subsídio NTN-B (R$ bi) | % do valor, DPMFi | % Selic | % NTN-B | Taxa média do contrato (% a.a.) |
 |---|---|---|---|---|---|---|---|---|

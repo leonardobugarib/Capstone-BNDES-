@@ -180,7 +180,7 @@ O edital pede o **desempenho** do modelo. Com um efeito estimado em zero, a perg
 
 ![Erro de previsão por modelo, teste 2017–2023.](figuras/slide_desempenho.png){fig-alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume. Incluir o BNDES reduz pouco o erro; a média do estado prevê o PIB melhor que todos."}
 
-Incluir o crédito do BNDES reduz o erro de previsão do emprego em cerca de 0,1 ponto percentual, com intervalo que passa por zero, e no máximo 5% no PIB. O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em `outputs/tables/t32_desempenho.md`.
+No emprego, a resposta depende da métrica. Pelo erro típico (MAE), incluir o crédito do BNDES muda o erro em {{< var prev.emp_mae >}} (intervalo de {{< var prev.emp_mae_ic >}}, que passa por zero). Pelo RMSE, que pesa mais os erros grandes, a mudança é {{< var prev.emp_rmse >}} (intervalo de {{< var prev.emp_rmse_ic >}}): o BNDES ajuda a evitar alguns erros grandes, mas não o erro típico. No PIB real, o erro típico cai {{< var prev.pib_mae_pct >}} ({{< var prev.pib_mae >}}). O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em `outputs/tables/t32_desempenho.md`.
 
 ## Para onde o crédito deveria ir? (PRESCRITIVO)
 

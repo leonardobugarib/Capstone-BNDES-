@@ -248,3 +248,25 @@ Ameaças a considerar: causalidade reversa (o BNDES empresta onde se espera cres
 | Regra geográfica da base mensal (UF do projeto ou do cliente?) não documentada | dicionário do BNDES | M | Pedir definição ao BNDES | Documento de definição | ABERTO (precisa do Leonardo) |
 
 > Revisão do Perplexity em 2026-11-12 sobre o handoff de 2026-11-07. Resposta integral em `respostas_perplexity/2026-11-12_REV_handoff.md`.
+
+### Revisão T-13 (16/12/2026): resultados de t25, t12, t32 e t35
+> Revisão do Perplexity (`perplexity_reason` via MCP) sobre `t25_hipoteses.md`, `t12_custo_fiscal.md`, `t32_desempenho.md` e `t35_prescritivo.md`. Resposta integral em `respostas_perplexity/2026-12-16_T13_revisao_resultados.md` (pergunta em `perguntas_perplexity/2026-12-16_T13_revisao_resultados.txt`). O revisor só leu os quatro relatórios, não o código. Status preenchido pelo Claude em 16/12; nenhum número de resultado mudou com as correções.
+
+| ID | Arquivo | Problema (resumo) | Gravidade | Status |
+|---|---|---|---|---|
+| R-04 | t12 | "No cenário NTN-B, o subsídio da TLP fica perto de zero" contradiz a tabela (−R$ 29,8 bi, −14,3%) | A | **CORRIGIDO.** Conferido: "perto de zero" só vale sem spread (−R$ 1,3 bi); com spread, −R$ 29,8 bi. Texto gerado a partir da tabela; teste `test_tlp_ntnb_frase_bate_com_a_tabela` |
+| R-08 | t12 × t35 | R$ 69,7 bi (T-12) × R$ 64,9 bi (T-35) sem ponte | A | **CORRIGIDO.** Ponte somada de forma independente no agregado de contratos: R$ 69,65 bi = R$ 4,70 bi (UF `IE`, D-011) + R$ 64,95 bi (UFs); resíduo < R$ 1 mil. Nova linha em "Como ler" da T-35; teste `test_ponte_com_a_manchete_da_t12_fecha` |
+| R-09 | t32 | Emprego: resumo diz "não muda o erro" pelo MAE, mas o RMSE cai (−0,25 [−0,37; −0,09]) | A | **CORRIGIDO.** Resumo separa MAE e RMSE ("a conclusão depende da métrica"); relatório, notas do deck e números finais passam a usar as variáveis `prev.*`; teste `test_resumo_separa_mae_e_rmse` |
+| R-15 | t35 | Subtrações dos números impressos não fecham (arredondamento) | B | **CORRIGIDO** (nota na ponte da R-08) |
+| R-01 | t25 | "Nulo" lido como "efeito zero"; pedir IC | M | ABERTO: o texto já diz "não distinguível de zero" em vários pontos; falta uma passada de redação e ICs na tabela principal |
+| R-02 | t25 | H5 "produtividade" = PIB estadual ÷ emprego formal, não produtividade das firmas financiadas | M | ABERTO (redação) |
+| R-03 | t25 | Estudo de evento do "PSI" mede exposição a taxa fixa (proxy) | M | ABERTO (redação; a D-017 já registra a proxy) |
+| R-05 | t12 | "Teto" (saldo cheio) não é limite superior do líquido (Selic: teto R$ 7,9 bi < principal R$ 8,5 bi) | M | ABERTO: renomear para "contrafactual com saldo cheio" |
+| R-06 | t12 | Manchete pode ser lida como gasto orçamentário observado | M | ABERTO (redação: "estimativa de subsídio implícito") |
+| R-07 | t12 | Taxa de desconto e convenção do valor presente não explicitadas no relatório | M | ABERTO: está em D-023 e no código; falta no texto e um contrato de exemplo mês a mês |
+| R-10 | t32 | Especificação principal usa desembolso do ano (nowcast, não previsão ex ante) | M | ABERTO (rótulo; a versão com defasagens 1–4 já existe) |
+| R-11 | t32 | "Sinal clássico de sobreajuste" e unidade do SHAP | M | ABERTO (redação) |
+| R-12 | t32 | Uma janela só; bootstrap por UF não capta choques comuns de ano | M | ABERTO (limite a declarar; origem móvel não feita) |
+| R-13 | t35 | Objetivo ligado ao nulo da T-25 em vez do escopo da D-029 | M | ABERTO (redação) |
+| R-14 | t35 | Banda de absorção não aparece em cada linha da tabela | M | ABERTO |
+| R-16 | t35 | Sem tabela de alocação por UF no relatório | M | ABERTO (está em `t35_prescritivo.csv`, falta no `.md`) |

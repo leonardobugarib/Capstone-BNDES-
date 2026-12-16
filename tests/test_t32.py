@@ -59,3 +59,11 @@ def test_bootstrap_detecta_modelo_melhor():
     prev["d"] = prev["c"]
     b = bootstrap_uf(prev, reps=499).set_index(["comparacao", "metrica"])
     assert b.loc[("c − b", "mae"), "ic_alto"] < 0  # (c) tem a variável certa: erra menos, com intervalo abaixo de zero
+
+
+def test_resumo_separa_mae_e_rmse():
+    """Revisão T-13, R-09: o resumo do emprego cita o RMSE quando a conclusão muda de métrica."""
+    from pathlib import Path
+    txt = (Path(__file__).resolve().parents[1] / "outputs" / "tables" / "t32_desempenho.md").read_text(encoding="utf-8")
+    linha = next(l for l in txt.splitlines() if l.startswith("- **Emprego formal:**"))
+    assert "pelo MAE" in linha and "Pelo RMSE" in linha

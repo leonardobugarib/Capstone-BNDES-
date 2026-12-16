@@ -141,8 +141,13 @@ def bloco_previsao(L: Lista) -> None:
     for a, nome in [("dlog_emprego", "Emprego"), ("dlog_pib_real", "PIB (IPCA)"), ("dlog_pib_volume", "PIB em volume")]:
         L.add(s, f"{nome}: MAE (a) média do estado / (b) sem BNDES / (c) com BNDES / (d) LightGBM",
               " / ".join(_br(e.loc[a, k], 2) for k in "abcd"), "PREDITIVO", f"{F32} (`tabela = erro`, `alvo = {a}`)")
+        rr = t[(t["tabela"] == "bootstrap") & (t["versao"] == "principal") & (t["metrica"] == "rmse") & (t["alvo"] == a)
+               & (t["comparacao"] == "c − b")].iloc[0]
+        L.add(s, f"{nome}: diferença (c) − (b) no RMSE [IC 95%] (revisão T-13, R-09)",
+              f"{_br(rr['dif'], 2)} [{_br(rr['ic_baixo'], 2)}; {_br(rr['ic_alto'], 2)}]".replace("-", "−"), "PREDITIVO",
+              f"{F32} (`tabela = bootstrap`, `metrica = rmse`, `alvo = {a}`, `comparacao = c − b`)")
         r = b.loc[(a, "c − b")]
-        L.add(s, f"{nome}: diferença (c) − (b) [IC 95%]", f"{_br(r['dif'], 2)} [{_br(r['ic_baixo'], 2)}; {_br(r['ic_alto'], 2)}]".replace("-", "−"), "PREDITIVO",
+        L.add(s, f"{nome}: diferença (c) − (b) no MAE [IC 95%]", f"{_br(r['dif'], 2)} [{_br(r['ic_baixo'], 2)}; {_br(r['ic_alto'], 2)}]".replace("-", "−"), "PREDITIVO",
               f"{F32} (`tabela = bootstrap`, `alvo = {a}`, `comparacao = c − b`)")
 
 

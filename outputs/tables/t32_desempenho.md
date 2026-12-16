@@ -1,6 +1,6 @@
 # T-32: o crédito do BNDES melhora a previsão do crescimento por UF?
 
-> Gerado por `src/t32_predicao.py` em 2026-12-12. **PREDITIVO, não causal.** Pergunta de previsão, exigida pelo edital: sabendo quanto o BNDES emprestou a um estado, prevemos melhor quanto o emprego e o PIB dele vão crescer? Um modelo pode prever bem com uma variável que não causa nada; por isso nada aqui é efeito do crédito.
+> Gerado por `src/t32_predicao.py` em 2026-12-16. **PREDITIVO, não causal.** Pergunta de previsão, exigida pelo edital: sabendo quanto o BNDES emprestou a um estado, prevemos melhor quanto o emprego e o PIB dele vão crescer? Um modelo pode prever bem com uma variável que não causa nada; por isso nada aqui é efeito do crédito.
 
 ## Resumo em uma tela
 
@@ -13,9 +13,9 @@
 
 **Como ler o erro.** MAE = quanto o modelo erra, em média, o crescimento de um estado num ano, em pontos percentuais (p.p.). Ex.: MAE de 2,0 quer dizer que, se o emprego cresceu 3%, o modelo costuma dizer algo entre 1% e 5%. RMSE é parecido, mas pesa mais os erros grandes (como 2020).
 
-- **Emprego formal:** o BNDES no modelo linear **não muda** o erro de forma distinguível de zero (−0,10 p.p., IC 95% [−0,24; +0,07]); o LightGBM com o BNDES erra **mais** que o linear sem ele. MAE: (a) 4,28 p.p.; (b) 3,97; (c) 3,86; (d) 4,25.
-- **PIB real (IPCA):** o BNDES no modelo linear **reduz um pouco** o erro (−0,23 p.p., IC 95% [−0,36; −0,12], ou 5% do erro sem ele); o LightGBM com o BNDES não se distingue do linear sem ele. **Nenhum modelo bate o ingênuo** (a média do estado: 3,79 p.p.). MAE: (a) 3,79 p.p.; (b) 5,10; (c) 4,87; (d) 5,28.
-- **PIB em volume:** o BNDES no modelo linear **reduz um pouco** o erro (−0,05 p.p., IC 95% [−0,10; −0,00], ou 2% do erro sem ele); o LightGBM com o BNDES não se distingue do linear sem ele. **Nenhum modelo bate o ingênuo** (a média do estado: 2,46 p.p.). MAE: (a) 2,46 p.p.; (b) 3,16; (c) 3,11; (d) 3,39.
+- **Emprego formal:** pelo MAE (o erro típico), o BNDES no modelo linear **não muda** o erro de forma distinguível de zero (−0,10 p.p., IC 95% [−0,24; +0,07]); o LightGBM com o BNDES erra **mais** que o linear sem ele. Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é −0,25 p.p. (IC 95% [−0,37; −0,09]), distinguível de zero: **a conclusão depende da métrica** (o BNDES ajuda a evitar alguns erros grandes, mas não o erro típico). MAE: (a) 4,28 p.p.; (b) 3,97; (c) 3,86; (d) 4,25.
+- **PIB real (IPCA):** pelo MAE (o erro típico), o BNDES no modelo linear **reduz um pouco** o erro (−0,23 p.p., IC 95% [−0,36; −0,12], ou 5% do erro sem ele); o LightGBM com o BNDES não se distingue do linear sem ele. **Nenhum modelo bate o ingênuo** (a média do estado: 3,79 p.p.). Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é −0,27 p.p. (IC 95% [−0,41; −0,14]), distinguível de zero. MAE: (a) 3,79 p.p.; (b) 5,10; (c) 4,87; (d) 5,28.
+- **PIB em volume:** pelo MAE (o erro típico), o BNDES no modelo linear **reduz um pouco** o erro (−0,05 p.p., IC 95% [−0,10; −0,00], ou 2% do erro sem ele); o LightGBM com o BNDES não se distingue do linear sem ele. **Nenhum modelo bate o ingênuo** (a média do estado: 2,46 p.p.). Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é −0,08 p.p. (IC 95% [−0,15; −0,02]), distinguível de zero. MAE: (a) 2,46 p.p.; (b) 3,16; (c) 3,11; (d) 3,39.
 
 **Em uma frase:** saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados. O ganho, quando existe, é de décimos de ponto percentual, e no PIB a simples média histórica do estado prevê melhor que qualquer modelo com mais variáveis. O modelo mais flexível (LightGBM) não acha nada que o linear não ache: com tão poucos dados, ele mais decora do que aprende.
 

@@ -206,23 +206,38 @@ def _pp(x: float, casas: int = 2) -> str:
     return ("+" if x > 0 else "−" if x < 0 else "") + _br(abs(x), casas)
 
 
-def leitura(b: pd.DataFrame, e: pd.DataFrame) -> str:
+def _clausula_rmse(b_rmse: pd.DataFrame, cb_mae: pd.Series) -> str:
+    """Leitura pelo RMSE (pesa mais os erros grandes), separada da do MAE (revisão T-13, R-09)."""
+    r = b_rmse.set_index("comparacao").loc["c − b"]
+    exclui = r["ic_alto"] < 0 or r["ic_baixo"] > 0
+    mae_exclui = cb_mae["ic_alto"] < 0 or cb_mae["ic_baixo"] > 0
+    t = (f" Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é {_pp(r['dif'])} p.p. "
+         f"(IC 95% [{_pp(r['ic_baixo'])}; {_pp(r['ic_alto'])}]), " + ("distinguível de zero" if exclui else "não distinguível de zero"))
+    if exclui != mae_exclui:
+        t += ": **a conclusão depende da métrica**" + (" (o BNDES ajuda a evitar alguns erros grandes, mas não o erro típico)" if exclui and r["dif"] < 0 else "")
+    return t + "."
+
+
+def leitura(b: pd.DataFrame, e: pd.DataFrame, b_rmse: pd.DataFrame | None = None) -> str:
     """Resposta em uma frase, a partir dos intervalos e do erro de cada modelo (sem afirmar causalidade)."""
     r = b.set_index("comparacao")
     cb, db = r.loc["c − b"], r.loc["d − b"]
     if cb["ic_alto"] < 0:
-        t = (f"o BNDES no modelo linear **reduz um pouco** o erro ({_pp(cb['dif'])} p.p., IC 95% [{_pp(cb['ic_baixo'])}; {_pp(cb['ic_alto'])}], "
+        t = (f"pelo MAE (o erro típico), o BNDES no modelo linear **reduz um pouco** o erro ({_pp(cb['dif'])} p.p., IC 95% [{_pp(cb['ic_baixo'])}; {_pp(cb['ic_alto'])}], "
              f"ou {_br(100 * -cb['dif'] / e.loc['b', 'mae'], 0)}% do erro sem ele)")
     elif cb["ic_baixo"] > 0:
-        t = f"o BNDES no modelo linear **aumenta** o erro ({_pp(cb['dif'])} p.p., IC 95% [{_pp(cb['ic_baixo'])}; {_pp(cb['ic_alto'])}])"
+        t = f"pelo MAE (o erro típico), o BNDES no modelo linear **aumenta** o erro ({_pp(cb['dif'])} p.p., IC 95% [{_pp(cb['ic_baixo'])}; {_pp(cb['ic_alto'])}])"
     else:
-        t = f"o BNDES no modelo linear **não muda** o erro de forma distinguível de zero ({_pp(cb['dif'])} p.p., IC 95% [{_pp(cb['ic_baixo'])}; {_pp(cb['ic_alto'])}])"
+        t = f"pelo MAE (o erro típico), o BNDES no modelo linear **não muda** o erro de forma distinguível de zero ({_pp(cb['dif'])} p.p., IC 95% [{_pp(cb['ic_baixo'])}; {_pp(cb['ic_alto'])}])"
     t += "; o LightGBM com o BNDES " + ("erra **mais** que o linear sem ele" if db["ic_baixo"] > 0 else
                                          "erra menos que o linear sem ele" if db["ic_alto"] < 0 else "não se distingue do linear sem ele")
     melhor = e["mae"].idxmin()
     if melhor == "a":
         t += f". **Nenhum modelo bate o ingênuo** (a média do estado: {_br(e.loc['a', 'mae'], 2)} p.p.)"
-    return t + "."
+    t += "."
+    if b_rmse is not None:
+        t += _clausula_rmse(b_rmse, cb)
+    return t
 
 
 def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> str:
@@ -245,7 +260,8 @@ def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> 
     for y, nome in ALVOS.items():
         e = res[(res["alvo"] == y) & (res["versao"] == "principal")].set_index("modelo")
         b = boot[(boot["alvo"] == y) & (boot["versao"] == "principal") & (boot["metrica"] == "mae")]
-        L.append(f"- **{nome}:** " + leitura(b, e) + f" MAE: (a) {_br(e.loc['a', 'mae'], 2)} p.p.; (b) {_br(e.loc['b', 'mae'], 2)}; (c) {_br(e.loc['c', 'mae'], 2)}; (d) {_br(e.loc['d', 'mae'], 2)}.")
+        br = boot[(boot["alvo"] == y) & (boot["versao"] == "principal") & (boot["metrica"] == "rmse")]
+        L.append(f"- **{nome}:** " + leitura(b, e, br) + f" MAE: (a) {_br(e.loc['a', 'mae'], 2)} p.p.; (b) {_br(e.loc['b', 'mae'], 2)}; (c) {_br(e.loc['c', 'mae'], 2)}; (d) {_br(e.loc['d', 'mae'], 2)}.")
     L += ["", "**Em uma frase:** saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados. "
           "O ganho, quando existe, é de décimos de ponto percentual, e no PIB a simples média histórica do estado prevê melhor que qualquer modelo com mais variáveis. "
           "O modelo mais flexível (LightGBM) não acha nada que o linear não ache: com tão poucos dados, ele mais decora do que aprende.", "",

@@ -50,6 +50,7 @@ Analogia: é a conta de um distribuidor que precisa atender todas as regiões co
 ## Como ler
 
 - Hoje o estado que mais recebe por habitante recebe 11 vezes o que recebe o que menos recebe.
+- **Por que R$ 64,9 bi e não a manchete da T-12?** A manchete da T-12 (R$ 69,65 bi, 2011–2023, DPMFi, empresas) = R$ 4,70 bi de contratos com UF `IE` (não atribuível a nenhum estado, D-011) + R$ 64,95 bi de contratos com UF. O modelo parte desta segunda parcela (R$ 64,95 bi; diferença de R$ 0,00 bi): só dá para redistribuir o que tem estado. Nenhuma outra exclusão (setor público e indexadores sem fórmula já estão fora da manchete). As economias da tabela são calculadas com valores não arredondados; por isso a subtração dos números impressos pode diferir em R$ 0,1 bi.
 - O piso por região (cada região com pelo menos a sua fatia da população) é **inviável** com a banda de ±50%: o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. A restrição não é dinheiro, é demanda (projetos elegíveis). A política 'piso por região' da tabela usa banda de ±100%.
 - A economia de subsídio vem de mover crédito de estados com contratos caros (muito PSI e TJLP, prazo longo) para estados com contratos baratos. Isso **não** é um juízo sobre as empresas do estado.
 - Limites: taxas fixas (a mistura de contratos mudaria com a realocação); sem efeito em emprego ou PIB (coerente com a T-25); período já passado (o exercício é 'e se', não previsão).

@@ -229,7 +229,7 @@ Frase para a banca: "procuramos o efeito em seis lugares, com regras registradas
 ![](figuras/slide_desempenho.png){fig-alt="Erro médio de previsão por modelo: o crédito do BNDES quase não reduz o erro; a média do estado prevê o PIB melhor que todos."}
 
 ::: notes
-Este é o desempenho do modelo. Emprego: incluir o BNDES reduz o erro em 0,10 p.p., com intervalo que passa por zero. PIB: até 5% menos erro. O LightGBM se ajusta demais aos dados de treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos.
+Este é o desempenho do modelo. Emprego: pelo erro típico (MAE), o BNDES muda o erro em {{< var prev.emp_mae >}}, intervalo passa por zero; pelo RMSE (erros grandes), {{< var prev.emp_rmse >}}, intervalo não passa por zero. A conclusão depende da métrica. PIB: {{< var prev.pib_mae_pct >}} menos erro típico. O LightGBM se ajusta demais aos dados de treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos.
 Leitura: PREDITIVO, não causal. Coerente com o nulo do painel.
 :::
 

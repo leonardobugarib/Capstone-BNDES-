@@ -69,11 +69,14 @@
 | Número | Valor | Rótulo | Origem |
 |---|---|---|---|
 | Emprego: MAE (a) média do estado / (b) sem BNDES / (c) com BNDES / (d) LightGBM | 4,28 / 3,97 / 3,86 / 4,25 | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = erro`, `alvo = dlog_emprego`) |
-| Emprego: diferença (c) − (b) [IC 95%] | −0,10 [−0,24; 0,07] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_emprego`, `comparacao = c − b`) |
+| Emprego: diferença (c) − (b) no RMSE [IC 95%] (revisão T-13, R-09) | −0,25 [−0,37; −0,09] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `metrica = rmse`, `alvo = dlog_emprego`, `comparacao = c − b`) |
+| Emprego: diferença (c) − (b) no MAE [IC 95%] | −0,10 [−0,24; 0,07] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_emprego`, `comparacao = c − b`) |
 | PIB (IPCA): MAE (a) média do estado / (b) sem BNDES / (c) com BNDES / (d) LightGBM | 3,79 / 5,10 / 4,87 / 5,28 | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = erro`, `alvo = dlog_pib_real`) |
-| PIB (IPCA): diferença (c) − (b) [IC 95%] | −0,23 [−0,36; −0,12] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_pib_real`, `comparacao = c − b`) |
+| PIB (IPCA): diferença (c) − (b) no RMSE [IC 95%] (revisão T-13, R-09) | −0,27 [−0,41; −0,14] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `metrica = rmse`, `alvo = dlog_pib_real`, `comparacao = c − b`) |
+| PIB (IPCA): diferença (c) − (b) no MAE [IC 95%] | −0,23 [−0,36; −0,12] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_pib_real`, `comparacao = c − b`) |
 | PIB em volume: MAE (a) média do estado / (b) sem BNDES / (c) com BNDES / (d) LightGBM | 2,46 / 3,16 / 3,11 / 3,39 | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = erro`, `alvo = dlog_pib_volume`) |
-| PIB em volume: diferença (c) − (b) [IC 95%] | −0,05 [−0,10; −0,00] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_pib_volume`, `comparacao = c − b`) |
+| PIB em volume: diferença (c) − (b) no RMSE [IC 95%] (revisão T-13, R-09) | −0,08 [−0,15; −0,02] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `metrica = rmse`, `alvo = dlog_pib_volume`, `comparacao = c − b`) |
+| PIB em volume: diferença (c) − (b) no MAE [IC 95%] | −0,05 [−0,10; −0,00] | PREDITIVO | outputs/tables/t32_desempenho.csv (`tabela = bootstrap`, `alvo = dlog_pib_volume`, `comparacao = c − b`) |
 
 ## Distribuição por região (2011–2023, crédito = base mensal)
 

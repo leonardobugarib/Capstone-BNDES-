@@ -11,7 +11,7 @@ refazer uma análise. Este script lê as tabelas geradas pelo pipeline e escreve
 
 Rode de novo sempre que um resultado mudar. Depois: `quarto render site`.
 
-Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t35, t36, t37) e `data/processed/painel_uf_ano.csv`.
+Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37) e `data/processed/painel_uf_ano.csv`.
 Uso: python -m src.site_numeros
 """
 
@@ -174,6 +174,22 @@ def num(x: float, casas: int = 2) -> str:
     return ("−" if x < 0 else "+") + _br(abs(x), casas)
 
 
+def previsao_vars() -> dict:
+    """T-32 (PREDITIVO): ganho de erro com o BNDES (c − b), por MAE e por RMSE, com IC 95% (revisão T-13, R-09)."""
+    t = pd.read_csv(TAB / "t32_desempenho.csv")
+    b = t[(t["tabela"] == "bootstrap") & (t["versao"] == "principal") & (t["comparacao"] == "c − b")]
+    e = t[(t["tabela"] == "erro") & (t["versao"] == "principal")].set_index(["alvo", "modelo"])
+    out = {}
+    for alvo, k in (("dlog_emprego", "emp"), ("dlog_pib_real", "pib"), ("dlog_pib_volume", "vol")):
+        for m in ("mae", "rmse"):
+            r = b[(b["alvo"] == alvo) & (b["metrica"] == m)].iloc[0]
+            out[f"{k}_{m}"] = num(r["dif"]) + " p.p."
+            out[f"{k}_{m}_ic"] = f"{num(r['ic_baixo'])} a {num(r['ic_alto'])}"
+        r = b[(b["alvo"] == alvo) & (b["metrica"] == "mae")].iloc[0]
+        out[f"{k}_mae_pct"] = _br(100 * -r["dif"] / e.loc[(alvo, "b"), "mae"], 0) + "%"
+    return out
+
+
 def ciclo_vars() -> dict:
     """Números da T-36 (fronteira de eficiência) e da T-37 (função de reação), para o site e o deck."""
     from src.t36_fronteira import resumo as resumo36
@@ -302,6 +318,7 @@ def main() -> int:
     v = variaveis()
     v["presc"] = prescritivo_vars()
     v["ciclo"] = ciclo_vars()
+    v["prev"] = previsao_vars()
     cab = ["# Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.", ""]
     (SITE / "_variables.yml").write_text("\n".join(cab + para_yaml(v)) + "\n", encoding="utf-8")
     for nome, txt in (("tabela_hipoteses.md", tabela_hipoteses()), ("tabela_robustez.md", tabela_robustez()),

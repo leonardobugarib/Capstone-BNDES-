@@ -125,6 +125,25 @@ def por_regiao(uf: pd.DataFrame) -> pd.DataFrame:
     return r.loc[ORDEM_REG]
 
 
+def conciliacao_t12(sub_hoje_bi: float) -> str:
+    """Ponte entre a manchete da T-12 e o subsídio 'hoje' do modelo (revisão T-13, R-08).
+
+    Cada parcela é somada de forma independente no agregado de contratos da T-12 (empresas, custo calculado,
+    2011–2023, DPMFi): total, contratos com UF `IE` (não atribuível, D-011) e contratos com UF. O resíduo deve ser zero.
+    """
+    from src.profile_data import _br
+    a = pd.read_csv(ROOT / "data" / "processed" / "t12_subsidio_agregado.csv")
+    a = a[~a["publico"] & a["status"].eq("calculado") & a["ano"].between(*PERIODO)]
+    total, ie = a["subs_dpmfi"].sum() / 1e9, a.loc[a["uf"] == "IE", "subs_dpmfi"].sum() / 1e9
+    ufs = a.loc[a["uf"] != "IE", "subs_dpmfi"].sum() / 1e9
+    res = sub_hoje_bi - ufs
+    return (f"A manchete da T-12 (R$ {_br(total, 2)} bi, 2011–2023, DPMFi, empresas) = R$ {_br(ie, 2)} bi de contratos com UF `IE` "
+            f"(não atribuível a nenhum estado, D-011) + R$ {_br(ufs, 2)} bi de contratos com UF. O modelo parte desta segunda parcela "
+            f"(R$ {_br(sub_hoje_bi, 2)} bi; diferença de R$ {_br(abs(res), 2)} bi): só dá para redistribuir o que tem estado. "
+            "Nenhuma outra exclusão (setor público e indexadores sem fórmula já estão fora da manchete). As economias da tabela são "
+            "calculadas com valores não arredondados; por isso a subtração dos números impressos pode diferir em R$ 0,1 bi.")
+
+
 def escreve_md(uf: pd.DataFrame, resumo: pd.DataFrame, sens: pd.DataFrame, reg: pd.DataFrame) -> str:
     from src.profile_data import _br
     hoje = resumo.iloc[0]
@@ -163,6 +182,7 @@ def escreve_md(uf: pd.DataFrame, resumo: pd.DataFrame, sens: pd.DataFrame, reg: 
                       f"{_br(r['economia_bi'], 1) if pd.notna(r['economia_bi']) else '—'} |")
     linhas += ["", "## Como ler", "",
                f"- Hoje o estado que mais recebe por habitante recebe {_br(hoje['razao_max_min'], 0)} vezes o que recebe o que menos recebe.",
+               f"- **Por que R$ {_br(hoje['subsidio_bi'], 1)} bi e não a manchete da T-12?** {conciliacao_t12(hoje['subsidio_bi'])}",
                "- O piso por região (cada região com pelo menos a sua fatia da população) é **inviável** com a banda de ±50%: "
                "o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. A restrição não é dinheiro, é demanda "
                "(projetos elegíveis). A política 'piso por região' da tabela usa banda de ±100%.",

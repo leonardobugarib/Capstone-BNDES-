@@ -78,3 +78,16 @@ def test_boletim_oficial_le_a_tabela_i():
     assert b.index.min() == 2008 and b.index.max() == 2025
     assert b.loc[2023, "implicito_uniao_bndes"] == 2_003_641_661  # conferido no PDF, p. 4
     assert np.isnan(b.loc[2008, "equalizacao_bndes"])  # "-" na fonte não vira zero
+
+
+def test_tlp_ntnb_frase_bate_com_a_tabela():
+    """Revisão T-13, R-04: 'perto de zero' só vale sem spread; com spread, o texto traz o valor negativo da tabela."""
+    from pathlib import Path
+    import pandas as pd
+    raiz = Path(__file__).resolve().parents[1]
+    t = pd.read_csv(raiz / "outputs" / "tables" / "t12_custo_fiscal.csv")
+    tlp = t[(t["tabela"] == "por_indexador") & (t["grupo"] == "TLP")].iloc[0]
+    txt = (raiz / "outputs" / "tables" / "t12_custo_fiscal.md").read_text(encoding="utf-8")
+    assert abs(tlp["semspread_ntnb_bi"]) < 0.1 * abs(tlp["subs_ntnb_bi"])  # sem spread, de fato perto de zero
+    valor = f"{abs(tlp['subs_ntnb_bi']):.1f}".replace(".", ",")
+    assert f"−R$ {valor} bi" in txt and "**sem o spread**" in txt

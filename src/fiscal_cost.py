@@ -274,6 +274,11 @@ def _br(x: float, casas: int = 1) -> str:
     return f"{x:,.{casas}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def _rs_bi(x: float) -> str:
+    """−1,3 -> '−R$ 1,3 bi' (sinal tipográfico antes do R$)."""
+    return ("−" if x < 0 else "") + f"R$ {_br(abs(x), 1)} bi"
+
+
 def resumo(d: pd.DataFrame, por: list[str] | None = None) -> pd.DataFrame:
     """Soma e indicadores (R$ bi de 2024, taxa de subsídio, taxas médias) por grupo."""
     g = d.groupby(por) if por else d.assign(_t="total").groupby("_t")
@@ -470,9 +475,14 @@ def relatorio(agg: pd.DataFrame, tj: dict, bol: pd.DataFrame) -> tuple[str, pd.D
 
     # 3. por indexador
     pi = resumo(man, ["indexador"]).sort_values("subs_dpmfi_bi", ascending=False)
+    tlp = pi.loc["TLP"] if "TLP" in pi.index else None
+    frase_tlp = ("" if tlp is None else
+                 f" A TLP foi desenhada para acompanhar o custo de mercado (a NTN-B). Por isso, no cenário NTN-B, o subsídio da TLP **sem o spread** "
+                 f"(só o indexador contra a NTN-B) fica perto de zero ({_rs_bi(tlp['semspread_ntnb_bi'])}), como a D-001a previa. "
+                 f"**Com o spread** (a margem de risco e de trabalho do banco, somada à TLP), o contrato cobra mais que a NTN-B e o subsídio "
+                 f"fica negativo: {_rs_bi(tlp['subs_ntnb_bi'])} ({_br(tlp['taxa_subs_ntnb_pct'], 1).replace('-', '−')}% do valor). Revisão T-13 (R-04), 16/12.")
     L += [f"## 3. Por indexador ({MANCHETE[0]}–{MANCHETE[1]})", "",
-          "Onde está o subsídio. Taxa fixa (PSI) e TJLP eram bem mais baratas que o custo do Tesouro; a TLP foi desenhada para acompanhar o "
-          "custo de mercado (por isso, no cenário NTN-B, o subsídio da TLP fica perto de zero, como a D-001a previa).", ""]
+          "Onde está o subsídio. Taxa fixa (PSI) e TJLP eram bem mais baratas que o custo do Tesouro." + frase_tlp, ""]
     L += tabela_md(pi, "Indexador", COLS3 + [("taxa_contrato_dpmfi_aa", "Taxa média do contrato (% a.a.)", 2)])
     L.append("")
     for i, r in pi.iterrows():
