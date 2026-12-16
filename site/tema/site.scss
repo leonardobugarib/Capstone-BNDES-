@@ -1,27 +1,95 @@
 /*-- scss:defaults --*/
-// Tema do site: mesma paleta do deck (tema.scss). Sóbrio, institucional.
-$marinho: #0F1B33;
-$laranja: #E2652F;
-$azul: #2A73D6;
-$cinza: #5B6474;
-$font-family-sans-serif: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-$body-color: #1D2433;
-$link-color: $azul;
-$headings-color: $marinho;
-$headings-font-weight: 700;
-$font-size-root: 17px;
+// Tema do site. Mesmas cores de src/estilo.py (figuras) e de tema.scss (apresentação).
+// Conceito: relatório de política fiscal. Branco, tinta azul-ardósia, um verde-petróleo para
+// o que é crédito e um âmbar para o que é custo. Uma família tipográfica (Public Sans).
+$tinta: #18222F;
+$texto2: #4B5664;
+$mudo: #7D8794;
+$linha: #E3E7EB;
+$plano: #F3F5F7;
+$acento: #0E6E6B;
+$destaque: #C0712F;
+
+$font-family-sans-serif: "Public Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+$font-size-root: 16.5px;
+$line-height-base: 1.62;
+$body-color: $tinta;
+$body-bg: #FFFFFF;
+$primary: $acento;
+$link-color: $acento;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$headings-color: $tinta;
+$headings-font-weight: 600;
+$headings-line-height: 1.25;
+$h1-font-size: 1.9rem;
+$h2-font-size: 1.4rem;
+$h3-font-size: 1.12rem;
+$table-border-color: $linha;
+$border-color: $linha;
+$navbar-bg: #FFFFFF;
+$navbar-fg: $tinta;
+$navbar-hl: $acento;
+$sidebar-bg: #FFFFFF;
+$footer-bg: $plano;
+$footer-fg: $texto2;
+$code-color: $texto2;
+$callout-color-note: $acento;
 
 /*-- scss:rules --*/
-.navbar { border-bottom: 4px solid $laranja; }
-.navbar-brand { font-weight: 700; letter-spacing: -0.01em; }
-h1.title { font-size: 2.2rem; line-height: 1.15; margin-bottom: 0.3rem; }
-.subtitle { color: $cinza; font-size: 1.1rem; }
-h2 { margin-top: 2.2rem; padding-bottom: 0.3rem; border-bottom: 1px solid #D9DDE3; }
-.sidebar-navigation .sidebar-item-text { font-size: 0.95rem; }
-table { font-size: 0.92rem; }
-thead th { color: $marinho; border-bottom: 2px solid $marinho !important; }
-.callout { border-left-color: $laranja; }
-dl dt { color: $marinho; margin-top: 0.9rem; }
-dl dd { margin-left: 0; color: #1D2433; }
-.figure-caption, .quarto-figure figcaption { color: $cinza; font-size: 0.85rem; }
-a.nav-link:hover { color: $laranja !important; }
+body { font-feature-settings: "kern", "liga"; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .title { text-wrap: balance; letter-spacing: -0.01em; }
+
+// Barra superior: branca, com uma linha fina, sem faixa de cor
+.navbar { border-bottom: 1px solid $linha; box-shadow: none; }
+.navbar-brand, .navbar-title { font-weight: 600; letter-spacing: -0.01em; color: $tinta !important; }
+.navbar .nav-link { color: $texto2 !important; font-size: 0.92rem; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: $acento !important; }
+
+// Cabeçalho da página
+#title-block-header { margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid $linha; }
+h1.title { font-size: 2rem; line-height: 1.2; margin-bottom: 0.4rem; }
+.subtitle { color: $texto2; font-size: 1.05rem; font-weight: 400; }
+
+// Títulos de seção: espaço em cima, sem régua pesada
+h2 { margin-top: 2.6rem; margin-bottom: 0.9rem; padding-bottom: 0; border-bottom: 0; }
+h3 { margin-top: 1.8rem; margin-bottom: 0.6rem; }
+.header-section-number { color: $mudo; font-weight: 500; margin-right: 0.35em; }
+p, li { max-width: 72ch; }
+li { margin-bottom: 0.35rem; }
+strong { font-weight: 600; }
+
+// Tabelas: números alinhados, cabeçalho discreto
+table { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+thead th { color: $texto2; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
+  border-bottom: 1px solid $tinta !important; }
+tbody td { border-color: $linha; }
+.table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-accent-bg: #{$plano}; }
+caption, .table-caption, figcaption { color: $mudo; font-size: 0.85rem; line-height: 1.45; }
+
+// Figuras
+.quarto-figure img { border: 1px solid $linha; border-radius: 4px; }
+.quarto-figure figcaption { margin-top: 0.5rem; }
+
+// Destaque de resultado (usado no início e no relatório)
+.resumo { border-left: 3px solid $acento; padding: 0.2rem 0 0.2rem 1.1rem; margin: 1.4rem 0; }
+.resumo p:last-child { margin-bottom: 0; }
+.rotulo { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: $acento; }
+
+// Números em destaque (página inicial)
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.2rem 1.6rem; margin: 1.6rem 0 2rem; }
+.numero { border-top: 1px solid $tinta; padding-top: 0.7rem; }
+.numero .n { display: block; font-size: 1.55rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.numero .r { display: block; color: $texto2; font-size: 0.88rem; line-height: 1.4; margin-top: 0.3rem; }
+.numero.custo { border-top-color: $destaque; }
+
+// Callouts e listas de definições
+.callout { border-left-width: 3px !important; border-left-color: $acento !important; }
+dl dt { color: $tinta; font-weight: 600; margin-top: 1rem; }
+dl dd { margin-left: 0; color: $texto2; }
+
+// Barra lateral
+.sidebar-navigation .sidebar-item-text { font-size: 0.9rem; }
+.sidebar-section .sidebar-item-text { color: $texto2; }
+#TOC .nav-link, #toc-title { font-size: 0.82rem; }
+.nav-footer { font-size: 0.8rem; }

@@ -22,7 +22,7 @@ from src.fiscal_cost import CENARIOS, F_BOLETIM, OUT_AGG, resumo  # noqa: E402
 from src.t25_figures import FIG, faixas_eras, legenda_eras, marca_quedas  # noqa: E402
 from src.timeline import carrega as carrega_eras  # noqa: E402
 
-COR_C = {"dpmfi": "#2a78d6", "selic": "#eb6834", "ntnb": "#1baf7a"}
+COR_C = {"dpmfi": "#0E6E6B", "selic": "#C0712F", "ntnb": "#7D8794"}  # paleta de src/estilo.py
 
 
 def serie_ano() -> pd.DataFrame:
@@ -77,7 +77,7 @@ def main() -> int:
     fig.suptitle("Custo fiscal do crédito do BNDES por ano de contratação, 2002–2023", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.995)
     fig.text(0.01, 0.95, "DESCRITIVO. Subsídio = valor presente, na contratação, de (custo de oportunidade − taxa do contrato) × saldo devedor "
              "(D-001, D-023, D-027). Empresas; reembolsável; TJLP, TJ462, taxa fixa, TLP, Selic e IPCA; taxa = indexador + juros.\nSubsídio positivo = o Tesouro capta mais caro do que o "
-             "contrato cobra. Faixas numeradas = eras; ▲ = ano de queda do PIB anual (IBGE).\n" + legenda_eras(eras), fontsize=8.2, color=TINTA2, va="top")
+             "contrato cobra. Faixas numeradas = eras; triângulos = anos de queda do PIB anual (IBGE).\n" + legenda_eras(eras), fontsize=8.2, color=TINTA2, va="top")
     fig.text(0.01, 0.012, "Fonte: BNDES (operações não automáticas e indiretas automáticas), BCB (Selic, TJLP, TLP, Focus), Tesouro (DPMFi, NTN-B), IBGE (IPCA).\n"
              "Oficial: Boletim de Subsídios do Tesouro ao BNDES, 5º bim. 2026, Tabela I (fluxo anual sobre o estoque emprestado ao BNDES; outra medida).",
              fontsize=7.5, color=TINTA2)

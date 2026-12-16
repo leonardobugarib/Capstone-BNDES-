@@ -194,6 +194,13 @@ def previsao_vars() -> dict:
     return out
 
 
+def figuras_textos() -> dict:
+    """Título, legenda e fonte de cada figura, gravados por src/estilo.registra_texto (o título fica fora da imagem)."""
+    import json
+    arq = ROOT / "outputs" / "apresentacao" / "figuras_textos.json"
+    d = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    return {k: {c: str(x).replace('"', "'") for c, x in v.items()} for k, v in d.items()}
+
 def ciclo_vars() -> dict:
     """Números da T-36 (fronteira de eficiência) e da T-37 (função de reação), para o site e o deck."""
     from src.t36_fronteira import resumo as resumo36
@@ -323,6 +330,7 @@ def main() -> int:
     v["presc"] = prescritivo_vars()
     v["ciclo"] = ciclo_vars()
     v["prev"] = previsao_vars()
+    v["fig"] = figuras_textos()
     cab = ["# Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.", ""]
     (SITE / "_variables.yml").write_text("\n".join(cab + para_yaml(v)) + "\n", encoding="utf-8")
     for nome, txt in (("tabela_hipoteses.md", tabela_hipoteses()), ("tabela_robustez.md", tabela_robustez()),

@@ -261,12 +261,12 @@ Ameaças a considerar: causalidade reversa (o BNDES empresta onde se espera cres
 | R-01 | t25 | "Nulo" lido como "efeito zero"; pedir IC | M | ABERTO: o texto já diz "não distinguível de zero" em vários pontos; falta uma passada de redação e ICs na tabela principal |
 | R-02 | t25 | H5 "produtividade" = PIB estadual ÷ emprego formal, não produtividade das firmas financiadas | M | ABERTO (redação) |
 | R-03 | t25 | Estudo de evento do "PSI" mede exposição a taxa fixa (proxy) | M | ABERTO (redação; a D-017 já registra a proxy) |
-| R-05 | t12 | "Teto" (saldo cheio) não é limite superior do líquido (Selic: teto R$ 7,9 bi < principal R$ 8,5 bi) | M | ABERTO: renomear para "contrafactual com saldo cheio" |
-| R-06 | t12 | Manchete pode ser lida como gasto orçamentário observado | M | ABERTO (redação: "estimativa de subsídio implícito") |
+| R-05 | t12 | "Teto" (saldo cheio) não é limite superior do líquido (Selic: teto R$ 7,9 bi < principal R$ 8,5 bi) | M | **CORRIGIDO** em 16/12: "saldo cheio até o fim, contrafactual" na tabela e no texto, que explica por que não é limite superior |
+| R-06 | t12 | Manchete pode ser lida como gasto orçamentário observado | M | **CORRIGIDO** em 16/12: "estimativa do subsídio implícito" na manchete da T-12, no site e no deck, com a diferença para o gasto do Orçamento |
 | R-07 | t12 | Taxa de desconto e convenção do valor presente não explicitadas no relatório | M | ABERTO: está em D-023 e no código; falta no texto e um contrato de exemplo mês a mês |
-| R-10 | t32 | Especificação principal usa desembolso do ano (nowcast, não previsão ex ante) | M | ABERTO (rótulo; a versão com defasagens 1–4 já existe) |
+| R-10 | t32 | Especificação principal usa desembolso do ano (nowcast, não previsão ex ante) | M | **CORRIGIDO** em 16/12: resumo da T-32, relatório e notas do deck separam a estimativa do ano corrente da previsão antecipada (defasagens 1–4), com os números de cada uma |
 | R-11 | t32 | "Sinal clássico de sobreajuste" e unidade do SHAP | M | ABERTO (redação) |
 | R-12 | t32 | Uma janela só; bootstrap por UF não capta choques comuns de ano | M | ABERTO (limite a declarar; origem móvel não feita) |
-| R-13 | t35 | Objetivo ligado ao nulo da T-25 em vez do escopo da D-029 | M | ABERTO (redação) |
+| R-13 | t35 | Objetivo ligado ao nulo da T-25 em vez do escopo da D-029 | M | **CORRIGIDO** em 16/12: objetivo atribuído à D-029 na T-35, no relatório, no deck e no percurso; o nulo aparece só como contexto |
 | R-14 | t35 | Banda de absorção não aparece em cada linha da tabela | M | ABERTO |
 | R-16 | t35 | Sem tabela de alocação por UF no relatório | M | ABERTO (está em `t35_prescritivo.csv`, falta no `.md`) |

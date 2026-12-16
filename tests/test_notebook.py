@@ -6,7 +6,7 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
-FORA = {"perplexity_mcp", "perplexity_md", "hypotheses_fase2"}  # ferramentas ou módulo chamado por outro script
+FORA = {"perplexity_mcp", "perplexity_md", "hypotheses_fase2", "estilo", "apresentacao_offline"}  # ferramentas, módulos importados por outros scripts ou que precisam do Quarto (ausente no Colab)
 
 
 def _ordem_readme() -> list[str]:

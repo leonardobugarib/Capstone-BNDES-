@@ -30,7 +30,7 @@ from src.profile_data import ROOT  # noqa: E402
 from src.timeline import QUEDA_PIB_IBGE, carrega as carrega_eras  # noqa: E402
 
 FIG = ROOT / "outputs" / "figures"
-TONS = ["#f3f1ec", "#e7e4dc"]  # faixas alternadas, neutras: separam eras sem sugerir "bom" ou "ruim"
+TONS = ("#FFFFFF", "#F3F5F7")  # faixas das eras, paleta de src/estilo.py
 AZUL = "#2a78d6"
 
 
@@ -85,7 +85,7 @@ def fig_desembolso(p: pd.DataFrame, eras: pd.DataFrame) -> None:
         ax.set_xticks(range(2002, 2024, 3))
     fig.suptitle("Desembolso real do BNDES por era, 2002–2023", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.995)
     fig.text(0.01, 0.95, "DESCRITIVO. Crédito elegível (sem EXIM, não reembolsável e Mercado de Capitais), em R$ de 2024 pelo IPCA. "
-             "Faixas numeradas = eras; ▲ = ano de queda do PIB anual (IBGE).\n" + legenda_eras(eras), fontsize=8.5, color=TINTA2, va="top")
+             "Faixas numeradas = eras; triângulos = anos de queda do PIB anual (IBGE).\n" + legenda_eras(eras), fontsize=8.5, color=TINTA2, va="top")
     fig.text(0.01, 0.01, "Fonte: BNDES (desembolsos mensais), IBGE; eras: pesquisa T-24 com fontes primárias (research/contexto_macro.md).",
              fontsize=7.5, color=TINTA2)
     fig.subplots_adjust(top=0.78, bottom=0.08, left=0.06, right=0.99, wspace=0.12)

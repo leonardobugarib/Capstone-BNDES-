@@ -31,15 +31,17 @@ FIG = ROOT / "outputs" / "figures"
 # Paleta categórica de referência (ordem fixa; uma cor por região, sempre a mesma)
 REGIOES = ["Norte", "Nordeste", "Sudeste", "Sul", "Centro-Oeste"]
 COR = dict(zip(REGIOES, ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]))
-TINTA, TINTA2, GRADE, FUNDO = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
-QUEBRA = "#f0efec"
+TINTA, TINTA2, GRADE, FUNDO = "#18222F", "#4B5664", "#E3E7EB", "#FFFFFF"  # paleta de src/estilo.py
+QUEBRA = "#F3F5F7"
 ROTULO = "DESCRITIVO: associação, não efeito causal"
 FONTE = ("Fonte: BNDES (desembolsos mensais, crédito elegível), RAIS/MTE, IBGE. R$ de 2024 pelo IPCA. "
          "População: Projeções do IBGE, revisão 2024. Faixa cinza = 2022–2023, quebra de série da RAIS.")
 
 
 def estilo() -> None:
-    sns.set_theme(style="whitegrid", context="notebook", rc={
+    from src.estilo import FAMILIA, registra_fonte
+    registra_fonte()
+    sns.set_theme(style="whitegrid", context="notebook", rc={"font.family": FAMILIA,
         "axes.facecolor": FUNDO, "figure.facecolor": FUNDO, "grid.color": GRADE, "grid.linewidth": 0.6,
         "axes.edgecolor": GRADE, "axes.labelcolor": TINTA2, "xtick.color": TINTA2, "ytick.color": TINTA2,
         "text.color": TINTA, "axes.titlesize": 9, "axes.titlecolor": TINTA, "font.size": 9})

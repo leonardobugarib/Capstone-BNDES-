@@ -193,54 +193,47 @@ def escreve_md(uf: pd.DataFrame, resumo: pd.DataFrame, sens: pd.DataFrame, reg: 
 
 
 def figura(uf: pd.DataFrame, reg: pd.DataFrame, resumo: pd.DataFrame) -> Path:
-    """Slide: fatia de cada região hoje × população × política ótima com piso regional."""
+    """Fatia de cada região: população × hoje × menor custo com piso por habitante; ao lado, o subsídio de cada política."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from src.slides_figuras import AZUL, CINZA, COR_REGIAO, DPI, LARANJA, QUIETO, TAM, TINTA, estilo, moldura
-    from src.profile_data import _br
-    estilo()
+    from src.estilo import COR, TAM, aplica, br, registra_texto, rs, salva
+    aplica()
     fig = plt.figure(figsize=TAM)
     eco = resumo.set_index("politica").loc["Menor custo, piso por habitante", "economia_bi"]
-    top = moldura(fig, f"Garantir um piso de crédito por habitante a todo estado custaria R$ {_br(eco, 0)} bi a menos em subsídio",
-                  f"Fatia de cada região no crédito do BNDES, {PERIODO[0]}–{PERIODO[1]}: hoje, se seguisse a população e na alocação de menor "
-                  f"custo fiscal com piso de {ALFA:.0%} da média por habitante. PRESCRITIVO (D-029); taxas de subsídio fixas, absorção ±{DELTA:.0%}.",
-                  "Fonte: BNDES (desembolsos por UF), IBGE (população), cálculo do projeto (t33, t35). Programação linear (scipy/HiGHS).")
-    ax = fig.add_axes([0.13, 0.12, 0.55, top - 0.2])
+    ax = fig.add_axes([0.12, 0.06, 0.52, 0.8])
     y = np.arange(len(ORDEM_REG))
-    h = 0.26
-    ax.barh(y + h, reg["share_pop"], h, color=CINZA, label="Fatia da população")
-    ax.barh(y, reg["share::Hoje (observado)"], h, color=[COR_REGIAO[r] for r in ORDEM_REG], label="Crédito hoje")
-    ax.barh(y - h, reg["share::Menor custo, piso por habitante"], h, color=TINTA, alpha=0.85, label="Menor custo, piso por habitante")
-    for i, r in enumerate(ORDEM_REG):
-        for off, col in ((h, "share_pop"), (0, "share::Hoje (observado)"), (-h, "share::Menor custo, piso por habitante")):
-            v = reg.loc[r, col]
-            ax.text(v + 0.6, i + off, f"{v:.0f}%", va="center", fontsize=13, color=TINTA)
-    ax.set_yticks(y, ORDEM_REG)
+    h = 0.25
+    series = [("share_pop", "Fatia da população", COR["neutro"], h), ("share::Hoje (observado)", "Crédito hoje", COR["acento"], 0),
+              ("share::Menor custo, piso por habitante", "Menor custo, piso por habitante", COR["destaque"], -h)]
+    for col, nome, cor, off in series:
+        ax.barh(y - off, reg[col], h * 0.92, color=cor, label=nome)
+        for i, r in enumerate(ORDEM_REG):
+            ax.text(reg.loc[r, col] + 0.6, i - off, f"{reg.loc[r, col]:.0f}%", va="center", fontsize=10, color=COR["texto2"])
+    ax.set_yticks(y, ORDEM_REG, fontsize=12)
+    ax.tick_params(axis="y", labelcolor=COR["tinta"], length=0)
     ax.invert_yaxis()
     ax.set_xlim(0, 50)
-    ax.set_xlabel("% do total")
-    ax.grid(axis="x", color="#E6E6E6")
-    ax.set_axisbelow(True)
-    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=13)
-    # painel lateral: subsídio por política
-    ax2 = fig.add_axes([0.76, 0.12, 0.21, top - 0.2])
+    ax.xaxis.set_visible(False)
+    for s in ("bottom", "left"):
+        ax.spines[s].set_visible(False)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3)
+    ax2 = fig.add_axes([0.73, 0.12, 0.25, 0.68])
     nomes = ["Hoje", "Siga a\npopulação", "Menor custo,\npiso por hab."]
     vals = resumo["subsidio_bi"].to_numpy()[[0, 1, 2]]
-    cores = [CINZA, AZUL, LARANJA]
-    ax2.bar(nomes, vals, color=cores, width=0.65)
+    ax2.bar(nomes, vals, color=[COR["acento"], COR["neutro"], COR["destaque"]], width=0.6)
     for i, v in enumerate(vals):
-        ax2.text(i, v + 1, f"R$ {_br(v, 0)} bi", ha="center", fontsize=13, color=TINTA, fontweight="bold")
-    ax2.set_title("Subsídio total (R$ bi)", fontsize=15, color=QUIETO, loc="left")
-    ax2.set_ylim(0, max(vals) * 1.25)
-    ax2.tick_params(axis="x", labelsize=12)
+        ax2.text(i, v + 1, rs(v, 0, "bi"), ha="center", fontsize=11, color=COR["tinta"], fontweight="semibold")
+    ax2.set_title("Subsídio total, 2011–2023", fontsize=11.5, color=COR["texto2"], fontweight="normal")
+    ax2.set_ylim(0, max(vals) * 1.22)
+    ax2.tick_params(axis="x", labelsize=10, length=0)
     ax2.set_yticks([])
     ax2.spines["left"].set_visible(False)
-    FIG.mkdir(parents=True, exist_ok=True)
-    out = FIG / "slide_prescritivo.png"
-    fig.savefig(out, dpi=DPI)
-    plt.close(fig)
-    return out
+    registra_texto("prescritivo", f"Garantir um piso de crédito por habitante a todo estado custaria R$ {br(eco)} bi a menos em subsídio",
+                   f"Fatia de cada região no crédito do BNDES, {PERIODO[0]}–{PERIODO[1]}: hoje, se seguisse a população e na alocação de menor "
+                   f"custo fiscal com piso de {ALFA:.0%} da média por habitante. PRESCRITIVO (D-029); taxas de subsídio fixas, absorção ±{DELTA:.0%}.",
+                   "BNDES (desembolsos por UF), IBGE (população), cálculo do projeto (t33, t35). Programação linear (scipy/HiGHS).")
+    return salva(fig, FIG / "slide_prescritivo.png")
 
 
 def main() -> None:

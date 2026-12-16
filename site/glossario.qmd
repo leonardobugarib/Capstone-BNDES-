@@ -3,7 +3,7 @@ title: "Glossário"
 subtitle: "As siglas do governo, do BNDES e do método, em português simples"
 ---
 
-Cada termo tem uma explicação curta e, quando ajuda, uma analogia. Os termos estão em ordem alfabética dentro de cada grupo.
+Cada termo tem uma explicação curta e, quando ajuda, um exemplo. Os termos estão em ordem alfabética dentro de cada grupo.
 
 ## Instituições e bases de dados
 
@@ -61,7 +61,7 @@ Cada termo tem uma explicação curta e, quando ajuda, uma analogia. Os termos e
 : A margem que o banco cobra acima do custo do dinheiro, para pagar o risco de calote e o trabalho de emprestar. Mostramos o custo fiscal com e sem spread, porque o spread não é lucro do Tesouro.
 
 **Subsídio implícito**
-: A diferença entre o que o Tesouro paga para captar e o que o BNDES cobra da empresa, ao longo do contrato. Não aparece no orçamento como despesa, por isso "implícito". Analogia: um pai que pega dinheiro no banco a 12% e empresta ao filho a 7% paga a diferença enquanto o filho dever.
+: A diferença entre o que o Tesouro paga para captar e o que o BNDES cobra da empresa, ao longo do contrato. Não aparece no Orçamento como despesa, por isso "implícito". Quem toma dinheiro a 12% ao ano e empresta a 7% arca com a diferença enquanto houver dívida. Neste projeto ele é uma estimativa, calculada contrato a contrato.
 
 **TJ462**
 : Código de uma taxa do BNDES igual a TJLP + 1% ao ano (Circular 52/2009). Estava fora da conta na primeira versão e foi incluída na T-12b.
@@ -89,19 +89,19 @@ Cada termo tem uma explicação curta e, quando ajuda, uma analogia. Os termos e
 ## Método
 
 **Associação (vs. causa)**
-: Dois fatores andam juntos. Não quer dizer que um cause o outro. Todo resultado sobre emprego e PIB neste projeto é associação. Analogia: sorveterias vendem mais nos dias em que há mais afogamentos; a causa é o calor, não o sorvete.
+: Dois fatores andam juntos. Não quer dizer que um cause o outro. Todo resultado sobre emprego e PIB neste projeto é associação. Sorveterias vendem mais nos dias com mais afogamentos, e a causa dos dois é o calor.
 
 **Bootstrap**
 : Técnica para medir a incerteza reembaralhando os próprios dados milhares de vezes. Aqui, reembaralha os estados, porque 27 é pouco para confiar nas fórmulas de livro.
 
 **Correção de Holm**
-: Quando se fazem muitos testes, algum "dá certo" por acaso. Holm aperta a régua de cada teste conforme o número de testes. Analogia: quem compra muitos bilhetes de rifa ganha algum, e isso não é sorte especial. Aqui são 18 testes.
+: Quando se fazem muitos testes, algum "dá certo" por acaso. Holm aperta a régua de cada teste conforme o número de testes, como quem desconfia de quem ganhou uma rifa depois de comprar muitos bilhetes. Aqui são 18 testes.
 
 **Defasagem (lag)**
 : O efeito pode demorar. Testamos o crédito de 0 a 4 anos antes do resultado.
 
 **Efeitos fixos de estado e de ano**
-: O modelo compara cada estado com ele mesmo ao longo do tempo (efeito fixo de estado) e desconta o que aconteceu com todos no mesmo ano, como uma crise (efeito fixo de ano). Analogia: para saber se a propaganda vende, compare cada loja nos meses com e sem propaganda, não a loja grande com a pequena.
+: O modelo compara cada estado com ele mesmo ao longo do tempo (efeito fixo de estado) e desconta o que aconteceu com todos no mesmo ano, como uma crise (efeito fixo de ano). Para saber se a propaganda vende, compara-se cada loja nos meses com e sem propaganda, em vez de comparar a loja grande com a pequena.
 
 **Estudo de evento**
 : Olha o que muda antes e depois de uma data, como a troca da TJLP pela TLP em 2018, comparando quem era mais exposto à mudança com quem era menos.
@@ -114,6 +114,12 @@ Cada termo tem uma explicação curta e, quando ajuda, uma analogia. Os termos e
 
 **MAE (erro médio absoluto)**
 : Em média, quantos pontos percentuais a previsão erra. Quanto menor, melhor.
+
+**Previsão antecipada e estimativa do ano corrente**
+: A previsão antecipada usa só o que se sabe antes de o ano começar. A estimativa do ano corrente (*nowcast*) usa também dados do próprio ano, como o desembolso do BNDES, que só se conhece no fim dele. No teste preditivo, as duas versões aparecem lado a lado.
+
+**RMSE (raiz do erro quadrático médio)**
+: Outra medida de erro de previsão. Pesa mais os erros grandes, como os de 2020.
 
 **p-valor**
 : A chance de ver um resultado tão forte quanto o observado se, na verdade, não houvesse efeito nenhum. Abaixo de 5% costuma-se dizer "significativo". Aqui, com Holm, a régua é mais dura.

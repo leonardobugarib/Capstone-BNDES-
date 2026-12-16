@@ -217,45 +217,40 @@ def escreve_md(t: pd.DataFrame, nac: pd.DataFrame, lt: dict, reps: int, reps_par
 
 
 def figura(t: pd.DataFrame, nac: pd.DataFrame, lt: dict):
-    """Slide 16:9: à esquerda, Brasil ano a ano (desembolso e PIB, recessões sombreadas); à direita, o painel por UF."""
+    """À esquerda, Brasil ano a ano (desembolso e PIB, recessões sombreadas); à direita, a reação no painel por UF."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from src.slides_figuras import AZUL, DPI, FUNDO, GRADE, LARANJA, OUT, QUIETO, TAM, TINTA, estilo, moldura
-    estilo()
+    from src.estilo import COR, TAM, aplica, br, registra_texto, salva
+    from src.slides_figuras import OUT
+    aplica()
     fig = plt.figure(figsize=TAM)
-    titulo = {"anticiclico": "O BNDES age como seguro: empresta mais onde a economia piorou",
-              "prociclico": "O BNDES acompanha o ciclo: empresta menos onde a economia piorou",
-              "sem_reacao_clara": "O BNDES não é um seguro automático: foi em 2009, não em 2015–16, e não reage à economia de cada estado"}[lt["veredito"]]
-    topo = moldura(fig, titulo,
-                   "Esquerda: Brasil, variação anual (%); faixas = anos de queda do PIB (D-022). Direita: painel UF × ano, efeitos fixos "
-                   "de UF e ano, IC 95% por bootstrap de UF. DESCRITIVO (função de reação, não causa).",
-                   "Fonte: BNDES (desembolsos por UF, base mensal), IBGE (PIB em volume e IPCA), RAIS/MTE. Cálculo do projeto (t37).")
     a = nac.loc[2003:]
-    altura = topo - 0.13
-    ax1 = fig.add_axes([0.075, 0.13 + altura * 0.52, 0.5, altura * 0.42])
-    ax2 = fig.add_axes([0.075, 0.13, 0.5, altura * 0.42], sharex=ax1)
-    for ax, col, cor, nome in ((ax1, "var_desembolso", AZUL, "Desembolso do BNDES"), (ax2, "var_pib_volume", LARANJA, "PIB do Brasil")):
+    ax1 = fig.add_axes([0.06, 0.56, 0.5, 0.34])
+    ax2 = fig.add_axes([0.06, 0.1, 0.5, 0.34], sharex=ax1)
+    for ax, col, nome in ((ax1, "var_desembolso", "Desembolso do BNDES, variação anual (%)"),
+                          (ax2, "var_pib_volume", "PIB do Brasil, variação anual (%)")):
         for r in RECESSOES:
-            ax.axvspan(r - 0.5, r + 0.5, color="#ece9e1", zorder=0)
-        ax.bar(a.index, a[col], color=[cor if v >= 0 else "#8a8f9c" for v in a[col]], width=0.72, zorder=2)
-        ax.axhline(0, color=TINTA, lw=0.8)
-        ax.set_title(nome + " (variação anual, %)", loc="left", fontsize=15, fontweight="bold", color=TINTA, pad=3)
+            ax.axvspan(r - 0.5, r + 0.5, color=COR["plano"], zorder=0, lw=0)
+        ax.bar(a.index, a[col], color=[COR["acento"] if v >= 0 else COR["destaque"] for v in a[col]], width=0.7, zorder=2)
+        ax.axhline(0, color=COR["tinta"], lw=0.8)
+        ax.set_title(nome, fontsize=11.5)
         lo, hi = a[col].min(), a[col].max()
-        ax.set_ylim(lo - 0.22 * (hi - lo), hi + 0.22 * (hi - lo))
-        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: ("−" if v < 0 else "") + _br(abs(v), 0)))
-        ax.tick_params(labelsize=12)
-        ax.grid(axis="y", color=GRADE)
+        ax.set_ylim(lo - 0.25 * (hi - lo), hi + 0.25 * (hi - lo))
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v)))
+        ax.grid(axis="y", color=COR["linha"])
         ax.set_axisbelow(True)
+        ax.tick_params(length=0)
     for r in (2009, 2016, 2020):
         v = a.loc[r, "var_desembolso"]
-        ax1.annotate(f"{_num(v, 0)}%", (r, v), xytext=(0, 4 if v >= 0 else -14), textcoords="offset points", ha="center",
-                     fontsize=12, fontweight="bold", color=TINTA)
+        ax1.annotate(f"{_num(v, 0)}%", (r, v), xytext=(0, 3 if v >= 0 else -12), textcoords="offset points", ha="center",
+                     fontsize=9.5, fontweight="semibold", color=COR["tinta"])
     plt.setp(ax1.get_xticklabels(), visible=False)
     ax2.set_xticks(range(2003, 2024, 4))
     ax2.set_xlim(2002.4, 2023.6)
+    fig.text(0.06, 0.015, "Faixas: anos de queda do PIB anual (2009, 2015, 2016, 2020).", fontsize=9, color=COR["mudo"])
     # direita: coeficientes do painel
-    ax3 = fig.add_axes([0.655, 0.13, 0.315, altura * 0.86])
+    ax3 = fig.add_axes([0.64, 0.14, 0.34, 0.76])
     linhas = [("t1", "pib_l1", "PIB do estado, t−1"), ("t1", "emp_l1", "Emprego do estado, t−1"),
               ("t12", "pib_l1+l2", "PIB, t−1 e t−2"), ("t12", "emp_l1+l2", "Emprego, t−1 e t−2"),
               ("sem_ano", "pib_l1", "PIB, t−1, sem efeito de ano")]
@@ -264,27 +259,30 @@ def figura(t: pd.DataFrame, nac: pd.DataFrame, lt: dict):
     for i, (e, k, nome) in enumerate(linhas):
         r = t[(t["espec"] == e) & (t["teste"] == k)].iloc[0]
         y = len(linhas) - 1 - i
-        cor = TINTA if r["p_boot"] < 0.05 else QUIETO
-        ax3.plot([r["ic_inf"], r["ic_sup"]], [y, y], color=cor, lw=3, solid_capstyle="round")
-        ax3.plot(r["b"], y, "o", color=AZUL if i < 2 else cor, markersize=11, zorder=3)
-        ax3.text(xlo + 0.1, y + 0.2, nome, fontsize=12.5, color=TINTA, ha="left", va="bottom", fontweight="bold" if i < 2 else "normal")
-        ax3.text(xhi - 0.1, y + 0.2, f"{_num(r['b'], 2)} (p {_p(r['p_boot'])})", fontsize=11.5, color=cor, ha="right", va="bottom")
-    ax3.axvline(0, color=TINTA, lw=1)
+        claro = r["p_boot"] < 0.05
+        ax3.plot([r["ic_inf"], r["ic_sup"]], [y, y], color=COR["destaque"] if claro else COR["acento_claro"], lw=3, solid_capstyle="round")
+        ax3.plot(r["b"], y, "o", color=COR["destaque"] if claro else COR["acento"], markersize=7, markeredgecolor="white", zorder=3)
+        ax3.text(xlo + 0.1, y + 0.22, nome, fontsize=10, color=COR["tinta"], ha="left", va="bottom")
+        ax3.text(xhi - 0.1, y + 0.22, f"{_num(r['b'], 2)} (p {_p(r['p_boot'])})", fontsize=9.5, color=COR["texto2"], ha="right", va="bottom")
+    ax3.axvline(0, color=COR["tinta"], lw=0.9)
+    ax3.axhline(0.55, color=COR["linha"], lw=1, ls=":")
     ax3.set_yticks([])
     ax3.spines["left"].set_visible(False)
     ax3.set_xlim(xlo, xhi)
     ax3.set_ylim(-0.5, len(linhas) - 0.25)
-    ax3.axhline(0.55, color=GRADE, lw=1.2, ls=":")
-    ax3.set_title("Reação do desembolso do estado", loc="left", fontsize=15, fontweight="bold", color=TINTA, pad=3)
-    ax3.set_xlabel("← seguro (anticíclico)   |   acompanha o ciclo →", fontsize=12)
-    ax3.tick_params(axis="x", labelsize=12)
-    ax3.grid(axis="x", color=GRADE)
+    ax3.set_title("Reação do desembolso de cada estado", fontsize=11.5)
+    ax3.set_xlabel("negativo = mais crédito após piora (seguro)", fontsize=9.5)
+    ax3.grid(axis="x", color=COR["linha"])
     ax3.set_axisbelow(True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / "slide_anticiclico.png"
-    fig.savefig(out, dpi=DPI, facecolor=FUNDO)
-    plt.close(fig)
-    return out
+    ax3.tick_params(length=0)
+    titulo = {"anticiclico": "O BNDES age como seguro: empresta mais onde a economia piorou",
+              "prociclico": "O BNDES acompanha o ciclo: empresta menos onde a economia piorou",
+              "sem_reacao_clara": "O BNDES não é um seguro automático: foi em 2009, não em 2015–16, e não reage à economia de cada estado"}[lt["veredito"]]
+    registra_texto("anticiclico", titulo,
+                   "Esquerda: Brasil, variação anual do desembolso real e do PIB em volume. Direita: painel UF × ano com efeitos fixos de UF e ano, "
+                   "intervalo de 95% por bootstrap de UF. DESCRITIVO (função de reação, não causa).",
+                   "BNDES (desembolsos por UF, base mensal), IBGE (PIB em volume, IPCA), RAIS/MTE. Cálculo do projeto (t37).")
+    return salva(fig, OUT / "slide_anticiclico.png")
 
 
 def main(argv: list[str] | None = None) -> int:

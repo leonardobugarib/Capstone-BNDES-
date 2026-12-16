@@ -40,10 +40,15 @@ python -m src.mapa_uf              # mapas por estado (T-31)
 python -m src.t32_predicao         # o BNDES melhora a previsão? (T-32)
 # 7. Painel, site e apresentação
 python -m src.t33_painel           # site/painel.html (T-33)
-python -m src.slides_figuras       # figuras de slide
+python -m src.prescritivo          # alocação de menor custo (T-35, PRESCRITIVO)
+python -m src.t36_fronteira        # fronteira de eficiência por estado (T-36)
+python -m src.t37_anticiclico      # o BNDES reage à economia do estado? (T-37)
+python -m src.slides_figuras       # figuras do deck e do relatório
 python -m src.site_numeros         # números, tabelas e figuras do site
+python -m src.site_percurso        # tabelas de fontes e decisões
 python -m src.numeros_finais       # números da apresentação, com a origem
 quarto render site                 # o site e os slides
+python -m src.apresentacao_offline # apresentação em um arquivo HTML que abre sem internet
 python -m pytest tests             # testes automáticos
 ```
 
@@ -59,6 +64,8 @@ O que cada script faz está em `src/README.md`; onde está cada resultado, em `o
 | Custo fiscal nos três cenários, o que mudou na T-12b e a calibração com o Tesouro | `outputs/tables/t12_custo_fiscal.md` |
 | Crédito e subsídio por habitante | `outputs/tables/t31_uf_por_habitante.csv`, `t31_regioes.csv` |
 | Teste de previsão (T-32) | `outputs/tables/t32_desempenho.md` |
+| Modelo prescritivo (T-35) | `outputs/tables/t35_prescritivo.md` |
+| Fronteira de eficiência (T-36) e reação ao ciclo (T-37) | `outputs/tables/t36_fronteira.md`, `t37_anticiclico.md` |
 | Painel interativo (T-33) e os dados dele | [`painel.html`](painel.html), `outputs/tables/t33_painel_dados.csv` |
 | Números da apresentação, cada um com a origem | `outputs/apresentacao/numeros_finais.md` |
 | Cruzamento das bases (linhas antes e depois) | `outputs/tables/t05_merges.md` |

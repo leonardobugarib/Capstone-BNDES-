@@ -238,15 +238,15 @@ def figura_evento(es: pd.DataFrame) -> None:
         d = es[(es["y"] == y) & (es["fim"] == 2023) & (~es["regiao_ano"])]
         ax.axhline(0, color=TINTA2, lw=0.8)
         ax.axvline(ANO_TROCA - 0.5, color=TINTA2, lw=0.8, ls="--")
-        ax.axvspan(ANOS_QUEBRA[0] - 0.5, ANOS_QUEBRA[-1] + 0.5, color="#f0efec", zorder=0, lw=0)
-        ax.fill_between(d["ano"], 100 * (d["b"] - 1.96 * d["se"]), 100 * (d["b"] + 1.96 * d["se"]), color="#2a78d6", alpha=0.18, lw=0)
-        ax.plot(d["ano"], 100 * d["b"], color="#2a78d6", lw=2, marker="o", markersize=5, markeredgecolor=FUNDO, markeredgewidth=1.5)
+        ax.axvspan(ANOS_QUEBRA[0] - 0.5, ANOS_QUEBRA[-1] + 0.5, color="#F3F5F7", zorder=0, lw=0)
+        ax.fill_between(d["ano"], 100 * (d["b"] - 1.96 * d["se"]), 100 * (d["b"] + 1.96 * d["se"]), color="#0E6E6B", alpha=0.16, lw=0)
+        ax.plot(d["ano"], 100 * d["b"], color="#0E6E6B", lw=2, marker="o", markersize=5, markeredgecolor=FUNDO, markeredgewidth=1.5)
         pp = d["p_pre_conjunto"].iloc[0]
         ax.set_title(f"{ROTULO_Y[y]}\nteste de tendências antes de 2018: p = {_p(pp)}", loc="left", fontsize=9.5)
         ax.set_xlabel("")
         ax.set_xticks([2010, 2014, 2018, 2022])
     axes[0].set_ylabel("Diferença em relação a 2017 (%)\npor +10 p.p. de dependência de TJLP")
-    fig.suptitle("Estudo de evento: troca TJLP → TLP (2018)", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.99)
+    fig.suptitle("Estudo de evento: troca da TJLP pela TLP (2018)", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.99)
     fig.text(0.01, 0.905, "CAUSAL apenas sob tendências paralelas (ver teste em cada painel). Linha = coeficiente; faixa = intervalo de 95% "
              "(erros agrupados por UF). Tracejado = troca em 2018; cinza = quebra da RAIS.", fontsize=8.5, color=TINTA2)
     fig.text(0.01, 0.01, "Fonte: painel UF × ano (BNDES, RAIS, IBGE). Dependência de TJLP = % do contratado em 2015–2017 com custo TJLP.",

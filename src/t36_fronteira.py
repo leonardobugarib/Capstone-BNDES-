@@ -165,63 +165,54 @@ def escreve_md(d: pd.DataFrame, r: dict) -> str:
 
 
 def figura(d: pd.DataFrame, r: dict):
-    """Slide 16:9: dois painéis (emprego e PIB) com o subsídio no eixo x e quadrantes pela mediana."""
+    """Dois painéis (emprego e PIB): subsídio por R$ 1 mil no eixo x, crescimento no y, quadrantes pela mediana."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from src.slides_figuras import COR_REGIAO, DPI, FUNDO, GRADE, OUT, QUIETO, TAM, TINTA, estilo, moldura
-    estilo()
-    fig = plt.figure(figsize=TAM)
+    from src.estilo import COR, TAM, aplica, br, registra_texto, salva
+    from src.slides_figuras import OUT
+    aplica()
+    fig, axes = plt.subplots(1, 2, figsize=TAM)
+    fig.subplots_adjust(left=0.06, right=0.99, top=0.92, bottom=0.12, wspace=0.16)
     ambos = r["ambos"]
-    titulo = (f"{', '.join(ambos[:-1]) + ' e ' + ambos[-1] if len(ambos) > 1 else ambos[0]} "
-              f"{'foram' if len(ambos) > 1 else 'foi'} caros e cresceram pouco: é onde o subsídio merece explicação"
-              if ambos else "Nenhum estado foi caro e cresceu pouco no emprego e no PIB ao mesmo tempo")
-    topo = moldura(fig, titulo,
-                   f"Subsídio por R\\$ 1 mil emprestado (DPMFi) × crescimento médio anual, {PERIODO[0]}–{PERIODO[1]}. Linhas = mediana das 27 UFs. "
-                   "DESCRITIVO: não é causa; custo e crescimento não andam juntos "
-                   f"(Spearman {_br(r['rho_emprego'], 2)} no emprego, {_br(r['rho_pib'], 2)} no PIB).",
-                   "Fonte: BNDES (operações e desembolsos), Tesouro (DPMFi), RAIS/MTE, IBGE (PIB, IPCA). Cálculo do projeto (t12, t36).")
-    larg, esp, esq = 0.41, 0.09, 0.075
     xmax = d["sub_mil"].max() * 1.08
     xmin = min(0, d["sub_mil"].min()) - 6
-    for k, (chave, (_, nome)) in enumerate(EIXOS_Y.items()):
-        ax = fig.add_axes([esq + k * (larg + esp), 0.13, larg, topo - 0.2])
+    for ax, (chave, (_, nome)) in zip(axes, EIXOS_Y.items()):
         y = d[f"cresc_{chave}"]
         mx, my = d["sub_mil"].median(), y.median()
         ymin, ymax = y.min() - 0.4, y.max() + 0.5
-        ax.axvline(mx, color=QUIETO, lw=1.2, ls="--", zorder=1)
-        ax.axhline(my, color=QUIETO, lw=1.2, ls="--", zorder=1)
-        ax.fill_between([mx, xmax], ymin, my, color="#fbe3d9", zorder=0)  # caro e cresce pouco
-        ax.scatter(d["sub_mil"], y, s=95, c=[COR_REGIAO[g] for g in d["regiao"]], edgecolor="white", lw=0.8, zorder=3)
+        ax.fill_between([mx, xmax], ymin, my, color=COR["destaque_claro"], zorder=0, lw=0)
+        ax.axvline(mx, color=COR["mudo"], lw=0.9, ls=(0, (4, 3)), zorder=1)
+        ax.axhline(my, color=COR["mudo"], lw=0.9, ls=(0, (4, 3)), zorder=1)
+        alvo = d[f"quad_{chave}"] == "caro e cresce pouco"
+        ax.scatter(d.loc[~alvo, "sub_mil"], y[~alvo], s=38, color=COR["neutro"], edgecolor="white", lw=0.8, zorder=3)
+        ax.scatter(d.loc[alvo, "sub_mil"], y[alvo], s=48, color=COR["destaque"], edgecolor="white", lw=0.8, zorder=4)
         for uf, x in d.iterrows():
-            destaque = x[f"quad_{chave}"] == "caro e cresce pouco"
             dx, dy, ha = DESLOCA[chave].get(uf, (5, 4, "left"))
             ax.annotate(uf, (x["sub_mil"], x[f"cresc_{chave}"]), xytext=(dx, dy), textcoords="offset points", ha=ha,
-                        fontsize=12.5 if destaque else 11, fontweight="bold" if destaque else "normal",
-                        color=TINTA if destaque else QUIETO, zorder=4)
-        kw = dict(fontsize=12, color=QUIETO, style="italic")
-        ax.text(xmax - 1, ymin + 0.08, "caro e cresce pouco", ha="right", va="bottom", fontsize=13, color="#b8441a", fontweight="bold")
-        ax.text(xmax - 1, ymax - 0.08, "caro e cresce muito", ha="right", va="top", **kw)
-        ax.text(xmin + 1, ymin + 0.08, "barato e cresce pouco", ha="left", va="bottom", **kw)
-        ax.text(xmin + 1, ymax - 0.08, "barato e cresce muito", ha="left", va="top", **kw)
+                        fontsize=9.5 if alvo[uf] else 8.5, fontweight="semibold" if alvo[uf] else "normal",
+                        color=COR["tinta"] if alvo[uf] else COR["mudo"], zorder=5)
+        ax.text(xmax - 1, ymin + 0.08, "caro e cresce pouco", ha="right", va="bottom", fontsize=10, color=COR["destaque"], fontweight="semibold")
+        for tx, xx, yy, ha, va in (("caro e cresce muito", xmax - 1, ymax - 0.08, "right", "top"),
+                                   ("barato e cresce pouco", xmin + 1, ymin + 0.08, "left", "bottom"),
+                                   ("barato e cresce muito", xmin + 1, ymax - 0.08, "left", "top")):
+            ax.text(xx, yy, tx, ha=ha, va=va, fontsize=9.5, color=COR["mudo"])
         ax.set_xlim(xmin, xmax)
         ax.set_ylim(ymin, ymax)
-        ax.set_title(nome, loc="left", fontsize=18, fontweight="bold", color=TINTA, pad=4)
-        ax.set_xlabel("Subsídio por R\\$ 1 mil emprestado (R\\$)", fontsize=14)
-        ax.set_ylabel("Crescimento médio anual (%)", fontsize=14)
-        ax.tick_params(labelsize=13)
-        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _br(v, 0)))
-        ax.grid(color=GRADE, zorder=0)
-        ax.set_axisbelow(True)
-    from matplotlib.lines import Line2D
-    h = [Line2D([], [], marker="o", ls="", color=c, markersize=10, label=n) for n, c in COR_REGIAO.items()]
-    fig.legend(handles=h, loc="lower right", bbox_to_anchor=(0.985, topo - 0.035), ncol=5, frameon=False, fontsize=12,
-               handletextpad=0.2, columnspacing=1.0)
-    OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / "slide_fronteira.png"
-    fig.savefig(out, dpi=DPI, facecolor=FUNDO)
-    plt.close(fig)
-    return out
+        ax.set_title(nome)
+        ax.set_xlabel("Subsídio por R\\$ 1 mil emprestado (R\\$)")
+        ax.set_ylabel("Crescimento médio anual (%)" if chave == "emprego" else "")
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v)))
+        ax.tick_params(length=0)
+    titulo = (f"{', '.join(ambos[:-1]) + ' e ' + ambos[-1] if len(ambos) > 1 else ambos[0]} "
+              f"{'foram caros e cresceram' if len(ambos) > 1 else 'foi caro e cresceu'} pouco: é onde o subsídio merece explicação"
+              if ambos else "Nenhum estado foi caro e cresceu pouco no emprego e no PIB ao mesmo tempo")
+    registra_texto("fronteira", titulo,
+                   f"Subsídio por R$ 1 mil emprestado (DPMFi) e crescimento médio anual, {PERIODO[0]}–{PERIODO[1]}. Linhas tracejadas: mediana "
+                   f"das 27 UFs. DESCRITIVO, não causa: custo e crescimento não andam juntos (correlação de postos {br(r['rho_emprego'], 2)} "
+                   f"no emprego, {br(r['rho_pib'], 2)} no PIB).",
+                   "BNDES (operações e desembolsos), Tesouro (DPMFi), RAIS/MTE, IBGE (PIB, IPCA). Cálculo do projeto (t12, t36).")
+    return salva(fig, OUT / "slide_fronteira.png")
 
 
 def main() -> int:

@@ -1,74 +1,106 @@
 ---
-title: "Relatório: o crédito do BNDES, o emprego e o custo fiscal"
-subtitle: "Números gerados pelo código em {{< var gerado >}}"
+title: "O crédito do BNDES, o emprego e o custo fiscal"
+subtitle: "Relatório do Capstone · números gerados pelo código em {{< var gerado >}}"
 number-sections: true
+crossref:
+  sec-prefix: seção
 ---
 
-# Em uma página
+# Resumo
 
-**A pergunta.** Os desembolsos do BNDES estão associados a mais emprego formal e mais PIB nos estados que os recebem? E quanto esse crédito custou ao Tesouro?
+::: resumo
+Os desembolsos do BNDES estão associados a mais emprego formal e mais PIB nos estados que os recebem? Quanto esse crédito custou ao Tesouro, e para onde foi?
+:::
 
-**O que encontramos.**
+- **Emprego e PIB.** Um desembolso de 1% do PIB do estado num ano está associado a {{< var h1.efeito >}} de emprego formal e {{< var h2.efeito >}} de PIB real quatro anos depois. Nenhum dos dois se distingue de zero (p {{< var h1.p >}} e {{< var h2.p >}}), e o quadro se mantém nos {{< var rob.testes_principais >}} testes de robustez, inclusive com os {{< var rob.municipios >}} municípios como unidade. O efeito também não aparece no setor financiado, na produtividade, no salário, no porte da empresa, nos anos de crise nem no fim do PSI.
+- **Distribuição.** O crédito segue a região, e não a renda do estado. Com renda e crescimento iguais, o Sul recebe {{< var h6.sul >}} por habitante em relação ao Sudeste.
+- **Ciclo.** O BNDES agiu como seguro em 2009 e fez o contrário em 2015–2016. Entre estados, o desembolso não reage à economia local.
+- **Custo.** Estimamos um subsídio implícito de {{< var custo.total >}} (R$ de 2024) em 2011–2023, {{< var custo.pct >}} do valor emprestado: {{< var custo.ate2017 >}} até 2017 e {{< var custo.desde2018 >}} a partir de 2018. É uma estimativa do que o Tesouro deixou de ganhar, e não um gasto do Orçamento.
+- **Prescrição.** Com o mesmo volume de crédito, um piso por habitante para todo estado custaria {{< var presc.piso_hab.economia >}} a menos em subsídio do que a distribuição atual.
 
-- **Emprego e PIB: nada.** Um desembolso de 1% do PIB do estado num ano está associado a {{< var h1.efeito >}} de emprego formal e {{< var h2.efeito >}} de PIB real quatro anos depois. Os dois números são indistinguíveis de zero (p {{< var h1.p >}} e {{< var h2.p >}}). O resultado se mantém em todos os {{< var rob.testes_principais >}} testes de robustez, inclusive com os {{< var rob.municipios >}} municípios como unidade.
-- **O efeito também não aparece escondido** no setor financiado, na produtividade, no salário, no porte da empresa, nos anos de crise nem no fim do PSI.
-- **O que os dados mostram com clareza é a geografia do crédito.** O dinheiro não segue a renda do estado: segue a região. O Sul recebe {{< var h6.sul >}} por habitante em relação ao Sudeste, com renda e crescimento iguais.
-- **Custo fiscal (DESCRITIVO).** De 2011 a 2023, o subsídio aos contratos com empresas foi de {{< var custo.total >}} (R$ de 2024), {{< var custo.pct >}} do valor emprestado. Foram {{< var custo.ate2017 >}} até 2017 e {{< var custo.desde2018 >}} a partir de 2018, quando a TLP passou a cobrar das empresas mais que o custo do Tesouro.
+Os resultados sobre emprego e PIB são associação. O BNDES empresta mais onde já há projetos, e nenhum modelo de painel elimina esse viés. Tentamos dois desenhos mais próximos de causa, e nenhum passou no teste mínimo (@sec-causal).
 
-**Como ler.** Os resultados sobre emprego e PIB são **associação**: mostram o que anda junto, não o que causa o quê. O BNDES empresta mais onde já há projetos, e isso nenhum modelo de painel elimina. Tentamos dois desenhos mais próximos de causa (o fim da TJLP em 2018 e o fim do PSI em 2015); nenhum dos dois passou no teste mínimo para ser lido como causal (seção 4.4).
+# A pergunta
 
-# A pergunta e por que ela importa
+O BNDES é o principal banco público de crédito de longo prazo do Brasil. Parte desse crédito sai mais barata que o custo do dinheiro para o Tesouro. A diferença é um subsídio, pago pelos contribuintes. A justificativa usual é que o crédito gera investimento, emprego e crescimento onde é aplicado.
 
-O BNDES é o principal banco público de crédito de longo prazo do Brasil. Parte desse crédito sai mais barata que o custo do dinheiro para o Tesouro: a diferença é um subsídio, pago por todos os contribuintes. A justificativa usual é que o crédito gera investimento, emprego e crescimento onde é aplicado.
+O projeto testa essa justificativa com dados públicos e responde a quatro perguntas, cada uma com o seu tipo de resposta:
 
-Este projeto testa essa justificativa com dados públicos, em duas partes que **não** se misturam (D-011):
+1. **Para onde vai, quando vai e quanto custa o crédito?** Descritivo.
+2. **O crédito anda junto com mais emprego e mais PIB no estado?** Associação.
+3. **Saber quanto o BNDES emprestou melhora a previsão do crescimento?** Preditivo.
+4. **Como distribuir o mesmo crédito com menos custo fiscal?** Prescritivo.
 
-1. **Efeito:** o crédito anda junto com mais emprego e mais PIB no estado?
-2. **Custo:** quanto o crédito custou ao Tesouro, contrato a contrato?
+Não calculamos "custo por emprego gerado". Com efeito estimado em zero, a razão não tem sentido, e as duas medidas vêm de bases diferentes: o efeito usa o desembolso por estado, e o custo usa cada contrato (D-011).
 
-A razão "custo por emprego gerado" não é calculada. Com efeito estimado em zero, ela não tem sentido; e as duas réguas medem coisas diferentes (desembolso por estado × contrato).
+# O que a literatura já sabia {#sec-literatura}
 
-# O que a literatura já sabia
+Barboza, Pessoa, Roitman e Ribeiro (2023) revisaram 48 estudos causais sobre o BNDES. Somando a eles os estudos regionais mais recentes, o quadro é este:
 
-Quarenta e oito estudos causais sobre o BNDES foram revisados por Barboza, Pessoa, Roitman e Ribeiro (2023). O que eles mostram, em três linhas:
+- **Empresas pequenas e médias.** Com Cartão BNDES, Finame e BNDES Automático, o crédito tem efeito positivo e repetido: de +1,4% a +5,8% de empregos em relação a empresas parecidas sem apoio, nas avaliações do BNDES, do Ipea e do Sebrae.
+- **Grandes empresas.** O efeito é nulo. O BNDES financia quem conseguiria crédito de outra forma (Lazzarini et al., 2015, *World Development*; Bonomo, Brito e Martins, 2015, *Journal of International Money and Finance*). No país como um todo, cada R$ 1 emprestado vira R$ 0,46 de investimento novo (Barboza e Vasconcelos, 2019).
+- **Municípios e regiões.** O estudo mais parecido com o nosso, um painel de 3.360 municípios em 2007–2016, acha efeito no PIB só no crédito indireto, que chega a empresas pequenas por meio de outros bancos, e nada no crédito direto (Ehrl, Pereira e Zanchi, 2022, *Estudos Econômicos*). No Nordeste, o efeito agregado do BNDES e do BNB não é significativo (Ehrl e Portugal, 2021, Ipea). Wegelin (2014) acha um efeito pequeno no PIB dos municípios e nenhum no índice de emprego e renda.
+- **Ciclo.** Barboza, Furtado e Gabrielli (2019) descrevem o desembolso subindo em 2009 e caindo em 2015–2017, o mesmo padrão que encontramos na @sec-ciclo.
+- **Custo.** Nenhum dos 48 estudos faz uma análise de custo-benefício completa, e nenhum usa um painel de todos os estados. Os autores da revisão pedem contas de custo e avaliações desenhadas desde o início.
 
-- **Em firmas pequenas e médias** (Cartão BNDES, Finame, BNDES Automático), o crédito tem efeito positivo e repetido: de +1,4% a +5,8% de empregos em relação a firmas parecidas sem apoio (avaliações do BNDES, IPEA e Sebrae).
-- **Em grandes empresas**, o efeito é nulo: o BNDES financia quem conseguiria crédito de outra forma (Lazzarini et al., 2015, *World Development*; Bonomo, Brito e Martins, 2015, *JIMF*). No agregado, cada R$ 1 emprestado vira R$ 0,46 de investimento novo (Barboza e Vasconcelos, 2019).
-- **No nível agregado** (município, estado, país), há pouquíssimos estudos, nenhum faz custo-benefício completo, e os autores pedem exatamente isso: contas de custo e avaliações desenhadas desde o início.
-
-O nosso resultado nulo **não contradiz** essa literatura. Um efeito pequeno numa fatia pequena do crédito, somado a zero na fatia grande, dá um total por estado perto de zero. O que o Capstone acrescenta é o que faltava: o painel de todos os estados, o custo contrato a contrato e a distribuição regional. A revisão completa, com as fontes, está em [`research/literature_review.md`](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/research/literature_review.md).
+O nosso resultado é coerente com essa literatura. Um efeito pequeno numa parte pequena do crédito, somado a zero na parte grande, dá um total por estado perto de zero. O projeto acrescenta o painel de todos os estados, o custo calculado contrato a contrato e a distribuição regional por habitante. A revisão completa, com as fontes, está em [`research/literature_review.md`](https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/research/literature_review.md).
 
 # Dados
 
 | Base | O que usamos | Fonte |
 |---|---|---|
-| Desembolsos mensais do BNDES | Crédito reembolsável para empresas (direto e via bancos), por estado e ano. Ficam fora a exportação, as doações (não reembolsável) e o Mercado de Capitais (D-004, D-011) | BNDES, dados abertos |
+| Desembolsos mensais do BNDES | Crédito reembolsável a empresas, direto e via bancos, por estado e ano. Ficam fora a exportação, as doações e o Mercado de Capitais (D-004, D-011) | BNDES, dados abertos |
 | Operações contratadas do BNDES | Taxa, prazo, indexador e porte de cada contrato, para o custo fiscal e a H7 | BNDES, dados abertos |
-| RAIS | Empregos formais ativos em 31/12, por estado, município e setor (D-006) | MTE, FTP público |
+| RAIS | Empregos formais ativos em 31/12, por estado, município e setor (D-006) | MTE |
 | Contas Regionais e PIB dos Municípios | PIB por estado e por município; PIB em volume como robustez | IBGE |
-| Juros e inflação | Selic, TJLP, TLP, IPCA, expectativa de IPCA (Focus), NTN-B, custo de emissão da dívida (DPMFi) | BCB e Tesouro Nacional |
+| Juros e inflação | Selic, TJLP, TLP, IPCA, expectativa de IPCA (Focus), NTN-B e custo de emissão da dívida (DPMFi) | BCB e Tesouro Nacional |
 
-O painel principal tem {{< var painel.n >}} observações: {{< var painel.ufs >}} estados × 22 anos ({{< var painel.anos >}}). O crédito elegível somou {{< var painel.desembolso_real >}} em R$ de 2024 ({{< var painel.desembolso_nominal >}} em valores da época). Em média, o desembolso anual equivale a {{< var painel.desemb_pib_medio >}} do PIB do estado. Valores em reais são corrigidos pelo IPCA para R$ de 2024 (D-007).
+O painel principal tem {{< var painel.n >}} observações: {{< var painel.ufs >}} estados em 22 anos ({{< var painel.anos >}}). O crédito elegível somou {{< var painel.desembolso_real >}} em R$ de 2024 ({{< var painel.desembolso_nominal >}} em valores da época). Em média, o desembolso anual equivale a {{< var painel.desemb_pib_medio >}} do PIB do estado. Os valores em reais estão corrigidos pelo IPCA para R$ de 2024 (D-007).
 
-**Cuidados com os dados.**
+Três cuidados:
 
-- O BNDES registra o desembolso no estado informado na operação. Esse estado nem sempre é onde o projeto gera empregos (uma usina no Norte pode ter fornecedores no Sudeste). Por isso testamos o modelo sem SP, RJ e DF, onde ficam as sedes.
-- A RAIS de 2022 e de 2023 tem quebra de série, declarada pelo próprio MTE (entrada no eSocial). Todos os resultados também são rodados até 2021.
-- Os contratos marcados como "IE" (sem estado definido) ficam fora de qualquer estado até o BNDES explicar a sigla.
+- O BNDES registra o desembolso no estado informado na operação, que nem sempre é onde o projeto gera empregos. Por isso testamos o modelo sem SP, RJ e DF, onde ficam as sedes.
+- A RAIS de 2022 e de 2023 tem quebra de série, declarada pelo próprio MTE com a entrada no eSocial. Todos os resultados também são rodados até 2021.
+- Os contratos marcados como "IE", sem estado definido, ficam fora de qualquer estado (D-011).
 
-![Desembolso do BNDES por era, com os marcos de política ao fundo.](figuras/t25_desembolso_eras.png){fig-alt="Dois painéis com o desembolso real do BNDES de 2002 a 2023, no Brasil e por região, com faixas de fundo marcando sete eras de política. O total sobe de cerca de R$ 90 bi para o pico de R$ 319 bi em 2013 e cai para perto de R$ 100 bi a partir de 2016; o Sudeste concentra a maior parte."}
+# O que os dados mostram {#sec-descritivo}
 
-# Método e resultados
+## O tamanho do crédito ao longo do tempo
+
+![{{< var fig.eras.titulo >}}](figuras/slide_eras.png){fig-alt="Desembolso do BNDES por ano, 2002–2023, em R$ bi de 2024, com as eras de política ao fundo e o pico em 2013."}
+
+{{< var fig.eras.legenda >}}
+
+## Para onde vai o dinheiro (H6)
+
+- A renda por habitante do ano anterior não explica o desembolso. O crédito não vai preferencialmente para os estados mais pobres.
+- Ele segue a região (p {{< var h6.p_regiao >}}; passa em Holm, {{< var h6.holm_regiao >}}). Com renda e crescimento iguais, o desembolso por habitante em relação ao Sudeste é {{< var h6.sul >}} no Sul, {{< var h6.norte >}} no Norte e {{< var h6.nordeste >}} no Nordeste.
+- Há um sinal, que não passa em Holm, de que o crédito vai para onde o PIB já vinha crescendo (p {{< var h6.p_cresc_pib >}}; Holm {{< var h6.holm_cresc_pib >}}).
+
+![{{< var fig.regioes.titulo >}}](figuras/slide_regioes.png){fig-alt="Barras horizontais com a fatia de cada região na população e no crédito do BNDES, 2011–2023."}
+
+{{< include _gerado/tabela_regioes.md >}}
+
+## Quando o BNDES empresta {#sec-ciclo}
+
+Um banco de desenvolvimento costuma ser defendido como anticíclico: emprestaria mais quando a economia vai mal. Testamos isso de dois jeitos (T-37).
+
+- **Entre estados.** Comparamos a variação do desembolso de um estado com o crescimento do PIB e do emprego do mesmo estado no ano anterior, com efeitos fixos de estado e de ano. O efeito de ano tira o ciclo do país; a pergunta passa a ser se um estado que vai pior que o resto do país recebe mais no ano seguinte. Não há reação clara: o coeficiente do PIB é {{< var ciclo.reacao.pib.b >}} (p {{< var ciclo.reacao.pib.p >}}; intervalo de {{< var ciclo.reacao.pib.ic >}}) e o do emprego, {{< var ciclo.reacao.emp.b >}} (p {{< var ciclo.reacao.emp.p >}}). Com dois anos de defasagem, com o PIB em volume e só até 2021, o quadro é o mesmo.
+- **No país.** Em 2009 o desembolso cresceu {{< var ciclo.a2009.desembolso >}} com o PIB em {{< var ciclo.a2009.pib >}}, com o PSI e os aportes do Tesouro. Em 2015 e 2016 caiu {{< var ciclo.a2015.desembolso >}} e {{< var ciclo.a2016.desembolso >}}, junto com o PIB ({{< var ciclo.a2015.pib >}} e {{< var ciclo.a2016.pib >}}), no fim do PSI e no ajuste fiscal. Em 2020 cresceu {{< var ciclo.a2020.desembolso >}}. Na média de 2004–2023, sem o efeito de ano, o desembolso cresce menos depois de um ano de PIB fraco ({{< var ciclo.reacao.sem_ano.b >}}, p {{< var ciclo.reacao.sem_ano.p >}}). Esse número mistura o ciclo com as eras de política, porque o fim do PSI coincide com a recessão.
+
+O comportamento anticíclico foi uma escolha de política em crises específicas, como a de 2009, e não um padrão.
+
+![{{< var fig.anticiclico.titulo >}}](figuras/slide_anticiclico.png){fig-alt="À esquerda, barras de 2003 a 2023 com a variação anual do desembolso do BNDES e do PIB do Brasil, com os anos de queda do PIB sombreados. À direita, coeficientes com intervalos de 95% para a reação do desembolso de cada estado."}
+
+{{< include _gerado/tabela_anticiclico.md >}}
+
+# O crédito gera emprego? {#sec-associacao}
 
 ## Emprego e PIB (H1 e H2)
 
-**O modelo.** Comparamos cada estado com ele mesmo ao longo do tempo (efeito fixo de estado) e cada ano com a média do país naquele ano (efeito fixo de ano). A pergunta: nos anos em que um estado recebeu mais crédito que o normal *para ele*, o emprego cresceu mais nos quatro anos seguintes? O crédito entra com defasagens de 0 a 4 anos; a soma delas é o **efeito acumulado** (D-005).
+Comparamos cada estado com ele mesmo ao longo do tempo (efeito fixo de estado) e cada ano com a média do país naquele ano (efeito fixo de ano). A pergunta é se, nos anos em que um estado recebeu mais crédito que o normal para ele, o emprego cresceu mais no mesmo ano e nos quatro seguintes. O crédito entra com defasagens de 0 a 4 anos, e a soma delas é o efeito acumulado (D-005).
 
-Analogia: para saber se a propaganda aumenta as vendas de uma loja, não comparamos a loja grande com a pequena. Comparamos cada loja nos meses com mais e com menos propaganda, descontando o que aconteceu com todas as lojas no mesmo mês.
-
-**A régua estatística.** Com só 27 estados, a fórmula usual do erro-padrão tende a exagerar a precisão. Por isso o p-valor principal vem de um *wild cluster bootstrap*: reembaralhamos os resíduos de cada estado milhares de vezes e vemos com que frequência o acaso produz um número tão grande quanto o nosso.
-
-**Resultado.**
+Com só 27 estados, o erro-padrão usual tende a exagerar a precisão. Por isso o p-valor principal vem de um *wild cluster bootstrap*: os resíduos de cada estado são sorteados milhares de vezes para ver com que frequência o acaso produz um número tão grande quanto o estimado.
 
 | | Efeito acumulado (1% do PIB, 4 anos) | p (bootstrap) |
 |---|---|---|
@@ -76,144 +108,126 @@ Analogia: para saber se a propaganda aumenta as vendas de uma loja, não compara
 | PIB real, pelo IPCA (H2) | {{< var h2.efeito >}} | {{< var h2.p >}} |
 | PIB em volume (robustez da H2) | {{< var h2vol.efeito >}} | {{< var h2vol.p >}} |
 
-Emprego e PIB não se movem com o crédito. O PIB em volume mostra um sinal pequeno, que não passa na correção para muitos testes (seção 4.2) e some quando o crédito é medido pela base de contratos (seção 4.3).
+Nenhuma das estimativas de emprego e PIB pelo IPCA se distingue de zero. O PIB em volume mostra um sinal pequeno, que não passa na correção para muitos testes e enfraquece quando o crédito é medido pela base de contratos.
 
 ## Onde o efeito poderia estar escondido (H4 a H8)
 
-Antes de rodar, registramos cinco hipóteses alternativas (D-016, D-025). Se o crédito não aparece no emprego total do estado, talvez apareça:
+Antes de rodar, registramos hipóteses alternativas (D-016, D-025). Se o crédito não aparece no emprego total, poderia aparecer:
 
-- no **setor** que recebeu o dinheiro (H4);
-- na **produtividade** e no **salário**, se o crédito comprou máquinas em vez de contratar gente (H5; o salário médio mensal real vem do CEMPRE do IBGE, 2007–2023, e dá {{< var h5sal.efeito >}}, p {{< var h5sal.p >}});
-- no **porte** da empresa, porque micro, pequenas e médias dependem mais de crédito (H7);
-- nos **anos de crise**, com o crédito funcionando como um amortecedor (H8: 2009, 2015, 2016 e 2020);
-- no **fim do PSI**, o programa de juros subsidiados encerrado em 2015 (D-017).
+- no setor que recebeu o dinheiro (H4);
+- no PIB por trabalhador formal e no salário, se o crédito comprou máquinas em vez de contratar gente (H5). O PIB por trabalhador é um indicador do estado inteiro, e não a produtividade das empresas financiadas. O salário médio mensal real vem do CEMPRE do IBGE, 2007–2023, e dá {{< var h5sal.efeito >}} (p {{< var h5sal.p >}});
+- no porte da empresa, porque micro, pequenas e médias dependem mais de crédito (H7);
+- nos anos de crise, com o crédito funcionando como amortecedor (H8: 2009, 2015, 2016 e 2020);
+- depois do fim do PSI, medido pela exposição de cada estado a contratos de taxa fixa em 2012–2014, um indicador aproximado do programa (D-017).
 
 {{< include _gerado/tabela_hipoteses.md >}}
 
-**A correção de Holm.** Fizemos {{< var holm.testes >}} testes principais. Quem compra muitos bilhetes de rifa tem mais chance de ganhar algum por puro acaso. A correção de Holm sobe a régua de cada teste para compensar. Nenhum teste sobre emprego ou produção passa nela.
+Fizemos {{< var holm.testes >}} testes principais. Quanto mais testes, maior a chance de um resultado aparecer por sorte; a correção de Holm sobe a régua de cada teste para compensar. Nenhum teste sobre emprego ou produção passa nela.
 
-![Efeitos acumulados de todas as hipóteses, com intervalos de confiança.](figuras/t25_coeficientes.png){fig-alt="Três painéis de pontos com intervalos de 95%. Painel A: efeitos sobre emprego e produção perto de zero; só o PIB em volume fica um pouco acima de zero, sem passar em Holm. Painel B: o Sul recebe mais crédito por habitante que o Sudeste. Painel C: o desembolso sobe depois do fim do PSI, o contrário do esperado."}
+![{{< var fig.coeficientes.titulo >}}](figuras/slide_coeficientes.png){fig-alt="Efeitos acumulados de nove medidas de emprego, PIB e salário, com intervalos de 95%, todos perto de zero."}
 
-## Robustez: mudando uma escolha de cada vez
+{{< var fig.coeficientes.legenda >}}
 
-Refizemos o modelo principal mudando uma escolha por vez (T-11). A regra de leitura foi fixada antes de rodar: o resultado "muda" se a conclusão a 5% se inverte.
+## Robustez
+
+Refizemos o modelo principal mudando uma escolha por vez (T-11). A regra de leitura foi fixada antes de rodar: o resultado muda se a conclusão a 5% se inverte.
 
 {{< include _gerado/tabela_robustez.md >}}
 
-- **Emprego e PIB (IPCA) não mudam em nenhum dos {{< var rob.testes_principais >}} testes.** Com os {{< var rob.municipios >}} municípios como unidade, o emprego fica em {{< var rob.mun_emprego >}} (p {{< var rob.mun_emprego_p >}}).
-- **O sinal do PIB em volume é frágil.** O tamanho fica parecido, mas o p sobe para {{< var rob.vol_ops_p >}} quando o crédito é medido pelos contratos em vez dos desembolsos.
-- **Setor público.** A base de desembolsos não separa empréstimos a estados e municípios. Na base de contratos, que separa, incluir ou não o setor público quase não mexe no número.
+- Emprego e PIB pelo IPCA não mudam em nenhum dos {{< var rob.testes_principais >}} testes. Com os {{< var rob.municipios >}} municípios como unidade, o emprego fica em {{< var rob.mun_emprego >}} (p {{< var rob.mun_emprego_p >}}).
+- O sinal do PIB em volume é frágil. O tamanho fica parecido, mas o p sobe para {{< var rob.vol_ops_p >}} quando o crédito é medido pelos contratos em vez dos desembolsos.
+- A base de desembolsos não separa empréstimos a estados e municípios. Na base de contratos, que separa, incluir ou não o setor público quase não muda o número.
 
-## Tentativas de leitura causal
+## Tentativas de leitura causal {#sec-causal}
 
-Um painel com efeitos fixos não resolve o problema de o BNDES emprestar mais onde já se esperava crescimento. Para chegar mais perto de causa, usamos duas mudanças de política que atingiram estados de forma diferente:
+Um painel com efeitos fixos não resolve o problema de o BNDES emprestar mais onde já se esperava crescimento. Para chegar mais perto de causa, usamos duas mudanças de política que atingiram os estados de forma diferente.
 
-1. **Troca da TJLP pela TLP (2018).** A TLP encareceu o crédito. Estados que dependiam mais da TJLP deveriam ter perdido mais crédito. **Não perderam:** depois de 2018, seu crédito ficou {{< var tlp.primeiro_estagio >}} em relação ao esperado (p {{< var tlp.p >}}). Além disso, eles já andavam diferente antes de 2018 (teste de tendências, p {{< var tlp.p_pre >}}).
-2. **Fim do PSI (2015).** Estados que dependiam mais da taxa fixa do PSI **ganharam** crédito depois do fim do programa ({{< var psi.desembolso >}} por +10 p.p. de exposição), o contrário do que o desenho precisa.
+1. **Troca da TJLP pela TLP (2018).** A TLP encareceu o crédito, e os estados que dependiam mais da TJLP deveriam ter perdido mais crédito. Não perderam: depois de 2018, o crédito deles ficou {{< var tlp.primeiro_estagio >}} em relação ao esperado (p {{< var tlp.p >}}). Eles também já andavam diferente antes de 2018 (teste de tendências, p {{< var tlp.p_pre >}}).
+2. **Fim do PSI (2015).** Os estados com mais contratos de taxa fixa em 2012–2014 ganharam crédito depois do fim do programa ({{< var psi.desembolso >}} por +10 p.p. de exposição), o contrário do que o desenho precisa.
 
-Sem esse "primeiro estágio" (a política mudar o crédito de forma diferente entre estados), o desenho não consegue dizer nada sobre emprego. Os dois são reportados como **nulos**, e por isso o projeto não faz afirmação causal sobre emprego ou PIB.
+Sem esse primeiro estágio, em que a política muda o crédito de forma diferente entre estados, o desenho não diz nada sobre emprego. Os dois são reportados como nulos, e o projeto não faz afirmação causal sobre emprego ou PIB.
 
-![Estudo de evento da troca TJLP → TLP.](figuras/t10_estudo_evento.png){fig-alt="Três painéis com coeficientes ano a ano, de 2010 a 2023, para desembolso, emprego e PIB dos estados mais dependentes da TJLP, em relação a 2017, com intervalos de 95%."}
+![Estudo de evento da troca da TJLP pela TLP.](figuras/t10_estudo_evento.png){fig-alt="Três painéis com coeficientes ano a ano, de 2010 a 2023, para desembolso, emprego e PIB dos estados mais dependentes da TJLP, em relação a 2017, com intervalos de 95%."}
 
-## Para onde vai o dinheiro (H6)
+# Consequências: custo e eficiência {#sec-custo}
 
-O resultado mais claro do projeto não é sobre efeito, e sim sobre **distribuição**.
+## Custo fiscal
 
-- O crédito **não** vai para os estados mais pobres: a renda por habitante do ano anterior não explica o desembolso.
-- Ele segue a **região** (p {{< var h6.p_regiao >}}; passa em Holm, {{< var h6.holm_regiao >}}). Com renda e crescimento iguais, o desembolso por habitante em relação ao Sudeste é {{< var h6.sul >}} no Sul, {{< var h6.norte >}} no Norte e {{< var h6.nordeste >}} no Nordeste.
-- Há um sinal, que não passa em Holm, de que o crédito vai para onde o PIB já vinha crescendo (p {{< var h6.p_cresc_pib >}}; Holm {{< var h6.holm_cresc_pib >}}).
+Para cada contrato, calculamos a diferença entre o custo de captação do Tesouro e a taxa cobrada da empresa, aplicada ao saldo devedor mês a mês e trazida a valor presente na data da contratação, com o próprio custo de captação como taxa de desconto (D-001, D-023). Quem toma dinheiro a 12% ao ano e empresta a 7% arca com a diferença enquanto houver dívida.
 
-{{< include _gerado/tabela_regioes.md >}}
-
-O Nordeste tem {{< var regiao.nordeste.share_pop >}} da população e recebeu {{< var regiao.nordeste.share >}} do crédito; o Sul tem {{< var regiao.sul.share_pop >}} da população e recebeu {{< var regiao.sul.share >}}.
-
-## Quando o BNDES empresta? (DESCRITIVO)
-
-Duas perguntas sobre o **comportamento** do crédito, não sobre o seu efeito. As duas são descrição: mostram o que anda junto, não o que causa o quê.
-
-**1. O BNDES age como seguro na crise?** Um banco de desenvolvimento costuma ser defendido como "anticíclico": emprestaria mais quando a economia vai mal, como um seguro que paga quando a casa pega fogo. Testamos isso de dois jeitos.
-
-- **Entre estados (painel, T-37).** A variação do desembolso de um estado num ano contra o crescimento do PIB e do emprego do mesmo estado no ano anterior, com efeitos fixos de estado e de ano. O efeito de ano tira o ciclo do país inteiro: a pergunta passa a ser "quando um estado vai **pior que o resto do país**, ele recebe mais no ano seguinte?". **Não há reação clara.** O coeficiente do PIB é {{< var ciclo.reacao.pib.b >}} (p {{< var ciclo.reacao.pib.p >}}; intervalo de {{< var ciclo.reacao.pib.ic >}}) e o do emprego, {{< var ciclo.reacao.emp.b >}} (p {{< var ciclo.reacao.emp.p >}}). Com dois anos de defasagem, com o PIB em volume e só até 2021, o quadro não muda.
-- **No país inteiro.** Em **2009** o BNDES agiu como seguro: o desembolso cresceu {{< var ciclo.a2009.desembolso >}} com o PIB em {{< var ciclo.a2009.pib >}} (PSI e aportes do Tesouro). Em **2015 e 2016** fez o contrário: o desembolso caiu {{< var ciclo.a2015.desembolso >}} e {{< var ciclo.a2016.desembolso >}}, junto com o PIB ({{< var ciclo.a2015.pib >}} e {{< var ciclo.a2016.pib >}}), no fim do PSI e no ajuste fiscal. Em **2020**, {{< var ciclo.a2020.desembolso >}}. Na média de 2004–2023, sem o efeito de ano, o desembolso cresce **menos** depois de um ano de PIB fraco ({{< var ciclo.reacao.sem_ano.b >}}, p {{< var ciclo.reacao.sem_ano.p >}}): mais acompanhou o ciclo do que o amorteceu. Esse número mistura o ciclo com as eras de política (o fim do PSI coincide com a recessão), por isso é descrição, não regra.
-
-**Leitura:** o BNDES não é um seguro automático. Ser anticíclico foi uma escolha de política em crises específicas (2009), não um padrão.
-
-![Brasil ano a ano e reação do desembolso de cada estado à economia local.](figuras/slide_anticiclico.png){fig-alt="À esquerda, dois painéis de barras de 2003 a 2023 com a variação anual do desembolso do BNDES e do PIB do Brasil, com os anos de queda do PIB sombreados: o desembolso sobe muito em 2009 e cai forte em 2015 e 2016. À direita, coeficientes com intervalos de 95%: PIB e emprego do estado no ano anterior perto de zero; sem efeito de ano, o coeficiente do PIB é positivo."}
-
-{{< include _gerado/tabela_anticiclico.md >}}
-
-**2. Onde o subsídio foi caro e a economia cresceu pouco? (fronteira de eficiência, T-36).** Para cada estado, o subsídio por R$ 1 mil emprestado em 2011–2023 (cenário DPMFi) contra o crescimento médio anual do emprego formal e do PIB real. A mediana de cada eixo ({{< var ciclo.fronteira.mediana_sub >}} por R$ 1 mil; {{< var ciclo.fronteira.mediana_emp >}} ao ano no emprego; {{< var ciclo.fronteira.mediana_pib >}} no PIB) divide os estados em quatro grupos.
-
-- **{{< var ciclo.fronteira.ambos >}}** ficam no quadrante "caro e cresce pouco" no emprego e no PIB ao mesmo tempo. Com o emprego só até 2021 e com o PIB em volume, ficam {{< var ciclo.fronteira.firmes >}}; {{< var ciclo.fronteira.sai >}} sai.
-- **Custo e crescimento não andam juntos:** a correlação de postos é {{< var ciclo.fronteira.rho_emp >}} no emprego e {{< var ciclo.fronteira.rho_pib >}} no PIB. Estados caros não cresceram nem mais nem menos que os baratos, o que bate com o nulo das seções anteriores.
-- **Não é causa.** Um estado pode crescer por causa de soja, petróleo ou minério, sem relação com o BNDES. O quadrante "caro e cresce pouco" não prova desperdício: é **onde o subsídio merece explicação**. Analogia: numa rede de lojas, quem dá muito desconto e vende pouco não está necessariamente errando, mas é a primeira loja que o gerente visita.
-
-![Subsídio por R$ 1 mil emprestado × crescimento médio anual, por estado.](figuras/slide_fronteira.png){fig-alt="Dois gráficos de dispersão, um para o emprego formal e outro para o PIB real, com os 27 estados coloridos por região. O eixo horizontal é o subsídio por R$ 1 mil emprestado; o vertical, o crescimento médio anual. Linhas na mediana formam quatro quadrantes; o quadrante caro e cresce pouco está sombreado e os estados dentro dele têm rótulo em negrito."}
-
-{{< include _gerado/tabela_fronteira.md >}}
-
-Detalhe, conferências e limites em `outputs/tables/t36_fronteira.md` e `outputs/tables/t37_anticiclico.md`.
-
-## Custo fiscal (DESCRITIVO)
-
-**A conta.** Para cada contrato: (custo de captação do Tesouro − taxa cobrada da empresa) × saldo devedor, mês a mês, trazido a valor presente na data da contratação (D-001, D-023). Analogia: um pai que pega dinheiro no banco a 12% ao ano e empresta ao filho a 7%; o custo para o pai é a diferença, enquanto o filho estiver devendo.
-
-O custo de captação tem três versões, mostradas sempre juntas (D-001a): o custo médio de emissão da dívida pública (**DPMFi**, a régua oficial do Tesouro e a principal), a **Selic** e a **NTN-B** de 5 anos.
+O custo de captação tem três versões, sempre mostradas juntas (D-001a): o custo médio de emissão da dívida pública (DPMFi, a régua do Tesouro e a principal), a Selic e a NTN-B de 5 anos.
 
 {{< include _gerado/tabela_custo.md >}}
 
-- **Manchete:** {{< var custo.total >}} em 2011–2023 ({{< var custo.pct >}} de {{< var custo.valor >}} emprestados). Em média, o contrato cobrava {{< var custo.taxa_contrato >}} ao ano, e o Tesouro captava a {{< var custo.custo_tesouro >}}.
-- **Duas fases opostas (D-024).** Até 2017, PSI e TJLP cobravam bem menos que o custo do Tesouro. Desde 2018, com a TLP, o contrato mais o spread (a margem pelo risco e pelo trabalho do banco) passa a cobrar mais. O spread é o preço do risco, não lucro do Tesouro. Por isso mostramos também a versão sem spread: {{< var custo.semspread >}}.
+- **Total.** Estimamos {{< var custo.total >}} de subsídio implícito em 2011–2023, {{< var custo.pct >}} de {{< var custo.valor >}} emprestados. É uma estimativa do que o Tesouro deixou de ganhar, dado o custo de captação do cenário, e não um gasto do Orçamento observado. Em média, o contrato cobrava {{< var custo.taxa_contrato >}} ao ano, e o Tesouro captava a {{< var custo.custo_tesouro >}}.
+- **Duas fases (D-024).** Até 2017, PSI e TJLP cobravam bem menos que o custo do Tesouro. Desde 2018, com a TLP, o contrato mais o spread passa a cobrar mais. O spread é a margem pelo risco e pelo trabalho do banco, e não um ganho do Tesouro, por isso mostramos também a versão sem ele: {{< var custo.semspread >}}.
 - **Por habitante**, os estados com mais subsídio são {{< var custo.uf1 >}} ({{< var custo.uf1_pc >}}) e {{< var custo.uf2 >}} ({{< var custo.uf2_pc >}}).
 
-![Subsídio por ano de contratação, nos três cenários.](figuras/t12_subsidio_ano.png){fig-alt="Dois painéis de linhas de 2002 a 2023. Painel A: subsídio por ano de contratação nos três cenários, positivo até 2016, com pico entre 2012 e 2014, e negativo de 2018 em diante. Painel B: taxa média dos contratos abaixo do custo do Tesouro até cerca de 2016 e acima depois."}
+![{{< var fig.custo_fases.titulo >}}](figuras/slide_custo_fases.png){fig-alt="Barras do subsídio estimado em 2011–2017 e em 2018–2023, com e sem o spread do contrato."}
+
+![Subsídio por ano de contratação, nos três cenários, e a referência do Tesouro.](figuras/t12_subsidio_ano.png){fig-alt="Dois painéis de linhas de 2002 a 2023. À esquerda, o subsídio por ano de contratação nos três cenários e a série oficial do Tesouro. À direita, a taxa média dos contratos e o custo do Tesouro em cada cenário."}
 
 ::: {.callout-note appearance="simple"}
-**Calibração (D-027): ordem de grandeza, não gabarito.** O Tesouro mede o empréstimo da União ao BNDES; nós medimos a taxa cobrada da empresa. Em 2011–2023, o subsídio implícito oficial (Boletim de Subsídios do Tesouro, Tabela I, em R$ de 2024) soma {{< var custo.oficial >}} ({{< var custo.oficial_ate2017 >}} até 2017 e {{< var custo.oficial_desde2018 >}} depois). O nosso soma {{< var custo.total >}} com spread e {{< var custo.semspread >}} sem spread. As duas contas contam a mesma história no tempo, mas não precisam bater: o oficial é o custo de cada ano sobre tudo o que a União já tinha emprestado ao BNDES; o nosso põe todo o custo futuro de cada contrato no ano em que ele foi assinado.
+**Comparação com o Tesouro (D-027).** O Tesouro mede o empréstimo da União ao BNDES; nós medimos a taxa cobrada da empresa. Em 2011–2023, o subsídio implícito oficial (Boletim de Subsídios do Tesouro, Tabela I, em R$ de 2024) soma {{< var custo.oficial >}}: {{< var custo.oficial_ate2017 >}} até 2017 e {{< var custo.oficial_desde2018 >}} depois. O nosso soma {{< var custo.total >}} com spread e {{< var custo.semspread >}} sem spread. As duas séries contam a mesma história no tempo e não precisam bater, porque o número oficial é o custo de cada ano sobre tudo o que a União já tinha emprestado ao BNDES, e o nosso põe todo o custo futuro de cada contrato no ano em que ele foi assinado.
 
-**O que mudou na T-12b.** Seguimos a definição do próprio BNDES: o custo do contrato é o indexador **somado** aos juros (antes compúnhamos as duas taxas), e a TJ462 (TJLP + 1% ao ano) voltou para a conta. O total de 2011–2023 passou de {{< var custo.anterior >}} para {{< var custo.total >}}: a soma acrescenta {{< var custo.efeito_soma >}} e a TJ462, {{< var custo.efeito_tj462 >}}.
+**Mudanças na T-12b.** Seguimos a definição do BNDES, em que o custo do contrato é o indexador somado aos juros, e incluímos a TJ462 (TJLP + 1% ao ano). O total de 2011–2023 passou de {{< var custo.anterior >}} para {{< var custo.total >}}: a soma acrescenta {{< var custo.efeito_soma >}} e a TJ462, {{< var custo.efeito_tj462 >}}.
 :::
 
-## O BNDES melhora a previsão? (PREDITIVO)
+## Onde o subsídio foi caro e a economia cresceu pouco
 
-O edital pede o **desempenho** do modelo. Com um efeito estimado em zero, a pergunta certa é: saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele? Treinamos quatro modelos com os anos de 2006 a 2016 e testamos de 2017 a 2023 (fora do tempo): a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.
+Para cada estado, comparamos o subsídio por R$ 1 mil emprestado em 2011–2023 (cenário DPMFi) com o crescimento médio anual do emprego formal e do PIB real (T-36). A mediana de cada eixo ({{< var ciclo.fronteira.mediana_sub >}} por R$ 1 mil; {{< var ciclo.fronteira.mediana_emp >}} ao ano no emprego; {{< var ciclo.fronteira.mediana_pib >}} no PIB) divide os estados em quatro grupos.
 
-![Erro de previsão por modelo, teste 2017–2023.](figuras/slide_desempenho.png){fig-alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume. Incluir o BNDES reduz pouco o erro; a média do estado prevê o PIB melhor que todos."}
+- {{< var ciclo.fronteira.ambos >}} ficam no quadrante "caro e cresce pouco" no emprego e no PIB ao mesmo tempo. Com o emprego só até 2021 e com o PIB em volume, ficam {{< var ciclo.fronteira.firmes >}}; {{< var ciclo.fronteira.sai >}} sai.
+- Custo e crescimento não andam juntos: a correlação de postos é {{< var ciclo.fronteira.rho_emp >}} no emprego e {{< var ciclo.fronteira.rho_pib >}} no PIB. Estados caros não cresceram mais nem menos que os baratos, o que bate com o nulo da @sec-associacao.
+- Um estado pode crescer por causa de soja, petróleo ou minério, sem relação com o BNDES. O quadrante mostra onde o subsídio precisa de explicação, e não prova desperdício.
 
-No emprego, a resposta depende da métrica. Pelo erro típico (MAE), incluir o crédito do BNDES muda o erro em {{< var prev.emp_mae >}} (intervalo de {{< var prev.emp_mae_ic >}}, que passa por zero). Pelo RMSE, que pesa mais os erros grandes, a mudança é {{< var prev.emp_rmse >}} (intervalo de {{< var prev.emp_rmse_ic >}}): o BNDES ajuda a evitar alguns erros grandes, mas não o erro típico. No PIB real, o erro típico cai {{< var prev.pib_mae_pct >}} ({{< var prev.pib_mae >}}). O LightGBM se ajusta demais ao treino e erra mais no teste. A média histórica do estado prevê o PIB melhor que todos os modelos. Leitura: PREDITIVO, não causal; coerente com o nulo do painel. Detalhe em `outputs/tables/t32_desempenho.md`.
+![{{< var fig.fronteira.titulo >}}](figuras/slide_fronteira.png){fig-alt="Dois gráficos de dispersão, para o emprego formal e para o PIB real, com os 27 estados. O eixo horizontal é o subsídio por R$ 1 mil emprestado e o vertical, o crescimento médio anual. Linhas na mediana formam quatro quadrantes, e os estados do quadrante caro e cresce pouco estão destacados."}
 
-## Para onde o crédito deveria ir? (PRESCRITIVO)
+{{< include _gerado/tabela_fronteira.md >}}
 
-Um modelo prescritivo responde "o que fazer". A tentação é mandar o crédito "para onde gera mais emprego". Mas o painel não encontrou esse efeito, e otimizar um número que os dados não mostram seria inventar. O que sobra como objetivo honesto é o que a política diz querer, **cobertura regional**, contra o que ela custa, o **subsídio**.
+# O BNDES melhora a previsão? {#sec-preditivo}
 
-O modelo (programação linear, `src/prescritivo.py`, D-029) redistribui o mesmo volume de crédito de 2011–2023 entre os estados com três regras: a taxa de subsídio de cada estado fica fixa (é a mistura histórica de contratos dele); nenhum estado recebe mais que 150% nem menos que 50% do que tomou (capacidade de absorção); e todo estado recebe pelo menos 70% da média nacional por habitante (piso). Analogia: um distribuidor que precisa atender todas as regiões com o mesmo caminhão, gastando o mínimo de combustível.
+O edital pede o desempenho do modelo. Com um efeito estimado em zero, a pergunta útil é se saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele. Treinamos quatro modelos com os anos de 2006 a 2016 e testamos em 2017–2023: a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.
 
-![Fatia de cada região em quatro políticas.](figuras/slide_prescritivo.png){fig-alt="Barras por região com a fatia da população, a fatia do crédito hoje e a fatia na alocação de menor custo com piso por habitante; ao lado, o subsídio total em cada política."}
+![{{< var fig.desempenho.titulo >}}](figuras/slide_desempenho.png){fig-alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume."}
+
+- **Dois exercícios.** A versão principal usa o desembolso do próprio ano que se quer prever, um número que só se conhece no fim do ano. Ela mede quanto o crédito ajuda a estimar o ano corrente. A previsão antecipada usa só os desembolsos dos quatro anos anteriores; nela, a diferença de erro no emprego com e sem o BNDES é {{< var prev.emp_exante >}} (intervalo de {{< var prev.emp_exante_ic >}}) e no PIB real, {{< var prev.pib_exante >}} ({{< var prev.pib_exante_ic >}}).
+- **Emprego.** Pelo erro típico (MAE), incluir o BNDES muda o erro em {{< var prev.emp_mae >}}, com intervalo de {{< var prev.emp_mae_ic >}}, que passa por zero. Pelo RMSE, que pesa mais os erros grandes, a mudança é {{< var prev.emp_rmse >}} ({{< var prev.emp_rmse_ic >}}). O BNDES ajuda a evitar alguns erros grandes, mas não melhora o erro típico.
+- **PIB.** O erro típico cai {{< var prev.pib_mae_pct >}} ({{< var prev.pib_mae >}}), mas a média histórica do estado prevê o PIB melhor que todos os modelos.
+- O LightGBM se ajusta demais aos anos de treino e erra mais no teste. Tudo aqui é preditivo e não diz nada sobre causa. Detalhe em `outputs/tables/t32_desempenho.md`.
+
+# Para onde o crédito deveria ir? {#sec-prescritivo}
+
+O objetivo do modelo prescritivo foi definido na D-029: cumprir uma meta de cobertura regional ao menor custo fiscal. O modelo não estima efeitos em emprego ou PIB e não supõe que eles sejam zero. Ele responde quanto custa cada regra de distribuição.
+
+O modelo (programação linear, `src/prescritivo.py`) redistribui o mesmo volume de crédito de 2011–2023 entre os estados com três regras. A taxa de subsídio de cada estado fica fixa, porque reflete a mistura histórica de contratos dele. Nenhum estado recebe mais que 150% nem menos que 50% do que tomou, por capacidade de absorção. E todo estado recebe pelo menos 70% da média nacional por habitante.
+
+![{{< var fig.prescritivo.titulo >}}](figuras/slide_prescritivo.png){fig-alt="Barras por região com a fatia da população, a fatia do crédito hoje e a fatia na alocação de menor custo com piso por habitante; ao lado, o subsídio total em cada política."}
 
 {{< include _gerado/tabela_prescritivo.md >}}
 
-- **Hoje**, o estado que mais recebe por habitante recebe {{< var presc.hoje.razao >}} vezes o que recebe o que menos recebe. O subsídio é {{< var presc.hoje.subsidio >}}.
-- **Garantir um piso por habitante** a todo estado custa {{< var presc.piso_hab.economia >}} **a menos** ({{< var presc.piso_hab.subsidio >}}), e a razão entre o maior e o menor cai para {{< var presc.piso_hab.razao >}}. O Nordeste sobe de {{< var presc.hoje.nordeste >}} para {{< var presc.piso_hab.nordeste >}} do crédito.
-- **Fazer cada região receber a sua fatia da população** (o Nordeste com {{< var presc.pop.nordeste >}}) é **inviável** dentro da banda de absorção: o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. Só fecha se a demanda por projetos lá dobrar. A restrição não é dinheiro, é projeto elegível. Com essa demanda, custaria {{< var presc.piso_reg.subsidio >}}, {{< var presc.piso_reg.economia >}} a menos que hoje.
-- **Limites:** taxas de subsídio fixas (a mistura de contratos mudaria com a realocação); sem efeito em emprego ou PIB (coerente com os resultados); período já passado (é um "e se", não uma previsão). Sensibilidade em `outputs/tables/t35_sensibilidade.csv`.
+- Hoje, o estado que mais recebe por habitante recebe {{< var presc.hoje.razao >}} vezes o que recebe o que menos recebe. O subsídio dos contratos com estado definido é {{< var presc.hoje.subsidio >}}; a diferença para o total de {{< var custo.total >}} são os contratos sem estado (D-011).
+- Um piso por habitante para todo estado custa {{< var presc.piso_hab.economia >}} a menos ({{< var presc.piso_hab.subsidio >}}), e a razão entre o maior e o menor cai para {{< var presc.piso_hab.razao >}}. O Nordeste sobe de {{< var presc.hoje.nordeste >}} para {{< var presc.piso_hab.nordeste >}} do crédito.
+- Fazer cada região receber a sua fatia da população (o Nordeste com {{< var presc.pop.nordeste >}}) é inviável dentro da banda de absorção, porque o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. Só fecha se a demanda por projetos lá dobrar; nesse caso custaria {{< var presc.piso_reg.subsidio >}}, {{< var presc.piso_reg.economia >}} a menos que hoje.
+- As taxas de subsídio fixas são uma simplificação, porque a mistura de contratos mudaria com a realocação, e o período já passou: o exercício é um "e se", e não uma previsão. Sensibilidade em `outputs/tables/t35_sensibilidade.csv`.
 
 # Limitações
 
-1. **Associação, não causa.** O BNDES empresta mais onde há projetos e expectativa de crescimento. Os desenhos causais tentados não tiveram primeiro estágio.
-2. **Poucos estados.** 27 unidades limitam a precisão. O bootstrap e a versão por município compensam em parte.
-3. **Onde o crédito é registrado.** O estado ou o município do BNDES pode ser o da sede do cliente. No teste por município, os desembolsos marcados "DIVERSOS" (projetos em vários municípios) ficam fora.
-4. **Quebra da RAIS em 2022 e 2023.** Os resultados também são rodados até 2021, sem mudança.
-5. **Emprego formal só.** A RAIS não vê emprego informal, nem empregos criados fora do estado que recebeu o crédito.
-6. **Custo fiscal é uma conta contábil.** Ela supõe saldo cheio na carência, amortização constante e taxas do mês da contratação (D-023). Ficam fora indexadores sem fórmula verificada.
+1. **Associação, não causa.** O BNDES empresta mais onde há projetos e expectativa de crescimento, e os desenhos causais tentados não tiveram primeiro estágio.
+2. **Poucos estados.** As 27 unidades limitam a precisão. O bootstrap e a versão por município compensam em parte.
+3. **Onde o crédito é registrado.** O estado ou o município do BNDES pode ser o da sede do cliente. No teste por município, os desembolsos marcados "DIVERSOS" ficam fora.
+4. **Quebra da RAIS em 2022 e 2023.** Os resultados também rodam até 2021, sem mudança.
+5. **Só emprego formal.** A RAIS não vê emprego informal nem empregos criados fora do estado que recebeu o crédito.
+6. **O custo fiscal é uma estimativa.** Supõe saldo cheio na carência, amortização constante e taxas do mês da contratação (D-023). Indexadores sem fórmula verificada ficam fora, e a cobertura é de 94% do valor.
 
 # Conclusão
 
-Com dados públicos de duas décadas, não encontramos associação entre o crédito do BNDES e o emprego ou o PIB dos estados. Isso vale no total, no setor financiado, na produtividade, no salário, no porte da empresa, nos anos de crise e nas mudanças de política de 2015 e 2018. Também vale com municípios em vez de estados.
+Com dados públicos de duas décadas, não encontramos associação entre o crédito do BNDES e o emprego ou o PIB dos estados. O resultado vale no total, no setor financiado, no PIB por trabalhador, no salário, no porte da empresa, nos anos de crise e nas mudanças de política de 2015 e 2018, e também com municípios no lugar de estados. É o que a literatura levaria a esperar: efeito em empresas pequenas, que recebem pouco do dinheiro, e nenhum nas grandes.
 
-Isso **não** prova que o crédito não tenha efeito. Mostra que, se o efeito existe, ele é pequeno demais para aparecer no nível do estado ou do município, ou está fora do que a RAIS mede. O que os dados mostram com clareza é para onde o dinheiro foi: para o Sul, mais que para o Nordeste, e não para os estados mais pobres. Também mostram quanto custou: {{< var custo.total >}} em 2011–2023, concentrados na fase do PSI e da TJLP.
+Isso não prova que o crédito não tenha efeito. Mostra que, se o efeito existe, ele é pequeno demais para aparecer no estado ou no município, ou está fora do que a RAIS mede. O que os dados mostram com clareza é para onde o dinheiro foi, mais para o Sul que para o Nordeste e não para os estados mais pobres, e quanto custou: {{< var custo.total >}} em 2011–2023, concentrados na fase do PSI e da TJLP.
 
-Para quem desenha política pública, a pergunta que sobra é: se o benefício em emprego não aparece nos dados, qual é a justificativa para o subsídio, e ele está indo para onde se quer?
+Para quem desenha a política, a pergunta que fica é qual a justificativa do subsídio se o benefício em emprego não aparece nos dados, e se ele está indo para onde se quer.
 
 # Apêndice: decisões e reprodutibilidade
 
-Todas as escolhas de método foram registradas e aprovadas antes de rodar, em `DECISIONS.md`. As principais: D-001 e D-001a (custo fiscal e três cenários), D-002 (estado e município), D-004 e D-011 (o que entra no crédito), D-005 (modelo), D-016 e D-025 (hipóteses alternativas), D-017 (estudos de evento), D-023 e D-024 (conta e apresentação do subsídio). Como refazer cada número: [Dados e código](reprodutibilidade.qmd).
+As escolhas de método foram registradas e aprovadas antes de rodar, em `DECISIONS.md`. As principais são D-001 e D-001a (custo fiscal e três cenários), D-002 (estado e município), D-004 e D-011 (o que entra no crédito), D-005 (modelo), D-016 e D-025 (hipóteses alternativas), D-017 (estudos de evento), D-023 e D-024 (conta e apresentação do subsídio) e D-029 (modelo prescritivo). Como refazer cada número: [Dados e código](reprodutibilidade.qmd).

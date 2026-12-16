@@ -13,6 +13,7 @@ project:
     - glossario.qmd
   resources:
     - painel.html   # T-33: copiado tal como está para o site publicado
+    - tema/fontes/*.woff2
 
 lang: pt-BR
 
@@ -20,8 +21,8 @@ website:
   title: "BNDES: crédito, emprego e custo fiscal"
   description: "Capstone PADS Insper. O crédito do BNDES gera emprego? Quanto custa? Para onde vai?"
   navbar:
-    background: "#0F1B33"
-    foreground: "#FFFFFF"
+    background: "#FFFFFF"
+    foreground: "#18222F"
     left:
       - href: index.qmd
         text: Início
@@ -70,6 +71,7 @@ website:
 format:
   html:
     theme: [cosmo, tema/site.scss]
+    css: tema/fontes.css
     toc: true
     toc-title: "Nesta página"
     toc-depth: 2

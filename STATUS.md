@@ -2,6 +2,8 @@
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **sexta, 18/12**.
 
+**16/12 (3) (Claude no VS Code):** correções R-05, R-06, R-10 e R-13 da revisão T-13 aplicadas no código e no site (nenhum número mudou). Reforma visual completa (proposta D-030): paleta nova conferida para daltonismo, fonte Public Sans em figuras, site, deck e painel, figuras sem título dentro da imagem (o título sai dos números e vai para o HTML) e letra contida. Deck reescrito em 7 blocos (pergunta e literatura, descritivo, associação, consequências, preditivo, prescritivo com o painel, conclusão) e também num HTML autônomo em `outputs/apresentacao/` (abre sem internet). Escrita revisada em todas as páginas; literatura regional (Ehrl, Pereira e Zanchi 2022; Ehrl e Portugal 2021; Wegelin 2014; Barboza, Furtado e Gabrielli 2019) no relatório e no deck. Falta: aprovar a D-030 e decidir os 8 itens M restantes da T-13.
+
 **16/12 (2) (Claude no VS Code):** D-029 registrada e T-35 fechada. **T-36 fronteira de eficiência (DESCRITIVO):** PE, DF, ES e RS foram "caros e cresceram pouco" no emprego e no PIB (PE, ES e RS resistem às conferências); custo e crescimento não andam juntos (correlação 0,13 e 0,10). **T-37 função de reação (DESCRITIVO):** entre estados, o desembolso não reage à economia local (PIB t−1 +0,13, p 0,81; emprego −0,50, p 0,50); no país, o BNDES foi seguro em 2009 (+58%) e não em 2015–16 (−33% e −48%); na média, mais acompanha o ciclo do que amortece. Seção "Quando o BNDES empresta?" no relatório e dois slides novos no deck. **T-13 (revisão da Perplexity):** 16 problemas, 3 de gravidade A, todos corrigidos sem mudar nenhum número (frase da TLP no cenário NTN-B; ponte R$ 70 bi × R$ 65 bi = contratos com UF `IE`; emprego na T-32 depende da métrica: MAE não, RMSE sim). 12 de gravidade M ficaram abertos (lista em `research/methodology_review.md`). Site republicado no `gh-pages`.
 
 **16/12 (Claude no chat):** modelo prescritivo (T-35) rodado a partir de `t33_painel_dados.csv`; site reorganizado (sumário, "Como chegamos aqui", glossário, menu lateral, tema próprio); relatório com seções PREDITIVO e PRESCRITIVO; deck com slide do prescritivo. Apresentação confirmada para sexta, 18/12. Pendentes: D-029 no DECISIONS.md, Opção B (fronteira de eficiência) e função de reação anticíclica (precisam do painel em data/processed), revisão T-13, GitHub Pages (Settings → Pages → gh-pages).
@@ -42,7 +44,8 @@
 | Painel interativo (T-33) | 🟢 `site/painel.html` (Bokeh + CustomJS; Panel testado e descartado: 14,9 MB e CDN) | Claude |
 | Figuras de slide, números finais, notebook | 🟢 prontos; o deck (D-028) será refeito à parte | Claude |
 | Fronteira (T-36) e função de reação (T-37) | 🟢 feitas em 16/12: DESCRITIVO; integradas ao relatório e ao deck | Claude |
-| Revisão independente (T-13) | 🟡 rodada 1 feita em 16/12: 3 A corrigidos; 12 M abertos (`research/methodology_review.md`) | Perplexity → Claude |
+| Revisão independente (T-13) | 🟡 rodada 1 feita em 16/12: 3 A e 4 M corrigidos (R-05, R-06, R-10, R-13); 8 M abertos (`research/methodology_review.md`) | Perplexity → Claude |
+| Identidade visual e deck (D-030) | 🟡 refeitos em 16/12; D-030 aguarda aprovação | Claude → Leonardo |
 
 ## O que os testes mostram (detalhe em `outputs/tables/t25_hipoteses.md`)
 Todos são **ASSOCIAÇÃO**. Fizemos 18 testes principais (D-025 e D-027: uma família só para H1 a H8, o salário da H5 e o PSI), por isso usamos a correção de Holm (sobe a régua para não confundir sorte com efeito).

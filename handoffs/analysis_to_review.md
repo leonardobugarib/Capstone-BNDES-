@@ -2,6 +2,40 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-16 (2) · Correções R-05, R-06, R-10, R-13 (T-13), reforma visual e novo deck (D-030, proposta)
+**Data:** 2026-12-16
+**IDs das tarefas:** T-13 (rodada 1, itens M pedidos pelo Leonardo), T-14/T-15 (site e deck), D-030 (proposta)
+**Decisões usadas:** D-001, D-023, D-024, D-027, D-028, D-029
+**Commit / branch:** main
+**Pedido ao revisor:** (1) conferir se as quatro correções resolvem R-05, R-06, R-10 e R-13; (2) ler o deck e o relatório procurando frase que diga mais do que o número sustenta.
+
+**O que foi feito**
+1. **R-05:** "teto" virou "saldo cheio até o fim, contrafactual" (`src/fiscal_cost.py`), com a explicação de por que não é limite superior. Só o rótulo mudou no CSV.
+2. **R-06:** a manchete da T-12, o site e o deck dizem "estimativa do subsídio implícito" e separam isso do gasto do Orçamento e do número do Tesouro.
+3. **R-10:** a T-32 (`src/t32_predicao.py`), o relatório e as notas do deck separam a estimativa do ano corrente (desembolso do próprio ano) da previsão antecipada (só defasagens 1–4), com os números de cada uma (`prev.*_exante` em `site_numeros.py`).
+4. **R-13:** o objetivo do prescritivo é atribuído à D-029 (`src/prescritivo.py`, relatório, deck, percurso); o nulo da T-25 aparece como contexto.
+5. **Identidade visual (D-030, proposta):** `src/estilo.py` com paleta única (conferida para daltonismo em Python: distância OKLab ≥ 12 entre as três cores de série nas três simulações) e a fonte Public Sans (OFL, em `site/tema/fontes/`). As figuras não trazem mais título dentro da imagem: o título é escrito a partir dos números e gravado em `outputs/apresentacao/figuras_textos.json`, que vira variável do site (`fig.*`). Tema do site e do deck refeitos; painel refeito (paleta, fonte embutida em base64, cabeçalho).
+6. **Deck** reescrito em 7 blocos e 17 slides, mais apêndice. **Relatório** reorganizado na mesma ordem, com a literatura regional. **Escrita** revisada em todas as páginas (sem "Analogia:", sem rótulos de efeito, frases diretas).
+7. **Deck autônomo:** `python -m src.apresentacao_offline` gera `outputs/apresentacao/apresentacao.html` (5,4 MB, figuras e fontes embutidas) e copia o `painel.html` ao lado.
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| Números mudaram com as correções? | Não: `t12_custo_fiscal.csv` só mudou o rótulo de uma linha; `t32_desempenho.csv` idêntico |
+| Testes | 56 passam; teste das figuras agora confere o formato do `estilo.TAM` e os títulos gravados |
+| Painel | teste do JavaScript contra o Python passa (Edge sem internet) |
+| Quarto | site sem avisos e sem variável pendente |
+| Deck autônomo | aberto de outra pasta com a rede bloqueada: figuras, fontes e painel carregam; nenhuma variável pendente |
+
+**Falhas / o que não foi feito**
+- Itens M da T-13 ainda abertos: R-01, R-02, R-03, R-07, R-11, R-12, R-14, R-16. O R-02 e o R-03 foram tratados no texto do relatório (PIB por trabalhador como indicador do estado; PSI medido pela exposição a taxa fixa), mas não nos arquivos gerados em `outputs/`.
+- Os relatórios gerados em `outputs/tables/*.md` mantêm a redação antiga (com "Analogia:" e afins); a revisão de escrita foi feita no site e no deck.
+- O validador de paleta da skill de visualização é em JavaScript e não há Node nesta máquina; as mesmas checagens foram refeitas em Python.
+
+**Perguntas para o Leonardo**
+1. Aprova a D-030 (paleta, fonte e a ordem do deck com o bloco "o crédito gera emprego?" antes das consequências)?
+2. Os 8 itens M restantes entram antes de sexta?
+---
 ## 2026-12-16 · T-36 (fronteira de eficiência), T-37 (função de reação anticíclica), integração no site e correções da T-13
 **Data:** 2026-12-16
 **IDs das tarefas:** T-35 (fechada: D-029 registrada), T-36, T-37, T-13 (rodada 1), T-14/T-15 (site e deck)

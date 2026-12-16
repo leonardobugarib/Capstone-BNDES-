@@ -112,13 +112,15 @@ def geometria() -> dict:
 
 # ----------------------------------------------------------------------------- HTML (Bokeh + CustomJS)
 REGIOES = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"]
-COR_REGIAO = {"Norte": "#1baf7a", "Nordeste": "#eb6834", "Centro-Oeste": "#c79a1e", "Sudeste": "#2a78d6", "Sul": "#7a4fc9"}
-AZUIS = ["#eef5fe", "#cce3fd", "#a3cbf8", "#6faaf0", "#338ced", "#1b64be", "#0e3d7e"]
-DIVERGENTE = ["#1b64be", "#6faaf0", "#cce3fd", "#f3f2ef", "#fde3cc", "#f7b98a", "#ef8a47", "#c9621f", "#8a3d0c"]
+# Paleta de src/estilo.py: barras do ranking numa cor só (a região aparece no rótulo e no filtro)
+COR_REGIAO = {r: "#0E6E6B" for r in ("Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul")}
+AZUIS = ["#EEF6F5", "#E3F0EE", "#B4D7D2", "#79B6AE", "#3E8F87", "#0E6E6B", "#0A4F4D"]  # sequencial verde-petróleo (crédito)
+DIVERGENTE = ["#0A4F4D", "#3E8F87", "#79B6AE", "#C9E2DE", "#F3F5F7", "#F3DCC8", "#E0A877", "#C0712F", "#8A4C1A"]  # negativo petróleo, positivo âmbar
 NOME_CEN = {"dpmfi": "DPMFi (principal)", "selic": "Selic", "ntnb": "NTN-B 5 anos"}
 PRESETS = [("2011–2023", 2011, 2023), ("2011–2017 (PSI e TJLP)", 2011, 2017), ("2018–2023 (TLP)", 2018, 2023), ("2002–2023 (tudo)", 2002, 2023)]
 CSS_FLEX = ":host { flex-wrap: wrap; gap: 6px 12px; min-width: 0 !important; }"
-ESTILO_DIV = "font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #14213D; line-height: 1.35;"
+FONTE = "'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+ESTILO_DIV = f"font-family: {FONTE}; color: #18222F; line-height: 1.45;"
 
 JS = r"""
 const D = dados.data;
@@ -180,8 +182,8 @@ if (med === 'credito') {
 }
 const per = a0 + (a1 > a0 ? '–' + a1 : '');
 titulo_mapa.text = '<div style="' + estilo + '"><b style="font-size:1.15em">' + (med === 'credito' ? 'Crédito' : 'Subsídio') + ' por habitante, ' + per + '</b><br>'
-  + '<span style="color:#5A6478">' + (med === 'credito' ? 'Desembolso do BNDES no período ÷ população média (R$ de 2024).'
-  : 'Subsídio dos contratos no período ÷ população média (R$ de 2024), cenário ' + NOME[cv] + '. Laranja = custo ao Tesouro; azul = contrato acima do custo do Tesouro.')
+  + '<span style="color:#4B5664">' + (med === 'credito' ? 'Desembolso do BNDES no período ÷ população média (R$ de 2024).'
+  : 'Subsídio dos contratos no período ÷ população média (R$ de 2024), cenário ' + NOME[cv] + '. Âmbar = custo ao Tesouro; verde-petróleo = contrato acima do custo do Tesouro.')
   + (med === 'subsidio' && nota_cob ? '<br>' + nota_cob : '') + '</span></div>';
 
 // 3) ranking
@@ -192,7 +194,7 @@ const faixa = (vals, xr) => { const lo = Math.min(0, ...vals), hi = Math.max(0, 
   xr.start = lo - 0.04 * w; xr.end = hi + 0.45 * w; };
 faixa(rk.map(o => o.v), xr_rk);
 titulo_rk.text = '<div style="' + estilo + '"><b style="font-size:1.15em">Ranking: ' + (med === 'credito' ? 'crédito' : 'subsídio') + ' por habitante, ' + per
-  + (rf === 'Todas' ? '' : ' (' + rf + ')') + '</b><br><span style="color:#5A6478">Cor = região.</span></div>';
+  + (rf === 'Todas' ? '' : ' (' + rf + ')') + '</b><br><span style="color:#4B5664">Filtre por região no menu acima.</span></div>';
 
 // 4) simulador de custo fiscal
 const reg_tot = r => linhas.filter(o => r === 'Brasil' || o.reg === r);
@@ -204,7 +206,7 @@ for (const c of Object.keys(NOME)) if (c !== cv) {
   const l = Object.keys(U).filter(k => k.startsWith(c + '|')).map(k => U[k]);
   outros.push(NOME[c] + ': ' + (l.some(o => o.nc) ? bi(soma(l, 'subs')) : 'sem dado'));
 }
-let tab = '<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%%;font-size:0.95em"><tr style="text-align:right;border-bottom:1px solid #ccc"><th style="text-align:left">Região</th><th>Subsídio</th><th>Por habitante</th><th>Fatia do subsídio</th><th>Fatia da população</th></tr>';
+let tab = '<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%%;font-size:0.95em"><tr style="text-align:right;border-bottom:1px solid #18222F"><th style="text-align:left">Região</th><th>Subsídio</th><th>Por habitante</th><th>Fatia do subsídio</th><th>Fatia da população</th></tr>';
 for (const r of REG) {
   const l = reg_tot(r), s = soma(l, 'subs'), p = popm(l);
   tab += '<tr style="text-align:right;border-bottom:1px solid #eee"><td style="text-align:left"><span style="color:' + COR[r] + '">■</span> ' + r + '</td><td>' + bi(s) + '</td><td>' + (p ? rs(s / p) : '—') + '</td><td>' + (S ? f(100 * s / S, 0) + '%%' : '—') + '</td><td>' + (P ? f(100 * p / P, 0) + '%%' : '—') + '</td></tr>';
@@ -213,10 +215,10 @@ tab += '</table></div>';
 sim_div.text = '<div style="' + estilo + '">'
   + (anos_cob.length === 0 ? '<p>' + nota_cob + '</p>' :
     '<div style="display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 10px">'
-    + '<div><div style="color:#5A6478">Subsídio total, ' + per + '</div><div style="font-size:2em;font-weight:700;color:' + (S >= 0 ? '#c9621f' : '#1b64be') + '">' + bi(S) + '</div></div>'
-    + '<div><div style="color:#5A6478">Por habitante</div><div style="font-size:2em;font-weight:700">' + rs(S / P) + '</div></div></div>'
-    + '<div style="color:#5A6478;margin-bottom:8px">Mesmo período nos outros cenários: ' + outros.join(' · ') + (nota_cob ? '<br>' + nota_cob : '') + '</div>' + tab)
-  + '<p style="color:#5A6478;font-size:0.9em;margin-top:8px">Positivo = o Tesouro capta mais caro do que o contrato cobra (custo). Negativo = o contrato cobra mais que o custo do Tesouro (a partir de 2018, com a TLP e o spread). DESCRITIVO.</p></div>';
+    + '<div><div style="color:#4B5664">Subsídio total, ' + per + '</div><div style="font-size:1.8em;font-weight:600;color:' + (S >= 0 ? '#C0712F' : '#0E6E6B') + '">' + bi(S) + '</div></div>'
+    + '<div><div style="color:#4B5664">Por habitante</div><div style="font-size:1.8em;font-weight:600">' + rs(S / P) + '</div></div></div>'
+    + '<div style="color:#4B5664;margin-bottom:8px">Mesmo período nos outros cenários: ' + outros.join(' · ') + (nota_cob ? '<br>' + nota_cob : '') + '</div>' + tab)
+  + '<p style="color:#4B5664;font-size:0.9em;margin-top:8px">Positivo = o Tesouro capta mais caro do que o contrato cobra (custo). Negativo = o contrato cobra mais que o custo do Tesouro (a partir de 2018, com a TLP e o spread). DESCRITIVO.</p></div>';
 
 // 5) e se o crédito seguisse a população?
 const Ctot = soma(linhas, 'cred');
@@ -228,18 +230,18 @@ for (const r of REG) {
 }
 const Ptot = REG.reduce((s, r) => s + popR[r], 0), Pc = REG.reduce((s, r) => s + popcR[r], 0);
 const dif = REG.map(r => popR[r] / Ptot * Ctot - credR[r]);
-pop_src.data = {reg: REG, dif: dif.map(x => x / 1e9), lx: dif.map(x => Math.max(x, 0) / 1e9), cor: dif.map(x => x >= 0 ? '#1baf7a' : '#d64545'),
+pop_src.data = {reg: REG, dif: dif.map(x => x / 1e9), lx: dif.map(x => Math.max(x, 0) / 1e9), cor: dif.map(x => x >= 0 ? '#0E6E6B' : '#C0712F'),
                 txt: REG.map((r, j) => (dif[j] >= 0 ? '+' : '−') + f(Math.abs(dif[j]) / 1e9, 0) + ' bi (' + pct(dif[j] / credR[r]) + ')')};
-let t2 = '<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%%;font-size:0.95em"><tr style="text-align:right;border-bottom:1px solid #ccc"><th style="text-align:left">Região</th><th>Crédito recebido</th><th>Se seguisse a população</th><th>Ganharia / perderia</th><th>Subsídio: ganharia / perderia</th></tr>';
+let t2 = '<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%%;font-size:0.95em"><tr style="text-align:right;border-bottom:1px solid #18222F"><th style="text-align:left">Região</th><th>Crédito recebido</th><th>Se seguisse a população</th><th>Ganharia / perderia</th><th>Subsídio: ganharia / perderia</th></tr>';
 REG.forEach((r, j) => {
   const ds = Pc ? popcR[r] / Pc * S - subsR[r] : NaN;
   t2 += '<tr style="text-align:right;border-bottom:1px solid #eee"><td style="text-align:left"><span style="color:' + COR[r] + '">■</span> ' + r + '</td><td>' + bi(credR[r]) + '</td><td>' + bi(credR[r] + dif[j]) + '</td>'
-     + '<td style="color:' + (dif[j] >= 0 ? '#12805a' : '#b42b2b') + ';font-weight:600">' + (dif[j] >= 0 ? '+' : '−') + bi(Math.abs(dif[j])) + ' (' + pct(dif[j] / credR[r]) + ')</td>'
+     + '<td style="color:' + (dif[j] >= 0 ? '#0E6E6B' : '#9A5520') + ';font-weight:600">' + (dif[j] >= 0 ? '+' : '−') + bi(Math.abs(dif[j])) + ' (' + pct(dif[j] / credR[r]) + ')</td>'
      + '<td>' + (ok(ds) && anos_cob.length ? (ds >= 0 ? '+' : '−') + bi(Math.abs(ds)) : '—') + '</td></tr>';
 });
 t2 += '</table></div>';
 pop_div.text = '<div style="' + estilo + '"><b style="font-size:1.15em">E se o crédito seguisse a população? (' + per + ')</b><br>'
-  + '<span style="color:#5A6478">Cada região receberia a mesma fatia do crédito que tem da população do Brasil. Total igual ao que o BNDES emprestou: ' + bi(Ctot)
+  + '<span style="color:#4B5664">Cada região receberia a mesma fatia do crédito que tem da população do Brasil. Total igual ao que o BNDES emprestou: ' + bi(Ctot)
   + '. Na última coluna, a mesma conta para o subsídio do cenário ' + NOME[cv] + '. É uma conta de distribuição, não uma recomendação.</span>' + t2 + '</div>';
 faixa(dif.map(x => x / 1e9), xr_pop);
 pop_box.visible = pop_btn.active;
@@ -263,6 +265,7 @@ if (h.get('populacao') === '1') pop_btn.active = true;
 
 def monta_html(d: pd.DataFrame, geo: dict, gerado: str) -> str:
     """Monta o painel (layout Bokeh + CustomJS) e devolve o HTML com tudo embutido."""
+    from bokeh.core.properties import value
     from bokeh.document import Document
     from bokeh.embed import file_html
     from bokeh.models import (ColorBar, CustomJSTickFormatter, ColumnDataSource, CustomJS, Div, FactorRange, HoverTool, InlineStyleSheet,
@@ -280,35 +283,37 @@ def monta_html(d: pd.DataFrame, geo: dict, gerado: str) -> str:
                                  "ys": [geo[u]["ys"] for u in ufs], "valor": [np.nan] * 27, "txt": [""] * 27, "alfa": [1.0] * 27})
     rot_src = ColumnDataSource({"x": [geo[u]["cx"] for u in ufs], "y": [geo[u]["cy"] for u in ufs], "uf": ufs})
 
-    estilo_w = {"font-size": "15px"}
+    estilo_w = {"font-size": "15px", "font-family": "'Public Sans', sans-serif"}
     medida = Select(title="Mostrar", value="credito", options=[("credito", "Crédito por habitante"), ("subsidio", "Subsídio por habitante")], width=175, styles=estilo_w)
     cen = Select(title="Cenário de juros", value="dpmfi", options=list(NOME_CEN.items()), width=175, styles=estilo_w)
     de = Select(title="De", value="2011", options=anos, width=82, styles=estilo_w)
     ate = Select(title="Até", value="2023", options=anos, width=82, styles=estilo_w)
     regiao = Select(title="Região", value="Todas", options=["Todas"] + REGIOES, width=175, styles=estilo_w)
     presets = RadioButtonGroup(labels=[p[0] for p in PRESETS], active=0, styles={"font-size": "14px"},
-                               stylesheets=[InlineStyleSheet(css=".bk-btn-group { flex-wrap: wrap; gap: 4px; } .bk-btn { flex: 0 1 auto !important; border-radius: 4px !important; }")])
-    pop_btn = Toggle(label="E se o crédito seguisse a população?", active=False, button_type="success", sizing_mode="stretch_width", styles={"font-size": "15px", "max-width": "420px"})
+                               stylesheets=[InlineStyleSheet(css=".bk-btn-group { flex-wrap: wrap; gap: 4px; } .bk-btn { flex: 0 1 auto !important; border-radius: 4px !important; font-family: 'Public Sans', sans-serif; } .bk-btn.bk-active { background: #0E6E6B !important; color: #fff !important; border-color: #0E6E6B !important; }")])
+    pop_btn = Toggle(label="E se o crédito seguisse a população?", active=False, button_type="default", sizing_mode="stretch_width", styles={"font-size": "15px", "max-width": "420px"},
+                     stylesheets=[InlineStyleSheet(css=".bk-btn { font-family: 'Public Sans', sans-serif; border: 1px solid #0E6E6B; color: #0E6E6B; background: #fff; border-radius: 4px; } .bk-btn.bk-active { background: #0E6E6B; color: #fff; }")])
 
-    mapper = LinearColorMapper(palette=AZUIS, low=0, high=1, nan_color="#d9d9d9")
+    mapper = LinearColorMapper(palette=AZUIS, low=0, high=1, nan_color="#E3E7EB")
     fm = figure(height=430, sizing_mode="stretch_width", match_aspect=True, toolbar_location=None, tools="",
                 x_axis_location=None, y_axis_location=None, min_border=0, outline_line_color=None)
     fm.grid.visible = False
     pm = fm.patches("xs", "ys", source=mapa_src, fill_color={"field": "valor", "transform": mapper}, fill_alpha="alfa",
                     line_color="white", line_width=0.8)
     fm.text("x", "y", text="uf", source=rot_src, text_align="center", text_baseline="middle", text_font_size="9px",
-            text_color="#14213D", text_font_style="bold")
+            text_color="#18222F", text_font=value("'Public Sans', sans-serif"), text_font_style="bold")
     fm.add_tools(HoverTool(renderers=[pm], tooltips=[("UF", "@uf (@reg)"), ("Valor", "@txt")]))
     fmt_br = CustomJSTickFormatter(code="return tick.toLocaleString('pt-BR', {maximumFractionDigits: 0});")
     fm.add_layout(ColorBar(color_mapper=mapper, orientation="horizontal", height=10, title="R$ por habitante", formatter=fmt_br,
-                           major_label_text_font_size="10px", title_text_font_size="10px"), "below")
+                           major_label_text_font_size="10px", title_text_font_size="10px", major_label_text_font="'Public Sans', sans-serif",
+                           title_text_font="'Public Sans', sans-serif", title_text_font_style="normal", title_text_color="#4B5664"), "below")
 
     rk_src = ColumnDataSource({"uf": [], "valor": [], "lx": [], "txt": [], "cor": [], "reg": []})
     yr = FactorRange(factors=ufs)
     xr_rk, xr_pop = Range1d(0, 1), Range1d(-1, 1)
     fr = figure(y_range=yr, x_range=xr_rk, height=620, sizing_mode="stretch_width", toolbar_location=None, tools="", min_border_left=10)
     fr.hbar(y="uf", right="valor", height=0.72, color="cor", source=rk_src)
-    fr.text(x="lx", y="uf", text="txt", source=rk_src, x_offset=4, text_baseline="middle", text_font_size="10px", text_color="#14213D")
+    fr.text(x="lx", y="uf", text="txt", source=rk_src, x_offset=4, text_baseline="middle", text_font_size="10px", text_color="#18222F", text_font=value("'Public Sans', sans-serif"))
     fr.add_tools(HoverTool(tooltips=[("UF", "@uf (@reg)"), ("Por habitante", "@txt")]))
     fr.xaxis.visible = False
     fr.xgrid.visible = False
@@ -319,26 +324,32 @@ def monta_html(d: pd.DataFrame, geo: dict, gerado: str) -> str:
     pop_src = ColumnDataSource({"reg": [], "dif": [], "lx": [], "cor": [], "txt": []})
     fp = figure(y_range=FactorRange(factors=REGIOES[::-1]), x_range=xr_pop, height=230, sizing_mode="stretch_width", toolbar_location=None, tools="")
     fp.hbar(y="reg", right="dif", height=0.6, color="cor", source=pop_src)
-    fp.text(x="lx", y="reg", text="txt", source=pop_src, x_offset=4, text_baseline="middle", text_font_size="10px", text_color="#14213D")
+    fp.text(x="lx", y="reg", text="txt", source=pop_src, x_offset=4, text_baseline="middle", text_font_size="10px", text_color="#18222F", text_font=value("'Public Sans', sans-serif"))
     fp.xaxis.axis_label = "R$ bi de 2024 a mais (+) ou a menos (−)"
     fp.xaxis.formatter = fmt_br
     fp.xgrid.visible = False
     fp.ygrid.visible = False
     fp.outline_line_color = None
+    for ax in (fr.yaxis, fp.yaxis, fp.xaxis):
+        ax.major_label_text_font = "'Public Sans', sans-serif"
+        ax.axis_label_text_font = "'Public Sans', sans-serif"
+        ax.axis_label_text_font_style = "normal"
+        ax.major_label_text_color = "#4B5664"
 
     titulo_mapa, titulo_rk = Div(sizing_mode="stretch_width"), Div(sizing_mode="stretch_width")
     sim_div, pop_div = Div(sizing_mode="stretch_width"), Div(sizing_mode="stretch_width")
     pop_box = column(pop_div, fp, sizing_mode="stretch_width", visible=False)
 
     def secao(txt: str) -> Div:
-        return Div(text=f'<h2 style="{ESTILO_DIV} font-size:1.3em; margin:18px 0 2px; border-top:2px solid #14213D; padding-top:8px">{txt}</h2>',
+        return Div(text=f'<h2 style="{ESTILO_DIV} font-size:1.15em; font-weight:600; margin:30px 0 4px">{txt}</h2>',
                    sizing_mode="stretch_width")
 
     cab = Div(sizing_mode="stretch_width", text=f"""<div style="{ESTILO_DIV}">
-<h1 style="font-size:1.6em;margin:4px 0">Para onde foi o crédito do BNDES e quanto custou ao Tesouro</h1>
-<p style="margin:2px 0">Crédito reembolsável a empresas, 2002–2023, por estado, em R$ de 2024. Escolha o período, o cenário de juros e a região: todos os números se refazem na hora.</p>
-<p style="margin:2px 0;color:#5A6478"><b>DESCRITIVO.</b> Mostra distribuição e custo, não efeito do crédito sobre emprego ou PIB (não achamos esse efeito; por isso não há simulador de empregos).</p></div>""")
-    rodape = Div(sizing_mode="stretch_width", text=f"""<div style="{ESTILO_DIV} font-size:0.85em;color:#5A6478;margin-top:14px;border-top:1px solid #ccc;padding-top:6px">
+<p style="margin:12px 0 2px;font-size:0.72em;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0E6E6B">Painel interativo · Capstone BNDES</p>
+<h1 style="font-size:1.55em;font-weight:600;letter-spacing:-0.01em;margin:4px 0 8px">Para onde foi o crédito do BNDES e quanto custou ao Tesouro</h1>
+<p style="margin:2px 0">Crédito reembolsável a empresas, 2002–2023, por estado, em R$ de 2024. Escolha o período, o cenário de juros e a região, e os números se refazem na hora.</p>
+<p style="margin:2px 0;color:#4B5664">Descritivo. O painel mostra distribuição e custo. Ele não mostra efeito do crédito sobre emprego ou PIB, que o projeto não encontrou.</p></div>""")
+    rodape = Div(sizing_mode="stretch_width", text=f"""<div style="{ESTILO_DIV} font-size:0.82em;color:#4B5664;margin-top:24px;border-top:1px solid #E3E7EB;padding-top:10px">
 <b>Fontes e regras.</b> Crédito = desembolso de crédito elegível por UF, base mensal do BNDES (o mesmo do modelo; D-011). Subsídio = valor presente, na contratação,
 de (custo do Tesouro − taxa do contrato) × saldo devedor, contrato a contrato (D-001, D-023, D-027; TJLP, TJ462, taxa fixa, TLP, Selic e IPCA; 94% do valor);
 contratos sem UF ("IE") ficam fora. Cenários (D-001a): DPMFi = custo médio de emissão da dívida (principal, desde 2011, D-014); Selic; NTN-B 5 anos (desde 2005).
@@ -367,7 +378,19 @@ Capstone BNDES · gerado por <code>src/t33_painel.py</code> em {gerado} · funci
     doc.add_root(layout)
     doc.js_on_event("document_ready", CustomJS(args=dict(args, pop_btn=pop_btn), code=JS_INICIO + js))
     html = file_html(doc, INLINE, title="Crédito e subsídio do BNDES por estado (painel)")
-    return html.replace("<head>", '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1">', 1)
+    return html.replace("<head>", '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + estilo_pagina(), 1)
+
+
+def estilo_pagina() -> str:
+    """Fonte Public Sans embutida (base64, funciona sem internet), fundo e botões na paleta do projeto."""
+    import base64
+    faces = []
+    for peso in (400, 600):
+        f = ROOT / "site" / "tema" / "fontes" / f"public-sans-latin-{peso}-normal.woff2"
+        b64 = base64.b64encode(f.read_bytes()).decode()
+        faces.append(f'@font-face{{font-family:"Public Sans";font-weight:{peso};font-style:normal;'
+                     f'src:url(data:font/woff2;base64,{b64}) format("woff2");}}')
+    return ("<style>" + "".join(faces) + f"body{{margin:0;background:#FFFFFF;font-family:{FONTE};color:#18222F;}}</style>")
 
 
 def escolha_tecnologia() -> str:

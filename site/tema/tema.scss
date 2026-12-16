@@ -1,74 +1,88 @@
 /*-- scss:defaults --*/
-// Tema próprio do deck da banca (D-028). Sóbrio e executivo: um azul-marinho, um laranja de destaque.
-$marinho: #0F1B33;
-$tinta: #1D2433;
-$cinza: #5B6474;
-$linha: #D9DDE3;
-$laranja: #E2652F;
-$azul: #2A73D6;
+// Tema da apresentação (D-028). Mesmas cores de site.scss e de src/estilo.py.
+// Executivo e discreto: fundo branco, uma família tipográfica, hierarquia por peso e espaço,
+// cor só para o que significa algo (verde-petróleo = crédito; âmbar = custo).
+$tinta: #18222F;
+$texto2: #4B5664;
+$mudo: #7D8794;
+$linha: #E3E7EB;
+$plano: #F3F5F7;
+$acento: #0E6E6B;
+$destaque: #C0712F;
 
-$font-family-sans-serif: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-$presentation-font-size-root: 34px;
+$font-family-sans-serif: "Public Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+$presentation-font-size-root: 25px;
+$presentation-line-height: 1.45;
 $body-bg: #FFFFFF;
 $body-color: $tinta;
-$link-color: $azul;
-$presentation-heading-color: $marinho;
+$link-color: $acento;
+$selection-bg: #D5E8E6;
+$presentation-heading-color: $tinta;
 $presentation-heading-font: $font-family-sans-serif;
-$presentation-heading-font-weight: 700;
-$presentation-h2-font-size: 1.35em;
-$presentation-heading-line-height: 1.15;
+$presentation-heading-font-weight: 600;
+$presentation-h1-font-size: 1.9em;
+$presentation-h2-font-size: 1.28em;
+$presentation-h3-font-size: 1em;
+$presentation-heading-line-height: 1.22;
 $presentation-heading-text-transform: none;
-$presentation-heading-letter-spacing: -0.01em;
+$presentation-heading-letter-spacing: -0.012em;
 
 /*-- scss:rules --*/
-.reveal .slides section { text-align: left; }
-.reveal h2 { margin-bottom: 0.45em; max-width: 92%; }
+.reveal { font-feature-settings: "kern", "liga"; -webkit-font-smoothing: antialiased; }
+.reveal .kpi .n, .reveal table { font-variant-numeric: tabular-nums; }
+.reveal .slides section { text-align: left; padding-top: 1.7em; }
+.reveal h2 { margin: 0 0 0.7em; max-width: 88%; text-wrap: balance; }
+.reveal p { margin: 0 0 0.7em; }
+.reveal strong { font-weight: 600; }
 
-// Rótulo do bloco do roteiro, no topo de cada slide (substitui os slides de seção)
-.reveal .slides section { padding-top: 0.9em; }
-.reveal .bloco {
-  position: absolute; top: 0; left: 0;
-  display: block; font-size: 0.42em; font-weight: 600; letter-spacing: 0.12em;
-  text-transform: uppercase; color: $laranja; margin-bottom: 0.6em;
-}
-.reveal .fonte { display: block; font-size: 0.38em; color: $cinza; margin-top: 0.8em; }
-.reveal .discreto { color: $cinza; }
-.reveal .destaque { color: $laranja; font-weight: 700; }
-.reveal ul { margin-left: 0.6em; }
-.reveal li { margin-bottom: 0.35em; line-height: 1.3; }
-.reveal li::marker { color: $laranja; }
+// Rótulo do bloco, acima do título
+.reveal .bloco { position: absolute; top: 0; left: 0; display: block; font-size: 0.5em; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: $acento; }
+.reveal .discreto { color: $texto2; }
+.reveal .fonte, .reveal .legenda { display: block; font-size: 0.54em; line-height: 1.45; color: $mudo; margin-top: 0.6em; max-width: 92%; }
+.reveal .lead { font-size: 0.95em; color: $texto2; max-width: 80%; margin-top: 1.2em; line-height: 1.55; }
 
-// Números grandes
-.reveal .kpis { display: flex; gap: 1.2em; margin-top: 0.8em; }
-.reveal .kpi { flex: 1; border-top: 4px solid $marinho; padding-top: 0.45em; }
-.reveal .kpi .n { display: block; font-size: 1.45em; font-weight: 700; color: $marinho; line-height: 1.05; white-space: nowrap; }
-.reveal .kpi .r { display: block; font-size: 0.5em; color: $cinza; margin-top: 0.4em; line-height: 1.3; }
-.reveal .kpi.laranja { border-top-color: $laranja; }
-.reveal .kpi.laranja .n { color: $laranja; }
+.reveal ul { margin-left: 1em; }
+.reveal .slides li { margin-bottom: 0.85em !important; line-height: 1.45; font-size: 0.88em; }
+.reveal li::marker { color: $acento; }
+.reveal ol li::marker { color: $acento; font-weight: 600; }
 
-// Cartões de método
-.reveal .cartoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6em 1em; margin-top: 0.4em; }
-.reveal .cartao { border-left: 4px solid $azul; padding: 0.25em 0 0.25em 0.6em; }
-.reveal .cartao b { display: block; color: $marinho; font-size: 0.72em; }
-.reveal .cartao .d { display: block; font-size: 0.6em; color: $tinta; line-height: 1.35; margin-top: 0.15em; }
-.reveal .cartao.laranja { border-left-color: $laranja; }
+// Números em destaque
+.reveal .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; margin: 0.9em 0 1.4em; }
+.reveal .kpi { border-top: 1px solid $tinta; padding-top: 0.6em; }
+.reveal .kpi .n { display: block; font-size: 1.35em; font-weight: 600; color: $tinta; line-height: 1.1; white-space: nowrap; }
+.reveal .kpi .r { display: block; font-size: 0.64em; color: $texto2; margin-top: 0.5em; line-height: 1.4; }
+.reveal .kpi.custo { border-top-color: $destaque; }
+.reveal .kpi.custo .n { color: $destaque; }
 
-// Figura de slide: ocupa a área útil (as figuras já trazem título e fonte)
-.reveal .figura img { width: 100%; max-height: 600px; margin-top: 0.2em !important; object-fit: contain; margin: 0; box-shadow: none; }
+// Cartões (perguntas, literatura): texto em colunas, separados por uma linha fina
+.reveal .cartoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.9em 2.4em; margin: 0.6em 0 1.2em; }
+.reveal .cartao { border-top: 1px solid $linha; padding-top: 0.8em; }
+.reveal .cartao b { display: block; color: $tinta; font-size: 0.84em; font-weight: 600; line-height: 1.3; }
+.reveal .cartao .d { display: block; font-size: 0.66em; color: $texto2; line-height: 1.5; margin-top: 0.45em; }
+.reveal .cartao .tag { display: block; font-size: 0.46em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: $acento; margin-bottom: 0.35em; }
+.reveal .cartao.custo .tag { color: $destaque; }
 
-// Capa e fechamento
-.reveal .capa .titulo { display: block; font-weight: 700; margin-top: 2.2em; color: #FFFFFF; font-size: 1.9em; line-height: 1.1; max-width: 88%; }
-.reveal .capa p { color: #C9D2E3; }
-.reveal .capa .bloco { color: #F2A27E; }
-.reveal .capa .linha { width: 120px; height: 5px; background: $laranja; margin: 0.7em 0; }
+// Slide de figura: título em HTML, figura sem título, legenda e fonte em letra pequena
+.reveal .figura img { display: block; width: 100%; max-height: 470px; object-fit: contain; object-position: left top; margin: 0 !important; box-shadow: none; border: 0; }
 
-.reveal table { font-size: 0.55em; border-collapse: collapse; }
-.reveal table th { color: $marinho; border-bottom: 2px solid $marinho; }
-.reveal table td { border-bottom: 1px solid $linha; padding: 0.3em 0.6em; }
+// Capa e encerramento
+.reveal .capa h2, .reveal .oculto h2 { display: none; }
+.reveal .capa .titulo { display: block; font-weight: 600; margin-top: 3.2em; color: $tinta; font-size: 1.85em; line-height: 1.15;
+  max-width: 82%; letter-spacing: -0.015em; text-wrap: balance; }
+.reveal .capa .linha { width: 64px; height: 2px; background: $acento; margin: 1em 0 0.9em; }
+.reveal .capa p { color: $texto2; font-size: 0.78em; margin-bottom: 0.3em; }
 
-.reveal .slide-number { color: $cinza; font-size: 0.45em; }
-.reveal .footer { color: $cinza; font-size: 0.4em; }
+// Tabelas
+.reveal table { font-size: 0.56em; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.reveal table th { color: $texto2; font-weight: 600; border-bottom: 1px solid $tinta; text-align: left; padding: 0.35em 0.7em; }
+.reveal table td { border-bottom: 1px solid $linha; padding: 0.35em 0.7em; }
 
-// PDF de reserva: o rótulo do bloco não pode encostar no título
-html.print-pdf .reveal .slides section h2 { margin-top: 0.9em; }
-html.print-pdf .reveal .figura img { margin-top: 0.9em !important; max-height: 570px; }
+.reveal .slide-number { color: $mudo !important; font-size: 0.5em !important; background: transparent !important; right: 92px !important; bottom: 18px !important; }
+.reveal .footer { color: $mudo; font-size: 0.42em; }
+.reveal .progress { color: $acento; height: 2px; }
+.reveal .controls { color: $mudo; }
+
+// PDF de reserva
+html.print-pdf .reveal .figura img { max-height: 430px; }

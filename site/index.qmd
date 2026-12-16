@@ -1,30 +1,49 @@
 ---
 title: "O crédito do BNDES gera emprego? E quanto ele custa?"
-subtitle: "Capstone · 27 estados e {{< var rob.municipios >}} municípios, {{< var painel.anos >}}"
+subtitle: "Capstone PADS Insper · {{< var painel.ufs >}} estados e {{< var rob.municipios >}} municípios, {{< var painel.anos >}}"
 toc: false
 ---
 
-## A resposta em três frases
+::: numeros
+::: numero
+[{{< var painel.desembolso_real >}}]{.n}
+[de crédito do BNDES a empresas em {{< var painel.anos >}}, em R$ de 2024]{.r}
+:::
+::: numero
+[{{< var holm.testes >}} testes]{.n}
+[sobre emprego, PIB, salário e o fim do PSI; nenhum mostra associação com o crédito que passe na correção de Holm]{.r}
+:::
+::: {.numero .custo}
+[{{< var custo.total >}}]{.n}
+[de subsídio implícito estimado em 2011–2023 ({{< var custo.ate2017 >}} só até 2017)]{.r}
+:::
+:::
 
-1. **Emprego e PIB.** Nos anos em que um estado recebeu mais crédito do BNDES que o normal para ele, o emprego formal e o PIB **não** cresceram mais nos quatro anos seguintes: {{< var h1.efeito >}} de emprego e {{< var h2.efeito >}} de PIB para cada 1% do PIB emprestado. Não procuramos só no emprego total. Olhamos também o setor financiado, a produtividade, o porte da empresa, os anos de crise e o fim do PSI. Nenhum desses testes mostra efeito.
-2. **Para onde vai o dinheiro.** O crédito não segue a renda do estado; segue a **região**. Com renda e crescimento iguais, o Sul recebe {{< var h6.sul >}} por habitante em relação ao Sudeste. É o único resultado que passa na régua mais exigente (Holm, {{< var holm.testes >}} testes).
-3. **Quanto custou.** De 2011 a 2023, o crédito a empresas custou ao Tesouro **{{< var custo.total >}}** (R$ de 2024), ou {{< var custo.pct >}} do valor emprestado. O número líquido esconde duas fases: {{< var custo.ate2017 >}} de subsídio até 2017 (PSI e TJLP) e {{< var custo.desde2018 >}} a partir de 2018 (TLP).
+## O que encontramos
 
-4. **O que fazer.** Garantir um piso de crédito por habitante a todo estado custaria {{< var presc.piso_hab.economia >}} a menos em subsídio do que a alocação atual. Fazer cada região receber a sua fatia da população só fecha se a demanda por projetos no Nordeste dobrar: a restrição não é dinheiro, é projeto.
+**Emprego e PIB.** Nos anos em que um estado recebeu mais crédito do BNDES que o normal para ele, o emprego formal e o PIB não cresceram mais no mesmo ano e nos quatro seguintes. Procuramos o efeito também no setor financiado, na produtividade, no salário, no porte da empresa, nos anos de crise e no fim do PSI, e ele não aparece em nenhum desses lugares. A literatura aponta na mesma direção: há efeito em empresas pequenas, que recebem uma parte pequena do dinheiro, e nenhum nas grandes.
 
-Tudo sobre emprego e PIB é **associação**, não causa. Os dois desenhos que poderiam dar uma resposta causal (o fim da TJLP em 2018 e o fim do PSI em 2015) não funcionaram, e o relatório explica por quê.
+**Para onde vai o dinheiro.** O crédito segue a região, e não a renda do estado. Com renda e crescimento iguais, o Sul recebe {{< var h6.sul >}} por habitante em relação ao Sudeste. É o único resultado que passa na correção para {{< var holm.testes >}} testes.
 
-## Sumário
+**Quando o BNDES empresta.** Ele agiu como um seguro em 2009, quando o desembolso cresceu {{< var ciclo.a2009.desembolso >}} com o PIB parado. Em 2015 e 2016 fez o contrário. Entre estados, o crédito não reage à economia local.
 
-| | Página | Para quem |
-|---|---|---|
-| 1 | [**Apresentação**](apresentacao.qmd) | A banca: 17 slides, 20 minutos, com o painel dentro |
-| 2 | [**Relatório**](relatorio.qmd) | Quem quer entender: pergunta, dados, método, resultados, custo, prescritivo e limites |
-| 3 | [**Painel interativo**](painel.html) | Quem quer mexer: mapa, ranking, simulador de custo fiscal e "e se o crédito seguisse a população?" |
-| 4 | [**Como chegamos aqui**](percurso.qmd) | Quem avalia o processo: etapas, fontes, decisões, o que mudou no caminho |
-| 5 | [**Dados e código**](reprodutibilidade.qmd) | Quem quer refazer: a ordem dos scripts e o notebook no Colab |
-| 6 | [**Glossário**](glossario.qmd) | Todo mundo: PSI, TJLP, TLP, DPMFi, Holm, efeito fixo... em português simples |
+**Quanto custou.** De 2011 a 2023, estimamos um subsídio implícito de {{< var custo.total >}} (R$ de 2024), ou {{< var custo.pct >}} do valor emprestado. O valor líquido junta duas fases: {{< var custo.ate2017 >}} até 2017, com o PSI e a TJLP, e {{< var custo.desde2018 >}} a partir de 2018, quando a TLP passou a cobrar das empresas mais que o custo do Tesouro.
 
-Cada número carrega um rótulo: **DESCRITIVO** (o que aconteceu), **ASSOCIAÇÃO** (anda junto, não é causa), **PREDITIVO** (o que o modelo prevê) ou **PRESCRITIVO** (o que fazer, dado um objetivo).
+**O que fazer.** Com o mesmo volume de crédito, garantir um piso por habitante a todo estado custaria {{< var presc.piso_hab.economia >}} a menos em subsídio do que a distribuição atual. Levar cada região à sua fatia da população exigiria o dobro de projetos no Nordeste.
 
-![Crédito e subsídio por habitante, por estado (2011–2023, R$ de 2024).](figuras/t31_mapa_uf.png){fig-alt="Dois mapas do Brasil por estado. À esquerda, crédito do BNDES por habitante: mais alto nos três estados do Sul, em MS, MT, RO e PA; mais baixo em RR, AM, AC e parte do Nordeste. À direita, subsídio por habitante: mais alto no Pará e no Mato Grosso do Sul; zero ou negativo no Acre."}
+Os resultados sobre emprego e PIB mostram o que anda junto, e não o que causa o quê. Os dois desenhos que poderiam dar uma resposta causal, o fim da TJLP em 2018 e o fim do PSI em 2015, não passaram no teste mínimo. O relatório explica por quê.
+
+## Onde ler
+
+| Página | O que tem |
+|---|---|
+| [Apresentação](apresentacao.qmd) | Os slides da banca, com o painel dentro |
+| [Relatório](relatorio.qmd) | Pergunta, literatura, dados, método, resultados, custo, previsão, prescrição e limites |
+| [Painel interativo](painel.html) | Mapa, ranking, simulador de custo fiscal e a distribuição pela população |
+| [Como chegamos aqui](percurso.qmd) | Etapas, fontes, decisões e o que mudou no caminho |
+| [Dados e código](reprodutibilidade.qmd) | A ordem dos scripts e o notebook para o Colab |
+| [Glossário](glossario.qmd) | PSI, TJLP, TLP, DPMFi, Holm, efeito fixo e outros termos |
+
+Cada resultado traz um rótulo: descritivo (o que aconteceu), associação (o que anda junto), preditivo (o que o modelo prevê) ou prescritivo (o que fazer, dado um objetivo).
+
+![{{< var fig.mapa.titulo >}}](figuras/slide_mapa.png){fig-alt="Mapa do Brasil por estado com o crédito do BNDES por habitante em 2011–2023, mais alto no Sul e no Centro-Oeste e mais baixo no Nordeste, e a lista das regiões com o valor por habitante."}

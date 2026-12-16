@@ -36,6 +36,10 @@ Scripts do pipeline, rodados nesta ordem (cada passo só usa o que os anteriores
    - `site_percurso.py` – tabelas da página "Como chegamos aqui" (fontes e decisões, lidas de `research/source_register.csv` e `DECISIONS.md`) -> `site/_gerado/tabela_fontes.md`, `tabela_decisoes.md` (`python -m src.site_percurso`)
    - `numeros_finais.py` – todos os números de slide, com rótulo e arquivo de origem -> `outputs/apresentacao/numeros_finais.md` (`python -m src.numeros_finais`)
 
+**Identidade visual e apresentação fora do site**
+- `estilo.py` – paleta, fonte (Public Sans, `site/tema/fontes/`), tamanho das figuras e registro dos títulos de cada figura em `outputs/apresentacao/figuras_textos.json` (o título vai para o HTML, não para a imagem). Importado pelos scripts de figura; não roda sozinho
+- `apresentacao_offline.py` – o deck num arquivo HTML só, com figuras e fontes embutidas, mais o painel ao lado -> `outputs/apresentacao/apresentacao.html`, `painel.html` (`python -m src.apresentacao_offline`; precisa do Quarto, roda depois de `site_numeros.py`)
+
 **Ferramentas fora do pipeline** (pesquisa; não geram resultados):
 - `perplexity_mcp.py` – cliente do servidor MCP da Perplexity (`.mcp.json`), para chamadas reprodutíveis de pesquisa (`python -m src.perplexity_mcp list`)
 - `perplexity_md.py` – grava o JSON bruto da Perplexity em Markdown, sem editar a resposta (pergunta no fim) -> `research/respostas_perplexity/` (perguntas em `research/perguntas_perplexity/`)
