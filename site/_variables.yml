@@ -220,6 +220,21 @@ prev:
   vol_exante_ic: "−0,12 a −0,00"
   vol_mae_ic_anos: "−0,15 a +0,04"
   vol_mae_pct: "2%"
+porte:
+  gd_sub_pct: "44%"
+  gd_sub_bi: "R$ 49 bi"
+  gd_cred_pct: "38%"
+  gd_por_mil: "R$ 127"
+  gd_excedente_2018: "67%"
+  mpme_auto_por_mil: "R$ 93"
+  mpme_auto_sub_pct: "25%"
+  pos_sub_pct: "25%"
+  pos_sub_bi: "R$ 28 bi"
+  pos_cred_pct: "29%"
+  nulo_sub_pct: "51%"
+  nulo_sub_bi: "R$ 58 bi"
+  grandes_sub_pct: "74%"
+  grandes_cred_pct: "70%"
 fig:
   anticiclico:
     fonte: "BNDES (desembolsos por UF, base mensal), IBGE (PIB em volume, IPCA), RAIS/MTE. Cálculo do projeto (t37)."
@@ -257,3 +272,7 @@ fig:
     fonte: "BNDES (desembolsos por UF, base mensal); IBGE (Projeções da População 2024)."
     legenda: "Fatia de cada região na população e no crédito do BNDES, 2011–2023. A região é a única variável que passa em Holm na H6 (para onde vai o dinheiro). DESCRITIVO."
     titulo: "O Sul tem 14% da população e recebe 24% do crédito; o Nordeste, 27% e 15%"
+  subsidio_porte:
+    fonte: "BNDES (operações não automáticas e indiretas automáticas), Tesouro (DPMFi), IPCA. Cálculo do projeto, contrato a contrato."
+    legenda: "Parte de cada grupo no crédito e no subsídio estimado (cenário DPMFi, empresas), 2011–2017. As MPME atendidas por bancos, onde a literatura acha efeito, ficaram com 25% do subsídio. Desde 2018 todos os grupos pagam acima do custo do Tesouro. DESCRITIVO; a leitura da literatura resume outros estudos."
+    titulo: "44% do subsídio de 2011–2017 foi para grandes empresas em operações diretas, onde a literatura não acha efeito"

@@ -65,7 +65,9 @@ CENARIOS = {"dpmfi": "DPMFi (principal)", "selic": "Selic", "ntnb": "NTN-B 5 ano
 BASES = [("bndes_operacoes_nao_automaticas", "nao_automaticas", "valor_contratado_reais"),
          ("bndes_operacoes_indiretas_automaticas", "indiretas_automaticas", "valor_da_operacao_em_reais")]
 USECOLS = ["uf", "data_da_contratacao", "valor_desembolsado_reais", "custo_financeiro", "juros",
-           "prazo_carencia_meses", "prazo_amortizacao_meses", "modalidade_de_apoio", "natureza_do_cliente"]
+           "prazo_carencia_meses", "prazo_amortizacao_meses", "modalidade_de_apoio", "natureza_do_cliente",
+           "porte_do_cliente", "forma_de_apoio"]
+CHAVES = ["ano", "uf", "indexador", "publico", "base", "status"]  # agregado da T-12 (`OUT_AGG`)
 
 
 # ----------------------------------------------------------------------------- matemática
@@ -188,8 +190,25 @@ def taxas() -> pd.DataFrame:
 
 
 # ----------------------------------------------------------------------------- contratos
-def calcula_chunk(ch: pd.DataFrame, base: str, tx: pd.DataFrame) -> pd.DataFrame:
-    """Subsídio de cada contrato de um pedaço da base, já agregado por ano × UF × indexador × público."""
+def porte(x: pd.Series) -> np.ndarray:
+    """Porte do cliente na base do BNDES -> 'mpme' (micro, pequena, média), 'grande' ou 'não informado'."""
+    x = x.str.strip().str.upper()
+    return np.select([x.eq("GRANDE"), x.str.match(r"^(MICRO|PEQUENA|M.DIA)$")], ["grande", "mpme"], "não informado")
+
+
+def forma(x: pd.Series, base: str) -> np.ndarray:
+    """Forma de apoio (T-38): a base automática é toda indireta; a não automática separa DIRETA e INDIRETA."""
+    x = x.str.strip().str.upper()
+    if base == "indiretas_automaticas":
+        return np.where(x.eq("INDIRETA") | x.eq(""), "indireta automática", "não informado")
+    return np.select([x.eq("DIRETA"), x.eq("INDIRETA")], ["direta", "indireta não automática"], "não informado")
+
+
+def calcula_chunk(ch: pd.DataFrame, base: str, tx: pd.DataFrame, chaves: list[str] = CHAVES) -> pd.DataFrame:
+    """Subsídio de cada contrato de um pedaço da base, já agregado pelas `chaves`.
+
+    Padrão: ano × UF × indexador × público × base × status (T-12). A T-38 usa ano × porte × forma × público × status.
+    """
     mes = pd.to_datetime(ch["data_da_contratacao"].str[:7] + "-01", errors="coerce")
     reemb = ch["modalidade_de_apoio"].str.strip().str.upper().eq("REEMBOLSÁVEL")
     ok = reemb & mes.dt.year.isin(ANOS)
@@ -203,6 +222,8 @@ def calcula_chunk(ch: pd.DataFrame, base: str, tx: pd.DataFrame) -> pd.DataFrame
         "uf": uf.where(uf.isin(UFS), "IE").to_numpy(),
         "indexador": cf.to_numpy(),
         "publico": ch["natureza_do_cliente"].str.strip().str.upper().str.contains("PÚBLICA|PUBLICA", na=False).to_numpy(),
+        "porte": porte(ch.get("porte_do_cliente", pd.Series("", index=ch.index))),
+        "forma": forma(ch.get("forma_de_apoio", pd.Series("", index=ch.index)), base),
         "v": to_number(ch["valor_desembolsado_reais"]).fillna(0).to_numpy(),
         "juros": to_number(ch["juros"]).to_numpy(),
         "car": pd.to_numeric(ch["prazo_carencia_meses"], errors="coerce").to_numpy(),
@@ -243,18 +264,18 @@ def calcula_chunk(ch: pd.DataFrame, base: str, tx: pd.DataFrame) -> pd.DataFrame
         d[f"vprazo_{c}"] = np.where(tem, d["v_real"] * (d["car"] + d["amo"]), 0.0)
         for k in ("vb", "vr", "vbb", "vprazo"):
             cols[f"{k}_{c}"] = (f"{k}_{c}", "sum")
-    return d.groupby(["ano", "uf", "indexador", "publico", "base", "status"]).agg(**cols)
+    return d.groupby(chaves).agg(**cols)
 
 
-def calcula_tudo() -> pd.DataFrame:
-    """Lê as duas bases de operações em pedaços e devolve o agregado."""
+def calcula_tudo(chaves: list[str] = CHAVES) -> pd.DataFrame:
+    """Lê as duas bases de operações em pedaços e devolve o agregado pelas `chaves`."""
     tx = taxas()
     partes = []
     for prefix, base, _ in BASES:
         for ch in pd.read_csv(latest(prefix, "csv"), sep=";", encoding="latin-1", dtype=str, chunksize=500_000,
                               keep_default_na=False, usecols=USECOLS):
-            partes.append(calcula_chunk(ch, base, tx))
-    agg = pd.concat(partes).groupby(level=list(range(6))).sum().reset_index()
+            partes.append(calcula_chunk(ch, base, tx, chaves))
+    agg = pd.concat(partes).groupby(level=list(range(len(chaves)))).sum().reset_index()
     return agg
 
 

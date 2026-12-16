@@ -11,7 +11,7 @@ refazer uma análise. Este script lê as tabelas geradas pelo pipeline e escreve
 
 Rode de novo sempre que um resultado mudar. Depois: `quarto render site`.
 
-Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37) e `data/processed/painel_uf_ano.csv`.
+Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37, t38) e `data/processed/painel_uf_ano.csv`.
 Uso: python -m src.site_numeros
 """
 
@@ -235,6 +235,57 @@ def ciclo_vars() -> dict:
     return v
 
 
+def porte_vars() -> dict:
+    """T-38 (DESCRITIVO): para quem foi o subsídio, por porte e forma de apoio (cenário DPMFi, empresas)."""
+    from src.t38_subsidio_porte import OUT_CSV
+    t = pd.read_csv(OUT_CSV)
+
+    def g(per: str, nivel: str, porte: str, forma: str) -> pd.Series:
+        return t[(t["periodo"] == per) & (t["nivel"] == nivel) & (t["porte"] == porte) & (t["forma"] == forma)].iloc[0]
+
+    def classe(per: str, c: str) -> pd.Series:
+        return t[(t["periodo"] == per) & (t["nivel"] == "grupo") & (t["literatura"] == c)][["credito_pct", "subsidio_pct", "subsidio_bi"]].sum()
+
+    pc = lambda x: _br(x, 0) + "%"  # noqa: E731
+    gd, gd2 = g("2011-2017", "grupo", "grande", "direta"), g("2018-2023", "grupo", "grande", "direta")
+    ma = g("2011-2017", "grupo", "mpme", "indireta automática")
+    pos, nul = classe("2011-2017", "positivo"), classe("2011-2017", "nulo")
+    gr = g("2011-2017", "porte", "grande", "todas")
+    return {"gd_sub_pct": pc(gd["subsidio_pct"]), "gd_sub_bi": bi(gd["subsidio_bi"]), "gd_cred_pct": pc(gd["credito_pct"]),
+            "gd_por_mil": "R$ " + _br(gd["por_mil"], 0), "gd_excedente_2018": pc(gd2["subsidio_pct"]),
+            "mpme_auto_por_mil": "R$ " + _br(ma["por_mil"], 0), "mpme_auto_sub_pct": pc(ma["subsidio_pct"]),
+            "pos_sub_pct": pc(pos["subsidio_pct"]), "pos_sub_bi": bi(pos["subsidio_bi"]), "pos_cred_pct": pc(pos["credito_pct"]),
+            "nulo_sub_pct": pc(nul["subsidio_pct"]), "nulo_sub_bi": bi(nul["subsidio_bi"]),
+            "grandes_sub_pct": pc(gr["subsidio_pct"]), "grandes_cred_pct": pc(gr["credito_pct"])}
+
+
+def mil(x: float) -> str:
+    """−161 -> '−R$ 161' (sinal antes do R$)."""
+    return ("−" if round(x) < 0 else "") + "R$ " + _br(abs(x), 0)
+
+
+def tabela_porte() -> str:
+    """Tabela da T-38 para o site: os 6 grupos nos dois períodos, com o que a literatura acha."""
+    from src.t38_subsidio_porte import NOME_FORMA, NOME_PORTE
+    t = pd.read_csv(TAB / "t38_subsidio_porte.csv")
+    lit = {"positivo": "efeito positivo", "nulo": "efeito nulo", "misto": "misto ou sem estudo"}
+    L = ["| Grupo | Crédito 2011–2017 | Subsídio 2011–2017 | Por R$ 1 mil | Crédito 2018–2023 | Subsídio 2018–2023 | Por R$ 1 mil | A literatura acha |",
+         "|---|---:|---:|---:|---:|---:|---:|---|"]
+    a, b = (t[(t["periodo"] == x) & (t["nivel"] == "grupo")].set_index(["porte", "forma"]) for x in ("2011-2017", "2018-2023"))
+    for k in a.sort_values("subsidio_bi", ascending=False).index:
+        x, y = a.loc[k], b.loc[k]
+        L.append(f"| {NOME_PORTE[k[0]]} · {NOME_FORMA[k[1]]} | {bi(x['credito_bi'])} ({_br(x['credito_pct'], 0)}%) | "
+                 f"{bi(x['subsidio_bi'], 1)} ({_br(x['subsidio_pct'], 0)}%) | {mil(x['por_mil'])} | "
+                 f"{bi(y['credito_bi'])} ({_br(y['credito_pct'], 0)}%) | {bi(y['subsidio_bi'], 1)} ({_br(y['subsidio_pct'], 0)}%) | "
+                 f"{mil(y['por_mil'])} | {lit[x['literatura']]} |")
+    ta, tb = (t[(t["periodo"] == x) & (t["nivel"] == "total")].iloc[0] for x in ("2011-2017", "2018-2023"))
+    L.append(f"| **Total** | {bi(ta['credito_bi'])} | {bi(ta['subsidio_bi'], 1)} | {mil(ta['por_mil'])} | {bi(tb['credito_bi'])} | "
+             f"{bi(tb['subsidio_bi'], 1)} | {mil(tb['por_mil'])} | |")
+    return ("\n".join(L) + "\n\n: Crédito e subsídio estimado (cenário DPMFi, empresas, R$ de 2024) por porte e forma de apoio; entre parênteses, a "
+            "parte do período. Subsídio negativo: o contrato cobrou acima do custo do Tesouro. A última coluna resume outros estudos (efeito positivo "
+            "em MPME e no crédito indireto; nulo em grandes e no direto), não uma estimativa deste projeto. DESCRITIVO. {.striped}\n")
+
+
 def tabela_fronteira() -> str:
     from src.t36_fronteira import QUADRANTES
     f = pd.read_csv(TAB / "t36_fronteira.csv")
@@ -342,13 +393,14 @@ def main() -> int:
     v["presc"] = prescritivo_vars()
     v["ciclo"] = ciclo_vars()
     v["prev"] = previsao_vars()
+    v["porte"] = porte_vars()
     v["fig"] = figuras_textos()
     cab = ["# Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.", ""]
     (SITE / "_variables.yml").write_text("\n".join(cab + para_yaml(v)) + "\n", encoding="utf-8")
     for nome, txt in (("tabela_hipoteses.md", tabela_hipoteses()), ("tabela_robustez.md", tabela_robustez()),
                       ("tabela_custo.md", tabela_custo()), ("tabela_regioes.md", tabela_regioes()),
                       ("tabela_prescritivo.md", tabela_prescritivo()), ("tabela_fronteira.md", tabela_fronteira()),
-                      ("tabela_anticiclico.md", tabela_anticiclico())):
+                      ("tabela_anticiclico.md", tabela_anticiclico()), ("tabela_porte.md", tabela_porte())):
         (GER / nome).write_text(txt, encoding="utf-8")
     for fig in FIGS_SITE:
         shutil.copy2(FIG / fig, SITE / "figuras" / fig)
