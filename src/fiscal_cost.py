@@ -48,6 +48,9 @@ PROC = ROOT / "data" / "processed"
 OUT_AGG = PROC / "t12_subsidio_agregado.csv"
 OUT_MD = ROOT / "outputs" / "tables" / "t12_custo_fiscal.md"
 OUT_CSV = ROOT / "outputs" / "tables" / "t12_custo_fiscal.csv"
+OUT_EXEMPLO = ROOT / "outputs" / "tables" / "t12_exemplo_contrato.csv"
+# Contrato de exemplo (R-07): ilustrativo, com as taxas reais do mês. TJLP + 1,5% a.a., R$ 10 milhões, 2 anos de carência e 8 de amortização.
+EXEMPLO = {"mes": "2013-06-01", "indexador": "TJLP", "juros": 1.5, "valor": 10e6, "car": 24, "amo": 96}
 
 ANOS = range(2002, 2024)
 MANCHETE = (2011, 2023)  # D-014: a DPMFi começa em dez/2010
@@ -95,6 +98,73 @@ def subsidio(valor: np.ndarray, taxa_contrato_aa: np.ndarray, bench_aa: np.ndarr
     """Valor presente (na contratação) do subsídio: valor × (b − r) mensal × soma descontada do saldo."""
     rb, rr = mensal(bench_aa), mensal(taxa_contrato_aa)
     return np.asarray(valor, dtype=float) * (rb - rr) * fator_saldo(1 / (1 + rb), car, amo, teto)
+
+
+def exemplo_contrato(tx: pd.DataFrame | None = None, ex: dict = EXEMPLO) -> tuple[pd.DataFrame, dict]:
+    """Um contrato refeito mês a mês, para conferir a fórmula fechada de `subsidio` (R-07 da T-13).
+
+    Convenções, as mesmas da conta principal: taxas do mês da contratação, fixas pela vida do contrato;
+    o subsídio do mês m é (b − r) mensal × saldo no início do mês m, pago no fim do mês m e descontado
+    por (1 + b)^−m, com b = o custo de oportunidade do próprio cenário. O resultado está em R$ da data da
+    contratação; a conversão para R$ de 2024 multiplica pelo fator do IPCA daquele mês.
+    """
+    tx = taxas() if tx is None else tx
+    t = tx.set_index("mes").loc[pd.Timestamp(ex["mes"])]
+    r_aa = t[f"idx_{ex['indexador']}"] + ex["juros"]
+    linhas, resumo = [], {"r_aa": r_aa, "fator_2024": t["fator_2024"], **ex}
+    for c in CENARIOS:
+        b_aa = t[f"b_{c}"]
+        rb, rr = float(mensal(b_aa)), float(mensal(r_aa))
+        n = ex["car"] + ex["amo"]
+        m = np.arange(1, n + 1)
+        saldo = np.where(m <= ex["car"], 1.0, 1 - (m - ex["car"] - 1) / ex["amo"]) * ex["valor"]
+        sub = saldo * (rb - rr)
+        desc = (1 + rb) ** -m
+        linhas.append(pd.DataFrame({"cenario": c, "mes_do_contrato": m, "saldo_inicio": saldo, "taxa_b_mensal": rb, "taxa_r_mensal": rr,
+                                    "subsidio_do_mes": sub, "fator_desconto": desc, "vp_do_mes": sub * desc}))
+        resumo[c] = {"b_aa": b_aa, "vp_mes_a_mes": float((sub * desc).sum()),
+                     "vp_formula": float(subsidio(np.array([ex["valor"]]), np.array([r_aa]), np.array([b_aa]),
+                                                  np.array([ex["car"]]), np.array([ex["amo"]]))[0]),
+                     "soma_sem_desconto": float(sub.sum())}
+    return pd.concat(linhas, ignore_index=True), resumo
+
+
+def secao_exemplo(d: pd.DataFrame, r: dict) -> list[str]:
+    """Seção do relatório com a fórmula, a taxa de desconto de cada cenário e o contrato de exemplo."""
+    rd = r["dpmfi"]
+    x = d[d["cenario"] == "dpmfi"].set_index("mes_do_contrato")
+    car, amo = r["car"], r["amo"]
+    meses = [1, 2, car, car + 1, car + 2, car + amo]
+    L = ["## Como o valor presente é calculado (R-07)", "",
+         "**A fórmula.** Para cada contrato e cada cenário, com taxas anuais convertidas em mensais equivalentes ((1 + taxa)^(1/12) − 1):", "",
+         "subsídio = Σ_m (b − r) × saldo_m × (1 + b)^−m, para m = 1, …, carência + amortização", "",
+         "- **b** é o custo de oportunidade do cenário no mês da contratação: DPMFi (principal), Selic ou NTN-B de 5 anos mais o IPCA esperado pelo Focus. "
+         "**A taxa de desconto é o próprio b**: cada cenário desconta pelo seu custo de captação (D-023). Não há uma taxa de desconto separada.",
+         "- **r** é a taxa do contrato: indexador + juros (D-027). Indexador e b ficam fixos pela vida do contrato (visão na contratação).",
+         "- **saldo_m** é o saldo no início do mês m: o valor inteiro durante a carência e, na amortização, parcelas iguais (o saldo cai em linha reta).",
+         "- **Convenção de tempo:** a diferença do mês m é paga no fim do mês m e descontada por m meses até a data da contratação. "
+         "O resultado sai em R$ da data da contratação e vai para R$ de 2024 pelo IPCA acumulado desde aquele mês.",
+         "- **Fórmula fechada:** o código usa a soma geométrica equivalente (`fator_saldo`), conferida contra a soma mês a mês nos testes.", "",
+         f"**Um contrato de exemplo (ilustrativo, com as taxas reais de {pd.Timestamp(r['mes']):%m/%Y}).** R$ {_br(r['valor'] / 1e6, 0)} milhões em {r['indexador']} + "
+         f"{_br(r['juros'], 1)}% a.a. = {_br(r['r_aa'], 2)}% a.a.; {car} meses de carência e {amo} de amortização. "
+         f"No cenário DPMFi, b = {_br(rd['b_aa'], 2)}% a.a.", "",
+         "| Mês | Saldo no início (R$ mil) | b − r ao mês (%) | Subsídio do mês (R$ mil) | Fator de desconto | Valor presente do mês (R$ mil) |",
+         "|---|---|---|---|---|---|"]
+    for m in meses:
+        z = x.loc[m]
+        L.append(f"| {m} | {_br(z['saldo_inicio'] / 1e3, 1)} | {_br(100 * (z['taxa_b_mensal'] - z['taxa_r_mensal']), 4)} | "
+                 f"{_br(z['subsidio_do_mes'] / 1e3, 2)} | {_br(z['fator_desconto'], 4)} | {_br(z['vp_do_mes'] / 1e3, 2)} |")
+    L += ["", "| Cenário | b (% a.a.) | Soma sem desconto (R$ mil) | Valor presente mês a mês (R$ mil) | Valor presente pela fórmula fechada (R$ mil) | % do valor |",
+          "|---|---|---|---|---|---|"]
+    for c, nome in CENARIOS.items():
+        z = r[c]
+        L.append(f"| {nome} | {_br(z['b_aa'], 2)} | {_br(z['soma_sem_desconto'] / 1e3, 1)} | {_br(z['vp_mes_a_mes'] / 1e3, 1)} | "
+                 f"{_br(z['vp_formula'] / 1e3, 1)} | {_br(100 * z['vp_formula'] / r['valor'], 1)} |")
+    dif = max(abs(r[c]["vp_mes_a_mes"] - r[c]["vp_formula"]) for c in CENARIOS)
+    L += ["", ("A soma mês a mês e a fórmula fechada dão o mesmo valor (diferença de menos de R$ 0,01). " if dif < 0.01 else f"ATENÇÃO: soma mês a mês e fórmula diferem em R$ {_br(dif, 2)}. ")
+          + f"Em R$ de 2024, o subsídio do exemplo no cenário DPMFi é de R$ {_br(rd['vp_formula'] * r['fator_2024'] / 1e3, 1)} mil. "
+          f"As {car + amo} linhas de cada cenário estão em `outputs/tables/t12_exemplo_contrato.csv`.", ""]
+    return L
 
 
 def nominal(real_aa: pd.Series, inflacao_aa: pd.Series) -> pd.Series:
@@ -444,6 +514,9 @@ def relatorio(agg: pd.DataFrame, tj: dict, bol: pd.DataFrame) -> tuple[str, pd.D
     L.append("")
 
     # 1. cobertura
+    ex_d, ex_r = exemplo_contrato()
+    ex_d.to_csv(OUT_EXEMPLO, index=False, encoding="utf-8")
+    L += secao_exemplo(ex_d, ex_r)
     L += ["## 1. O que entrou na conta (cobertura)", "",
           f"Reembolsável de 2002 a 2023: R$ {_br(v_emp + v_pub, 0)} bi desembolsados (R$ de 2024), dos quais R$ {_br(v_pub, 0)} bi com o setor público "
           f"(fora do principal pela D-004; entra na robustez, seção 5). Para empresas: R$ {_br(v_emp, 0)} bi.", "",

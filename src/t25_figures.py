@@ -31,7 +31,10 @@ from src.timeline import QUEDA_PIB_IBGE, carrega as carrega_eras  # noqa: E402
 
 FIG = ROOT / "outputs" / "figures"
 TONS = ("#FFFFFF", "#F3F5F7")  # faixas das eras, paleta de src/estilo.py
-AZUL = "#2a78d6"
+from src.estilo import COR as PAL  # noqa: E402
+from src.hypotheses import ic95  # noqa: E402
+
+AZUL = PAL["acento"]
 
 
 def faixas_eras(ax, eras: pd.DataFrame, rotulos: bool = True, y_txt: float = 0.98, xlim: tuple[float, float] = (2001.5, 2023.5)) -> None:
@@ -107,8 +110,8 @@ def fig_coeficientes(c: pd.DataFrame) -> None:
         [fam["id"].str.startswith(("H1", "H2", "H4", "H5", "H7", "H8")), fam["id"].str.startswith("H6"), fam["id"].str.startswith("PSI")],
         ["A. Efeito acumulado de 1 p.p. do PIB desembolsado (5 anos), em %",
          "B. Focalização (H6): o que acompanha o desembolso por habitante",
-         "C. PSI (D-017): média depois do fim do PSI, por +10 p.p. de exposição, em %"], "")
-    fam["ci"] = 1.96 * fam["se"]
+         "C. Taxa fixa, proxy do PSI (D-017): média depois de 2015, por +10 p.p. de exposição, em %"], "")
+    fam["ci"] = [hi - b for b, (lo, hi) in zip(fam["b"], (ic95(b, se) for b, se in zip(fam["b"], fam["se"])))]  # mesmo IC do relatório (t, 26 g.l.)
     escala = np.where(fam["grupo"].str.startswith("B"), 1, 100)
     fam["b_plot"], fam["ci_plot"] = fam["b"] * escala, fam["ci"] * escala
     grupos = list(dict.fromkeys(fam["grupo"]))
@@ -117,8 +120,8 @@ def fig_coeficientes(c: pd.DataFrame) -> None:
     for ax, g in zip(np.atleast_1d(axes), grupos):
         d = fam[fam["grupo"] == g].reset_index(drop=True)
         ypos = np.arange(len(d))[::-1]
-        cor = np.where(d["contrario"].astype(bool), "#eb6834",
-                       np.where(d["p_holm"] < 0.05, AZUL, np.where(d["p_boot"] < 0.05, "#8fb6e8", "#9a9893")))
+        cor = np.where(d["contrario"].astype(bool), PAL["destaque"],
+                       np.where(d["p_holm"] < 0.05, AZUL, np.where(d["p_boot"] < 0.05, PAL["acento_claro"], PAL["neutro"])))
         ax.axvline(0, color=TINTA2, lw=0.8)
         ax.errorbar(d["b_plot"], ypos, xerr=d["ci_plot"], fmt="none", ecolor=cor, elinewidth=2, capsize=0)
         sns.scatterplot(x=d["b_plot"], y=ypos, ax=ax, hue=cor, palette={k: k for k in set(cor)}, legend=False, s=46,
@@ -131,12 +134,12 @@ def fig_coeficientes(c: pd.DataFrame) -> None:
     fig.suptitle("O coeficiente principal de cada hipótese, com intervalo de 95%", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.995)
     holm_reg = f"{regiao['p_holm']:.3f}".replace(".", ",")
     fig.text(0.01, 0.955,
-             "ASSOCIAÇÃO, não efeito causal. Azul forte = passa na correção de Holm; azul claro = só sem correção; cinza = nulo; "
-             "laranja = sinal contrário ao que o desenho precisa.\n"
+             "ASSOCIAÇÃO, não efeito causal. Verde forte = passa na correção de Holm; verde claro = só sem correção; cinza = não se distingue de zero; "
+             "âmbar = sinal contrário ao que o desenho precisa.\n"
              "Intervalo de 95% pelo erro agrupado por UF; a cor segue o p do bootstrap (mais confiável com 27 UFs), por isso um intervalo que não cruza o zero ainda pode ser cinza.\n"
              "Painel B: PIB por habitante em elasticidade; crescimentos em log de desembolso por 1 p.p.; regiões em log de desembolso por habitante vs Sudeste (0,58 ≈ +79%).\n"
              f"Região: o teste registrado é o conjunto das 4 regiões (p Holm {holm_reg}); cada ponto mostra o p da região sozinha. "
-             "Painel C: o 1º estágio do PSI deveria ser negativo.", fontsize=8, color=TINTA2, va="top")
+             "Painel C: o 1º estágio deveria ser negativo; a exposição é à taxa fixa, não ao PSI.", fontsize=8, color=TINTA2, va="top")
     fig.subplots_adjust(top=0.84, bottom=0.04, left=0.36, right=0.98, hspace=0.55)
     fig.savefig(FIG / "t25_coeficientes.png", dpi=200)
     plt.close(fig)
@@ -150,7 +153,7 @@ def fig_evento_psi(c: pd.DataFrame, eras: pd.DataFrame) -> None:
         faixas_eras(ax, eras, y_txt=0.985, xlim=(2009.5, 2023.5))
         ax.axhline(0, color=TINTA2, lw=0.8)
         ax.axvline(PSI_BASE + 0.5, color=TINTA2, lw=0.9, ls="--")
-        for base, cor, est in [(PSI_BASE, AZUL, "-"), (PSI_BASE_ALT, "#eb6834", ":")]:
+        for base, cor, est in [(PSI_BASE, AZUL, "-"), (PSI_BASE_ALT, PAL["destaque"], ":")]:
             d = es[(es["y"] == y) & (es["base"] == base)].sort_values("ano")
             if base == PSI_BASE:
                 ax.fill_between(d["ano"], 100 * (d["b"] - 1.96 * d["se"]), 100 * (d["b"] + 1.96 * d["se"]), color=cor, alpha=0.16, lw=0)

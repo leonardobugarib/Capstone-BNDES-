@@ -21,7 +21,7 @@ toc: false
 
 ## O que encontramos
 
-**Emprego e PIB.** Nos anos em que um estado recebeu mais crédito do BNDES que o normal para ele, o emprego formal e o PIB não cresceram mais no mesmo ano e nos quatro seguintes. Procuramos o efeito também no setor financiado, na produtividade, no salário, no porte da empresa, nos anos de crise e no fim do PSI, e ele não aparece em nenhum desses lugares. A literatura aponta na mesma direção: há efeito em empresas pequenas, que recebem uma parte pequena do dinheiro, e nenhum nas grandes.
+**Emprego e PIB.** Nos anos em que um estado recebeu mais crédito do BNDES que o normal para ele, o emprego formal e o PIB não cresceram mais no mesmo ano e nos quatro seguintes. Procuramos o efeito também no setor financiado, no PIB por trabalhador, no salário, no porte da empresa, nos anos de crise e no fim do PSI, e ele não aparece em nenhum desses lugares. A literatura aponta na mesma direção: há efeito em empresas pequenas, que recebem uma parte pequena do dinheiro, e nenhum nas grandes.
 
 **Para onde vai o dinheiro.** O crédito segue a região, e não a renda do estado. Com renda e crescimento iguais, o Sul recebe {{< var h6.sul >}} por habitante em relação ao Sudeste. É o único resultado que passa na correção para {{< var holm.testes >}} testes.
 

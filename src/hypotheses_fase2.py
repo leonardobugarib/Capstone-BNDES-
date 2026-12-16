@@ -3,7 +3,7 @@
 - **H7 porte.** O crédito para micro, pequenas e médias empresas (MPME) se associa ao emprego de
   um jeito diferente do crédito para grandes? Desembolso de crédito elegível da base mensal (a
   mesma da H1) separado por porte, cada parte em % do PIB da UF, defasagens 0 a 4, efeitos fixos
-  de UF e de ano. MPME + grandes = o tratamento da H1, então a H7 mostra de onde vem o nulo.
+  de UF e de ano. MPME + grandes = o tratamento da H1, então a H7 mostra se a falta de associação esconde partes opostas.
 - **H8 crise.** No ano de queda do PIB anual (2009, 2015, 2016, 2020; D-022), o crédito dos 5
   anos anteriores está associado a uma queda menor do emprego? Modelo da D-005 mais a interação
   de cada defasagem com o ano de crise; o teste é a soma das 5 interações.

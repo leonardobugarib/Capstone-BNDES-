@@ -6,7 +6,7 @@
  },
  "coeficientes": {
   "fonte": "Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano (D-005, D-016, D-025, D-027).",
-  "legenda": "Efeito acumulado com intervalo de 95% (erro agrupado por UF). Régua: correção de Holm para 18 testes; PIB em volume (H2) tem sinal fraco que não passa nela. ASSOCIAÇÃO, não causa.",
+  "legenda": "Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para 18 testes; PIB em volume (H2) tem sinal fraco que não passa nela. ASSOCIAÇÃO, não causa.",
   "titulo": "Nenhuma das 9 medidas passa na régua: o crédito não aparece associado a emprego, PIB ou salário"
  },
  "custo_fases": {

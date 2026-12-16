@@ -6,7 +6,7 @@
 ## AGORA: reta final até 15/12 (plano de 12/12, D-026)
 | ID | Tarefa | Resp. | Pronta quando | Prazo | Status |
 |---|---|---|---|---|---|
-| T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 | Rodada 1 em 16/12: 3 A, 1 B e 4 M corrigidos (R-04, R-08, R-09, R-15; R-05, R-06, R-10, R-13). Abertos: R-01, R-02, R-03, R-07, R-11, R-12, R-14, R-16 (redação e tabelas a mais; nenhum muda número). Falta o Leonardo decidir se entram antes de 18/12 |
+| T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 | FEITA em 16/12: os 16 itens corrigidos (3 A, 1 B, 12 M). Os 8 últimos M (R-01, R-02, R-03, R-07, R-11, R-12, R-14, R-16) entraram a pedido do Leonardo; nenhum número mudou. Fica de fora só a origem móvel da T-32 (declarada como limite) |
 | T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-026) + site Quarto | C rascunha, L aprova | Deck executivo em Quarto (D-028) em `site/apresentacao.qmd`, tema em `site/tema/` | 14/12 | Relatório e site atualizados com T-29 e T-12b em 12/12. Insumos do deck prontos: `site/figuras/slide_*.png`, `outputs/apresentacao/numeros_finais.md`, `site/painel.html`. O deck será refeito à parte (D-028). Quarto 1.11.9 instalado e site renderizado sem avisos em 15/12; publicado no ramo `gh-pages` (`quarto publish gh-pages site`). Para o link https://leonardobugarib.github.io/Capstone-BNDES-/ funcionar, o Leonardo precisa tornar o repositório público e ativar Settings → Pages → `gh-pages` |
 | T-03 | Registrar o resultado da reunião de 19/11 no PROJECT_BRIEF | L | Nenhum A DEFINIR | já | A FAZER |
 

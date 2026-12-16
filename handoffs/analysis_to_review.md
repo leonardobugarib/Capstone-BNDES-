@@ -2,6 +2,43 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-16 (3) · Os 8 itens M restantes da T-13 e D-030 aprovada
+**Data:** 2026-12-16
+**IDs das tarefas:** T-13 (fechada), T-25, T-12, T-32, T-35, T-14/T-15 (site e deck)
+**Decisões usadas:** D-001, D-017, D-023, D-026, D-029, D-030 (aprovada pelo Leonardo em 16/12)
+**Commit / branch:** main
+**Pedido ao revisor:** conferir se as correções resolvem R-01, R-02, R-03, R-07, R-11, R-12, R-14 e R-16, e se alguma frase nova diz mais do que o número sustenta.
+
+**O que foi feito**
+1. **R-01 (`src/hypotheses.py`):** IC 95% com o EP agrupado por UF e valor crítico t com 26 g.l. (`ic95`) no resumo, na tabela do estudo de evento, no CSV (`ic_lo`, `ic_hi`), no site e no slide de coeficientes. A leitura "nulo" virou "não se distingue de zero"; um parágrafo diz o que o intervalo da H1 permite afirmar (emprego: −0,36% a +0,37% por 1 p.p. do PIB). Textos da H6 e da H1 deixam de dizer "zero".
+2. **R-02:** H5 = "PIB estadual por trabalhador formal", com um parágrafo sobre o que o indicador mede e não mede (relatório, família de Holm, site).
+3. **R-03:** seção 4 = "exposição prévia à taxa fixa (proxy do PSI)"; rótulos da família, figura, conclusão e site dizem que nenhuma diferença pode ser atribuída ao PSI como mecanismo.
+4. **R-07 (`src/fiscal_cost.py`):** seção "Como o valor presente é calculado": fórmula, taxa de desconto = o custo de oportunidade do próprio cenário, convenção de tempo e conversão para R$ de 2024. `exemplo_contrato()` refaz um contrato ilustrativo (TJLP + 1,5% a.a., R$ 10 milhões, 24 + 96 meses, taxas reais de 06/2013) mês a mês nos três cenários (`outputs/tables/t12_exemplo_contrato.csv`); a soma bate com a fórmula fechada.
+5. **R-11 (`src/t32_predicao.py`):** "compatível com sobreajuste, mas não o demonstra"; SHAP = média do valor absoluto por linha do teste, em p.p.; conferência valor-base + soma dos SHAP = previsão (diferença < 0,001 p.p.).
+6. **R-12:** o procedimento do bootstrap está escrito (sorteia UFs e não reestima os modelos); seção 2b com o erro por ano, o número de UFs e de anos em que c erra menos que b, e o intervalo sorteando os 7 anos do teste; comparação principal (c − b, MAE) separada das exploratórias; limite da janela única declarado.
+7. **R-14 (`src/prescritivo.py`):** banda, piso por habitante, piso por região e crédito total em cada linha da tabela; restrições e precedência escritas formalmente; linhas de banda e piso na tabela do site.
+8. **R-16:** tabela das 27 UFs (população, taxa de subsídio, crédito em cada política e a restrição em que cada estado parou); total conferido; exceções listadas (AL, AM, CE, PB, RR e SE: o piso passa do teto da banda de ±50%).
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| Números mudaram? | Não. `t25_coeficientes.csv`, `t32_desempenho.csv` e `t35_prescritivo.csv` comparados com a versão anterior: diferença máxima 0 em todas as colunas numéricas; só entram colunas novas |
+| Soma mês a mês × fórmula fechada (R-07) | diferença < R$ 0,01 nos três cenários |
+| SHAP (R-11) | valor-base + soma = previsão, diferença < 0,001 p.p. |
+| Restrições por UF (R-16) | nenhuma UF fora; total igual ao observado (diferença < R$ 1 mil) |
+| Testes | 61 passam (novos: `test_hipoteses_ic.py`, exemplo da T-12, restrições da T-35, bootstrap por ano) |
+
+**Achado novo, para o revisor olhar**
+- No PIB real, a melhora da previsão com o BNDES (c − b, MAE −0,23 p.p.) é distinguível de zero sorteando estados ([−0,36; −0,12]), mas não sorteando os anos do teste ([−0,57; +0,05]). O relatório e o deck passaram a dizer isso.
+
+**Falhas / o que não foi feito**
+- Origem móvel da T-32 (treinar até t e testar t + 1, para vários t) não foi feita; está declarada como limite.
+- O IC da T-25 usa o EP agrupado com t; o p de referência continua sendo o do bootstrap. Perto de 0,05 os dois podem discordar (ex.: H6 crescimento passado do PIB).
+
+**Perguntas em aberto**
+- Nenhuma decisão pendente do Leonardo para a T-13.
+
+---
 ## 2026-12-16 (2) · Correções R-05, R-06, R-10, R-13 (T-13), reforma visual e novo deck (D-030, proposta)
 **Data:** 2026-12-16
 **IDs das tarefas:** T-13 (rodada 1, itens M pedidos pelo Leonardo), T-14/T-15 (site e deck), D-030 (proposta)

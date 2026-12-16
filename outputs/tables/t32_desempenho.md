@@ -19,7 +19,7 @@
 - **PIB real (IPCA):** pelo MAE (o erro típico), o BNDES no modelo linear **reduz um pouco** o erro (−0,23 p.p., IC 95% [−0,36; −0,12], ou 5% do erro sem ele); o LightGBM com o BNDES não se distingue do linear sem ele. **Nenhum modelo bate o ingênuo** (a média do estado: 3,79 p.p.). Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é −0,27 p.p. (IC 95% [−0,41; −0,14]), distinguível de zero. MAE: (a) 3,79 p.p.; (b) 5,10; (c) 4,87; (d) 5,28.
 - **PIB em volume:** pelo MAE (o erro típico), o BNDES no modelo linear **reduz um pouco** o erro (−0,05 p.p., IC 95% [−0,10; −0,00], ou 2% do erro sem ele); o LightGBM com o BNDES não se distingue do linear sem ele. **Nenhum modelo bate o ingênuo** (a média do estado: 2,46 p.p.). Pelo RMSE (que pesa mais os erros grandes), a diferença com e sem o BNDES é −0,08 p.p. (IC 95% [−0,15; −0,02]), distinguível de zero. MAE: (a) 2,46 p.p.; (b) 3,16; (c) 3,11; (d) 3,39.
 
-**Em uma frase:** saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados. O ganho, quando existe, é de décimos de ponto percentual, e no PIB a simples média histórica do estado prevê melhor que qualquer modelo com mais variáveis. O modelo mais flexível (LightGBM) não acha nada que o linear não ache: com tão poucos dados, ele mais decora do que aprende.
+**Em uma frase:** no teste de 2017–2023, saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados. O ganho, quando existe, é de décimos de ponto percentual, e no PIB a simples média histórica do estado prevê melhor que qualquer modelo com mais variáveis. O modelo mais flexível (LightGBM) não acha nada que o linear não ache, o que é compatível com sobreajuste num treino tão pequeno. A conclusão vale para essa janela; não testamos outras origens de previsão (seção 5).
 
 ## 1. Erro no teste (2017–2023) por modelo
 
@@ -41,6 +41,10 @@
 ## 2. O BNDES melhora a previsão? Diferença de erro com intervalo de 95%
 
 Diferença = erro do primeiro modelo − erro do segundo. **Negativa = o primeiro erra menos.** Intervalo por bootstrap por UF (4.999 sorteios de 27 estados com reposição). "P(menor)" = em quantos sorteios o primeiro errou menos. As linhas que respondem à pergunta são **c − b** (o BNDES no modelo linear) e **d − b** (o BNDES num modelo flexível).
+
+**O que o intervalo mede (R-12).** Sorteamos os 27 estados com reposição e recalculamos a diferença de erro com as previsões já feitas; os modelos não são reestimados a cada sorteio. O intervalo capta a incerteza sobre quais estados entraram no teste, mas não os choques comuns a todos os estados num mesmo ano. Por isso a seção 2b repete a conta sorteando anos.
+
+**Principal e exploratório.** A comparação fixada antes de rodar é **c − b pelo MAE**, uma por resultado. As demais (d − b, d − c, b − a, o RMSE e as robustezes) são exploratórias: os intervalos não são corrigidos para múltiplas comparações e servem para ver se a resposta principal é frágil.
 
 | Resultado | Comparação | Métrica | Diferença (p.p.) | IC 95% | P(menor) |
 |---|---|---|---|---|---|
@@ -69,6 +73,44 @@ Diferença = erro do primeiro modelo − erro do segundo. **Negativa = o primeir
 | PIB em volume | b − a: linear sem BNDES vs ingênuo | MAE | +0,70 | [+0,31; +1,15] | 0% |
 | PIB em volume | b − a: linear sem BNDES vs ingênuo | RMSE | +0,72 | [+0,27; +1,25] | 0% |
 
+## 2b. Choques comuns: erro por ano e intervalo sorteando anos (R-12)
+
+MAE de cada modelo em cada ano do teste (p.p.). Mostra se um ano só, como a pandemia, decide a comparação.
+
+| Resultado | Ano | (a) | (b) | (c) | (d) | c − b |
+|---|---|---|---|---|---|---|
+| Emprego formal | 2017 | 2,34 | 3,05 | 2,53 | 4,52 | −0,52 |
+| Emprego formal | 2018 | 3,03 | 1,83 | 2,11 | 2,59 | +0,27 |
+| Emprego formal | 2019 | 4,29 | 2,38 | 3,19 | 3,01 | +0,81 |
+| Emprego formal | 2020 | 5,24 | 3,60 | 4,56 | 3,48 | +0,97 |
+| Emprego formal | 2021 | 4,33 | 6,53 | 5,49 | 7,08 | −1,04 |
+| Emprego formal | 2022 | 6,28 | 5,21 | 4,33 | 4,53 | −0,88 |
+| Emprego formal | 2023 | 4,41 | 5,15 | 4,81 | 4,55 | −0,34 |
+| PIB real (IPCA) | 2017 | 2,45 | 4,77 | 4,44 | 5,38 | −0,33 |
+| PIB real (IPCA) | 2018 | 3,38 | 3,16 | 3,26 | 3,90 | +0,10 |
+| PIB real (IPCA) | 2019 | 3,33 | 2,56 | 2,41 | 2,98 | −0,15 |
+| PIB real (IPCA) | 2020 | 4,69 | 4,61 | 4,23 | 4,76 | −0,38 |
+| PIB real (IPCA) | 2021 | 5,09 | 8,67 | 7,57 | 8,27 | −1,10 |
+| PIB real (IPCA) | 2022 | 4,86 | 7,18 | 7,12 | 7,02 | −0,06 |
+| PIB real (IPCA) | 2023 | 2,73 | 4,74 | 5,03 | 4,61 | +0,29 |
+| PIB em volume | 2017 | 1,99 | 4,45 | 4,45 | 5,39 | −0,00 |
+| PIB em volume | 2018 | 1,19 | 1,63 | 1,72 | 2,72 | +0,09 |
+| PIB em volume | 2019 | 1,76 | 1,81 | 1,66 | 2,46 | −0,15 |
+| PIB em volume | 2020 | 5,76 | 3,47 | 3,58 | 3,15 | +0,12 |
+| PIB em volume | 2021 | 2,65 | 5,40 | 5,11 | 5,29 | −0,28 |
+| PIB em volume | 2022 | 1,98 | 2,72 | 2,60 | 2,25 | −0,12 |
+| PIB em volume | 2023 | 1,93 | 2,67 | 2,65 | 2,48 | −0,01 |
+
+Diferença c − b (MAE) com o intervalo sorteando estados e sorteando os 7 anos do teste:
+
+| Resultado | Diferença (p.p.) | IC 95% sorteando estados | IC 95% sorteando anos | Anos em que c erra menos que b | Estados em que c erra menos que b |
+|---|---|---|---|---|---|
+| Emprego formal | −0,10 | [−0,24; +0,07] | [−0,65; +0,46] | 4 de 7 | 21 de 27 |
+| PIB real (IPCA) | −0,23 | [−0,36; −0,12] | [−0,57; +0,05] | 5 de 7 | 21 de 27 |
+| PIB em volume | −0,05 | [−0,10; −0,00] | [−0,15; +0,04] | 5 de 7 | 19 de 27 |
+
+Com só 7 anos, o intervalo sorteando anos é grosseiro; ele serve para mostrar se a incerteza cresce quando os choques comuns entram na conta. O erro de cada estado está no CSV (`tabela = erro_uf`).
+
 ## 3. Robustez (MAE, diferença c − b e d − b)
 
 - **Só defasagens 1 a 4 (previsão antecipada):** tira o desembolso do próprio ano e usa só o que se sabe antes de o ano começar.
@@ -88,7 +130,9 @@ Diferença = erro do primeiro modelo − erro do segundo. **Negativa = o primeir
 
 ## 4. SHAP: o que o LightGBM usa para prever (DESCRITIVO)
 
-SHAP reparte cada previsão entre as variáveis, como dividir a conta de um jantar pelo que cada um pediu. A tabela mostra, em média no teste, quanto cada variável move a previsão (em p.p.). **Não é efeito causal**: mostra só em que o modelo se apoia. Repare: o LightGBM se apoia bastante nas variáveis do BNDES e, ainda assim, erra mais que o linear sem elas. É o sinal clássico de sobreajuste: com poucos dados, o modelo acha padrões no treino que não se repetem no teste.
+SHAP reparte cada previsão entre as variáveis, como dividir a conta de um jantar pelo que cada um pediu. **O número da tabela:** para cada linha do teste (estado e ano), o SHAP de uma variável é quanto ela desloca a previsão em relação ao valor-base (a previsão média do modelo no treino), em p.p. de crescimento anual. A tabela traz a **média do valor absoluto** desses deslocamentos. **Não é efeito causal**: mostra só em que o modelo se apoia. O LightGBM se apoia bastante nas variáveis do BNDES e, ainda assim, erra mais que o linear sem elas. Isso é compatível com sobreajuste (o modelo achar no treino padrões que não se repetem no teste), mas não o demonstra.
+
+Conferência: Emprego formal: valor-base 3,67 p.p., 189 linhas, valor-base + soma dos SHAP = previsão (diferença de menos de 0,001 p.p.); PIB real (IPCA): valor-base 4,66 p.p., 189 linhas, valor-base + soma dos SHAP = previsão (diferença de menos de 0,001 p.p.); PIB em volume: valor-base 2,73 p.p., 189 linhas, valor-base + soma dos SHAP = previsão (diferença de menos de 0,001 p.p.).
 
 | Variável | Emprego formal | PIB real (IPCA) | PIB em volume |
 |---|---|---|---|
@@ -110,3 +154,4 @@ SHAP reparte cada previsão entre as variáveis, como dividir a conta de um jant
 5. **Defasagem 0.** O desembolso do próprio ano entra no principal porque é a variável da D-005. Atenção: ele é dividido pelo PIB **do mesmo ano**, então, nos alvos de PIB, carrega um pedaço do que se quer prever (vazamento mecânico, achado depois de rodar). A versão "só defasagens 1–4" não tem esse problema e dá a mesma conclusão (seção 3).
 6. **2022–2023** são quebra da RAIS (D-013); o teste até 2021 mostra se isso pesa.
 7. **Hiperparâmetros do LightGBM** (fixos): n_estimators=300, learning_rate=0.03, num_leaves=7, max_depth=3, min_child_samples=15, subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0, random_state=20261212.
+8. **Uma janela só (R-12).** Treino 2006–2016 e teste 2017–2023. Não fizemos origem móvel (treinar até 2012 e testar 2013, até 2013 e testar 2014, e assim por diante); a conclusão vale para essa janela e não garante desempenho em outros períodos. O intervalo por estado não capta choques comuns de ano (seção 2b).

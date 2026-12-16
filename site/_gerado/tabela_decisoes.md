@@ -23,6 +23,6 @@
 | D-027 - Salário da H5, TJ462, soma × composição e calibração (T-34) | usamos as medidas e as definições publicadas pelo IBGE e pelo BNDES, em vez de contas nossas, e mostramos o número oficial do Tesouro ao lado do nosso sem chamá-lo de gabarito. | APROVADA |
 | D-028 - Formato da apresentação oficial (T-15) |  | APROVADA |
 | D-029 - Modelo prescritivo de alocação (T-35) | o prescritivo otimiza cobertura regional contra custo fiscal, não emprego, porque o painel não encontrou efeito em emprego ou PIB. | APROVADA |
-| D-030 - Identidade visual única e nova ordem da apresentação | uma paleta, uma fonte e uma ordem de apresentação que vai da pergunta à prescrição, com o deck também num arquivo que abre sem internet. | PROPOSTA |
+| D-030 - Identidade visual única e nova ordem da apresentação | uma paleta, uma fonte e uma ordem de apresentação que vai da pergunta à prescrição, com o deck também num arquivo que abre sem internet. | APROVADA |
 
 : 24 decisões registradas em `DECISIONS.md`. Nenhuma análise rodou sem a decisão que a sustenta. {.striped}

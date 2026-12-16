@@ -153,7 +153,7 @@ ROT_COEF = [("H1-pib", "Emprego formal (H1)"), ("H2-pib", "PIB real, IPCA (H2)")
 def fig_coeficientes() -> None:
     c = pd.read_csv(TAB / "t25_coeficientes.csv")
     f = c[c["tipo"] == "familia_holm"].set_index("id")
-    d = pd.DataFrame([{"rot": r, "b": 100 * f.loc[i, "b"], "ci": 100 * 1.96 * f.loc[i, "se"], "holm": f.loc[i, "p_holm"]} for i, r in ROT_COEF])
+    d = pd.DataFrame([{"rot": r, "b": 100 * f.loc[i, "b"], "ci": 100 * (f.loc[i, "ic_hi"] - f.loc[i, "b"]), "holm": f.loc[i, "p_holm"]} for i, r in ROT_COEF])
     n_passa = int((d["holm"] < 0.05).sum())
     sinal = d.loc[(d["b"] - d["ci"] > 0) | (d["b"] + d["ci"] < 0), "rot"].tolist()
     fig, ax = plt.subplots(figsize=TAM)
@@ -171,7 +171,7 @@ def fig_coeficientes() -> None:
     titulo = ("Nenhuma das 9 medidas passa na régua: o crédito não aparece associado a emprego, PIB ou salário" if n_passa == 0
               else f"{n_passa} de 9 medidas passam na régua de Holm")
     registra_texto("coeficientes", titulo,
-                   f"Efeito acumulado com intervalo de 95% (erro agrupado por UF). Régua: correção de Holm para {len(f)} testes"
+                   f"Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para {len(f)} testes"
                    + (f"; {', '.join(sinal)} tem sinal fraco que não passa nela" if sinal else "") + ". ASSOCIAÇÃO, não causa.",
                    "Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano (D-005, D-016, D-025, D-027).")
     salva(fig, "slide_coeficientes.png")

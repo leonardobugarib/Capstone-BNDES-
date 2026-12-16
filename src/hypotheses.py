@@ -1,13 +1,13 @@
 """T-25 e T-26: hipóteses alternativas H4 a H8 (D-016, D-025) e robustez do estudo de evento (D-017).
 
-Por que existe: a H1 (emprego total do estado) deu nula na T-10. Aqui testamos onde um
+Por que existe: a H1 (emprego total do estado) não se distinguiu de zero na T-10. Aqui testamos onde um
 efeito poderia estar escondido e para onde o dinheiro vai. **Tudo é ASSOCIAÇÃO**, exceto o
 estudo de evento, que só seria causal se passasse nos testes (e mesmo assim com ressalvas).
 
 - **H4 setor.** Painel UF × seção da CNAE × ano. O desembolso do BNDES num setor de um estado
   acompanha o emprego desse mesmo setor nesse estado? Efeitos fixos de UF × setor (compara o
   setor com ele mesmo) e de setor × ano (tira o ciclo nacional de cada setor). Defasagens 0 a 4.
-- **H5 produtividade.** Mesmo modelo da D-005, com PIB real por trabalhador formal como
+- **H5 PIB estadual por trabalhador formal.** Mesmo modelo da D-005, com PIB real por trabalhador formal como
   resultado (IPCA e volume, D-017) e, desde a T-29 (D-027), o **salário médio mensal real**
   do CEMPRE/IBGE (variável 10143; tabelas 1685 e 9509), 2006–2023, com a versão até 2021
   ao lado por causa da quebra de 2022.
@@ -15,8 +15,8 @@ estudo de evento, que só seria causal se passasse nos testes (e mesmo assim com
   anterior, crescimento passado do emprego e do PIB e região.
 - **H7 porte e H8 crise (T-26, D-025).** Em `src/hypotheses_fase2.py`; entram aqui no relatório
   e na família de Holm (18 testes, com a H5 salário da T-29).
-- **D-017.** Estudo de evento com a participação de TAXA FIXA (o canal do PSI) no valor
-  contratado em 2012-2014 como exposição, e o fim do PSI como choque.
+- **D-017.** Estudo de evento com a participação de TAXA FIXA no valor contratado em
+  2012-2014 como exposição (proxy do PSI, não o programa em si) e o fim do PSI como choque.
 
 Erros-padrão agrupados por UF; p-valor principal = wild cluster bootstrap restrito por UF
 (pesos de Webb), como na T-10. Com muitos testes, o p-valor de Holm corrige o "efeito
@@ -543,6 +543,29 @@ def _pct(b: float, casas: int = 2) -> str:
     return f"{'+' if b >= 0 else '−'}{_br(abs(100 * b), casas)}%"
 
 
+G_UF = 27  # grupos do erro-padrão agrupado
+
+
+def ic95(b: float, se: float, g: int = G_UF) -> tuple[float, float]:
+    """Intervalo de 95% com o erro-padrão agrupado por UF e o valor crítico t com g − 1 graus de liberdade.
+
+    R-01 (T-13): "não se distingue de zero" não é "efeito zero". O intervalo mostra que tamanhos de efeito
+    ainda são compatíveis com os dados. É aproximado (o p de referência continua sendo o do bootstrap).
+    """
+    if pd.isna(b) or pd.isna(se):
+        return (np.nan, np.nan)
+    t = stats.t.ppf(0.975, g - 1)
+    return (b - t * se, b + t * se)
+
+
+def _ic_txt(b: float, se: float, pct: bool = True) -> str:
+    lo, hi = ic95(b, se)
+    if pd.isna(lo):
+        return "—"
+    f = (lambda x: _pct(x)) if pct else (lambda x: _br(x, 3))
+    return f"[{f(lo)}; {f(hi)}]"
+
+
 def veredito(p_boot: float, p_holm: float, contrario: bool = False) -> str:
     if contrario and p_holm < 0.05:
         return "passa em Holm, mas com sinal **contrário** ao que o desenho precisa (ver seção 4)"
@@ -552,7 +575,7 @@ def veredito(p_boot: float, p_holm: float, contrario: bool = False) -> str:
         return "**associação** (sobrevive a Holm)"
     if p_boot < 0.05:
         return "sinal fraco (só sem correção)"
-    return "nulo"
+    return "não se distingue de zero"
 
 
 def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd.DataFrame, psi: pd.Series,
@@ -562,7 +585,8 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
 
     def lin(i: str) -> str:
         r = f.loc[i]
-        return f"| {r['rotulo']} | {r['efeito']} | {_p(r['p_boot'])} | {_p(r['p_holm'])} | {veredito(r['p_boot'], r['p_holm'], bool(r['contrario']))} |"
+        ic = _ic_txt(r["b"], r["se"], pct=not str(i).startswith("H6"))
+        return f"| {r['rotulo']} | {r['efeito']} | {ic} | {_p(r['p_boot'])} | {_p(r['p_holm'])} | {veredito(r['p_boot'], r['p_holm'], bool(r['contrario']))} |"
 
     h4 = t[t["hipotese"] == "H4"].set_index("id")
     h5 = t[t["hipotese"] == "H5"].set_index("id")
@@ -582,12 +606,20 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
          "- **p (bootstrap):** chance de ver um número tão grande quanto o nosso se o efeito verdadeiro fosse zero. Abaixo de 0,05 costuma-se dizer \"estatisticamente diferente de zero\".",
          f"- **p (Holm):** o mesmo p-valor corrigido porque fizemos **{len(fam)} testes** ao mesmo tempo (as hipóteses deste relatório mais H1 e H2 da T-10). "
          "Analogia: quem compra muitos bilhetes de rifa tem muito mais chance de ganhar algum por puro acaso. Holm sobe a régua de cada teste para compensar. "
-         "Só chamamos de associação o que passa nesta régua.", "",
-         "| Hipótese (resultado) | O que o número diz | p (bootstrap) | p (Holm) | Leitura |", "|---|---|---|---|---|"]
+         "Só chamamos de associação o que passa nesta régua.",
+         "- **IC 95%:** o intervalo de valores compatíveis com os dados (erro-padrão agrupado por UF, valor crítico t com 26 graus de liberdade). "
+         "\"Não se distingue de zero\" quer dizer que o intervalo inclui o zero, e não que o efeito seja zero: o intervalo mostra até onde um efeito "
+         "positivo ou negativo ainda caberia nos dados. Quando o p do bootstrap e o intervalo discordam perto de 0,05, vale o bootstrap.", "",
+         "| Hipótese (resultado) | O que o número diz | IC 95% | p (bootstrap) | p (Holm) | Leitura |", "|---|---|---|---|---|---|"]
     L += [lin(i) for i in fam["id"]]
+    h1 = f.loc["H1-pib"]
+    lo1, hi1 = ic95(h1["b"], h1["se"])
     L += ["", "**Em uma frase:** " + frase_resumo(fam), "",
+          f"**O que o resultado sem associação permite dizer.** Na H1, o intervalo do emprego vai de {_pct(lo1)} a {_pct(hi1)} por 1 p.p. do PIB desembolsado. "
+          f"Os dados são compatíveis com um efeito pequeno nos dois sentidos, mas tornam pouco plausível um efeito acima de {_pct(hi1)} no emprego do estado. "
+          "É isso que \"não aparece\" quer dizer neste relatório: não um zero provado, e sim um efeito que, se existe, cabe dentro desse intervalo.", "",
           "**Como contar na banca:** \"Testamos, com regras registradas antes de rodar, vários lugares onde o efeito do BNDES poderia estar escondido "
-          "(setor, produtividade, salário, porte da empresa, anos de crise e o fim do PSI). "
+          "(setor, PIB por trabalhador, salário, porte da empresa, anos de crise e o fim do PSI medido pela exposição à taxa fixa). "
           "O que encontramos de mais claro não é sobre emprego, e sim sobre **para onde o dinheiro vai**.\" Ver a seção 3.", ""]
 
     # ---------- H4
@@ -620,8 +652,11 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
           "(3) A RAIS de 2002 a 2005 usa a CNAE antiga, convertida com pesos de 2006 (T-05); a amostra começa em 2006.", ""]
 
     # ---------- H5
-    L += ["## 2. H5: produtividade (o crédito aumenta a produção por trabalhador?)", "",
-          "**Pergunta.** O crédito pode financiar máquinas que aumentam a produção **sem** contratar mais gente. Se for isso, o emprego não muda, mas o PIB por trabalhador sobe.", "",
+    L += ["## 2. H5: PIB estadual por trabalhador formal (a produção do estado cresce mais que o emprego?)", "",
+          "**Pergunta.** O crédito pode financiar máquinas que aumentam a produção **sem** contratar mais gente. Se for isso, o emprego não muda, mas o PIB do estado por trabalhador formal sobe.", "",
+          "**O que o indicador mede, e o que não mede.** É o PIB do estado inteiro dividido pelo emprego formal do estado inteiro. Não é a produtividade das empresas "
+          "financiadas pelo BNDES: o numerador inclui toda a produção (também a informal e a de empresas sem crédito do banco), e o denominador só o emprego com carteira. "
+          "Serve como indicador agregado e aproximado. Um resultado aqui diria que o estado produz mais por trabalhador formal, e não que os clientes do BNDES ficaram mais produtivos.", "",
           "**Como.** Mesmo modelo da D-005 (efeitos fixos de UF e de ano, defasagens 0 a 4, desembolso em % do PIB), trocando o resultado por **PIB por trabalhador formal**. "
           "Pela D-017, sempre com as duas medidas de PIB lado a lado: deflacionado pelo IPCA (principal) e em volume (produção física).", "",
           "| Especificação | N | Efeito acumulado | EP | p (EP agrupado) | p (bootstrap) |", "|---|---|---|---|---|---|"]
@@ -630,9 +665,10 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
     hs = h5.loc["H5-sal"]
     L += ["", f"**Resultado (ASSOCIAÇÃO).** IPCA: {_pct(h5.loc['H5-ipca', 'b'])} (p bootstrap {_p(h5.loc['H5-ipca', 'p_boot'])}). "
           f"Volume: {_pct(h5.loc['H5-vol', 'b'])} (p bootstrap {_p(h5.loc['H5-vol', 'p_boot'])}). "
-          "Como o emprego (H1) deu zero, o PIB por trabalhador praticamente repete o PIB (H2): o pequeno sinal no PIB em volume reaparece aqui, e nada no IPCA.", "",
+          "Como o emprego (H1) não se distingue de zero, o PIB por trabalhador praticamente repete o PIB (H2): o pequeno sinal no PIB em volume reaparece aqui, e nada no IPCA. "
+          "Nenhuma das duas medidas se distingue de zero.", "",
           "### 2b. H5 salário (T-29, D-027)", "",
-          "**Pergunta.** Se o crédito deixa as empresas mais produtivas, parte disso pode aparecer no **salário**, mesmo sem mais vagas.", "",
+          "**Pergunta.** Se o crédito deixa as empresas mais produtivas, parte disso pode aparecer no **salário**, mesmo sem mais vagas. Também é uma média do estado, e não dos clientes do BNDES.", "",
           "**Medida.** O **salário médio mensal** publicado pelo IBGE no CEMPRE (Cadastro Central de Empresas; variável 10143; tabela 1685 para 2006–2021 e 9509 para 2022–2023), "
           "levado a R$ de 2024 pelo IPCA médio do ano (D-007). O IBGE calcula essa média dividindo a massa salarial do ano pelo número médio de assalariados e por 13 (inclui o 13º). "
           "A D-027 trocou a razão anual da D-020 por esta medida porque é a que qualquer leitor confere no SIDRA. Mesmo modelo da D-005. "
@@ -659,7 +695,7 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
     # ---------- H6
     L += ["## 3. H6: focalização (para onde vai o dinheiro?)", "",
           "**Pergunta.** O BNDES empresta mais para estados mais pobres (papel de desenvolvimento regional) ou para os que já são ricos e crescem (onde há mais projetos)? "
-          "Isso importa para ler a H1: se o crédito segue o crescimento, a associação com emprego fica contaminada; se não segue, um nulo é mais informativo.", "",
+          "Isso importa para ler a H1: se o crédito segue o crescimento, a associação com emprego fica contaminada; se não segue, não encontrar associação é mais informativo.", "",
           "**Como.** Uma regressão do desembolso real por habitante (em log) de cada estado em cada ano contra: PIB por habitante do ano anterior (em log), "
           "crescimento médio do emprego e do PIB nos 3 anos anteriores, e a região (Sudeste como referência). Efeito fixo de ano (tira o \"tamanho do BNDES\" em cada ano). "
           "Uma segunda versão compara cada estado com ele mesmo (efeito fixo de UF; aí a região sai, porque não muda no tempo).", "",
@@ -675,26 +711,29 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
           leitura_h6(h6), ""]
 
     # ---------- D-017
-    L += ["## 4. D-017: estudo de evento com exposição ao PSI", "",
+    L += ["## 4. D-017: estudo de evento pela exposição prévia à taxa fixa (proxy do PSI)", "",
+          "**Em uma frase.** Este exercício mede a exposição de cada estado a contratos de taxa fixa em 2012–2014, e não a participação no PSI. "
+          "A taxa fixa é o melhor indicador aproximado do programa nas bases públicas, mas também inclui contratos fora dele. "
+          "Por isso, nenhuma diferença encontrada aqui pode ser atribuída ao PSI como mecanismo.", "",
           "**Pergunta.** O desenho causal da D-005 (troca TJLP→TLP em 2018) não teve primeiro estágio: o crédito não caiu mais onde a TJLP pesava mais (T-10). "
           "A D-017 manda testar outro choque: o **fim do PSI** (Programa de Sustentação do Investimento), que emprestava a **taxa fixa** subsidiada e encolheu a partir de 2015. "
-          "Estados que dependiam mais da taxa fixa em 2012–2014 deveriam ter perdido mais crédito depois.", "",
+          "Se a taxa fixa medir bem o PSI, os estados que dependiam mais dela em 2012–2014 deveriam ter perdido mais crédito depois.", "",
           f"**Exposição.** % do valor contratado em 2012–2014 com custo financeiro TAXA FIXA (reembolsável, clientes não públicos, como na dependência de TJLP). "
           f"Varia de {_br(psi_s.iloc[0], 1)}% ({psi_s.index[0]}) a {_br(psi_s.iloc[-1], 1)}% ({psi_s.index[-1]}); mediana {_br(psi_s.median(), 1)}%. "
           f"Valor contratado no período: R$ {_br(tot / 1e9, 1)} bi, dos quais R$ {_br(ie / 1e9, 1)} bi com UF `IE` (fora, D-011). "
           f"Checagem do rótulo \"PSI\": {_br(100 * fixa_tes, 1)}% do valor em taxa fixa veio de recursos do Tesouro, que é como o PSI era financiado. "
-          "A taxa fixa **não é sinônimo** de PSI (há taxa fixa fora do programa), mas é a melhor marca disponível nas bases públicas.", "",
+          "A taxa fixa **não é sinônimo** de PSI: cerca de um quarto dela veio de outras fontes e pode estar fora do programa. É a melhor marca disponível nas bases públicas (D-017).", "",
           f"**Como.** ln(resultado) = Σ θ_ano · (exposição/10) · 1[ano] + efeitos fixos de UF e de ano; base = {PSI_BASE} (último ano em que o PSI podia contratar: o prazo geral acabou em 31/12/2015, pela Lei 12.096; ver T-24); janela {PSI_INI}–{PSI_FIM}. "
           "Cada θ diz quanto um estado com +10 p.p. de exposição se afastou, naquele ano, do que era no ano-base, em relação aos menos expostos. "
           f"**Primeiro estágio** = o crédito cair mais nos estados mais expostos depois de {PSI_BASE}. Sem isso, não há canal para levar o choque ao emprego.", "",
-          "| Ano-base | Resultado | Média dos θ depois do ano-base (+10 p.p. de exposição) | p (EP agrupado) | p (bootstrap) | Tendência antes do ano-base: p (Wald) | p (bootstrap) |",
-          "|---|---|---|---|---|---|---|"]
+          "| Ano-base | Resultado | Média dos θ depois do ano-base (+10 p.p. de exposição à taxa fixa) | IC 95% | p (EP agrupado) | p (bootstrap) | Tendência antes do ano-base: p (Wald) | p (bootstrap) |",
+          "|---|---|---|---|---|---|---|---|"]
     for base in (PSI_BASE, PSI_BASE_ALT):
         eb = es[es["base"] == base].drop_duplicates("y").set_index("y")
         for y in ("ln_desembolso_real", "ln_emprego", "ln_pib_real", "ln_pib_volume"):
             r = eb.loc[y]
             rot = f"{base}" + (" (principal)" if base == PSI_BASE else " (robustez)")
-            L.append(f"| {rot} | {ROT_ES[y]} | {_pct(r['media_pos'])} | {_p(r['media_pos_p'])} | {_p(r['media_pos_p_boot'])} | {_p(r['p_pre'])} | {_p(r['p_pre_boot'])} |")
+            L.append(f"| {rot} | {ROT_ES[y]} | {_pct(r['media_pos'])} | {_ic_txt(r['media_pos'], r['media_pos_se'])} | {_p(r['media_pos_p'])} | {_p(r['media_pos_p_boot'])} | {_p(r['p_pre'])} | {_p(r['p_pre_boot'])} |")
     L += ["", leitura_psi(es_m, es), "", "Gráfico: `outputs/figures/t25_evento_psi.png` (com as eras da linha do tempo ao fundo).", ""]
 
     L += secao_h7(t, info7) + secao_h8(t)
@@ -713,13 +752,14 @@ def relatorio(t: pd.DataFrame, fam: pd.DataFrame, info4: dict, ex6: dict, es: pd
           "3. **H5:** o salário (T-29) é o salário médio mensal do CEMPRE, que mede outra população que a RAIS (unidades locais do cadastro do IBGE) e começa em 2006; 2022–2023 são quebra. O PIB por trabalhador usa o emprego **formal** no denominador; mudanças na formalização mexem no indicador. "
           "As versões até 2021 evitam a quebra da RAIS (D-013).",
           "4. **H6:** crescimento passado medido como média de 3 anos (t−1 a t−3) para não depender de um ano atípico. Escolha nossa; o PIB por habitante usa a população projetada (D-015).",
-          f"5. **D-017:** taxa fixa como marca do PSI; ano-base {PSI_BASE} (robustez: {PSI_BASE_ALT}). O fim do PSI coincide com a recessão de 2015–2016 e com a TLP em 2018, então o pós-choque mistura eventos. "
+          f"5. **D-017:** taxa fixa como indicador aproximado do PSI (mede exposição à taxa fixa, não ao programa); ano-base {PSI_BASE} (robustez: {PSI_BASE_ALT}). O fim do PSI coincide com a recessão de 2015–2016 e com a TLP em 2018, então o pós-choque mistura eventos. "
           "A linha do tempo (T-24) mostra esses marcos.",
           "6. **H7:** na base mensal, o setor público entra como \"grande\" (na base de operações, cerca de 18% do porte grande é setor público); "
           "a robustez com a base de operações sem setor público mostra o tamanho disso. O porte é o informado pelo BNDES na liberação.",
           "7. **H8:** só 4 anos de crise (2009, 2015, 2016, 2020; D-022) e 27 UFs: pouca informação para separar o efeito da crise. "
           "A pandemia (2020) é uma crise de outra natureza; a versão sem 2020 mostra se ela domina o resultado.",
-          "8. **Bootstrap:** 27 grupos; o teste conjunto (Wald) com poucos grupos tende a rejeitar demais, por isso o bootstrap é o p de referência.", "",
+          "8. **Bootstrap:** 27 grupos; o teste conjunto (Wald) com poucos grupos tende a rejeitar demais, por isso o bootstrap é o p de referência.",
+          "9. **Não rejeitar não é provar zero (R-01).** Os intervalos de 95% do resumo usam o erro-padrão agrupado com valor crítico t; são aproximados e servem para mostrar o tamanho dos efeitos que os dados ainda admitem.", "",
           "## 9. Decisões já tomadas e pendências", "",
           f"- **Ano-base do PSI (D-021):** {PSI_BASE} como principal e {PSI_BASE_ALT} como robustez.",
           "- **Salário da H5 (D-020, D-027):** salário médio mensal do CEMPRE (variável 10143), 2006–2023, com versão até 2021; rodado na T-29.",
@@ -764,7 +804,7 @@ def secao_h7(t: pd.DataFrame, info7: dict) -> list[str]:
     vol = h.loc["H7-vol-grande"] if "H7-vol-grande" in h.index else None
     if nulos:
         txt = ("**Leitura.** Nenhum dos dois tipos de crédito acompanha o emprego do estado, e a diferença entre eles também não se distingue de zero. "
-               "Ou seja, o nulo da H1 não vem de uma parte que puxa para cima e outra que puxa para baixo. O resultado vale também até 2021 e na base de operações "
+               "Ou seja, a falta de associação na H1 não vem de uma parte que puxa para cima e outra que puxa para baixo. O resultado vale também até 2021 e na base de operações "
                "sem o setor público.")
     else:
         txt = ("**Leitura.** Um dos dois tipos de crédito se distingue de zero no bootstrap: é ali que o efeito estaria escondido (associação; veja no resumo "
@@ -814,7 +854,8 @@ def leitura_h6(h6: pd.DataFrame) -> str:
     r, e, g = h6.loc["H6:ln_pib_pc_l1"], h6.loc["H6:cresc_emp_3a"], h6.loc["H6:cresc_pib_3a"]
     L = ["**Leitura (ASSOCIAÇÃO).**"]
     L.append(f"(1) **Renda:** entre estados, o desembolso por habitante não acompanha o PIB por habitante (elasticidade {_br(r['b'], 2)}, p {_p(r['p_boot'])})"
-             + (": o BNDES não empresta mais, por pessoa, aos estados mais ricos, nem aos mais pobres." if not sig(r) else "."))
+             + (f": não há evidência de que o BNDES empreste mais, por pessoa, aos estados mais ricos ou aos mais pobres (IC 95% da elasticidade: {_ic_txt(r['b'], r['se'], pct=False)}). "
+                "O intervalo é largo, então isso não prova que a renda não pese." if not sig(r) else "."))
     regs = [k for k in h6.index if k.startswith("H6:reg_")]
     partes = []
     for k in regs:
@@ -832,7 +873,7 @@ def leitura_h6(h6: pd.DataFrame) -> str:
                  f"(elasticidade {_br(u['b'], 2)}, p {_p(u['p_boot'])}). É coerente com o item 3: o crédito acompanha o ciclo do estado (associação; a direção não é testada). "
                  "Isso **não** entra na família de Holm (é robustez).")
     L.append("**Por que importa para a H1:** se o crédito vai para onde a economia já ia bem, uma associação positiva com emprego seria suspeita; "
-             "achar zero mesmo assim reforça que o crédito do BNDES não aparece no emprego estadual.")
+             "não encontrar associação mesmo assim é coerente com o resultado da H1, embora não prove que o efeito seja zero.")
     return "\n\n".join(L)
 
 
@@ -856,19 +897,20 @@ def leitura_psi(es_m: pd.DataFrame, es: pd.DataFrame) -> str:
         t += ("Com ano-base 2015 o número fica maior porque 2015 já foi um ano de queda para os mais expostos (o PSI encolheu antes de acabar): "
               "comparar com um ano ruim faz todo o resto parecer melhor. Por isso mostramos também o ano-base 2014. ")
     t += ("Conclusão: como na TJLP→TLP, a queda do crédito do BNDES depois de 2015 foi geral e fica no efeito de ano. "
-          "**Nenhum resultado desta seção pode ser lido como causal.** Reportamos o nulo (D-017).")
+          "Como a exposição é à taxa fixa, e não ao PSI, a leitura vale para a taxa fixa como indicador aproximado do programa. "
+          "**Nenhum resultado desta seção pode ser lido como causal**, nem atribuído ao PSI como mecanismo (D-017).")
     return t
 
 
 def frase_resumo(fam: pd.DataFrame) -> str:
     ok = fam[(fam["p_holm"] < 0.05) & ~fam["contrario"]]
     if ok.empty:
-        return "nenhum teste sobrevive à correção de Holm: depois de olhar setor, produtividade e o choque do PSI, continuamos sem associação robusta do crédito do BNDES com emprego ou produção."
-    t = "na direção que a hipótese previa, sobrevive à correção de Holm só: " + "; ".join(ok["rotulo"]) + ". Todos os testes sobre emprego e produção são nulos"
+        return "nenhum teste sobrevive à correção de Holm: depois de olhar setor, PIB por trabalhador e a exposição à taxa fixa, continuamos sem associação robusta do crédito do BNDES com emprego ou produção."
+    t = "na direção que a hipótese previa, sobrevive à correção de Holm só: " + "; ".join(ok["rotulo"]) + ". Nenhum teste sobre emprego e produção passa na correção (não passar não é o mesmo que provar efeito zero; ver os intervalos)"
     contra = fam[fam["contrario"]]
     if not contra.empty:
         passa = (contra["p_holm"] < 0.05).any()
-        t += (", e o primeiro estágio do PSI tem o sinal contrário ao que o desenho precisa"
+        t += (", e o primeiro estágio da exposição à taxa fixa (proxy do PSI) tem o sinal contrário ao que o desenho precisa"
               + (" (ele também passa em Holm, mas por isso mesmo derruba o desenho, em vez de apoiá-lo)" if passa else ""))
     return t + "."
 
@@ -881,7 +923,7 @@ def familia(t: pd.DataFrame, es: pd.DataFrame) -> pd.DataFrame:
         r = t10.loc[i]
         linhas.append({"id": i, "rotulo": rot, "efeito": f"{_pct(r['soma'])} por 1 p.p. do PIB, 5 anos", "p_boot": r["soma_p_boot"], "b": r["soma"], "se": r["soma_se"]})
     tt = t.set_index("id")
-    for i, rot in [("H4", "H4 emprego do setor financiado"), ("H5-ipca", "H5 PIB (IPCA) por trabalhador"), ("H5-vol", "H5 PIB em volume por trabalhador"),
+    for i, rot in [("H4", "H4 emprego do setor financiado"), ("H5-ipca", "H5 PIB estadual (IPCA) por trabalhador formal"), ("H5-vol", "H5 PIB estadual em volume por trabalhador formal"),
                    ("H5-sal", "H5 salário médio mensal real (CEMPRE)")]:
         r = tt.loc[i]
         linhas.append({"id": i, "rotulo": rot, "efeito": f"{_pct(r['b'])} por 1 p.p. do PIB, 5 anos", "p_boot": r["p_boot"], "b": r["b"], "se": r["se"]})
@@ -896,13 +938,15 @@ def familia(t: pd.DataFrame, es: pd.DataFrame) -> pd.DataFrame:
         r = tt.loc[i]
         linhas.append({"id": i, "rotulo": rot, "efeito": f"{_pct(r['b'])} {ef}", "p_boot": r["p_boot"], "b": r["b"], "se": r["se"]})
     em = es[es["base"] == PSI_BASE].drop_duplicates("y").set_index("y")
-    for y, rot in [("ln_desembolso_real", "D-017 PSI: desembolso (1º estágio)"), ("ln_emprego", "D-017 PSI: emprego"),
-                   ("ln_pib_real", "D-017 PSI: PIB (IPCA)"), ("ln_pib_volume", "D-017 PSI: PIB em volume")]:
+    for y, rot in [("ln_desembolso_real", "D-017 taxa fixa (proxy do PSI): desembolso (1º estágio)"), ("ln_emprego", "D-017 taxa fixa (proxy do PSI): emprego"),
+                   ("ln_pib_real", "D-017 taxa fixa (proxy do PSI): PIB (IPCA)"), ("ln_pib_volume", "D-017 taxa fixa (proxy do PSI): PIB em volume")]:
         r = em.loc[y]
-        linhas.append({"id": f"PSI:{y}", "rotulo": rot, "efeito": f"{_pct(r['media_pos'])} após {int(r['base'])} por +10 p.p. de exposição",
+        linhas.append({"id": f"PSI:{y}", "rotulo": rot, "efeito": f"{_pct(r['media_pos'])} após {int(r['base'])} por +10 p.p. de exposição à taxa fixa",
                        "p_boot": r["media_pos_p_boot"], "b": r["media_pos"], "se": r["media_pos_se"]})
     f = pd.DataFrame(linhas)
     f["p_holm"] = holm(f.set_index("id")["p_boot"]).to_numpy()
+    ics = [ic95(b, se) for b, se in zip(f["b"], f["se"])]
+    f["ic_lo"], f["ic_hi"] = [x[0] for x in ics], [x[1] for x in ics]
     # o primeiro estágio do PSI precisa ser NEGATIVO; positivo é o contrário do desenho
     f["contrario"] = (f["id"] == "PSI:ln_desembolso_real") & (f["b"] > 0)
     return f
@@ -923,7 +967,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print("H4 setor...", flush=True)
     t4, info4 = h4_setor(p, a.reps)
-    print("H5 produtividade...", flush=True)
+    print("H5 PIB por trabalhador...", flush=True)
     t5 = h5_produtividade(p, a.reps)
     print("H5 salário (T-29)...", flush=True)
     t5s, info5 = h5_salario(p, a.reps)

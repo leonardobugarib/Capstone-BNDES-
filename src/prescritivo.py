@@ -83,9 +83,46 @@ def politica_otima(g: pd.DataFrame, alfa: float = ALFA, delta: float = DELTA,
     return (res.x if res.success else np.full(n, np.nan)), res.message
 
 
+# Restrições de cada política (R-14 da T-13): impressas em cada linha da tabela de resultados.
+RESTRICOES = {
+    "Hoje (observado)": {"banda": "—", "piso_hab": "—", "piso_reg": "não", "delta": None},
+    "Siga a população": {"banda": "—", "piso_hab": "—", "piso_reg": "sim (por construção)", "delta": None},
+    "Menor custo, piso por habitante": {"banda": f"±{DELTA:.0%}", "piso_hab": f"{ALFA:.0%} da média", "piso_reg": "não", "delta": DELTA},
+    "Menor custo, piso por região": {"banda": "±100%", "piso_hab": f"{ALFA:.0%} da média", "piso_reg": "sim", "delta": 1.0},
+}
+
+
+def _pc(r: float) -> str:
+    from src.profile_data import _br
+    return _br(100 * r, 1) + "%"
+
+
+def situacao(g: pd.DataFrame, x: np.ndarray, delta: float, alfa: float = ALFA, tol: float = 1e-6) -> pd.Series:
+    """Em que restrição cada UF parou na solução (R-16): confere a banda e o piso UF a UF."""
+    c, pop = g["credito"].to_numpy(), g["pop"].to_numpy()
+    piso = alfa * c.sum() / pop.sum() * pop
+    lo_b, hi_b = (1 - delta) * c, (1 + delta) * c
+    out = []
+    for i in range(len(g)):
+        r = x[i] / max(c[i], 1)
+        if piso[i] > hi_b[i] * (1 + tol):
+            out.append("piso acima da banda: o piso vence" if abs(x[i] - piso[i]) <= tol * piso[i] else "ERRO: abaixo do piso")
+        elif x[i] < piso[i] * (1 - tol) or x[i] < lo_b[i] * (1 - tol) or x[i] > hi_b[i] * (1 + tol):
+            out.append("ERRO: fora das restrições")
+        elif abs(x[i] - piso[i]) <= tol * piso[i] and piso[i] >= lo_b[i]:
+            out.append("no piso por habitante")
+        elif abs(x[i] - lo_b[i]) <= tol * lo_b[i]:
+            out.append(f"no limite inferior da banda ({1 - delta:.0%})")
+        elif abs(x[i] - hi_b[i]) <= tol * hi_b[i]:
+            out.append(f"no limite superior da banda ({1 + delta:.0%})")
+        else:
+            out.append(f"dentro da banda ({_pc(r)} do observado)")
+    return pd.Series(out, index=g["uf"])
+
+
 def resume(g: pd.DataFrame, x: np.ndarray, nome: str) -> dict:
     sub = float((g["taxa_sub"] * x).sum())
-    return {"politica": nome, "credito_bi": x.sum() / 1e9, "subsidio_bi": sub / 1e9,
+    return {"politica": nome, "credito_bi": x.sum() / 1e9, "subsidio_bi": sub / 1e9, **{k: v for k, v in RESTRICOES.get(nome, {}).items() if k != "delta"},
             "economia_bi": (g["subsidio"].sum() - sub) / 1e9,
             "min_pc": float((x / g["pop"]).min()), "max_pc": float((x / g["pop"]).max()),
             "razao_max_min": float((x / g["pop"]).max() / (x / g["pop"]).min())}
@@ -104,6 +141,8 @@ def roda(g: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
         uf[f"credito::{k}"] = v
         uf[f"pc::{k}"] = v / g["pop"]
         uf[f"subsidio::{k}"] = v * g["taxa_sub"]
+    for k in ("Menor custo, piso por habitante", "Menor custo, piso por região"):
+        uf[f"sit::{k}"] = situacao(g, pol[k], RESTRICOES[k]["delta"]).to_numpy()
     resumo = pd.DataFrame([resume(g, v, k) for k, v in pol.items()])
     sens = []
     for alfa in (0.5, 0.7, 0.9):
@@ -161,18 +200,44 @@ def escreve_md(uf: pd.DataFrame, resumo: pd.DataFrame, sens: pd.DataFrame, reg: 
               f"3. Piso: cada UF recebe pelo menos {ALFA:.0%} da média nacional por habitante. Quando o piso passa da banda "
               "de absorção, o piso vence (o estado é levado até lá).",
               "4. Mesmo volume total: só redistribui.", "",
+              "**As restrições, por escrito (R-14).** Para cada UF i, com crédito observado c_i, população p_i e média nacional m = Σc ÷ Σp:", "",
+              "- limite inferior: x_i ≥ max{(1 − δ)·c_i ; α·m·p_i};",
+              "- limite superior: x_i ≤ max{(1 + δ)·c_i ; limite inferior};",
+              "- volume: Σx_i = Σc_i (igualdade);",
+              "- piso por região (só na política que o tem): para cada região, Σx_i ≥ fatia da população × Σc_i.", "",
+              "Ordem de precedência: o volume total e os pisos são obrigatórios. Se o piso por habitante de um estado passa do teto da banda, "
+              "o teto sobe até o piso (o piso vence). O piso por região não afrouxa a banda: se não cabe nela, a política é inviável, "
+              "e é por isso que ela aparece com δ = 100%. α e δ de cada política estão na tabela de resultados.", "",
               "## Resultado", "",
-              "| Política | Subsídio (R$ bi) | Economia vs. hoje (R$ bi) | Mín. por hab. | Máx. por hab. | Máx ÷ mín |",
-              "|---|---:|---:|---:|---:|---:|"]
+              "| Política | Banda de absorção (δ) | Piso por habitante (α) | Piso por região | Crédito total (R$ bi) | Subsídio (R$ bi) | Economia vs. hoje (R$ bi) | Mín. por hab. | Máx. por hab. | Máx ÷ mín |",
+              "|---|---|---|---|---:|---:|---:|---:|---:|---:|"]
     for _, r in resumo.iterrows():
-        linhas.append(f"| {r['politica']} | {_br(r['subsidio_bi'], 1)} | {_br(r['economia_bi'], 1)} | "
+        linhas.append(f"| {r['politica']} | {r['banda']} | {r['piso_hab']} | {r['piso_reg']} | {_br(r['credito_bi'], 1)} | {_br(r['subsidio_bi'], 1)} | {_br(r['economia_bi'], 1)} | "
                       f"R$ {_br(r['min_pc'], 0)} | R$ {_br(r['max_pc'], 0)} | {_br(r['razao_max_min'], 1)} |")
+    dif_tot = max(abs(uf[f"credito::{k}"].sum() - uf["credito"].sum()) for k in RESTRICOES)
+    linhas += ["", f"Em todas as políticas, o crédito total é o observado, R$ {_br(uf['credito'].sum() / 1e9, 2)} bi "
+               + ("(a soma por UF bate com o total, com diferença de menos de R$ 1 mil)." if dif_tot < 1e3 else f"(ATENÇÃO: diferença de R$ {_br(dif_tot, 0)}).")]
     linhas += ["", "## Fatia de cada região (%)", "", "| Região | População | Hoje | Siga a população | Menor custo, piso por hab. | Menor custo, piso por região |",
                "|---|---:|---:|---:|---:|---:|"]
     for reg_nome, r in reg.iterrows():
         linhas.append(f"| {reg_nome} | {_br(r['share_pop'], 0)} | {_br(r['share::Hoje (observado)'], 0)} | "
                       f"{_br(r['share::Siga a população'], 0)} | {_br(r['share::Menor custo, piso por habitante'], 0)} | "
                       f"{_br(r['share::Menor custo, piso por região'], 0)} |")
+    # R-16: alocação por UF e conferência das restrições
+    linhas += ["", "## Alocação por UF (R-16)", "",
+               "Crédito de 2011–2023 em R$ bi de 2024. Taxa de subsídio = subsídio ÷ crédito do estado (cenário DPMFi), fixa em todas as políticas. "
+               "As duas últimas colunas dizem em que restrição cada estado parou na solução de menor custo.", "",
+               "| UF | Região | População (mi) | Taxa de subsídio | Hoje | Siga a população | Menor custo, piso por hab. | Menor custo, piso por região | Situação (piso por hab., δ = ±50%) | Situação (piso por região, δ = ±100%) |",
+               "|---|---|---:|---:|---:|---:|---:|---:|---|---|"]
+    for _, r in uf.sort_values(["regiao", "uf"], key=lambda s: s.map({k: i for i, k in enumerate(ORDEM_REG)}) if s.name == "regiao" else s).iterrows():
+        linhas.append(f"| {r['uf']} | {r['regiao']} | {_br(r['pop'] / 1e6, 2)} | {_br(100 * r['taxa_sub'], 1)}% | {_br(r['credito'] / 1e9, 1)} | "
+                      f"{_br(r['credito::Siga a população'] / 1e9, 1)} | {_br(r['credito::Menor custo, piso por habitante'] / 1e9, 1)} | "
+                      f"{_br(r['credito::Menor custo, piso por região'] / 1e9, 1)} | {r['sit::Menor custo, piso por habitante']} | {r['sit::Menor custo, piso por região']} |")
+    erros = [c for c in uf.columns if c.startswith("sit::") and uf[c].str.startswith("ERRO").any()]
+    vence = uf.loc[uf["sit::Menor custo, piso por habitante"].str.startswith("piso acima"), "uf"].tolist()
+    linhas += ["", ("Conferência: todas as UFs respeitam as restrições impressas. " if not erros else f"ATENÇÃO: há UF fora das restrições em {erros}. ")
+               + (f"Exceção prevista pela regra de precedência: em {', '.join(vence)}, o piso por habitante passa do teto da banda de ±50%, e o estado é levado até o piso."
+                  if vence else "Nenhum estado precisou passar do teto da banda para cumprir o piso.")]
     linhas += ["", "## Sensibilidade (política com piso por região)", "",
                "| Piso por hab. (alfa) | Banda de absorção (delta) | Viável | Subsídio (R$ bi) | Economia (R$ bi) |", "|---:|---:|---|---:|---:|"]
     for _, r in sens.iterrows():

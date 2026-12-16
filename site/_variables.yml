@@ -17,38 +17,47 @@ h1:
   efeito: "+0,00%"
   p: "0,984"
   holm: "1,000"
+  ic: "−0,36% a +0,37%"
 h2:
   efeito: "+0,09%"
   p: "0,402"
   holm: "1,000"
+  ic: "−0,16% a +0,34%"
 h2vol:
   efeito: "+0,19%"
   p: "0,029"
   holm: "0,431"
+  ic: "+0,06% a +0,32%"
 h4:
   efeito: "+0,58%"
   p: "0,578"
   holm: "1,000"
+  ic: "−0,44% a +1,61%"
 h5:
   efeito: "+0,09%"
   p: "0,721"
   holm: "1,000"
+  ic: "−0,41% a +0,59%"
 h5sal:
   efeito: "+0,01%"
   p: "0,932"
   holm: "1,000"
+  ic: "−0,17% a +0,19%"
 h7mpme:
   efeito: "−1,12%"
   p: "0,275"
   holm: "1,000"
+  ic: "−3,13% a +0,89%"
 h7grande:
   efeito: "+0,05%"
   p: "0,692"
   holm: "1,000"
+  ic: "−0,30% a +0,40%"
 h8:
   efeito: "−0,46%"
   p: "0,165"
   holm: "1,000"
+  ic: "−1,15% a +0,22%"
 h6:
   p_regiao: "0,002"
   holm_regiao: "0,041"
@@ -114,6 +123,8 @@ regiao:
     share: "24%"
     share_pop: "14%"
 presc:
+  vence: "AL, AM, CE, PB, RR e SE"
+  n_vence: "6"
   hoje:
     subsidio: "R$ 65 bi"
     economia: "R$ 0 bi"
@@ -191,6 +202,7 @@ prev:
   emp_rmse_ic: "−0,37 a −0,09"
   emp_exante: "−0,08 p.p."
   emp_exante_ic: "−0,23 a +0,13"
+  emp_mae_ic_anos: "−0,65 a +0,46"
   emp_mae_pct: "3%"
   pib_mae: "−0,23 p.p."
   pib_mae_ic: "−0,36 a −0,12"
@@ -198,6 +210,7 @@ prev:
   pib_rmse_ic: "−0,41 a −0,14"
   pib_exante: "−0,21 p.p."
   pib_exante_ic: "−0,37 a −0,07"
+  pib_mae_ic_anos: "−0,57 a +0,05"
   pib_mae_pct: "5%"
   vol_mae: "−0,05 p.p."
   vol_mae_ic: "−0,10 a −0,00"
@@ -205,6 +218,7 @@ prev:
   vol_rmse_ic: "−0,15 a −0,02"
   vol_exante: "−0,06 p.p."
   vol_exante_ic: "−0,12 a −0,00"
+  vol_mae_ic_anos: "−0,15 a +0,04"
   vol_mae_pct: "2%"
 fig:
   anticiclico:
@@ -213,7 +227,7 @@ fig:
     titulo: "O BNDES não é um seguro automático: foi em 2009, não em 2015–16, e não reage à economia de cada estado"
   coeficientes:
     fonte: "Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano (D-005, D-016, D-025, D-027)."
-    legenda: "Efeito acumulado com intervalo de 95% (erro agrupado por UF). Régua: correção de Holm para 18 testes; PIB em volume (H2) tem sinal fraco que não passa nela. ASSOCIAÇÃO, não causa."
+    legenda: "Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para 18 testes; PIB em volume (H2) tem sinal fraco que não passa nela. ASSOCIAÇÃO, não causa."
     titulo: "Nenhuma das 9 medidas passa na régua: o crédito não aparece associado a emprego, PIB ou salário"
   custo_fases:
     fonte: "BNDES (operações contratadas), Tesouro (DPMFi), BCB (TJLP, TLP, Focus); cálculo contrato a contrato (D-001, D-023, D-027)."

@@ -251,7 +251,7 @@ Cada ponto é um estado. {{< var ciclo.fronteira.ambos >}} foram caros e crescer
 ::: notes
 Emprego: pelo erro típico (MAE), o BNDES muda o erro em {{< var prev.emp_mae >}}, com intervalo que passa por zero; pelo RMSE, que pesa os erros grandes, {{< var prev.emp_rmse >}}. A conclusão depende da métrica. PIB: {{< var prev.pib_mae_pct >}} menos erro típico.
 Este modelo usa o desembolso do próprio ano, então estima o ano corrente. Usando só os quatro anos anteriores (previsão antecipada), a diferença no emprego é {{< var prev.emp_exante >}} ({{< var prev.emp_exante_ic >}}).
-O LightGBM se ajusta demais ao treino. A média histórica do estado prevê o PIB melhor que todos.
+O LightGBM erra mais no teste, o que é compatível com sobreajuste. A média histórica do estado prevê o PIB melhor que todos. Vale para uma janela só (teste em 2017–2023); sorteando os anos do teste, o ganho no PIB passa por zero ({{< var prev.pib_mae_ic_anos >}}).
 :::
 
 ## {{< var fig.prescritivo.titulo >}} {.figura}

@@ -1,5 +1,6 @@
 """Testes do modelo prescritivo (T-35, D-029)."""
 import numpy as np
+import pytest
 
 from src.prescritivo import ALFA, carrega, politica_otima, politica_populacao, roda
 
@@ -47,3 +48,17 @@ def test_ponte_com_a_manchete_da_t12_fecha():
     ie = a.loc[a["uf"] == "IE", "subs_dpmfi"].sum()
     assert abs(man - (ie + a.loc[a["uf"] != "IE", "subs_dpmfi"].sum())) < 1e3
     assert abs(carrega()["subsidio"].sum() - (man - ie)) < 1e3  # menos de R$ 1 mil de diferença
+
+
+def test_restricoes_por_uf_e_total():
+    """R-14 e R-16 (T-13): cada UF respeita as restrições impressas e o total é o observado."""
+    from src.prescritivo import RESTRICOES
+    try:
+        uf, resumo, _ = roda(carrega())
+    except FileNotFoundError:
+        pytest.skip("painel do simulador não gerado")
+    for k in RESTRICOES:
+        assert abs(uf[f"credito::{k}"].sum() - uf["credito"].sum()) < 1e3
+    for k in ("Menor custo, piso por habitante", "Menor custo, piso por região"):
+        assert not uf[f"sit::{k}"].str.startswith("ERRO").any()
+    assert {"banda", "piso_hab", "piso_reg"} <= set(resumo.columns)

@@ -81,7 +81,8 @@ def variaveis() -> dict:
 
     def linha(i: str) -> dict:
         r = f.loc[i]
-        return {"efeito": pct(r["b"]), "p": p(r["p_boot"]), "holm": p(r["p_holm"])}
+        return {"efeito": pct(r["b"]), "p": p(r["p_boot"]), "holm": p(r["p_holm"]),
+                "ic": f"{pct(r['ic_lo'])} a {pct(r['ic_hi'])}"}  # R-01: IC 95% (EP agrupado, t com 26 g.l.)
 
     rb = rob[rob["id"] != "principal"]
     princ_ys = rb["y"].isin(["dlog_emprego", "dlog_pib_real"])
@@ -140,7 +141,8 @@ def prescritivo_vars() -> dict:
     r = pd.read_csv(TAB / "t35_prescritivo.csv")
     pol = {"hoje": "Hoje (observado)", "pop": "Siga a população", "piso_hab": "Menor custo, piso por habitante",
            "piso_reg": "Menor custo, piso por região"}
-    out = {}
+    sit = r["sit::Menor custo, piso por habitante"].str.startswith("piso acima")
+    out = {"vence": lista(r.loc[sit, "uf"].tolist()), "n_vence": str(int(sit.sum()))}  # R-16: onde o piso passa do teto da banda
     sub_hoje = r["subsidio"].sum()
     for k, nome in pol.items():
         sub = (r[f"subsidio::{nome}"]).sum()
@@ -160,7 +162,12 @@ def tabela_prescritivo() -> str:
         m = r["regiao"] == reg
         cel = [f"{_br(r.loc[m, f'credito::{p}'].sum() / r[f'credito::{p}'].sum() * 100, 0)}%" for p in pols]
         L.append(f"| {reg} | {_br(r.loc[m, 'pop'].sum() / r['pop'].sum() * 100, 0)}% | " + " | ".join(cel) + " |")
-    return "\n".join(L) + "\n\n: Fatia de cada região no crédito, 2011–2023, em quatro políticas. PRESCRITIVO (T-35, D-029). {.striped}\n"
+    # R-14: a banda de absorção e o piso de cada política, na própria tabela
+    from src.prescritivo import RESTRICOES
+    L.append("| *Banda de absorção* | | " + " | ".join(RESTRICOES[x]["banda"] for x in pols) + " |")
+    L.append("| *Piso por habitante* | | " + " | ".join(RESTRICOES[x]["piso_hab"] for x in pols) + " |")
+    return ("\n".join(L) + "\n\n: Fatia de cada região no crédito, 2011–2023, em quatro políticas, com as restrições de cada uma. "
+            "A alocação estado a estado está em `outputs/tables/t35_prescritivo.md`. PRESCRITIVO (T-35, D-029). {.striped}\n")
 
 
 def lista(xs: list[str]) -> str:
@@ -189,6 +196,9 @@ def previsao_vars() -> dict:
               & (t["alvo"] == alvo) & (t["metrica"] == "mae")].iloc[0]
         out[f"{k}_exante"] = num(x["dif"]) + " p.p."
         out[f"{k}_exante_ic"] = f"{num(x['ic_baixo'])} a {num(x['ic_alto'])}"
+        z = t[(t["tabela"] == "bootstrap") & (t["versao"] == "principal_sorteio_anos") & (t["comparacao"] == "c − b")
+              & (t["alvo"] == alvo) & (t["metrica"] == "mae")].iloc[0]
+        out[f"{k}_mae_ic_anos"] = f"{num(z['ic_baixo'])} a {num(z['ic_alto'])}"  # R-12: sorteando os anos do teste
         r = b[(b["alvo"] == alvo) & (b["metrica"] == "mae")].iloc[0]
         out[f"{k}_mae_pct"] = _br(100 * -r["dif"] / e.loc[(alvo, "b"), "mae"], 0) + "%"
     return out
@@ -275,14 +285,16 @@ def tabela_hipoteses() -> str:
     f = familia()
     nomes = [("H1-pib", "H1", "Emprego formal do estado"), ("H2-pib", "H2", "PIB real do estado (IPCA)"),
              ("H2-vol", "H2", "PIB em volume (robustez)"), ("H4", "H4", "Emprego do setor que recebeu o crédito"),
-             ("H5-ipca", "H5", "PIB por trabalhador"), ("H5-sal", "H5", "Salário médio mensal real (CEMPRE, 2007–2023)"), ("H7-mpme", "H7", "Emprego: crédito a micro, pequenas e médias"),
+             ("H5-ipca", "H5", "PIB estadual por trabalhador formal (indicador agregado)"), ("H5-sal", "H5", "Salário médio mensal real (CEMPRE, 2007–2023)"), ("H7-mpme", "H7", "Emprego: crédito a micro, pequenas e médias"),
              ("H7-grande", "H7", "Emprego: crédito a grandes"), ("H8", "H8", "Emprego no ano de crise (a mais)"),
-             ("PSI:ln_emprego", "PSI", "Emprego após o fim do PSI")]
-    L = ["| Hipótese | Onde procuramos o efeito | Efeito acumulado | p (bootstrap) | p (Holm) |", "|---|---|---|---|---|"]
+             ("PSI:ln_emprego", "PSI", "Emprego após o fim do PSI, pela exposição à taxa fixa (proxy)")]
+    L = ["| Hipótese | Onde procuramos o efeito | Efeito acumulado | Intervalo de 95% | p (bootstrap) | p (Holm) |", "|---|---|---|---|---|---|"]
     for i, h, nome in nomes:
         r = f.loc[i]
-        L.append(f"| {h} | {nome} | {pct(r['b'])} | {p(r['p_boot'])} | {p(r['p_holm'])} |")
-    return "\n".join(L) + "\n\n: Efeito acumulado = variação em 4 anos para um desembolso de 1% do PIB do estado num ano (PSI: por +10 p.p. de exposição). Todos são ASSOCIAÇÃO. {.striped}\n"
+        L.append(f"| {h} | {nome} | {pct(r['b'])} | {pct(r['ic_lo'])} a {pct(r['ic_hi'])} | {p(r['p_boot'])} | {p(r['p_holm'])} |")
+    return ("\n".join(L) + "\n\n: Efeito acumulado = variação no mesmo ano e nos quatro seguintes para um desembolso de 1% do PIB do estado num ano "
+            "(PSI: por +10 p.p. de exposição à taxa fixa). Um intervalo que inclui o zero quer dizer que o resultado não se distingue de zero, "
+            "e não que o efeito seja zero. Todos são ASSOCIAÇÃO. {.striped}\n")
 
 
 def tabela_robustez() -> str:

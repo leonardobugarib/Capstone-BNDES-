@@ -1,6 +1,7 @@
 """Testes da T-12: as fórmulas fechadas do valor presente batem com a soma mês a mês."""
 
 import numpy as np
+import pytest
 
 from src.fiscal_cost import fator_saldo, mensal, nominal, subsidio
 
@@ -91,3 +92,17 @@ def test_tlp_ntnb_frase_bate_com_a_tabela():
     assert abs(tlp["semspread_ntnb_bi"]) < 0.1 * abs(tlp["subs_ntnb_bi"])  # sem spread, de fato perto de zero
     valor = f"{abs(tlp['subs_ntnb_bi']):.1f}".replace(".", ",")
     assert f"−R$ {valor} bi" in txt and "**sem o spread**" in txt
+
+
+def test_exemplo_contrato_mes_a_mes_bate_com_a_formula():
+    """R-07 (T-13): o contrato de exemplo refeito mês a mês dá o mesmo valor presente da fórmula fechada."""
+    from src.fiscal_cost import CENARIOS, EXEMPLO, exemplo_contrato
+    try:
+        d, r = exemplo_contrato()
+    except FileNotFoundError:
+        pytest.skip("taxas mensais não geradas")
+    assert len(d) == len(CENARIOS) * (EXEMPLO["car"] + EXEMPLO["amo"])
+    for c in CENARIOS:
+        assert abs(r[c]["vp_mes_a_mes"] - r[c]["vp_formula"]) < 0.01
+        x = d[d["cenario"] == c]
+        assert x["saldo_inicio"].iloc[0] == EXEMPLO["valor"] and x["saldo_inicio"].iloc[-1] < EXEMPLO["valor"] / EXEMPLO["amo"] + 1

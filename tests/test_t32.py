@@ -67,3 +67,19 @@ def test_resumo_separa_mae_e_rmse():
     txt = (Path(__file__).resolve().parents[1] / "outputs" / "tables" / "t32_desempenho.md").read_text(encoding="utf-8")
     linha = next(l for l in txt.splitlines() if l.startswith("- **Emprego formal:**"))
     assert "pelo MAE" in linha and "Pelo RMSE" in linha
+
+
+def test_bootstrap_por_ano_e_mais_largo_ou_igual_com_choque_comum():
+    """R-12 (T-13): o bootstrap aceita sortear anos; um choque comum a todos os estados alarga o intervalo."""
+    rng = np.random.default_rng(1)
+    linhas = []
+    for ano in range(2017, 2024):
+        choque = rng.normal(0, 3)
+        for uf in [f"U{i}" for i in range(27)]:
+            real = rng.normal(0, 1) + choque
+            linhas.append({"uf": uf, "ano": ano, "real": real, "a": 0.0, "b": rng.normal(0, 1), "c": rng.normal(0, 1) + 0.5 * choque, "d": 0.0})
+    prev = pd.DataFrame(linhas)
+    bu = bootstrap_uf(prev, reps=499).set_index(["comparacao", "metrica"]).loc[("c − b", "mae")]
+    ba = bootstrap_uf(prev, reps=499, grupo="ano").set_index(["comparacao", "metrica"]).loc[("c − b", "mae")]
+    assert abs(bu["dif"] - ba["dif"]) < 1e-12
+    assert (ba["ic_alto"] - ba["ic_baixo"]) > (bu["ic_alto"] - bu["ic_baixo"])

@@ -84,6 +84,37 @@ R$ bi de 2024 (o oficial, em R$ correntes no Boletim, foi levado a 2024 pelo IPC
 
 **Leitura.** Em 2011–2023, o implícito oficial soma R$ 220 bi; o nosso, R$ 70 bi com spread e R$ 165 bi sem spread. De 2011 a 2014 as duas séries ficam na mesma faixa (R$ 20 a 37 bi por ano). De 2015 a 2017 o nosso cai (R$ 1 a 7 bi), porque olha só os contratos **novos**, que ficaram menores e mais caros, enquanto o oficial continua alto (R$ 22 a 43 bi), porque cobra juros sobre o **estoque** que a União já tinha emprestado ao BNDES. De 2018 em diante o oficial cai para poucos bilhões e o nosso fica negativo. Três motivos para não baterem: (1) o oficial é o fluxo de cada ano sobre o **estoque** emprestado ao BNDES (inclusive contratos antigos); o nosso põe todo o custo futuro no ano da assinatura; (2) o oficial cobre só o dinheiro que o Tesouro emprestou ao BNDES, e não o FAT nem os recursos próprios do banco; (3) depois de 2018 o nosso fica negativo porque o spread cobrado da empresa passa o custo do Tesouro, enquanto o oficial continua medindo o elo União → BNDES.
 
+## Como o valor presente é calculado (R-07)
+
+**A fórmula.** Para cada contrato e cada cenário, com taxas anuais convertidas em mensais equivalentes ((1 + taxa)^(1/12) − 1):
+
+subsídio = Σ_m (b − r) × saldo_m × (1 + b)^−m, para m = 1, …, carência + amortização
+
+- **b** é o custo de oportunidade do cenário no mês da contratação: DPMFi (principal), Selic ou NTN-B de 5 anos mais o IPCA esperado pelo Focus. **A taxa de desconto é o próprio b**: cada cenário desconta pelo seu custo de captação (D-023). Não há uma taxa de desconto separada.
+- **r** é a taxa do contrato: indexador + juros (D-027). Indexador e b ficam fixos pela vida do contrato (visão na contratação).
+- **saldo_m** é o saldo no início do mês m: o valor inteiro durante a carência e, na amortização, parcelas iguais (o saldo cai em linha reta).
+- **Convenção de tempo:** a diferença do mês m é paga no fim do mês m e descontada por m meses até a data da contratação. O resultado sai em R$ da data da contratação e vai para R$ de 2024 pelo IPCA acumulado desde aquele mês.
+- **Fórmula fechada:** o código usa a soma geométrica equivalente (`fator_saldo`), conferida contra a soma mês a mês nos testes.
+
+**Um contrato de exemplo (ilustrativo, com as taxas reais de 06/2013).** R$ 10 milhões em TJLP + 1,5% a.a. = 6,50% a.a.; 24 meses de carência e 96 de amortização. No cenário DPMFi, b = 9,29% a.a.
+
+| Mês | Saldo no início (R$ mil) | b − r ao mês (%) | Subsídio do mês (R$ mil) | Fator de desconto | Valor presente do mês (R$ mil) |
+|---|---|---|---|---|---|
+| 1 | 10.000,0 | 0,2169 | 21,69 | 0,9926 | 21,53 |
+| 2 | 10.000,0 | 0,2169 | 21,69 | 0,9853 | 21,37 |
+| 24 | 10.000,0 | 0,2169 | 21,69 | 0,8372 | 18,16 |
+| 25 | 10.000,0 | 0,2169 | 21,69 | 0,8310 | 18,02 |
+| 26 | 9.895,8 | 0,2169 | 21,46 | 0,8249 | 17,70 |
+| 120 | 104,2 | 0,2169 | 0,23 | 0,4113 | 0,09 |
+
+| Cenário | b (% a.a.) | Soma sem desconto (R$ mil) | Valor presente mês a mês (R$ mil) | Valor presente pela fórmula fechada (R$ mil) | % do valor |
+|---|---|---|---|---|---|
+| DPMFi (principal) | 9,29 | 1.572,3 | 1.176,1 | 1.176,1 | 11,8 |
+| Selic | 7,57 | 607,7 | 477,4 | 477,4 | 4,8 |
+| NTN-B 5 anos | 10,85 | 2.436,3 | 1.746,2 | 1.746,2 | 17,5 |
+
+A soma mês a mês e a fórmula fechada dão o mesmo valor (diferença de menos de R$ 0,01). Em R$ de 2024, o subsídio do exemplo no cenário DPMFi é de R$ 2.200,3 mil. As 120 linhas de cada cenário estão em `outputs/tables/t12_exemplo_contrato.csv`.
+
 ## 1. O que entrou na conta (cobertura)
 
 Reembolsável de 2002 a 2023: R$ 2.979 bi desembolsados (R$ de 2024), dos quais R$ 433 bi com o setor público (fora do principal pela D-004; entra na robustez, seção 5). Para empresas: R$ 2.546 bi.

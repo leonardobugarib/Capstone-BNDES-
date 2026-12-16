@@ -143,18 +143,21 @@ def erros(prev: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(linhas).set_index("modelo")
 
 
-def bootstrap_uf(prev: pd.DataFrame, reps: int, seed: int = SEED) -> pd.DataFrame:
-    """Diferença de erro entre modelos, com IC de 95% sorteando UFs com reposição.
+def bootstrap_uf(prev: pd.DataFrame, reps: int, seed: int = SEED, grupo: str = "uf") -> pd.DataFrame:
+    """Diferença de erro entre modelos, com IC de 95% sorteando grupos (UFs, por padrão) com reposição.
 
     Por que por UF: os erros de um estado em anos seguidos andam juntos (um estado difícil de prever
     é difícil todo ano). Sortear estados inteiros respeita isso. Diferença < 0 = o primeiro modelo erra menos.
+    Os modelos NÃO são reestimados: sorteiam-se os erros já calculados no teste. Por isso o intervalo mede a
+    incerteza sobre quais estados entraram, e não sobre o ajuste do modelo. Com `grupo="ano"`, sorteiam-se os
+    anos do teste (choques comuns a todos os estados); com só 7 anos, é uma conferência grosseira (R-12).
     """
-    ufs = prev["uf"].unique()
+    ufs = prev[grupo].unique()
     pares = [("c", "b"), ("d", "b"), ("d", "c"), ("b", "a")]
     # soma do erro absoluto e do quadrado por UF, para recombinar rápido
-    ae = {k: (prev[k] - prev["real"]).abs().groupby(prev["uf"]).sum().reindex(ufs).to_numpy() for k in MODELOS}
-    se = {k: ((prev[k] - prev["real"]) ** 2).groupby(prev["uf"]).sum().reindex(ufs).to_numpy() for k in MODELOS}
-    n = prev.groupby("uf").size().reindex(ufs).to_numpy()
+    ae = {k: (prev[k] - prev["real"]).abs().groupby(prev[grupo]).sum().reindex(ufs).to_numpy() for k in MODELOS}
+    se = {k: ((prev[k] - prev["real"]) ** 2).groupby(prev[grupo]).sum().reindex(ufs).to_numpy() for k in MODELOS}
+    n = prev.groupby(grupo).size().reindex(ufs).to_numpy()
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(ufs), size=(reps, len(ufs)))
     N = n[idx].sum(1)
@@ -171,11 +174,20 @@ def bootstrap_uf(prev: pd.DataFrame, reps: int, seed: int = SEED) -> pd.DataFram
 
 
 # ----------------------------------------------------------------------------- SHAP
-def shap_medio(m: lgb.LGBMRegressor, X: pd.DataFrame) -> pd.Series:
-    """|SHAP| médio por variável no teste: quanto cada variável move a previsão, em p.p. DESCRITIVO."""
+def shap_medio(m: lgb.LGBMRegressor, X: pd.DataFrame) -> tuple[pd.Series, dict]:
+    """Média do valor absoluto do SHAP por variável, nas linhas do teste, em p.p. de crescimento anual. DESCRITIVO.
+
+    Agregado (R-11): para cada linha do teste, o SHAP de uma variável é quanto ela desloca a previsão em relação
+    ao valor-base (a previsão média do modelo no treino), em p.p.; a tabela é a média do valor absoluto desses
+    deslocamentos. Conferência: valor-base + soma dos SHAP de cada linha = previsão do modelo.
+    """
     import shap
-    v = shap.TreeExplainer(m).shap_values(X)
-    return pd.Series(np.abs(v).mean(0), index=X.columns).sort_values(ascending=False)
+    ex = shap.TreeExplainer(m)
+    v = ex.shap_values(X)
+    base = float(np.ravel(ex.expected_value)[0])
+    dif = float(np.abs(base + v.sum(1) - m.predict(X)).max())
+    info = {"base": base, "dif_max": dif, "n": len(X), "assinado": pd.Series(v.mean(0), index=X.columns)}
+    return pd.Series(np.abs(v).mean(0), index=X.columns).sort_values(ascending=False), info
 
 
 NOME_VAR = {"emp_l1": "Crescimento do emprego no ano anterior", "pib_l1": "Crescimento do PIB no ano anterior",
@@ -183,9 +195,9 @@ NOME_VAR = {"emp_l1": "Crescimento do emprego no ano anterior", "pib_l1": "Cresc
 
 
 # ----------------------------------------------------------------------------- execução
-def roda(p: pd.DataFrame, reps: int) -> tuple[pd.DataFrame, pd.DataFrame, dict, dict]:
+def roda(p: pd.DataFrame, reps: int) -> tuple[pd.DataFrame, pd.DataFrame, dict, dict, dict]:
     """Todas as combinações: alvo × versão (principal, só defasagens 1–4, teste até 2021)."""
-    res, boots, shaps, prevs = [], [], {}, {}
+    res, boots, shaps, prevs, shap_info = [], [], {}, {}, {}
     versoes = [("principal", BNDES_0A4, TESTE[1]), ("so_defasadas", BNDES_1A4, TESTE[1]), ("ate_2021", BNDES_0A4, 2021)]
     for y in ALVOS:
         for ver, bndes, fim in versoes:
@@ -195,11 +207,30 @@ def roda(p: pd.DataFrame, reps: int) -> tuple[pd.DataFrame, pd.DataFrame, dict, 
             res.append(e)
             boots.append(bootstrap_uf(prev, reps).assign(alvo=y, versao=ver))
             if ver == "principal":
+                boots.append(bootstrap_uf(prev, reps, grupo="ano").assign(alvo=y, versao="principal_sorteio_anos"))
                 prevs[y] = prev
                 trd = tr.dropna(subset=[y] + DEFASADAS + bndes)
                 ted = te.dropna(subset=[y] + DEFASADAS + bndes)
-                shaps[y] = shap_medio(m, feats_lgb(trd, ted, y, DEFASADAS + bndes))
-    return pd.concat(res, ignore_index=True), pd.concat(boots, ignore_index=True), shaps, prevs
+                shaps[y], shap_info[y] = shap_medio(m, feats_lgb(trd, ted, y, DEFASADAS + bndes))
+    return pd.concat(res, ignore_index=True), pd.concat(boots, ignore_index=True), shaps, prevs, shap_info
+
+
+def erro_por_ano(prevs: dict) -> pd.DataFrame:
+    """MAE de cada modelo em cada ano do teste (R-12: mostra se um ano só, como 2020, decide a comparação)."""
+    linhas = []
+    for y, prev in prevs.items():
+        for ano, g in prev.groupby("ano"):
+            linhas.append({"alvo": y, "ano": int(ano), **{f"mae_{k}": float((g[k] - g["real"]).abs().mean()) for k in MODELOS}})
+    return pd.DataFrame(linhas)
+
+
+def erro_por_uf(prevs: dict) -> pd.DataFrame:
+    """MAE de cada modelo em cada UF no teste (R-12). Grava no CSV; o relatório resume quantas UFs ganham com o BNDES."""
+    linhas = []
+    for y, prev in prevs.items():
+        for uf, g in prev.groupby("uf"):
+            linhas.append({"alvo": y, "uf": uf, **{f"mae_{k}": float((g[k] - g["real"]).abs().mean()) for k in MODELOS}})
+    return pd.DataFrame(linhas)
 
 
 def _pp(x: float, casas: int = 2) -> str:
@@ -240,7 +271,8 @@ def leitura(b: pd.DataFrame, e: pd.DataFrame, b_rmse: pd.DataFrame | None = None
     return t
 
 
-def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> str:
+def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int, shap_info: dict | None = None,
+              por_ano: pd.DataFrame | None = None, por_uf: pd.DataFrame | None = None) -> str:
     hoje = dt.date.today().isoformat()
     L = ["# T-32: o crédito do BNDES melhora a previsão do crescimento por UF?", "",
          f"> Gerado por `src/t32_predicao.py` em {hoje}. **PREDITIVO, não causal.** Pergunta de previsão, exigida pelo edital: "
@@ -271,9 +303,10 @@ def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> 
         b = boot[(boot["alvo"] == y) & (boot["versao"] == "principal") & (boot["metrica"] == "mae")]
         br = boot[(boot["alvo"] == y) & (boot["versao"] == "principal") & (boot["metrica"] == "rmse")]
         L.append(f"- **{nome}:** " + leitura(b, e, br) + f" MAE: (a) {_br(e.loc['a', 'mae'], 2)} p.p.; (b) {_br(e.loc['b', 'mae'], 2)}; (c) {_br(e.loc['c', 'mae'], 2)}; (d) {_br(e.loc['d', 'mae'], 2)}.")
-    L += ["", "**Em uma frase:** saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados. "
+    L += ["", f"**Em uma frase:** no teste de {TESTE[0]}–{TESTE[1]}, saber quanto o BNDES emprestou quase não melhora a previsão do crescimento dos estados. "
           "O ganho, quando existe, é de décimos de ponto percentual, e no PIB a simples média histórica do estado prevê melhor que qualquer modelo com mais variáveis. "
-          "O modelo mais flexível (LightGBM) não acha nada que o linear não ache: com tão poucos dados, ele mais decora do que aprende.", "",
+          "O modelo mais flexível (LightGBM) não acha nada que o linear não ache, o que é compatível com sobreajuste num treino tão pequeno. "
+          f"A conclusão vale para essa janela; não testamos outras origens de previsão (seção 5).", "",
           "## 1. Erro no teste (2017–2023) por modelo", "",
           "| Resultado | Modelo | MAE (p.p.) | RMSE (p.p.) | N treino | N teste |", "|---|---|---|---|---|---|"]
     for y, nome in ALVOS.items():
@@ -284,6 +317,11 @@ def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> 
           f"Diferença = erro do primeiro modelo − erro do segundo. **Negativa = o primeiro erra menos.** Intervalo por bootstrap por UF "
           f"({_br(reps)} sorteios de 27 estados com reposição). \"P(menor)\" = em quantos sorteios o primeiro errou menos. "
           "As linhas que respondem à pergunta são **c − b** (o BNDES no modelo linear) e **d − b** (o BNDES num modelo flexível).", "",
+          "**O que o intervalo mede (R-12).** Sorteamos os 27 estados com reposição e recalculamos a diferença de erro com as previsões já feitas; "
+          "os modelos não são reestimados a cada sorteio. O intervalo capta a incerteza sobre quais estados entraram no teste, mas não os choques comuns "
+          "a todos os estados num mesmo ano. Por isso a seção 2b repete a conta sorteando anos.", "",
+          "**Principal e exploratório.** A comparação fixada antes de rodar é **c − b pelo MAE**, uma por resultado. As demais (d − b, d − c, b − a, o RMSE e as robustezes) "
+          "são exploratórias: os intervalos não são corrigidos para múltiplas comparações e servem para ver se a resposta principal é frágil.", "",
           "| Resultado | Comparação | Métrica | Diferença (p.p.) | IC 95% | P(menor) |", "|---|---|---|---|---|---|"]
     rot = {"c − b": "c − b: linear com BNDES vs sem", "d − b": "d − b: LightGBM com BNDES vs linear sem",
            "d − c": "d − c: LightGBM vs linear, ambos com BNDES", "b − a": "b − a: linear sem BNDES vs ingênuo"}
@@ -291,6 +329,26 @@ def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> 
         bb = boot[(boot["alvo"] == y) & (boot["versao"] == "principal")]
         for _, r in bb.iterrows():
             L.append(f"| {nome} | {rot[r['comparacao']]} | {r['metrica'].upper()} | {_pp(r['dif'])} | [{_pp(r['ic_baixo'])}; {_pp(r['ic_alto'])}] | {_br(100 * r['prob_menor'], 0)}% |")
+    if por_ano is not None:
+        L += ["", "## 2b. Choques comuns: erro por ano e intervalo sorteando anos (R-12)", "",
+              "MAE de cada modelo em cada ano do teste (p.p.). Mostra se um ano só, como a pandemia, decide a comparação.", "",
+              "| Resultado | Ano | (a) | (b) | (c) | (d) | c − b |", "|---|---|---|---|---|---|---|"]
+        for y, nome in ALVOS.items():
+            for _, r in por_ano[por_ano["alvo"] == y].iterrows():
+                L.append(f"| {nome} | {r['ano']} | {_br(r['mae_a'], 2)} | {_br(r['mae_b'], 2)} | {_br(r['mae_c'], 2)} | {_br(r['mae_d'], 2)} | {_pp(r['mae_c'] - r['mae_b'])} |")
+        L += ["", "Diferença c − b (MAE) com o intervalo sorteando estados e sorteando os 7 anos do teste:", "",
+              "| Resultado | Diferença (p.p.) | IC 95% sorteando estados | IC 95% sorteando anos | Anos em que c erra menos que b | Estados em que c erra menos que b |",
+              "|---|---|---|---|---|---|"]
+        for y, nome in ALVOS.items():
+            pu = boot[(boot["alvo"] == y) & (boot["versao"] == "principal") & (boot["metrica"] == "mae") & (boot["comparacao"] == "c − b")].iloc[0]
+            pa = boot[(boot["alvo"] == y) & (boot["versao"] == "principal_sorteio_anos") & (boot["metrica"] == "mae") & (boot["comparacao"] == "c − b")].iloc[0]
+            a = por_ano[por_ano["alvo"] == y]
+            u = por_uf[por_uf["alvo"] == y] if por_uf is not None else None
+            n_u = "—" if u is None else f"{int((u['mae_c'] < u['mae_b']).sum())} de {len(u)}"
+            L.append(f"| {nome} | {_pp(pu['dif'])} | [{_pp(pu['ic_baixo'])}; {_pp(pu['ic_alto'])}] | [{_pp(pa['ic_baixo'])}; {_pp(pa['ic_alto'])}] | "
+                     f"{int((a['mae_c'] < a['mae_b']).sum())} de {len(a)} | {n_u} |")
+        L += ["", "Com só 7 anos, o intervalo sorteando anos é grosseiro; ele serve para mostrar se a incerteza cresce quando os choques comuns entram na conta. "
+              "O erro de cada estado está no CSV (`tabela = erro_uf`)."]
     L += ["", "## 3. Robustez (MAE, diferença c − b e d − b)", "",
           "- **Só defasagens 1 a 4 (previsão antecipada):** tira o desembolso do próprio ano e usa só o que se sabe antes de o ano começar.",
           "- **Teste até 2021:** tira 2022–2023, anos de quebra da RAIS (D-013).", "",
@@ -303,9 +361,14 @@ def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> 
             L.append(f"| {nome} | {vn} | {_br(e.loc['b', 'mae'], 2)} | {_br(e.loc['c', 'mae'], 2)} | {_br(e.loc['d', 'mae'], 2)} | {f('c − b')} | {f('d − b')} |")
     L += ["", "## 4. SHAP: o que o LightGBM usa para prever (DESCRITIVO)", "",
           "SHAP reparte cada previsão entre as variáveis, como dividir a conta de um jantar pelo que cada um pediu. "
-          "A tabela mostra, em média no teste, quanto cada variável move a previsão (em p.p.). **Não é efeito causal**: "
-          "mostra só em que o modelo se apoia. Repare: o LightGBM se apoia bastante nas variáveis do BNDES e, ainda assim, erra mais que o linear sem elas. "
-          "É o sinal clássico de sobreajuste: com poucos dados, o modelo acha padrões no treino que não se repetem no teste.", "",
+          "**O número da tabela:** para cada linha do teste (estado e ano), o SHAP de uma variável é quanto ela desloca a previsão em relação ao valor-base "
+          "(a previsão média do modelo no treino), em p.p. de crescimento anual. A tabela traz a **média do valor absoluto** desses deslocamentos. "
+          "**Não é efeito causal**: mostra só em que o modelo se apoia. O LightGBM se apoia bastante nas variáveis do BNDES e, ainda assim, erra mais que o linear sem elas. "
+          "Isso é compatível com sobreajuste (o modelo achar no treino padrões que não se repetem no teste), mas não o demonstra.", ""]
+    if shap_info:
+        L += ["Conferência: " + "; ".join(f"{ALVOS[y]}: valor-base {_br(i['base'], 2)} p.p., {i['n']} linhas, valor-base + soma dos SHAP = previsão "
+                                          + ("(diferença de menos de 0,001 p.p.)" if i['dif_max'] < 1e-3 else f"(ATENÇÃO: diferença de {_br(i['dif_max'], 3)} p.p.)") for y, i in shap_info.items()) + ".", ""]
+    L += [
           "| Variável | " + " | ".join(ALVOS.values()) + " |", "|---|" + "---|" * len(ALVOS)]
     todas = list(dict.fromkeys(v for s in shaps.values() for v in s.index))
     for v in todas:
@@ -322,7 +385,9 @@ def relatorio(res: pd.DataFrame, boot: pd.DataFrame, shaps: dict, reps: int) -> 
           "então, nos alvos de PIB, carrega um pedaço do que se quer prever (vazamento mecânico, achado depois de rodar). A versão \"só defasagens 1–4\" não tem esse problema "
           "e dá a mesma conclusão (seção 3).",
           "6. **2022–2023** são quebra da RAIS (D-013); o teste até 2021 mostra se isso pesa.",
-          f"7. **Hiperparâmetros do LightGBM** (fixos): {', '.join(f'{k}={v}' for k, v in LGB_PARAMS.items() if k not in ('verbose',))}.", ""]
+          f"7. **Hiperparâmetros do LightGBM** (fixos): {', '.join(f'{k}={v}' for k, v in LGB_PARAMS.items() if k not in ('verbose',))}.",
+          f"8. **Uma janela só (R-12).** Treino {TREINO[0]}–{TREINO[1]} e teste {TESTE[0]}–{TESTE[1]}. Não fizemos origem móvel (treinar até 2012 e testar 2013, até 2013 e testar 2014, e assim por diante); "
+          "a conclusão vale para essa janela e não garante desempenho em outros períodos. O intervalo por estado não capta choques comuns de ano (seção 2b).", ""]
     return "\n".join(L)
 
 
@@ -379,12 +444,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--reps", type=int, default=4999)
     a = ap.parse_args(argv)
     p = carrega()
-    res, boot, shaps, _ = roda(p, a.reps)
+    res, boot, shaps, prevs, shap_info = roda(p, a.reps)
+    por_ano, por_uf = erro_por_ano(prevs), erro_por_uf(prevs)
     out = pd.concat([res.assign(tabela="erro"), boot.assign(tabela="bootstrap"),
+                     por_ano.assign(tabela="erro_ano"), por_uf.assign(tabela="erro_uf"),
                      pd.concat([s.rename("shap_medio").rename_axis("variavel").reset_index().assign(alvo=y) for y, s in shaps.items()]).assign(tabela="shap")],
                     ignore_index=True)
     out.to_csv(OUT_CSV, index=False, encoding="utf-8")
-    OUT_MD.write_text(relatorio(res, boot, shaps, a.reps), encoding="utf-8")
+    OUT_MD.write_text(relatorio(res, boot, shaps, a.reps, shap_info, por_ano, por_uf), encoding="utf-8")
     figura(res, boot)
     figura_shap(shaps)
     print(res[res["versao"] == "principal"].to_string())
