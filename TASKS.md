@@ -7,7 +7,6 @@
 | ID | Tarefa | Resp. | Pronta quando | Prazo | Status |
 |---|---|---|---|---|---|
 | T-13 | Revisão independente de TODOS os resultados (P, via API) e correções (C) | P → C | Registro em `research/methodology_review.md` | 14/12 | A FAZER |
-| T-35 | Modelo PRESCRITIVO de alocação (programação linear): menor custo fiscal com piso por habitante e por região | C | `src/prescritivo.py`, `outputs/tables/t35_prescritivo.md`, `site/figuras/slide_prescritivo.png`, seção no relatório e slide | 16/12 | FEITA em 16/12 (pelo Claude no chat). Falta registrar a D-029 no DECISIONS.md |
 | T-14/T-15 | Relatório curto + apresentação oficial a partir de `outputs/` (7 blocos, D-026) + site Quarto | C rascunha, L aprova | Deck executivo em Quarto (D-028) em `site/apresentacao.qmd`, tema em `site/tema/` | 14/12 | Relatório e site atualizados com T-29 e T-12b em 12/12. Insumos do deck prontos: `site/figuras/slide_*.png`, `outputs/apresentacao/numeros_finais.md`, `site/painel.html`. O deck será refeito à parte (D-028). Quarto 1.11.9 instalado e site renderizado sem avisos em 15/12; publicado no ramo `gh-pages` (`quarto publish gh-pages site`). Para o link https://leonardobugarib.github.io/Capstone-BNDES-/ funcionar, o Leonardo precisa tornar o repositório público e ativar Settings → Pages → `gh-pages` |
 | T-03 | Registrar o resultado da reunião de 19/11 no PROJECT_BRIEF | L | Nenhum A DEFINIR | já | A FAZER |
 
@@ -29,6 +28,7 @@
 ## FEITAS
 | ID | Tarefa | Data |
 |---|---|---|
+| T-35 | Modelo PRESCRITIVO de alocação (programação linear, D-029): mesmo volume de 2011–2023, menor subsídio (DPMFi) com piso de 70% da média por habitante e absorção de ±50%; variante com piso por região (viável só com ±100%). `src/prescritivo.py`, `outputs/tables/t35_prescritivo.md`, `site/figuras/slide_prescritivo.png`, seção no relatório e slide. Feita pelo Claude no chat; D-029 registrada em 16/12 | 2026-12-16 |
 | — | Insumos do deck (D-028): 6 figuras de slide 16:9 (`src/slides_figuras.py`), números finais com origem (`outputs/apresentacao/numeros_finais.md`, `src/numeros_finais.py`) e notebook de reprodução para o Colab (`notebooks/00_reproduzir_tudo.ipynb`); `src/README.md` reordenado pelas dependências | 2026-12-12 |
 | T-33 | Painel interativo (DESCRITIVO) em um arquivo só: `site/painel.html` (2,0 MB; abre sem servidor, sem internet e no celular): mapa, ranking por região, simulador de custo nos 3 cenários e "e se o crédito seguisse a população?". Panel + embed testado e descartado (14,9 MB num protótipo mínimo, CDN, não responsivo): Bokeh + CustomJS. JavaScript conferido contra o Python no Edge offline. Dados em `outputs/tables/t33_painel_dados.csv` (`src/t33_painel.py`) | 2026-12-12 |
 | T-32 | Desempenho preditivo (PREDITIVO, não causal): treino 2006–2016, teste 2017–2023, 4 modelos. Emprego: o BNDES não muda o erro (c − b −0,10 p.p., IC cruza zero); PIB: reduz um pouco (−0,23 p.p., 5%), mas a média do estado erra menos que todos; LightGBM sobreajusta. SHAP só descritivo. `outputs/tables/t32_desempenho.md`, `figures/t32_erro_modelos.png`, `t32_shap.png` (`src/t32_predicao.py`) | 2026-12-12 |

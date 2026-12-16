@@ -22,5 +22,6 @@
 | D-026 - Opcionais liberados e versão oficial da apresentação | com alguns dias livres, rodamos tudo o que era opcional, mas sem prometer o que os dados não mostram. | APROVADA |
 | D-027 - Salário da H5, TJ462, soma × composição e calibração (T-34) | usamos as medidas e as definições publicadas pelo IBGE e pelo BNDES, em vez de contas nossas, e mostramos o número oficial do Tesouro ao lado do nosso sem chamá-lo de gabarito. | APROVADA |
 | D-028 - Formato da apresentação oficial (T-15) |  | APROVADA |
+| D-029 - Modelo prescritivo de alocação (T-35) | o prescritivo otimiza cobertura regional contra custo fiscal, não emprego, porque o painel não encontrou efeito em emprego ou PIB. | APROVADA |
 
-: 22 decisões registradas em `DECISIONS.md`. Nenhuma análise rodou sem a decisão que a sustenta. {.striped}
+: 23 decisões registradas em `DECISIONS.md`. Nenhuma análise rodou sem a decisão que a sustenta. {.striped}
