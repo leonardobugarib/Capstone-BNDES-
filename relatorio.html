@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7ddce7efd91195801658195e7bf2056c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4ce2cc2f6b3cbb3b2ececcf4df998014.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -756,6 +756,105 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para 18 testes; PIB em volume tem sinal fraco que não passa nela. Associação, não causa.</p>
+<section id="qual-crédito-anda-junto-com-emprego" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="qual-crédito-anda-junto-com-emprego"><span class="header-section-number">8.2.1</span> Qual crédito anda junto com emprego</h3>
+<p>O estudo mais próximo do nosso (Ehrl, Pereira e Zanchi, 2022) acha efeito no PIB dos municípios do crédito que o BNDES repassa pelos bancos, e nada no crédito que ele empresta diretamente. Testamos essa separação nos nossos dados. Dividimos o crédito de cada município em dois:</p>
+<ul>
+<li><strong>direto:</strong> FINEM e as demais operações diretas. O BNDES analisa o projeto, quase sempre de empresa grande;</li>
+<li><strong>indireto automático:</strong> FINAME, BNDES Automático, Cartão BNDES e afins. Um banco aprova o pedido dentro das regras do BNDES, e boa parte vai para empresas menores.</li>
+</ul>
+<p>Os dois tipos entram juntos na mesma regressão. Cada município é comparado com ele mesmo ao longo do tempo e com os outros municípios do mesmo estado no mesmo ano. Também separamos os municípios pequenos dos grandes (corte na mediana, 10.688 habitantes em 2006) e as cinco regiões, e corrigimos os 32 testes juntos pelo método de Holm. É um exercício exploratório, com a regra de leitura escrita antes de rodar: <strong>há direção se o indireto passar na correção e o direto não.</strong> Pense em uma loja com dois canais de propaganda: a pergunta é qual canal anda junto com as vendas quando os dois estão na mesma conta.</p>
+<table class="table-striped caption-top table">
+<caption>Efeito acumulado por desembolso de 1% do PIB do município, com os dois tipos de crédito na mesma regressão, 2006–2023. Entre parênteses, o p corrigido por Holm entre os 32 testes; em negrito, o que passa. Análise de associação, não causa.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Grupo de municípios</th>
+<th>Emprego: direto</th>
+<th>Emprego: indireto</th>
+<th>PIB: direto</th>
+<th>PIB: indireto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Todos os municípios</td>
+<td>−0,01% (Holm 1,000)</td>
+<td>+0,07% (Holm 1,000)</td>
+<td>+0,03% (Holm 0,237)</td>
+<td>+0,14% (Holm 1,000)</td>
+</tr>
+<tr class="even">
+<td>Municípios pequenos</td>
+<td>−0,01% (Holm 1,000)</td>
+<td>+0,07% (Holm 1,000)</td>
+<td>+0,03% (Holm 1,000)</td>
+<td>+0,12% (Holm 1,000)</td>
+</tr>
+<tr class="odd">
+<td>Municípios grandes</td>
+<td>−0,02% (Holm 1,000)</td>
+<td>+0,16% (Holm 0,918)</td>
+<td>+0,08% (Holm 0,174)</td>
+<td><strong>+0,30%</strong> (Holm 0,045)</td>
+</tr>
+<tr class="even">
+<td>Norte</td>
+<td>−0,01% (Holm 1,000)</td>
+<td>−0,04% (Holm 1,000)</td>
+<td>+0,00% (Holm 1,000)</td>
+<td>−0,01% (Holm 1,000)</td>
+</tr>
+<tr class="odd">
+<td>Nordeste</td>
+<td>−0,01% (Holm 1,000)</td>
+<td>+0,06% (Holm 1,000)</td>
+<td>+0,11% (Holm 0,551)</td>
+<td>+0,13% (Holm 1,000)</td>
+</tr>
+<tr class="even">
+<td>Sudeste</td>
+<td>+0,05% (Holm 1,000)</td>
+<td>+0,06% (Holm 1,000)</td>
+<td>+0,13% (Holm 1,000)</td>
+<td>+0,13% (Holm 1,000)</td>
+</tr>
+<tr class="odd">
+<td>Sul</td>
+<td>+0,02% (Holm 1,000)</td>
+<td>+0,11% (Holm 1,000)</td>
+<td>+0,00% (Holm 1,000)</td>
+<td>+0,13% (Holm 1,000)</td>
+</tr>
+<tr class="even">
+<td>Centro-Oeste</td>
+<td>−0,01% (Holm 1,000)</td>
+<td>+0,15% (Holm 1,000)</td>
+<td>+0,05% (Holm 1,000)</td>
+<td>+0,51% (Holm 1,000)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Emprego:</strong> nenhum dos dois tipos passa na correção, em nenhum grupo de municípios. Com todos os municípios, o indireto fica em +0,07% por desembolso de 1% do PIB do município (p 0,053 sozinho; 1,000 depois da correção), e o direto em −0,01%.</li>
+<li><strong>PIB:</strong> só 1 dos 32 testes passa: indireto automático no PIB municipal real nos municípios grandes (+0,30%, Holm 0,045). Com todos os municípios, o coeficiente do indireto (+0,14%) é maior que o do direto (+0,03%), mas nenhum dos dois passa.</li>
+<li><strong>Leitura pela regra:</strong> não há direção. Os números do PIB apontam para o mesmo lado do estudo de Ehrl, Pereira e Zanchi, mas não sobrevivem à régua de muitos testes. E, onde aparecem, aparecem nos municípios grandes, não nos pequenos, ao contrário do que o estudo acha.</li>
+<li><strong>Cuidado com o direto:</strong> 45% do crédito direto não tem município na base do BNDES (fica como “diversos”) e sai da conta; do indireto, só 1%. O direto também é registrado no município do cliente, que pode não ser o da obra. Por isso o resultado do direto diz menos que o do indireto.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figuras/slide_direto_indireto.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes"><img src="figuras/slide_direto_indireto.png" class="img-fluid figure-img" alt="Dois painéis, emprego formal e PIB municipal real, com o efeito acumulado do crédito direto e do indireto automático e intervalos de 95%, para todos os municípios, pequenos e grandes e as cinco regiões. Só o indireto no PIB dos municípios grandes passa na correção de Holm."></a></p>
+<figcaption>Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes</figcaption>
+</figure>
+</div>
+<p>Efeito acumulado (no ano e nos quatro seguintes) do crédito direto e do indireto automático, juntos na mesma regressão, por município, 2006–2023; linhas = intervalo de 95% com o erro agrupado por município. Ponto cheio = passa na correção de Holm entre os 32 testes (p de bootstrap por estado). 45% do crédito direto não tem município e fica fora. Análise de associação, não causa.</p>
+</section>
 </section>
 <section id="robustez" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="robustez"><span class="header-section-number">8.3</span> Robustez</h2>
@@ -837,7 +936,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Sem esse primeiro estágio, em que a política muda o crédito de forma diferente entre estados, o desenho não diz nada sobre emprego. Os dois são reportados como resultados sem efeito distinguível, e o projeto não faz afirmação causal sobre emprego ou PIB.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/t10_estudo_evento.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Estudo de evento da troca da TJLP pela TLP."><img src="figuras/t10_estudo_evento.png" class="img-fluid figure-img" alt="Três painéis com coeficientes ano a ano, de 2010 a 2023, para desembolso, emprego e PIB dos estados mais dependentes da TJLP, em relação a 2017, com intervalos de 95%."></a></p>
+<p><a href="figuras/t10_estudo_evento.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Estudo de evento da troca da TJLP pela TLP."><img src="figuras/t10_estudo_evento.png" class="img-fluid figure-img" alt="Três painéis com coeficientes ano a ano, de 2010 a 2023, para desembolso, emprego e PIB dos estados mais dependentes da TJLP, em relação a 2017, com intervalos de 95%."></a></p>
 <figcaption>Estudo de evento da troca da TJLP pela TLP.</figcaption>
 </figure>
 </div>
@@ -903,13 +1002,13 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/slide_custo_fases.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Subsídio estimado de R$ 113 bi em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro"><img src="figuras/slide_custo_fases.png" class="img-fluid figure-img" alt="Barras do subsídio estimado em 2011–2017 e em 2018–2023, com e sem o spread do contrato."></a></p>
+<p><a href="figuras/slide_custo_fases.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Subsídio estimado de R$ 113 bi em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro"><img src="figuras/slide_custo_fases.png" class="img-fluid figure-img" alt="Barras do subsídio estimado em 2011–2017 e em 2018–2023, com e sem o spread do contrato."></a></p>
 <figcaption>Subsídio estimado de R$ 113 bi em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/t12_subsidio_ano.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Subsídio por ano de contratação, nos três cenários, e a referência do Tesouro."><img src="figuras/t12_subsidio_ano.png" class="img-fluid figure-img" alt="Dois painéis de linhas de 2002 a 2023. À esquerda, o subsídio por ano de contratação nos três cenários e a série oficial do Tesouro. À direita, a taxa média dos contratos e o custo do Tesouro em cada cenário."></a></p>
+<p><a href="figuras/t12_subsidio_ano.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Subsídio por ano de contratação, nos três cenários, e a referência do Tesouro."><img src="figuras/t12_subsidio_ano.png" class="img-fluid figure-img" alt="Dois painéis de linhas de 2002 a 2023. À esquerda, o subsídio por ano de contratação nos três cenários e a série oficial do Tesouro. À direita, a taxa média dos contratos e o custo do Tesouro em cada cenário."></a></p>
 <figcaption>Subsídio por ano de contratação, nos três cenários, e a referência do Tesouro.</figcaption>
 </figure>
 </div>
@@ -930,7 +1029,7 @@ ul.task-list li input[type="checkbox"] {
 <p>A literatura acha efeito em micro, pequenas e médias empresas (MPME) atendidas por bancos repassadores, e efeito nulo em grandes empresas, sobretudo nas operações diretas (<a href="#sec-literatura" class="quarto-xref">seção&nbsp;4</a>). Separamos o mesmo cálculo contrato a contrato por <strong>porte</strong> (a classificação do próprio BNDES, pela receita) e por <strong>forma de apoio</strong>: <em>direta</em> (o BNDES empresta à empresa), <em>indireta não automática</em> (um banco repassa, com análise do BNDES caso a caso) e <em>indireta automática</em> (o banco repassa por linhas padronizadas, como Finame e BNDES Automático).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/slide_subsidio_porte.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="44% do subsídio de 2011–2017 foi para grandes empresas em operações diretas, onde a literatura não acha efeito"><img src="figuras/slide_subsidio_porte.png" class="img-fluid figure-img" alt="Barras horizontais com a parte de cada grupo de porte e forma de apoio no crédito e no subsídio em 2011–2017; ao lado, o que a literatura acha de cada grupo: efeito nulo para grandes em operação direta, positivo para MPME via bancos."></a></p>
+<p><a href="figuras/slide_subsidio_porte.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="44% do subsídio de 2011–2017 foi para grandes empresas em operações diretas, onde a literatura não acha efeito"><img src="figuras/slide_subsidio_porte.png" class="img-fluid figure-img" alt="Barras horizontais com a parte de cada grupo de porte e forma de apoio no crédito e no subsídio em 2011–2017; ao lado, o que a literatura acha de cada grupo: efeito nulo para grandes em operação direta, positivo para MPME via bancos."></a></p>
 <figcaption>44% do subsídio de 2011–2017 foi para grandes empresas em operações diretas, onde a literatura não acha efeito</figcaption>
 </figure>
 </div>
@@ -1048,7 +1147,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/slide_fronteira.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="PE, DF, ES e RS foram caros e cresceram pouco: é onde o subsídio merece explicação"><img src="figuras/slide_fronteira.png" class="img-fluid figure-img" alt="Dois gráficos de dispersão, para o emprego formal e para o PIB real, com os 27 estados. O eixo horizontal é o subsídio por R$ 1 mil emprestado e o vertical, o crescimento médio anual. Linhas na mediana formam quatro quadrantes, e os estados do quadrante caro e cresce pouco estão destacados."></a></p>
+<p><a href="figuras/slide_fronteira.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="PE, DF, ES e RS foram caros e cresceram pouco: é onde o subsídio merece explicação"><img src="figuras/slide_fronteira.png" class="img-fluid figure-img" alt="Dois gráficos de dispersão, para o emprego formal e para o PIB real, com os 27 estados. O eixo horizontal é o subsídio por R$ 1 mil emprestado e o vertical, o crescimento médio anual. Linhas na mediana formam quatro quadrantes, e os estados do quadrante caro e cresce pouco estão destacados."></a></p>
 <figcaption>PE, DF, ES e RS foram caros e cresceram pouco: é onde o subsídio merece explicação</figcaption>
 </figure>
 </div>
@@ -1106,7 +1205,7 @@ ul.task-list li input[type="checkbox"] {
 <p>A comparação que responde à pergunta é a do modelo linear com e sem o BNDES: os dois são iguais em tudo, menos nessa informação.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/slide_desempenho.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)"><img src="figuras/slide_desempenho.png" class="img-fluid figure-img" alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume."></a></p>
+<p><a href="figuras/slide_desempenho.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)"><img src="figuras/slide_desempenho.png" class="img-fluid figure-img" alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume."></a></p>
 <figcaption>Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)</figcaption>
 </figure>
 </div>
@@ -1177,7 +1276,7 @@ ul.task-list li input[type="checkbox"] {
 <p>O modelo (programação linear, <code>src/prescritivo.py</code>) redistribui o mesmo volume de crédito de 2011–2023 entre os estados com três regras. A taxa de subsídio de cada estado fica fixa, porque reflete a mistura histórica de contratos dele. Nenhum estado recebe mais que 150% nem menos que 50% do que tomou, por capacidade de absorção. E todo estado recebe pelo menos 70% da média nacional por habitante; quando esse piso passa do teto da banda, o piso vence, o que acontece em 6 estados (AL, AM, CE, PB, RR e SE). A tabela mostra a banda e o piso de cada política, e a alocação estado a estado está em <code>outputs/tables/t35_prescritivo.md</code>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figuras/slide_prescritivo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Garantir um piso de crédito por habitante a todo estado custaria R$ 6 bi a menos em subsídio"><img src="figuras/slide_prescritivo.png" class="img-fluid figure-img" alt="Barras por região com a fatia da população, a fatia do crédito hoje e a fatia na alocação de menor custo com piso por habitante; ao lado, o subsídio total em cada política."></a></p>
+<p><a href="figuras/slide_prescritivo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Garantir um piso de crédito por habitante a todo estado custaria R$ 6 bi a menos em subsídio"><img src="figuras/slide_prescritivo.png" class="img-fluid figure-img" alt="Barras por região com a fatia da população, a fatia do crédito hoje e a fatia na alocação de menor custo com piso por habitante; ao lado, o subsídio total em cada política."></a></p>
 <figcaption>Garantir um piso de crédito por habitante a todo estado custaria R$ 6 bi a menos em subsídio</figcaption>
 </figure>
 </div>
@@ -1458,7 +1557,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/leonardobugarib\.github\.io\/Capstone-BNDES-\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the

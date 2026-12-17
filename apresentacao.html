@@ -518,6 +518,25 @@
           display:block!important;
       }</style></aside>
 </section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206669672e646972696e642e746974756c6f203e7d7d" class="slide level2 figura">
+<h2>Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes</h2>
+<p><span class="bloco">3 · O crédito gera emprego?</span></p>
+
+<img data-src="figuras/slide_direto_indireto.png" alt="Dois painéis, emprego formal e PIB municipal real, com o efeito acumulado do crédito direto e do indireto automático e intervalos de 95%, por grupo de municípios. Só o indireto no PIB dos municípios grandes passa na correção de Holm." class="r-stretch"><p><span class="legenda">Efeito acumulado (no ano e nos quatro seguintes) do crédito direto e do indireto automático, juntos na mesma regressão, por município, 2006–2023; linhas = intervalo de 95% com o erro agrupado por município. Ponto cheio = passa na correção de Holm entre os 32 testes (p de bootstrap por estado). 45% do crédito direto não tem município e fica fora. Análise de associação, não causa. Fonte: BNDES (desembolsos mensais por produto e município), RAIS, IBGE (PIB dos Municípios, população 2006), IPCA. Cálculo do projeto.</span></p>
+<aside class="notes">
+<p>A pergunta: a literatura mais próxima (Ehrl, Pereira e Zanchi, 2022) acha efeito no PIB municipal do crédito indireto, via bancos, e nada no direto. Separamos os dois no município e pusemos os dois na mesma regressão; regra escrita antes: há direção se o indireto passar em Holm e o direto não. Emprego: indireto +0,07% (Holm 1,000), direto −0,01%. Nenhum grupo passa. PIB: indireto +0,14%, direto +0,03%; só passa indireto automático no PIB municipal real nos municípios grandes (+0,30%, Holm 0,045). Pela regra, não há direção. Cuidado: 45% do crédito direto não tem município e fica fora; o resultado do direto diz menos que o do indireto.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206669672e637573746f5f66617365732e746974756c6f203e7d7d" class="slide level2 figura">
 <h2>Subsídio estimado de R$ 113 bi em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro</h2>
 <p><span class="bloco">4 · Consequências: custo e eficiência</span></p>
@@ -1157,7 +1176,7 @@
         }
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp('/' + window.location.host + '/');
+            var filterRegex = new RegExp("https:\/\/leonardobugarib\.github\.io\/Capstone-BNDES-\/");
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
