@@ -24,5 +24,6 @@
 | D-028 - Formato da apresentação oficial (T-15) |  | APROVADA |
 | D-029 - Modelo prescritivo de alocação (T-35) | o prescritivo otimiza cobertura regional contra custo fiscal, não emprego, porque o painel não encontrou efeito em emprego ou PIB. | APROVADA |
 | D-030 - Identidade visual única e nova ordem da apresentação | uma paleta, uma fonte e uma ordem de apresentação que vai da pergunta à prescrição, com o deck também num arquivo que abre sem internet. | APROVADA |
+| D-031 - Subsídio por porte e forma de apoio (T-38) | quanto do subsídio foi para cada tipo de empresa e de operação, lado a lado com o que a literatura acha de efeito em cada grupo. | APROVADA |
 
-: 24 decisões registradas em `DECISIONS.md`. Nenhuma análise rodou sem a decisão que a sustenta. {.striped}
+: 25 decisões registradas em `DECISIONS.md`. Nenhuma análise rodou sem a decisão que a sustenta. {.striped}

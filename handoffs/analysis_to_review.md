@@ -2,6 +2,19 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-16 (5) · D-031 registrada e rodapé do deck removido
+
+**O que foi feito**
+- `DECISIONS.md`: D-031 (subsídio por porte e forma de apoio, T-38), APROVADA, na tabela-resumo e no detalhamento. A tabela de decisões da página percurso foi refeita.
+- Deck: tirado o `footer` ("Capstone PADS · Insper · 2026") de `site/apresentacao.qmd` e a regra `.footer` de `site/tema/tema.scss`. O rodapé ficava por cima do conteúdo no slide do painel (iframe que rola).
+
+**Como foi conferido**
+- `quarto render site`: o texto do rodapé não aparece mais em `apresentacao.html` nem no deck autônomo. Prints em Edge sem interface (1280 × 720) dos slides de custo por fase, de porte e do painel.
+- 67 testes passam. Nenhum número mudou.
+
+**Premissas, falhas e perguntas**
+- Nenhuma pergunta nova. O número do slide e as setas continuam no canto inferior direito, fora da área de conteúdo.
+
 ## 2026-12-16 (4) · T-38 (subsídio por porte e forma de apoio), site sem códigos internos, deck e relatório com diretrizes
 **Data:** 2026-12-16
 **IDs das tarefas:** T-38 (nova), T-14/T-15 (site e deck)
@@ -44,8 +57,8 @@
 - `outputs/figures/t25_coeficientes.png` e `t31_mapa_uf.png` ainda têm códigos nos rótulos, mas não são usadas no site (o código do mapa já foi limpo; a figura sai limpa na próxima rodada do `mapa_uf`).
 
 **Perguntas para o Leonardo**
-1. A classificação "misto" para grandes em indireta automática (Finame de grandes) está boa, ou prefere "nulo" (pelo porte)? Muda a manchete de 51% para 74% no grupo "nulo".
-2. A T-38 merece uma decisão própria no `DECISIONS.md` (por exemplo, para registrar a regra de porte e forma)? Usei só decisões já aprovadas.
+1. ~~A classificação "misto" para grandes em indireta automática está boa, ou prefere "nulo"?~~ Respondida em 16/12: fica **misto**.
+2. ~~A T-38 merece uma decisão própria no `DECISIONS.md`?~~ Respondida em 16/12: registrada como **D-031** (APROVADA).
 
 ---
 ## 2026-12-16 (3) · Os 8 itens M restantes da T-13 e D-030 aprovada

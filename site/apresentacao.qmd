@@ -15,7 +15,6 @@ format:
     progress: true
     hash: true
     center: false
-    footer: "Capstone PADS · Insper · 2026"
     embed-resources: false
     preview-links: false
     html-math-method: plain
