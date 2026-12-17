@@ -1,6 +1,6 @@
 # Números finais da apresentação
 
-> Gerado por `src/numeros_finais.py` em 16/12/2026. **Não edite à mão**: rode o script depois de qualquer análise. Cada número traz o rótulo (DESCRITIVO, ASSOCIAÇÃO, PREDITIVO ou PRESCRITIVO) e o arquivo de onde saiu. p = p-valor do bootstrap por UF; Holm = p corrigido pelo número de testes. Valores em R$ de 2024.
+> Gerado por `src/numeros_finais.py` em 17/12/2026. **Não edite à mão**: rode o script depois de qualquer análise. Cada número traz o rótulo (DESCRITIVO, ASSOCIAÇÃO, PREDITIVO ou PRESCRITIVO) e o arquivo de onde saiu. p = p-valor do bootstrap por UF; Holm = p corrigido pelo número de testes. Valores em R$ de 2024.
 
 
 ## Dados
@@ -133,6 +133,16 @@
 | 2018–2023, grandes · direta: % do crédito; subsídio (% do período); por R$ 1 mil | 52%; −R$ 29,1 bi (67%); −R$ 161 | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (literatura: nulo)` |
 | 2011–2017: subsídio onde a literatura acha efeito positivo; nulo; misto | 25%; 51%; 24% | DESCRITIVO | `outputs/tables/t38_subsidio_porte.csv (leitura da literatura: research/literature_review.md)` |
 
+## Qual crédito anda junto com emprego? (T-39, slide_direto_indireto; municípios, 2006–2023)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Todos os municípios · Emprego formal · Direto: efeito acumulado (1% do PIB) | −0,01% (p 0,427; Holm 1,000) | ASSOCIAÇÃO | `outputs/tables/t39_direto_indireto.csv` |
+| Todos os municípios · Emprego formal · Indireto automático: efeito acumulado (1% do PIB) | +0,07% (p 0,053; Holm 1,000) | ASSOCIAÇÃO | `outputs/tables/t39_direto_indireto.csv` |
+| Todos os municípios · PIB municipal real · Direto: efeito acumulado (1% do PIB) | +0,03% (p 0,008; Holm 0,237) | ASSOCIAÇÃO | `outputs/tables/t39_direto_indireto.csv` |
+| Todos os municípios · PIB municipal real · Indireto automático: efeito acumulado (1% do PIB) | +0,14% (p 0,044; Holm 1,000) | ASSOCIAÇÃO | `outputs/tables/t39_direto_indireto.csv` |
+| Testes que passam em Holm (de 32) | Municípios grandes · PIB municipal real · Indireto automático (+0,30%, Holm 0,045) | ASSOCIAÇÃO | `outputs/tables/t39_direto_indireto.csv` |
+
 ## Para onde o crédito deveria ir? (T-35, slide_prescritivo; 2011–2023, DPMFi)
 
 | Número | Valor | Rótulo | Origem |
@@ -144,4 +154,4 @@
 
 ## Figuras de slide (D-028)
 
-Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`). Painel: `site/painel.html` (`src/t33_painel.py`).
+Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`). Painel: `site/painel.html` (`src/t33_painel.py`).

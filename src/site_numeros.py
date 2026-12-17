@@ -11,7 +11,7 @@ refazer uma análise. Este script lê as tabelas geradas pelo pipeline e escreve
 
 Rode de novo sempre que um resultado mudar. Depois: `quarto render site`.
 
-Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37, t38) e `data/processed/painel_uf_ano.csv`.
+Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37, t38, t39) e `data/processed/painel_uf_ano.csv`.
 Uso: python -m src.site_numeros
 """
 
@@ -259,6 +259,17 @@ def porte_vars() -> dict:
             "grandes_sub_pct": pc(gr["subsidio_pct"]), "grandes_cred_pct": pc(gr["credito_pct"])}
 
 
+def dirind_vars() -> dict:
+    """T-39 (ASSOCIAÇÃO, exploratório): crédito direto × indireto automático por município (gerado por `src/t39_direto_indireto.py`)."""
+    import json
+    return json.loads((ROOT / "outputs" / "apresentacao" / "t39_resumo.json").read_text(encoding="utf-8"))
+
+
+def tabela_direto_indireto() -> str:
+    from src.t39_direto_indireto import OUT_CSV, tabela_site
+    return tabela_site(pd.read_csv(OUT_CSV))
+
+
 def mil(x: float) -> str:
     """−161 -> '−R$ 161' (sinal antes do R$)."""
     return ("−" if round(x) < 0 else "") + "R$ " + _br(abs(x), 0)
@@ -397,6 +408,7 @@ def main() -> int:
     v["ciclo"] = ciclo_vars()
     v["prev"] = previsao_vars()
     v["porte"] = porte_vars()
+    v["dirind"] = dirind_vars()
     from src.slide_contexto import valores as contexto_vars
     v["contexto"] = contexto_vars()  # 2024–2026, fora dos dados: research/contexto_2024_2026.csv
     v["fig"] = figuras_textos()
@@ -405,7 +417,8 @@ def main() -> int:
     for nome, txt in (("tabela_hipoteses.md", tabela_hipoteses()), ("tabela_robustez.md", tabela_robustez()),
                       ("tabela_custo.md", tabela_custo()), ("tabela_regioes.md", tabela_regioes()),
                       ("tabela_prescritivo.md", tabela_prescritivo()), ("tabela_fronteira.md", tabela_fronteira()),
-                      ("tabela_anticiclico.md", tabela_anticiclico()), ("tabela_porte.md", tabela_porte())):
+                      ("tabela_anticiclico.md", tabela_anticiclico()), ("tabela_porte.md", tabela_porte()),
+                      ("tabela_direto_indireto.md", tabela_direto_indireto())):
         (GER / nome).write_text(txt, encoding="utf-8")
     for fig in FIGS_SITE:
         shutil.copy2(FIG / fig, SITE / "figuras" / fig)

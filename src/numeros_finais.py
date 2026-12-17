@@ -210,6 +210,21 @@ def bloco_porte(L: Lista) -> None:
           "outputs/tables/t38_subsidio_porte.csv (leitura da literatura: research/literature_review.md)")
 
 
+def bloco_dirind(L: Lista) -> None:
+    """T-39 (ASSOCIAÇÃO, exploratório): crédito direto × indireto automático por município, Holm entre 32 testes."""
+    from src.t39_direto_indireto import NOME_TIPO, NOME_Y, OUT_CSV, passa
+    t = pd.read_csv(OUT_CSV)
+    s = "Qual crédito anda junto com emprego? (T-39, slide_direto_indireto; municípios, 2006–2023)"
+    a = t[t["grupo"] == "Todos os municípios"]
+    for _, z in a.iterrows():
+        L.add(s, f"Todos os municípios · {NOME_Y[z['y']]} · {NOME_TIPO[z['tipo']]}: efeito acumulado (1% do PIB)",
+              f"{pct(z['b'])} (p {p_(z['p_boot'])}; Holm {p_(z['p_holm'])})", "ASSOCIAÇÃO", "outputs/tables/t39_direto_indireto.csv")
+    ok = t[t.apply(passa, axis=1)]
+    L.add(s, f"Testes que passam em Holm (de {len(t)})",
+          "; ".join(f"{z['grupo']} · {NOME_Y[z['y']]} · {NOME_TIPO[z['tipo']]} ({pct(z['b'])}, Holm {p_(z['p_holm'])})" for _, z in ok.iterrows())
+          or "nenhum", "ASSOCIAÇÃO", "outputs/tables/t39_direto_indireto.csv")
+
+
 def bloco_prescritivo(L: Lista) -> None:
     """T-35 (D-029), PRESCRITIVO."""
     from src.site_numeros import prescritivo_vars
@@ -226,7 +241,7 @@ def bloco_prescritivo(L: Lista) -> None:
 def main() -> int:
     L = Lista()
     for f in (bloco_dados, bloco_hipoteses, bloco_robustez, bloco_custo, bloco_previsao, bloco_distribuicao, bloco_ciclo,
-              bloco_porte, bloco_prescritivo):
+              bloco_porte, bloco_dirind, bloco_prescritivo):
         f(L)
     hoje = dt.date.today().strftime("%d/%m/%Y")
     T = ["# Números finais da apresentação", "",
@@ -241,7 +256,7 @@ def main() -> int:
         T.append(f"| {nome} | {valor} | {rot} | `{origem}` |" if "`" not in origem else f"| {nome} | {valor} | {rot} | {origem} |")
     T += ["", "## Figuras de slide (D-028)", "", "Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, "
           "`slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` "
-          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
+          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(T), encoding="utf-8")
     print(f"ok: {OUT.name} ({len(L.linhas)} números)")

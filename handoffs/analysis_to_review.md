@@ -2,6 +2,53 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-17 (2) · T-39: qual crédito, e onde, anda junto com emprego (direto × indireto automático por município)
+**Data:** 2026-12-17
+**IDs das tarefas:** T-39 (pedida pelo Leonardo no chat), T-14/T-15 (relatório e deck)
+**Decisões usadas:** D-002 (município como robustez), D-004/D-011 (crédito elegível da base mensal), D-007 (IPCA), D-013 (RAIS 2022–2023), D-031 (leitura da literatura por forma de apoio)
+**Commit / branch:** main (`0985794` registro prévio; commit seguinte com os resultados e a integração)
+**Pedido ao revisor:** (1) a regra foi aplicada como escrita? (2) o de-para por produto (FINEM indireta no direto; FINAME direta no indireto) é defensável? (3) algum texto do site sugere causa ou direção que a regra não autoriza?
+
+**O que foi feito**
+1. **Registro antes de rodar:** regra ("Há direção se o indireto passar em Holm e o direto não"), desenho, família de 32 testes e o limite das regiões com poucas UFs, escritos no topo de `outputs/tables/t39_direto_indireto.md` e commitados em `0985794`, antes de qualquer estimativa. O script mantém esse bloco e acrescenta os resultados embaixo (teste confere).
+2. **Dados:** população estimada por município em 2006 (SIDRA 6579, `data/raw/ibge_pop_municipios_2006_2026-12-17.json`, nova fonte em `src/download.py`). Base mensal do BNDES agregada por ano × município × produto × forma (`data/processed/bndes_desembolso_mun_produto_ano.csv`).
+3. **Estimação** (`src/t39_direto_indireto.py`): painel municipal da T-11 (`robustness.painel_municipio`) + direto e indireto em % do PIB do município, defasagens 0–4, os dois na mesma regressão; efeitos fixos de município e UF × ano; EP agrupado por município; p de decisão = wild cluster bootstrap restrito por UF (Webb, 9.999). Bootstrap reescrito em conta por UF (`wild_bootstrap_rapido`), com p idêntico ao de `hypotheses.wild_bootstrap` (teste).
+4. **Integração:** subseção "Qual crédito anda junto com emprego" em "Onde o efeito poderia estar escondido"; slide logo depois do de coeficientes; bloco `dirind` e tabela `_gerado/tabela_direto_indireto.md` (`src/site_numeros.py`); números em `numeros_finais.md`; comparação em `research/literature_review.md` (2b). **Diretriz 1 sem linha nova**, porque não há direção.
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| Direto + indireto = crédito elegível por município-ano (T-11) | diferença máxima R$ 0,000002; merge outer sem chave sem par |
+| Total 2002–2023 | R$ 1.766,0 bi = R$ 827,3 bi direto + R$ 938,8 bi indireto (nominais) |
+| Sem município ("DIVERSOS") | direto R$ 374,4 bi (45%); indireto R$ 10,4 bi (1,1%) |
+| População 2006 | 5.571 códigos; 6 municípios do painel sem valor (criados depois), fora do corte de porte; mediana 10.688 hab. |
+| Estimador com dado simulado | recupera −0,2 e +0,5 (teste) |
+| Bootstrap rápido × original | p idênticos (teste) |
+| Testes | 78 passam (`python -m pytest tests`) |
+| Quarto | `quarto render site` sem avisos; nenhuma variável pendente; slide conferido no Edge headless a 1280 × 720 |
+
+**Principais resultados (ASSOCIAÇÃO)**
+- Todos os municípios: emprego direto −0,01% (p 0,427), indireto +0,07% (p 0,053; Holm 1,000); PIB direto +0,03% (p 0,008; Holm 0,237), indireto +0,14% (p 0,044; Holm 1,000). Por desembolso de 1% do PIB do município, efeito acumulado em 5 anos.
+- Dos 32 testes, só 1 passa em Holm: indireto no PIB dos municípios grandes (+0,30%, Holm 0,045). Direto no PIB dos grandes: p 0,006, Holm 0,174.
+- **Regra: sem direção** (no emprego e no PIB). Contra Ehrl, Pereira e Zanchi (2022): números do PIB na mesma direção, mas não passam na correção, e aparecem nos municípios grandes, não nos pequenos.
+
+**Premissas adotadas**
+- Grupo pelo produto, como pedido: FINEM com forma indireta (R$ 94,8 bi, indireta não automática) conta como direto; FINAME com forma direta (R$ 11,2 bi) conta como indireto automático. Na D-031 a indireta não automática é um grupo à parte.
+- Efeito fixo de UF × ano e EP por município, como pedido (a T-11 (a) usava efeito de ano e EP por UF).
+- "Passar" = Holm < 0,05 **com sinal positivo** (um negativo seria "sinal contrário"); escrito no registro prévio.
+- Heterogeneidade por amostras separadas (equivale a interagir tudo, inclusive os efeitos fixos).
+- IC da figura com EP por município (pedido); é mais estreito que o bootstrap por UF, por isso o ponto cheio (Holm) é o que vale.
+
+**Falhas / o que não foi feito**
+- O direto é mal localizado: 45% sem município e o resto no município do cliente. O nulo do direto diz pouco.
+- Tratamento muito assimétrico (direto chega a > 2.000% do PIB num município-ano); não cortamos extremos porque seria teste fora do registro.
+- Sul (3 UFs), Sudeste e Centro-Oeste (4) quase não conseguem passar em Holm com bootstrap por UF (limite registrado antes).
+
+**Perguntas para o Leonardo**
+1. A T-39 vira decisão registrada (D-032), como a D-031? Recomendo registrar o de-para e a regra, para a banca ver que foram fixados antes.
+2. Quer uma frase na conclusão do deck sobre o achado do PIB nos municípios grandes, ou fica só no slide e na subseção (minha recomendação: só no slide, porque não muda nenhuma diretriz)?
+
+---
 ## 2026-12-17 · Selic anual na linha do tempo e rótulos de análise sem caixa alta
 **IDs das tarefas:** T-14/T-15 (deck, relatório e site)
 **Pedido ao revisor:** ver se a frase nova do relatório sobre 2008–2009 × 2026 (Selic) está correta e equilibrada.

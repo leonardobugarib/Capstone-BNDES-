@@ -235,6 +235,67 @@ porte:
   nulo_sub_bi: "R$ 58 bi"
   grandes_sub_pct: "74%"
   grandes_cred_pct: "70%"
+dirind:
+  testes: "32"
+  passam: "1"
+  direcao: "não"
+  titulo: "Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes"
+  direto_sem_mun_pct: "45%"
+  indireto_sem_mun_pct: "1%"
+  mediana_pop: "10.688"
+  emp_direto:
+    efeito: "−0,01%"
+    ic: "−0,03% a +0,01%"
+    p: "0,427"
+    holm: "1,000"
+  emp_indireto:
+    efeito: "+0,07%"
+    ic: "−0,01% a +0,15%"
+    p: "0,053"
+    holm: "1,000"
+  pib_direto:
+    efeito: "+0,03%"
+    ic: "−0,01% a +0,07%"
+    p: "0,008"
+    holm: "0,237"
+  pib_indireto:
+    efeito: "+0,14%"
+    ic: "+0,02% a +0,26%"
+    p: "0,044"
+    holm: "1,000"
+  lista_passam: "indireto automático no PIB municipal real nos municípios grandes (+0,30%, Holm 0,045)"
+  grandes_emp_direto:
+    efeito: "−0,02%"
+    p: "0,576"
+    holm: "1,000"
+  grandes_emp_indireto:
+    efeito: "+0,16%"
+    p: "0,033"
+    holm: "0,918"
+  grandes_pib_direto:
+    efeito: "+0,08%"
+    p: "0,006"
+    holm: "0,174"
+  grandes_pib_indireto:
+    efeito: "+0,30%"
+    p: "0,001"
+    holm: "0,045"
+  pequenos_emp_direto:
+    efeito: "−0,01%"
+    p: "0,604"
+    holm: "1,000"
+  pequenos_emp_indireto:
+    efeito: "+0,07%"
+    p: "0,086"
+    holm: "1,000"
+  pequenos_pib_direto:
+    efeito: "+0,03%"
+    p: "0,088"
+    holm: "1,000"
+  pequenos_pib_indireto:
+    efeito: "+0,12%"
+    p: "0,056"
+    holm: "1,000"
 contexto:
   selic: "13,75%"
   pib_3t: "−0,4%"
@@ -270,6 +331,10 @@ fig:
     fonte: "Painel UF × ano (BNDES, RAIS, IBGE). Modelos: média do estado; linear sem e com BNDES; LightGBM com BNDES."
     legenda: "Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. Análise preditiva, não causal."
     titulo: "Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)"
+  dirind:
+    fonte: "BNDES (desembolsos mensais por produto e município), RAIS, IBGE (PIB dos Municípios, população 2006), IPCA. Cálculo do projeto."
+    legenda: "Efeito acumulado (no ano e nos quatro seguintes) do crédito direto e do indireto automático, juntos na mesma regressão, por município, 2006–2023; linhas = intervalo de 95% com o erro agrupado por município. Ponto cheio = passa na correção de Holm entre os 32 testes (p de bootstrap por estado). 45% do crédito direto não tem município e fica fora. Análise de associação, não causa."
+    titulo: "Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes"
   eras:
     fonte: "BNDES (desembolsos mensais), IPCA. Eras: linha do tempo do projeto, com fontes primárias."
     legenda: "Desembolso de crédito elegível por ano, Brasil, R$ bi de 2024. Média 2002–2006: R$ 83 bi; pico (2013): R$ 319 bi; média 2017–2023: R$ 84 bi. Faixas: eras de política, da linha do tempo do projeto. Análise descritiva."

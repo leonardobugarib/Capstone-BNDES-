@@ -24,6 +24,11 @@
   "legenda": "Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. Análise preditiva, não causal.",
   "titulo": "Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)"
  },
+ "dirind": {
+  "fonte": "BNDES (desembolsos mensais por produto e município), RAIS, IBGE (PIB dos Municípios, população 2006), IPCA. Cálculo do projeto.",
+  "legenda": "Efeito acumulado (no ano e nos quatro seguintes) do crédito direto e do indireto automático, juntos na mesma regressão, por município, 2006–2023; linhas = intervalo de 95% com o erro agrupado por município. Ponto cheio = passa na correção de Holm entre os 32 testes (p de bootstrap por estado). 45% do crédito direto não tem município e fica fora. Análise de associação, não causa.",
+  "titulo": "Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes"
+ },
  "eras": {
   "fonte": "BNDES (desembolsos mensais), IPCA. Eras: linha do tempo do projeto, com fontes primárias.",
   "legenda": "Desembolso de crédito elegível por ano, Brasil, R$ bi de 2024. Média 2002–2006: R$ 83 bi; pico (2013): R$ 319 bi; média 2017–2023: R$ 84 bi. Faixas: eras de política, da linha do tempo do projeto. Análise descritiva.",

@@ -172,6 +172,26 @@ Fizemos {{< var holm.testes >}} testes principais. Quanto mais testes, maior a c
 
 {{< var fig.coeficientes.legenda >}}
 
+### Qual crédito anda junto com emprego
+
+O estudo mais próximo do nosso (Ehrl, Pereira e Zanchi, 2022) acha efeito no PIB dos municípios do crédito que o BNDES repassa pelos bancos, e nada no crédito que ele empresta diretamente. Testamos essa separação nos nossos dados. Dividimos o crédito de cada município em dois:
+
+- **direto:** FINEM e as demais operações diretas. O BNDES analisa o projeto, quase sempre de empresa grande;
+- **indireto automático:** FINAME, BNDES Automático, Cartão BNDES e afins. Um banco aprova o pedido dentro das regras do BNDES, e boa parte vai para empresas menores.
+
+Os dois tipos entram juntos na mesma regressão. Cada município é comparado com ele mesmo ao longo do tempo e com os outros municípios do mesmo estado no mesmo ano. Também separamos os municípios pequenos dos grandes (corte na mediana, {{< var dirind.mediana_pop >}} habitantes em 2006) e as cinco regiões, e corrigimos os {{< var dirind.testes >}} testes juntos pelo método de Holm. É um exercício exploratório, com a regra de leitura escrita antes de rodar: **há direção se o indireto passar na correção e o direto não.** Pense em uma loja com dois canais de propaganda: a pergunta é qual canal anda junto com as vendas quando os dois estão na mesma conta.
+
+{{< include _gerado/tabela_direto_indireto.md >}}
+
+- **Emprego:** nenhum dos dois tipos passa na correção, em nenhum grupo de municípios. Com todos os municípios, o indireto fica em {{< var dirind.emp_indireto.efeito >}} por desembolso de 1% do PIB do município (p {{< var dirind.emp_indireto.p >}} sozinho; {{< var dirind.emp_indireto.holm >}} depois da correção), e o direto em {{< var dirind.emp_direto.efeito >}}.
+- **PIB:** só {{< var dirind.passam >}} dos {{< var dirind.testes >}} testes passa: {{< var dirind.lista_passam >}}. Com todos os municípios, o coeficiente do indireto ({{< var dirind.pib_indireto.efeito >}}) é maior que o do direto ({{< var dirind.pib_direto.efeito >}}), mas nenhum dos dois passa.
+- **Leitura pela regra:** não há direção. Os números do PIB apontam para o mesmo lado do estudo de Ehrl, Pereira e Zanchi, mas não sobrevivem à régua de muitos testes. E, onde aparecem, aparecem nos municípios grandes, não nos pequenos, ao contrário do que o estudo acha.
+- **Cuidado com o direto:** {{< var dirind.direto_sem_mun_pct >}} do crédito direto não tem município na base do BNDES (fica como "diversos") e sai da conta; do indireto, só {{< var dirind.indireto_sem_mun_pct >}}. O direto também é registrado no município do cliente, que pode não ser o da obra. Por isso o resultado do direto diz menos que o do indireto.
+
+![{{< var fig.dirind.titulo >}}](figuras/slide_direto_indireto.png){fig-alt="Dois painéis, emprego formal e PIB municipal real, com o efeito acumulado do crédito direto e do indireto automático e intervalos de 95%, para todos os municípios, pequenos e grandes e as cinco regiões. Só o indireto no PIB dos municípios grandes passa na correção de Holm."}
+
+{{< var fig.dirind.legenda >}}
+
 ## Robustez
 
 Refizemos o modelo principal mudando uma escolha por vez. A regra de leitura foi fixada antes de rodar: o resultado muda se a conclusão a 5% se inverte.

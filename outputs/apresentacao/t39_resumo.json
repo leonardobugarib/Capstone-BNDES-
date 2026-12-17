@@ -1,0 +1,74 @@
+{
+ "testes": "32",
+ "passam": "1",
+ "direcao": "não",
+ "titulo": "Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes",
+ "direto_sem_mun_pct": "45%",
+ "indireto_sem_mun_pct": "1%",
+ "mediana_pop": "10.688",
+ "emp_direto": {
+  "efeito": "−0,01%",
+  "ic": "−0,03% a +0,01%",
+  "p": "0,427",
+  "holm": "1,000"
+ },
+ "emp_indireto": {
+  "efeito": "+0,07%",
+  "ic": "−0,01% a +0,15%",
+  "p": "0,053",
+  "holm": "1,000"
+ },
+ "pib_direto": {
+  "efeito": "+0,03%",
+  "ic": "−0,01% a +0,07%",
+  "p": "0,008",
+  "holm": "0,237"
+ },
+ "pib_indireto": {
+  "efeito": "+0,14%",
+  "ic": "+0,02% a +0,26%",
+  "p": "0,044",
+  "holm": "1,000"
+ },
+ "lista_passam": "indireto automático no PIB municipal real nos municípios grandes (+0,30%, Holm 0,045)",
+ "grandes_emp_direto": {
+  "efeito": "−0,02%",
+  "p": "0,576",
+  "holm": "1,000"
+ },
+ "grandes_emp_indireto": {
+  "efeito": "+0,16%",
+  "p": "0,033",
+  "holm": "0,918"
+ },
+ "grandes_pib_direto": {
+  "efeito": "+0,08%",
+  "p": "0,006",
+  "holm": "0,174"
+ },
+ "grandes_pib_indireto": {
+  "efeito": "+0,30%",
+  "p": "0,001",
+  "holm": "0,045"
+ },
+ "pequenos_emp_direto": {
+  "efeito": "−0,01%",
+  "p": "0,604",
+  "holm": "1,000"
+ },
+ "pequenos_emp_indireto": {
+  "efeito": "+0,07%",
+  "p": "0,086",
+  "holm": "1,000"
+ },
+ "pequenos_pib_direto": {
+  "efeito": "+0,03%",
+  "p": "0,088",
+  "holm": "1,000"
+ },
+ "pequenos_pib_indireto": {
+  "efeito": "+0,12%",
+  "p": "0,056",
+  "holm": "1,000"
+ }
+}

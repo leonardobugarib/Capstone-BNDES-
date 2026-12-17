@@ -50,6 +50,8 @@ Nota completa, com cada afirmação ligada à fonte: `research_notes/Literatura 
 
 **O que a literatura regional diz, em uma frase:** o efeito aparece no crédito **indireto** a empresas pequenas, em municípios pequenos, e sobretudo no PIB; no emprego agregado ele é fraco ou nulo; e nenhum estudo publicado usa o painel UF × ano.
 
+**Nosso teste da separação de Ehrl, Pereira e Zanchi (T-39, 17/12, ASSOCIAÇÃO, exploratório; `outputs/tables/t39_direto_indireto.md`).** Separamos o crédito de cada município em direto (FINEM e demais diretas) e indireto automático (FINAME, Automático, Cartão e afins), os dois na mesma regressão, 2006–2023, efeitos fixos de município e de UF × ano, Holm entre 32 testes. **Onde concorda:** no PIB municipal, o coeficiente do indireto (+0,14% por desembolso de 1% do PIB) é maior que o do direto (+0,03%). **Onde não concorda:** nenhum dos dois passa em Holm na amostra completa, e o único teste que passa é o indireto no PIB dos municípios **grandes** (+0,30%, Holm 0,045), não dos pequenos. **No emprego**, que o estudo não mede, nenhum tipo passa em nenhum grupo. Pela regra registrada antes de rodar, não há direção. Ressalva: 45% do crédito direto não tem município na base mensal do BNDES ("DIVERSOS") e fica fora, o que enfraquece o teste do direto. As diferenças de método (GMM × efeitos fixos; nível per capita × crescimento; 2007–2016 × 2006–2023) impedem comparar magnitudes.
+
 ## 3. Custo fiscal
 
 | Fonte | O que diz | Leitura para nós |
