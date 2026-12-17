@@ -72,7 +72,7 @@ strong { font-weight: 600; }
 
 // Tabelas: números alinhados, cabeçalho discreto
 table { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-thead th { color: $texto2; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
+thead th { color: $texto2; font-weight: 600; font-size: 0.85rem; letter-spacing: 0;
   border-bottom: 1px solid $tinta !important; }
 tbody td { border-color: $linha; }
 .table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-accent-bg: #{$plano}; }
@@ -85,7 +85,7 @@ caption, .table-caption, figcaption { color: $mudo; font-size: 0.85rem; line-hei
 // Destaque de resultado (usado no início e no relatório)
 .resumo { border-left: 3px solid $acento; padding: 0.2rem 0 0.2rem 1.1rem; margin: 1.4rem 0; }
 .resumo p:last-child { margin-bottom: 0; }
-.rotulo { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: $acento; }
+.rotulo { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.01em; color: $acento; }
 
 // Números em destaque (página inicial)
 .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.2rem 1.6rem; margin: 1.6rem 0 2rem; }

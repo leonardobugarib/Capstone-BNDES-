@@ -4,4 +4,4 @@
 | 2018–2023 | R$ 344 bi | −R$ 43 bi | −R$ 68 bi | −R$ 37 bi | −R$ 6 bi |
 | 2011–2023 | R$ 1.370 bi | R$ 70 bi | R$ 9 bi | R$ 70 bi | R$ 165 bi |
 
-: R$ bilhões de 2024, crédito reembolsável a empresas. DESCRITIVO. {.striped}
+: R$ bilhões de 2024, crédito reembolsável a empresas. Análise descritiva. {.striped}

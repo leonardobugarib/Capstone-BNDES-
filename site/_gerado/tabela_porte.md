@@ -8,4 +8,4 @@
 | MPME · indireta não automática | R$ 1 bi (0%) | R$ 0,1 bi (0%) | R$ 70 | R$ 0 bi (0%) | −R$ 0,0 bi (0%) | −R$ 100 | efeito positivo |
 | **Total** | R$ 1.026 bi | R$ 113,0 bi | R$ 110 | R$ 344 bi | −R$ 43,3 bi | −R$ 126 | |
 
-: Crédito e subsídio estimado (cenário DPMFi, empresas, R$ de 2024) por porte e forma de apoio; entre parênteses, a parte do período. Subsídio negativo: o contrato cobrou acima do custo do Tesouro. A última coluna resume outros estudos (efeito positivo em MPME e no crédito indireto; nulo em grandes e no direto), não uma estimativa deste projeto. DESCRITIVO. {.striped}
+: Crédito e subsídio estimado (cenário DPMFi, empresas, R$ de 2024) por porte e forma de apoio; entre parênteses, a parte do período. Subsídio negativo: o contrato cobrou acima do custo do Tesouro. A última coluna resume outros estudos (efeito positivo em MPME e no crédito indireto; nulo em grandes e no direto), não uma estimativa deste projeto. Análise descritiva. {.striped}

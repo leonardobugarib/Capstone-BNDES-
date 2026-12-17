@@ -157,8 +157,8 @@ Cada termo tem uma explicação curta e, quando ajuda, um exemplo. Os termos est
 **Programação linear**
 : Método de otimização: encontrar a melhor distribuição de um recurso dado um objetivo (menor custo) e regras (pisos e tetos). Usado no modelo prescritivo.
 
-**Prescritivo, preditivo, descritivo**
-: Descritivo: o que aconteceu. Preditivo: o que o modelo consegue prever. Prescritivo: o que fazer, dado um objetivo e restrições. Cada número do projeto carrega um desses rótulos.
+**Análise descritiva, preditiva e prescritiva**
+: Descritiva: o que aconteceu. Preditiva: o que o modelo consegue prever. Prescritiva: o que fazer, dado um objetivo e restrições. Cada número do projeto carrega um desses rótulos.
 
 **Robustez**
 : Refazer a análise mudando uma escolha de cada vez (município em vez de estado, sem São Paulo, só até 2021...) para ver se a conclusão muda.

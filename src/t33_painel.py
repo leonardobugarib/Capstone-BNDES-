@@ -218,7 +218,7 @@ sim_div.text = '<div style="' + estilo + '">'
     + '<div><div style="color:#4B5664">Subsídio total, ' + per + '</div><div style="font-size:1.8em;font-weight:600;color:' + (S >= 0 ? '#C0712F' : '#0E6E6B') + '">' + bi(S) + '</div></div>'
     + '<div><div style="color:#4B5664">Por habitante</div><div style="font-size:1.8em;font-weight:600">' + rs(S / P) + '</div></div></div>'
     + '<div style="color:#4B5664;margin-bottom:8px">Mesmo período nos outros cenários: ' + outros.join(' · ') + (nota_cob ? '<br>' + nota_cob : '') + '</div>' + tab)
-  + '<p style="color:#4B5664;font-size:0.9em;margin-top:8px">Positivo = o Tesouro capta mais caro do que o contrato cobra (custo). Negativo = o contrato cobra mais que o custo do Tesouro (a partir de 2018, com a TLP e o spread). DESCRITIVO.</p></div>';
+  + '<p style="color:#4B5664;font-size:0.9em;margin-top:8px">Positivo = o Tesouro capta mais caro do que o contrato cobra (custo). Negativo = o contrato cobra mais que o custo do Tesouro (a partir de 2018, com a TLP e o spread). Análise descritiva.</p></div>';
 
 // 5) e se o crédito seguisse a população?
 const Ctot = soma(linhas, 'cred');

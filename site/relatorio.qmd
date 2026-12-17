@@ -27,10 +27,10 @@ O BNDES é o principal banco público de crédito de longo prazo do Brasil. Part
 
 O projeto testa essa justificativa com dados públicos e responde a quatro perguntas, cada uma com o seu tipo de resposta:
 
-1. **Para onde vai, quando vai e quanto custa o crédito?** Descritivo.
+1. **Para onde vai, quando vai e quanto custa o crédito?** Análise descritiva.
 2. **O crédito anda junto com mais emprego e mais PIB no estado?** Associação.
-3. **Saber quanto o BNDES emprestou melhora a previsão do crescimento?** Preditivo.
-4. **Como distribuir o mesmo crédito com menos custo fiscal?** Prescritivo.
+3. **Saber quanto o BNDES emprestou melhora a previsão do crescimento?** Análise preditiva.
+4. **Como distribuir o mesmo crédito com menos custo fiscal?** Análise prescritiva.
 
 Não calculamos "custo por emprego gerado". Com efeito estimado em zero, a razão não tem sentido, e as duas medidas vêm de bases diferentes: o efeito usa o desembolso por estado, e o custo usa cada contrato.
 
@@ -54,7 +54,7 @@ Os cortes são anuais: um marco no meio do ano põe o ano inteiro numa era. A re
 | 2020–2022 | Pandemia e garantias | Pandemia; suspensão de pagamentos e garantias (FGI PEAC) no lugar de parte do crédito direto | [BNDES](https://www.bndes.gov.br/wps/portal/site/home/financiamento/garantias/PEAC) |
 | 2023 | Nova estratégia | Nova gestão do banco; prioridades em indústria, infraestrutura e economia verde | [BNDES](https://www.bndes.gov.br/hotsites/Relatorio_Anual_2023/BNDES_RA2023.pdf) |
 
-: As eras da linha do tempo do projeto. DESCRITIVO. {.striped}
+: As eras da linha do tempo do projeto. Análise descritiva. {.striped}
 
 ## 2024 a 2026: fora dos dados
 
@@ -64,9 +64,9 @@ Estes fatos ficam fora do período dos dados e não entram em nenhum modelo. Os 
 - **Recorde de 2025.** O BNDES desembolsou {{< var contexto.recorde_2025 >}} em 2025 ({{< var contexto.recorde_alta >}} sobre 2024) ([Diário do Comércio](https://diariodocomercio.com.br/?p=566296)).
 - **Novas fontes de dinheiro.** A Letra de Crédito do Desenvolvimento (LCD, Lei 14.937/2024) dá ao banco uma nova forma de captar ([IBRE/FGV](https://periodicos.fgv.br/rce/article/view/94127)).
 - **Tarifas dos Estados Unidos.** O Plano Brasil Soberano começou em meados de 2025. A terceira etapa, de setembro de 2026, tem {{< var contexto.soberano >}}, com {{< var contexto.soberano_tesouro >}} do Tesouro e juros abaixo do mercado ([Brasil em Folhas](https://www.brasilemfolhas.com.br/2026/09/bndes-abre-credito-para-empresas-afetadas-por-tarifas-dos-eua-95cf8/); [Brasil 247](https://www.brasil247.com/economia/bndes-abre-credito-de-r-226-bilhoes-para-exportadores-afetados-por-tarifaco-dos-eua/)).
-- **Ciclo econômico.** Em 9/12/2026, o Copom manteve a Selic em {{< var contexto.selic >}} ([DCI](https://www.dci.com.br/economia/copom-mantem-selic-em-1375-ao-ano-na-ultima-reuniao-de-2026/)). O PIB variou {{< var contexto.pib_3t >}} no 3º trimestre ([Brazil Economy](https://brazileconomy.com.br/economia/2026/12/banco-central-mantem-selic-em-1375-e-brasil-deve-entrar-em-2027-com-credito-caro/)).
+- **Ciclo econômico.** A Selic do ano foi de {{< var contexto.selic_2025 >}} em 2025 (taxa mensal do BCB acumulada no ano). Em 9/12/2026, o Copom manteve a meta em {{< var contexto.selic >}} ([DCI](https://www.dci.com.br/economia/copom-mantem-selic-em-1375-ao-ano-na-ultima-reuniao-de-2026/)). O PIB variou {{< var contexto.pib_3t >}} no 3º trimestre ([Brazil Economy](https://brazileconomy.com.br/economia/2026/12/banco-central-mantem-selic-em-1375-e-brasil-deve-entrar-em-2027-com-credito-caro/)).
 
-**Por que isso importa para o trabalho.** Juros altos, economia fraca e um BNDES em expansão, com linhas novas abaixo do mercado: essa combinação já apareceu em 2008–2009. As perguntas deste trabalho (o que o crédito entrega, quanto custa e para onde vai) chegam no momento em que a decisão está sendo tomada de novo. O critério proposto na @sec-criterio vale para qualquer gestão.
+**Por que isso importa para o trabalho.** Economia fraca e um BNDES em expansão, com linhas novas abaixo do mercado: essa combinação já apareceu em 2008–2009. A diferença está nos juros. A Selic do ano foi de {{< var contexto.selic_2008 >}} em 2008 e {{< var contexto.selic_2009 >}} em 2009; em 2026 ({{< var contexto.selic_atual_periodo >}}, anualizada) está em {{< var contexto.selic_atual >}}, e o crédito abaixo do mercado custa mais ao Tesouro quanto mais alta a Selic. As perguntas deste trabalho (o que o crédito entrega, quanto custa e para onde vai) chegam no momento em que a decisão está sendo tomada de novo. O critério proposto na @sec-criterio vale para qualquer gestão.
 
 # O que a literatura já sabia {#sec-literatura}
 
@@ -229,7 +229,7 @@ A literatura acha efeito em micro, pequenas e médias empresas (MPME) atendidas 
 - **Onde a literatura acha efeito** (MPME via bancos): {{< var porte.pos_sub_pct >}} do subsídio. **Onde ela acha efeito nulo** (grandes, em operação direta ou indireta não automática): {{< var porte.nulo_sub_pct >}}. As grandes empresas, somadas todas as formas, ficaram com {{< var porte.grandes_sub_pct >}}.
 - **Desde 2018 todos os grupos pagam acima do custo do Tesouro**, e as grandes em operação direta respondem por {{< var porte.gd_excedente_2018 >}} desse excedente.
 
-Isso ajuda a ler o nosso nulo: a maior parte do subsídio foi para onde ninguém acha efeito. A última coluna da tabela resume outros estudos, com outros desenhos; não é uma estimativa nossa de efeito. DESCRITIVO. Detalhe, com as taxas, os prazos e a cobertura de cada grupo, em `outputs/tables/t38_subsidio_porte.md`.
+Isso ajuda a ler o nosso nulo: a maior parte do subsídio foi para onde ninguém acha efeito. A última coluna da tabela resume outros estudos, com outros desenhos; não é uma estimativa nossa de efeito. Análise descritiva. Detalhe, com as taxas, os prazos e a cobertura de cada grupo, em `outputs/tables/t38_subsidio_porte.md`.
 
 ## Onde o subsídio foi caro e a economia cresceu pouco
 
@@ -299,7 +299,7 @@ Existe critério de **quem pode** pedir e **em que condições**. Não existe re
 | 2. Regras de enquadramento | O BNDES, nas Políticas Operacionais e em circulares | O que pode e o que não pode ser financiado, o porte do cliente e as condições (prazo, spread, participação), que variam por prioridade, porte e região. A Política de Dinamização Regional dá participação maior a projetos no Norte e no Nordeste ([Políticas Operacionais](https://www.bndes.gov.br/SiteBNDES/bndes/bndes_pt/Hotsites/Relatorio_Anual_2015/perfil.html); [atuação regional](https://www.bndes.gov.br/SiteBNDES/bndes/bndes_pt/Hotsites/Relatorio_Anual_2011/Capitulos/politicas_transversais/atuacao_regional/)) |
 | 3. Demanda e risco | A empresa que pede; o BNDES (operação direta) ou o banco repassador (indireta, que assume o risco) | Quem tem projeto e garantia e passa na análise de risco ([BNDES, 2025](https://web.bndes.gov.br/bib/jspui/bitstream/1408/29727/1/PRFol_217124_Desempenho%20operacional%20do%20BNDES%202025%20.pdf)) |
 
-: Como o crédito do BNDES é alocado. DESCRITIVO. {.striped}
+: Como o crédito do BNDES é alocado. Análise descritiva. {.striped}
 
 **O que o TCU encontrou.** No Acórdão 494/2019, o tribunal auditou R$ 1,3 tri desembolsados em 2009–2016. Não encontrou orientação de Estado de longo prazo para os objetivos do BNDES. Achou ações executadas a partir de programas criados fora do banco, sem objetivos nem indicadores, o que impede avaliar resultado e custo-benefício, "o que é crucial quando há subsídios". Efeito no emprego: positivo para micro e pequenas, inconclusivo para médias e grandes; na produtividade, nenhuma evidência de efeito ([TCU](https://portal.tcu.gov.br/data/files/17/F7/5A/2B/42FD18102DFE0FF7F18818A8/Efetividade%20das%20Acoes%20do%20BNDES.pdf)).
 
@@ -317,7 +317,7 @@ O crédito a preço de mercado pode continuar por demanda e risco, porque o cust
 | 2. Crédito com subsídio | Qualquer taxa abaixo do custo do Tesouro | Só sai com quatro condições: (a) **adicionalidade**: MPME, crédito indireto ou falha de mercado documentada; (b) **custo por contrato** calculado, publicado e com teto por R$ 1 mil emprestado; (c) **meta de resultado e avaliação desenhadas antes**, com sorteio ou corte entre elegíveis; (d) **piso por habitante** por estado, com apoio à preparação de projetos onde falta demanda | {{< var porte.nulo_sub_pct >}} do subsídio de 2011–2017 foi para onde a literatura não acha efeito; o piso por habitante custaria {{< var presc.piso_hab.economia >}} a menos (@sec-prescritivo); o Nordeste não tem projetos para absorver a sua fatia |
 | 3. Crédito de crise | Linha emergencial com taxa abaixo do mercado | Gatilho objetivo para abrir e data para acabar, fixada no ato, com o custo orçado | Em 2009 o desembolso subiu {{< var ciclo.a2009.desembolso >}}; o subsídio de {{< var custo.ate2017 >}} veio de manter o PSI até 2015 (@sec-ciclo) |
 
-: Critério proposto para o subsídio do BNDES. PRESCRITIVO (proposta de regra, não resultado de modelo). {.striped}
+: Critério proposto para o subsídio do BNDES. Análise prescritiva (proposta de regra, não resultado de modelo). {.striped}
 
 Uma analogia: um plano de saúde cobre por regra (quem tem direito, o que cobre, por quanto tempo), e não por quem chega primeiro ao balcão. Hoje o subsídio do BNDES funciona como balcão.
 

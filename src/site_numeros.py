@@ -167,7 +167,7 @@ def tabela_prescritivo() -> str:
     L.append("| *Banda de absorção* | | " + " | ".join(RESTRICOES[x]["banda"] for x in pols) + " |")
     L.append("| *Piso por habitante* | | " + " | ".join(RESTRICOES[x]["piso_hab"] for x in pols) + " |")
     return ("\n".join(L) + "\n\n: Fatia de cada região no crédito, 2011–2023, em quatro políticas, com as restrições de cada uma. "
-            "A alocação estado a estado está em `outputs/tables/t35_prescritivo.md`. PRESCRITIVO. {.striped}\n")
+            "A alocação estado a estado está em `outputs/tables/t35_prescritivo.md`. Análise prescritiva. {.striped}\n")
 
 
 def lista(xs: list[str]) -> str:
@@ -283,7 +283,7 @@ def tabela_porte() -> str:
              f"{bi(tb['subsidio_bi'], 1)} | {mil(tb['por_mil'])} | |")
     return ("\n".join(L) + "\n\n: Crédito e subsídio estimado (cenário DPMFi, empresas, R$ de 2024) por porte e forma de apoio; entre parênteses, a "
             "parte do período. Subsídio negativo: o contrato cobrou acima do custo do Tesouro. A última coluna resume outros estudos (efeito positivo "
-            "em MPME e no crédito indireto; nulo em grandes e no direto), não uma estimativa deste projeto. DESCRITIVO. {.striped}\n")
+            "em MPME e no crédito indireto; nulo em grandes e no direto), não uma estimativa deste projeto. Análise descritiva. {.striped}\n")
 
 
 def tabela_fronteira() -> str:
@@ -293,7 +293,7 @@ def tabela_fronteira() -> str:
     for q in QUADRANTES:
         L.append(f"| {q} | {', '.join(f.loc[f['quad_emprego'] == q, 'uf']) or '—'} | {', '.join(f.loc[f['quad_pib'] == q, 'uf']) or '—'} |")
     return "\n".join(L) + ("\n\n: Estados em cada quadrante, 2011–2023 (ordem decrescente de subsídio por R$ 1 mil). "
-                           "Régua = mediana das 27 UFs. DESCRITIVO. {.striped}\n")
+                           "Régua = mediana das 27 UFs. Análise descritiva. {.striped}\n")
 
 
 def tabela_anticiclico() -> str:
@@ -304,7 +304,7 @@ def tabela_anticiclico() -> str:
     for _, r in t.iterrows():
         L.append(f"| {r['descricao']} | {nomes.get(r['teste'], r['teste'])} | {num(r['b'])} | {p(r['p_boot'])} | {num(r['ic_inf'])} a {num(r['ic_sup'])} |")
     return "\n".join(L) + ("\n\n: Variação do desembolso real do estado contra a economia do estado no(s) ano(s) anterior(es). Negativo = seguro "
-                           "(anticíclico); positivo = acompanha o ciclo. Efeitos fixos de UF e de ano, salvo onde indicado. DESCRITIVO. {.striped}\n")
+                           "(anticíclico); positivo = acompanha o ciclo. Efeitos fixos de UF e de ano, salvo onde indicado. Análise descritiva. {.striped}\n")
 
 
 def atualiza_bloco_yaml(chave: str, bloco: dict) -> None:
@@ -348,7 +348,7 @@ def tabela_hipoteses() -> str:
         L.append(f"| {h} | {nome} | {pct(r['b'])} | {pct(r['ic_lo'])} a {pct(r['ic_hi'])} | {p(r['p_boot'])} | {p(r['p_holm'])} |")
     return ("\n".join(L) + "\n\n: Efeito acumulado = variação no mesmo ano e nos quatro seguintes para um desembolso de 1% do PIB do estado num ano "
             "(PSI: por +10 p.p. de exposição à taxa fixa). Um intervalo que inclui o zero quer dizer que o resultado não se distingue de zero, "
-            "e não que o efeito seja zero. Todos são ASSOCIAÇÃO. {.striped}\n")
+            "e não que o efeito seja zero. Todos são associação, não causa. {.striped}\n")
 
 
 def tabela_robustez() -> str:
@@ -372,7 +372,7 @@ def tabela_custo() -> str:
         r = per.loc[g]
         L.append(f"| {g.replace('-', '–')} | {bi(r['valor_bi'])} | {bi(r['subs_dpmfi_bi'])} | {bi(r['subs_selic_bi'])} | "
                  f"{bi(r['subs_ntnb_bi'])} | {bi(r['semspread_dpmfi_bi'])} |")
-    return "\n".join(L) + "\n\n: R$ bilhões de 2024, crédito reembolsável a empresas. DESCRITIVO. {.striped}\n"
+    return "\n".join(L) + "\n\n: R$ bilhões de 2024, crédito reembolsável a empresas. Análise descritiva. {.striped}\n"
 
 
 def tabela_regioes() -> str:
@@ -380,7 +380,7 @@ def tabela_regioes() -> str:
     L = ["| Região | Crédito por habitante | Subsídio por habitante | Fatia do crédito | Fatia da população |", "|---|---|---|---|---|"]
     for g, x in r.iterrows():
         L.append(f"| {g} | R$ {_br(x['cred_pc'])} | R$ {_br(x['subs_pc'])} | {_br(x['share'], 0)}% | {_br(x['share_pop'], 0)}% |")
-    return "\n".join(L) + "\n\n: 2011–2023, R$ de 2024, cenário DPMFi. DESCRITIVO. {.striped}\n"
+    return "\n".join(L) + "\n\n: 2011–2023, R$ de 2024, cenário DPMFi. Análise descritiva. {.striped}\n"
 
 
 def main() -> int:

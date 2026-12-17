@@ -2,7 +2,7 @@
 
 - `t12_subsidio_ano.png`: (A) subsídio em R$ bi de 2024 por ano de contratação, DPMFi, Selic e NTN-B,
   com o implícito oficial do Boletim do Tesouro em cinza tracejado (calibração da D-027: só ordem de grandeza);
-  (B) taxa média dos contratos contra o custo de oportunidade de cada cenário. DESCRITIVO.
+  (B) taxa média dos contratos contra o custo de oportunidade de cada cenário. Análise descritiva.
 
 Insumos: `data/processed/t12_subsidio_agregado.csv` e `t12b_boletim_oficial.csv` (gerados por `src/fiscal_cost.py`).
 Uso: python -m src.t12_figures
@@ -75,7 +75,7 @@ def main() -> int:
     for ax in axes:
         ax.set_xlabel("")
     fig.suptitle("Custo fiscal do crédito do BNDES por ano de contratação, 2002–2023", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.995)
-    fig.text(0.01, 0.95, "DESCRITIVO. Subsídio = valor presente, na contratação, de (custo de oportunidade − taxa do contrato) × saldo devedor. "
+    fig.text(0.01, 0.95, "Análise descritiva. Subsídio = valor presente, na contratação, de (custo de oportunidade − taxa do contrato) × saldo devedor. "
              "Empresas; reembolsável; TJLP, TJ462, taxa fixa, TLP, Selic e IPCA; taxa = indexador + juros.\nSubsídio positivo = o Tesouro capta mais caro do que o "
              "contrato cobra. Faixas numeradas = eras; triângulos = anos de queda do PIB anual (IBGE).\n" + legenda_eras(eras), fontsize=8.2, color=TINTA2, va="top")
     fig.text(0.01, 0.012, "Fonte: BNDES (operações não automáticas e indiretas automáticas), BCB (Selic, TJLP, TLP, Focus), Tesouro (DPMFi, NTN-B), IBGE (IPCA).\n"

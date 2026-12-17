@@ -73,6 +73,7 @@ O usuário da análise é quem formula a política: Tesouro, BNDES, Ministério 
 ::: notes
 Por que a pergunta importa agora. Em 2008–2009: crise global, PIB em queda, o Tesouro passa a emprestar ao BNDES e começa o PSI, com juros fixos abaixo do mercado.
 Em 2024–2026: a Nova Indústria Brasil atingiu {{< var contexto.nib_meta >}} em dezembro de 2025 e ganhou mais {{< var contexto.nib_reforco >}}; o BNDES bateu recorde em 2025, com {{< var contexto.recorde_2025 >}} desembolsados ({{< var contexto.recorde_alta >}}); o Plano Brasil Soberano, criado como resposta às tarifas dos Estados Unidos, abriu {{< var contexto.soberano >}} abaixo do mercado em setembro de 2026. Ao mesmo tempo, a Selic está em {{< var contexto.selic >}} e o PIB caiu {{< var contexto.pib_3t >}} no 3º trimestre.
+A linha da Selic: {{< var contexto.selic_2008 >}} em 2008, {{< var contexto.selic_2009 >}} em 2009 e {{< var contexto.selic_atual >}} em 2026 (jan–out). Se perguntarem: o que se repete de 2009 é economia fraca com BNDES em expansão e linhas abaixo do mercado; os juros hoje estão mais altos que em 2009, o que torna cada real de crédito subsidiado mais caro para o Tesouro.
 Cuidado ao falar: 2024–2026 está fora dos dados e não entra em nenhum modelo. Os valores são em reais correntes, de fontes oficiais e de imprensa, e não se comparam com a nossa série (R$ de 2024, só crédito elegível).
 Frase: "o que os dados de 2002 a 2023 mostram serve para a decisão que está sendo tomada de novo".
 :::
@@ -83,7 +84,7 @@ Frase: "o que os dados de 2002 a 2023 mostram serve para a decisão que está se
 
 ::: cartoes
 ::: cartao
-[Descritivo]{.tag}
+[Análise descritiva]{.tag}
 **Para onde vai, quando vai e quanto custa o crédito?**
 [Distribuição por estado e região, reação ao ciclo, subsídio contrato a contrato em três cenários.]{.d}
 :::
@@ -93,12 +94,12 @@ Frase: "o que os dados de 2002 a 2023 mostram serve para a decisão que está se
 [Painel com efeitos fixos, 9 medidas, regras escritas antes de rodar.]{.d}
 :::
 ::: cartao
-[Preditivo]{.tag}
+[Análise preditiva]{.tag}
 **Saber o crédito melhora a previsão do crescimento?**
 [Modelos treinados até 2016 e testados em 2017–2023.]{.d}
 :::
 ::: {.cartao .custo}
-[Prescritivo]{.tag}
+[Análise prescritiva]{.tag}
 **Como distribuir o mesmo crédito com menos custo?**
 [Programação linear com piso de crédito por habitante.]{.d}
 :::
@@ -153,7 +154,7 @@ Se perguntarem "mas há estudos que acham efeito": há, em empresas pequenas. As
 [Crédito e subsídio por habitante em cada estado, e o subsídio por porte da empresa e forma de apoio.]{.d}
 :::
 ::: {.cartao .custo}
-**Prescritivo sem efeito inventado**
+**Análise prescritiva sem efeito inventado**
 [Uma regra de alocação que reduz o custo sem supor que o crédito gere emprego, porque esse efeito não apareceu.]{.d}
 :::
 :::
@@ -261,9 +262,9 @@ Frase: "ser anticíclico foi uma escolha de política em 2009, não uma regra". 
 |---|---|---|---|---|
 | Painel com efeitos fixos (PanelOLS, do linearmodels), bootstrap e Holm | O crédito anda junto com emprego, PIB e salário? | Compara cada estado com ele mesmo, ano a ano, e sobe a régua porque são {{< var holm.testes >}} testes | Emprego {{< var h1.efeito >}} (de {{< var h1.ic >}}); nenhuma medida passa em Holm | Associação |
 | Estudo de evento: TJLP → TLP (2018) e fim do PSI (2015) | Uma mudança de regra mexeu no crédito dos estados mais expostos? | Compara estados mais e menos expostos, antes e depois da mudança | Sem primeiro estágio: TLP {{< var tlp.primeiro_estagio >}} (p {{< var tlp.p >}}); PSI no sentido contrário | Tentativa causal, sem leitura causal |
-| Previsão fora do tempo: média do estado, linear sem e com BNDES, LightGBM | Saber o crédito melhora a previsão do crescimento? | Treina até 2016 e mede o erro em 2017–2023; o LightGBM é gradient boosting, da mesma família do XGBoost | Emprego: nada ({{< var prev.emp_mae >}}); PIB: {{< var prev.pib_mae_pct >}} menos erro, e a média do estado ainda ganha | Preditivo |
-| Custo contrato a contrato, em três cenários de juros | Quanto o Tesouro deixou de ganhar? | Para cada contrato, (custo do Tesouro − taxa cobrada) × saldo devedor, mês a mês, a valor presente | {{< var custo.total >}} em 2011–2023 (DPMFi), {{< var custo.ate2017 >}} só até 2017 | Descritivo |
-| Programação linear (HiGHS) | Como distribuir o mesmo crédito com menos custo? | Escolhe quanto cada estado recebe para gastar o mínimo de subsídio, com piso por habitante | {{< var presc.piso_hab.economia >}} a menos de subsídio | Prescritivo |
+| Previsão fora do tempo: média do estado, linear sem e com BNDES, LightGBM | Saber o crédito melhora a previsão do crescimento? | Treina até 2016 e mede o erro em 2017–2023; o LightGBM é gradient boosting, da mesma família do XGBoost | Emprego: nada ({{< var prev.emp_mae >}}); PIB: {{< var prev.pib_mae_pct >}} menos erro, e a média do estado ainda ganha | Análise preditiva |
+| Custo contrato a contrato, em três cenários de juros | Quanto o Tesouro deixou de ganhar? | Para cada contrato, (custo do Tesouro − taxa cobrada) × saldo devedor, mês a mês, a valor presente | {{< var custo.total >}} em 2011–2023 (DPMFi), {{< var custo.ate2017 >}} só até 2017 | Análise descritiva |
+| Programação linear (HiGHS) | Como distribuir o mesmo crédito com menos custo? | Escolhe quanto cada estado recebe para gastar o mínimo de subsídio, com piso por habitante | {{< var presc.piso_hab.economia >}} a menos de subsídio | Análise prescritiva |
 
 ::: notes
 Uma linha por modelo, do mais simples ao mais aplicado.
@@ -271,7 +272,7 @@ Painel: "efeito fixo" quer dizer comparar o estado com ele mesmo; o bootstrap me
 Estudo de evento: é a tentativa de ler causa. Só funciona se a mudança de regra mexer no crédito dos mais expostos (o "primeiro estágio"). Não mexeu, nem na TLP nem no fim do PSI.
 Previsão: o LightGBM é um conjunto de árvores de decisão, a mesma família do XGBoost. Errou mais que o modelo linear no teste.
 Custo: a única conta que não depende de modelo estatístico; depende das premissas de juros, que mostramos em três cenários.
-Prescritivo: programação linear resolvida com o HiGHS, um otimizador de código aberto.
+Análise prescritiva: programação linear resolvida com o HiGHS, um otimizador de código aberto.
 :::
 
 ## {{< var fig.coeficientes.titulo >}} {.figura}
@@ -328,7 +329,7 @@ Cada ponto é um estado. {{< var ciclo.fronteira.ambos >}} foram caros e crescer
 
 ## {{< var fig.desempenho.titulo >}} {.figura}
 
-[5 · Preditivo]{.bloco}
+[5 · Análise preditiva]{.bloco}
 
 ![](figuras/slide_desempenho.png){fig-alt="Erro médio de previsão por modelo para emprego, PIB real e PIB em volume."}
 
@@ -342,7 +343,7 @@ O LightGBM erra mais no teste, o que é compatível com sobreajuste. A média hi
 
 ## {{< var fig.prescritivo.titulo >}} {.figura}
 
-[6 · Prescritivo]{.bloco}
+[6 · Análise prescritiva]{.bloco}
 
 ![](figuras/slide_prescritivo.png){fig-alt="Fatia de cada região em três políticas e o subsídio total de cada uma."}
 
@@ -367,7 +368,7 @@ Sem internet: abrir painel.html direto no navegador.
 
 ## Como o BNDES decide hoje × critério proposto {.decide}
 
-[6 · Prescritivo]{.bloco}
+[6 · Análise prescritiva]{.bloco}
 
 :::: duas
 ::: coluna

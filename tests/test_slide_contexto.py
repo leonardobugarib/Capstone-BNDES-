@@ -39,3 +39,11 @@ def test_slide_por_que_agora_sem_eleicao_nem_governo():
 
 def test_figura_gerada():
     assert (ROOT / "site" / "figuras" / "slide_contexto.png").exists()
+
+
+def test_selic_anual():
+    from src.slide_contexto import selic_anual
+    s = selic_anual()
+    assert s.index.min() == 2002 and s.index.max() >= 2026
+    assert (s.loc[:s.index.max() - 1, "meses"] == 12).all()
+    assert 9 < s.loc[2009, "selic"] < 11 and 2 < s.loc[2020, "selic"] < 3.5  # ordem de grandeza conhecida

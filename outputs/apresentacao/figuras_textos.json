@@ -1,57 +1,57 @@
 {
  "anticiclico": {
   "fonte": "BNDES (desembolsos por UF, base mensal), IBGE (PIB em volume, IPCA), RAIS/MTE. Cálculo do projeto.",
-  "legenda": "Esquerda: Brasil, variação anual do desembolso real e do PIB em volume. Direita: painel UF × ano com efeitos fixos de UF e ano, intervalo de 95% por bootstrap de UF. DESCRITIVO (função de reação, não causa).",
+  "legenda": "Esquerda: Brasil, variação anual do desembolso real e do PIB em volume. Direita: painel UF × ano com efeitos fixos de UF e ano, intervalo de 95% por bootstrap de UF. Análise descritiva (função de reação, não causa).",
   "titulo": "O BNDES não é um seguro automático: foi em 2009, não em 2015–16, e não reage à economia de cada estado"
  },
  "coeficientes": {
   "fonte": "Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano; hipóteses registradas antes de rodar.",
-  "legenda": "Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para 18 testes; PIB em volume tem sinal fraco que não passa nela. ASSOCIAÇÃO, não causa.",
+  "legenda": "Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para 18 testes; PIB em volume tem sinal fraco que não passa nela. Associação, não causa.",
   "titulo": "Nenhuma das 9 medidas passa na régua: o crédito não aparece associado a emprego, PIB ou salário"
  },
  "contexto": {
-  "fonte": "Linha do tempo do projeto (BNDES, TCU, leis federais, CODACE/FGV, IBGE); 2024–2026: Agência Gov, BNDES, Copom/BCB e imprensa. A fonte de cada marco está em research/contexto_2002_2023.csv e research/contexto_2024_2026.csv.",
-  "legenda": "Linha do tempo em três faixas. Fundo cinza: as sete eras do período dos dados (2002–2023). À direita, 2024–2026, fora do período dos dados: serve de contexto e não entra nos modelos. Valores de 2024–2026 em R$ correntes, de fontes oficiais e de imprensa, a conferir no Relatório Anual 2025 do BNDES. Recessão no ano: algum trimestre em recessão (CODACE/FGV). DESCRITIVO: coincidência de datas não é causa.",
+  "fonte": "Linha do tempo do projeto (BNDES, TCU, leis federais, CODACE/FGV, IBGE); Selic: BCB (série 4390); 2024–2026: Agência Gov, BNDES, Copom/BCB e imprensa. A fonte de cada marco está em research/contexto_2002_2023.csv e research/contexto_2024_2026.csv.",
+  "legenda": "Linha do tempo em três faixas. Fundo cinza: as sete eras do período dos dados (2002–2023). À direita, 2024–2026, fora do período dos dados: serve de contexto e não entra nos modelos. Valores de 2024–2026 em R$ correntes, de fontes oficiais e de imprensa, a conferir no Relatório Anual 2025 do BNDES. Selic do ano: taxa mensal do BCB acumulada no ano; 2026 (ponto vazio) vai de janeiro a outubro, anualizada; o ponto em âmbar de dez/2026 é a meta definida pelo Copom. Recessão no ano: algum trimestre em recessão (CODACE/FGV). Análise descritiva: coincidência de datas não é causa.",
   "titulo": "Juros altos, economia fraca e BNDES em expansão: a combinação de 2009 está de volta"
  },
  "custo_fases": {
   "fonte": "BNDES (operações contratadas), Tesouro (DPMFi), BCB (TJLP, TLP, Focus); cálculo contrato a contrato.",
-  "legenda": "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida). Spread = margem pelo risco e pelo trabalho do banco. DESCRITIVO.",
+  "legenda": "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida). Spread = margem pelo risco e pelo trabalho do banco. Análise descritiva.",
   "titulo": "Subsídio estimado de R$ 113 bi em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro"
  },
  "desempenho": {
   "fonte": "Painel UF × ano (BNDES, RAIS, IBGE). Modelos: média do estado; linear sem e com BNDES; LightGBM com BNDES.",
-  "legenda": "Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. PREDITIVO, não causal.",
+  "legenda": "Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. Análise preditiva, não causal.",
   "titulo": "Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)"
  },
  "eras": {
   "fonte": "BNDES (desembolsos mensais), IPCA. Eras: linha do tempo do projeto, com fontes primárias.",
-  "legenda": "Desembolso de crédito elegível por ano, Brasil, R$ bi de 2024. Média 2002–2006: R$ 83 bi; pico (2013): R$ 319 bi; média 2017–2023: R$ 84 bi. Faixas: eras de política, da linha do tempo do projeto. DESCRITIVO.",
+  "legenda": "Desembolso de crédito elegível por ano, Brasil, R$ bi de 2024. Média 2002–2006: R$ 83 bi; pico (2013): R$ 319 bi; média 2017–2023: R$ 84 bi. Faixas: eras de política, da linha do tempo do projeto. Análise descritiva.",
   "titulo": "O crédito do BNDES multiplicou por 3,8 até 2013 e voltou ao nível do início dos anos 2000"
  },
  "fronteira": {
   "fonte": "BNDES (operações e desembolsos), Tesouro (DPMFi), RAIS/MTE, IBGE (PIB, IPCA). Cálculo do projeto.",
-  "legenda": "Subsídio por R$ 1 mil emprestado (DPMFi) e crescimento médio anual, 2011–2023. Linhas tracejadas: mediana das 27 UFs. DESCRITIVO, não causa: custo e crescimento não andam juntos (correlação de postos 0,13 no emprego, 0,10 no PIB).",
+  "legenda": "Subsídio por R$ 1 mil emprestado (DPMFi) e crescimento médio anual, 2011–2023. Linhas tracejadas: mediana das 27 UFs. Análise descritiva, não causa: custo e crescimento não andam juntos (correlação de postos 0,13 no emprego, 0,10 no PIB).",
   "titulo": "PE, DF, ES e RS foram caros e cresceram pouco: é onde o subsídio merece explicação"
  },
  "mapa": {
   "fonte": "BNDES (desembolsos por UF, base mensal); IBGE (Projeções da População 2024; malha estadual).",
-  "legenda": "Desembolso do BNDES por habitante, 2011–2023, R$ de 2024. DESCRITIVO.",
+  "legenda": "Desembolso do BNDES por habitante, 2011–2023, R$ de 2024. Análise descritiva.",
   "titulo": "Sul e Centro-Oeste recebem cerca de 3 vezes mais crédito por habitante que o Nordeste"
  },
  "prescritivo": {
   "fonte": "BNDES (desembolsos por UF), IBGE (população), cálculo do projeto. Programação linear (scipy/HiGHS).",
-  "legenda": "Fatia de cada região no crédito do BNDES, 2011–2023: hoje, se seguisse a população e na alocação de menor custo fiscal com piso de 70% da média por habitante. PRESCRITIVO; taxas de subsídio fixas, absorção ±50%.",
+  "legenda": "Fatia de cada região no crédito do BNDES, 2011–2023: hoje, se seguisse a população e na alocação de menor custo fiscal com piso de 70% da média por habitante. Análise prescritiva; taxas de subsídio fixas, absorção ±50%.",
   "titulo": "Garantir um piso de crédito por habitante a todo estado custaria R$ 6 bi a menos em subsídio"
  },
  "regioes": {
   "fonte": "BNDES (desembolsos por UF, base mensal); IBGE (Projeções da População 2024).",
-  "legenda": "Fatia de cada região na população e no crédito do BNDES, 2011–2023. A região é a única variável que passa na correção de Holm no teste de para onde vai o dinheiro. DESCRITIVO.",
+  "legenda": "Fatia de cada região na população e no crédito do BNDES, 2011–2023. A região é a única variável que passa na correção de Holm no teste de para onde vai o dinheiro. Análise descritiva.",
   "titulo": "O Sul tem 14% da população e recebe 24% do crédito; o Nordeste, 27% e 15%"
  },
  "subsidio_porte": {
   "fonte": "BNDES (operações não automáticas e indiretas automáticas), Tesouro (DPMFi), IPCA. Cálculo do projeto, contrato a contrato.",
-  "legenda": "Parte de cada grupo no crédito e no subsídio estimado (cenário DPMFi, empresas), 2011–2017. As MPME atendidas por bancos, onde a literatura acha efeito, ficaram com 25% do subsídio. Desde 2018 todos os grupos pagam acima do custo do Tesouro. DESCRITIVO; a leitura da literatura resume outros estudos.",
+  "legenda": "Parte de cada grupo no crédito e no subsídio estimado (cenário DPMFi, empresas), 2011–2017. As MPME atendidas por bancos, onde a literatura acha efeito, ficaram com 25% do subsídio. Desde 2018 todos os grupos pagam acima do custo do Tesouro. Análise descritiva; a leitura da literatura resume outros estudos.",
   "titulo": "44% do subsídio de 2011–2017 foi para grandes empresas em operações diretas, onde a literatura não acha efeito"
  }
 }

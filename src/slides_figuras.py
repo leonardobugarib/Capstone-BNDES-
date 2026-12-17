@@ -106,7 +106,7 @@ def fig_mapa(p: pd.DataFrame) -> None:
         fig.text(0.985, y, rs(x["pc"]), fontsize=13, fontweight="semibold", va="center", ha="right", color=COR["tinta"])
         fig.add_artist(plt.Line2D([0.72, 0.985], [y - 0.05, y - 0.05], color=COR["linha"], lw=0.8, transform=fig.transFigure))
     registra_texto("mapa", f"{top2[0]} e {top2[1]} recebem cerca de {vezes:.0f} vezes mais crédito por habitante que o {ult}",
-                   f"Desembolso do BNDES por habitante, {PERIODO[0]}–{PERIODO[1]}, R$ de 2024. DESCRITIVO.",
+                   f"Desembolso do BNDES por habitante, {PERIODO[0]}–{PERIODO[1]}, R$ de 2024. Análise descritiva.",
                    "BNDES (desembolsos por UF, base mensal); IBGE (Projeções da População 2024; malha estadual).")
     salva(fig, "slide_mapa.png")
 
@@ -138,7 +138,7 @@ def fig_eras(p: pd.DataFrame) -> None:
     eixo_limpo(ax)
     registra_texto("eras", f"O crédito do BNDES multiplicou por {br(a.max() / base, 1)} até {pico} e voltou ao nível do início dos anos 2000",
                    f"Desembolso de crédito elegível por ano, Brasil, R$ bi de 2024. Média 2002–2006: {bi(base)}; pico ({pico}): {bi(a.max())}; "
-                   f"média 2017–2023: {bi(depois)}. Faixas: eras de política, da linha do tempo do projeto. DESCRITIVO.".replace("R\\$", "R$"),
+                   f"média 2017–2023: {bi(depois)}. Faixas: eras de política, da linha do tempo do projeto. Análise descritiva.".replace("R\\$", "R$"),
                    "BNDES (desembolsos mensais), IPCA. Eras: linha do tempo do projeto, com fontes primárias.")
     salva(fig, "slide_eras.png")
 
@@ -172,7 +172,7 @@ def fig_coeficientes() -> None:
               else f"{n_passa} de 9 medidas passam na régua de Holm")
     registra_texto("coeficientes", titulo,
                    f"Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para {len(f)} testes"
-                   + (f"; {', '.join(sinal)} tem sinal fraco que não passa nela" if sinal else "") + ". ASSOCIAÇÃO, não causa.",
+                   + (f"; {', '.join(sinal)} tem sinal fraco que não passa nela" if sinal else "") + ". Associação, não causa.",
                    "Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano; hipóteses registradas antes de rodar.")
     salva(fig, "slide_coeficientes.png")
 
@@ -205,7 +205,7 @@ def fig_custo_fases() -> None:
     ax.legend(loc="upper right")
     registra_texto("custo_fases", f"Subsídio estimado de {bi(com[0])} em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro",
                    "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida). "
-                   "Spread = margem pelo risco e pelo trabalho do banco. DESCRITIVO.",
+                   "Spread = margem pelo risco e pelo trabalho do banco. Análise descritiva.",
                    "BNDES (operações contratadas), Tesouro (DPMFi), BCB (TJLP, TLP, Focus); cálculo contrato a contrato.")
     salva(fig, "slide_custo_fases.png")
 
@@ -233,7 +233,7 @@ def fig_desempenho() -> None:
     ax.legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.02))
     registra_texto("desempenho", f"Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo {br(max(ganho, 0))}% menos erro)",
                    "Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. "
-                   "PREDITIVO, não causal.",
+                   "Análise preditiva, não causal.",
                    "Painel UF × ano (BNDES, RAIS, IBGE). Modelos: média do estado; linear sem e com BNDES; LightGBM com BNDES.")
     salva(fig, "slide_desempenho.png")
 
@@ -264,7 +264,7 @@ def fig_regioes(p: pd.DataFrame) -> None:
     registra_texto("regioes", f"O {mais} tem {br(r.loc[mais, 'fatia_pop'])}% da população e recebe {br(r.loc[mais, 'fatia_cred'])}% do crédito; "
                    f"o {menos}, {br(r.loc[menos, 'fatia_pop'])}% e {br(r.loc[menos, 'fatia_cred'])}%",
                    f"Fatia de cada região na população e no crédito do BNDES, {PERIODO[0]}–{PERIODO[1]}. A região é a única variável que passa "
-                   "na correção de Holm no teste de para onde vai o dinheiro. DESCRITIVO.",
+                   "na correção de Holm no teste de para onde vai o dinheiro. Análise descritiva.",
                    "BNDES (desembolsos por UF, base mensal); IBGE (Projeções da População 2024).")
     salva(fig, "slide_regioes.png")
 

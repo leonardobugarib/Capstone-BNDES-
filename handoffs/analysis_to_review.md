@@ -2,6 +2,29 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-17 · Selic anual na linha do tempo e rótulos de análise sem caixa alta
+**IDs das tarefas:** T-14/T-15 (deck, relatório e site)
+**Pedido ao revisor:** ver se a frase nova do relatório sobre 2008–2009 × 2026 (Selic) está correta e equilibrada.
+
+**O que foi feito**
+1. **Selic do ano na faixa de economia** da figura "Por que agora" (`src/slide_contexto.py`, `selic_anual()`): taxa mensal do BCB (SGS 4390, `data/raw/bcb_selic_mensal_2026-11-07.json`) acumulada nos meses completos; o mês do download fica fora; 2026 = janeiro a outubro, anualizada (ponto vazio). A meta do Copom de dez/2026 (13,75%) fica na mesma escala, em âmbar. Valores marcados: máximo (2003, 23,3%), 2009 (9,9%) e mínimo (2020, 2,8%). Os rótulos de texto "Crise global", "Recessão 2014–2016" e "Pandemia" saíram da figura (`figura = 0` no CSV), porque repetiam o nome das eras; o PIB do 3º tri/2026 desceu para a linha de baixo.
+2. **Bloco `contexto`** ganhou `selic_2008`, `selic_2009`, `selic_2025`, `selic_atual` e o período. O relatório e as notas do slide dizem o que se repete de 2009 (economia fraca, BNDES em expansão, linhas abaixo do mercado) e o que não se repete (os juros hoje estão mais altos).
+3. **Rótulos sem caixa alta** em tudo o que é público: "DESCRITIVO" → "Análise descritiva", "PREDITIVO" → "Análise preditiva", "PRESCRITIVO" → "Análise prescritiva", "ASSOCIAÇÃO" → "Associação", "CAUSAL" → "Leitura causal". Mudou nos `.qmd`, nas linhas de código que escrevem legendas, tabelas e o painel (`site_numeros`, `slides_figuras`, `slide_contexto`, `t33_painel`, `t36`, `t37`, `t38`, `prescritivo`, `t12_figures`, `analysis`) e nas duas figuras com texto embutido (`t10_estudo_evento.png`, `t12_subsidio_ano.png`). Selos de bloco, etiquetas dos cartões e cabeçalhos de tabela deixaram de ser maiúsculos no CSS do deck e do site. Os `.md` internos em `outputs/tables/` mantêm o rótulo antigo.
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| Números mudaram? | Não: tabelas de t33, t35, t36, t37 e t38 regeradas idênticas (na t38 só mudava a data de geração; o arquivo foi restaurado) |
+| Rótulos em maiúsculas | nenhum nos `.qmd`, `_gerado`, `_variables.yml`, painel, `figuras_textos.json` e páginas renderizadas; teste novo `test_rotulos_de_analise_sem_caixa_alta` |
+| Selic | teste `test_selic_anual` (12 meses nos anos fechados; 2009 entre 9% e 11%; 2020 entre 2% e 3,5%) |
+| Tela | Edge sem interface a 1280 × 720: slides 3, 4, 12 e 20 sem corte |
+| Testes | 73 passam |
+
+**Premissas, falhas e perguntas**
+- Selic do ano = taxa acumulada no ano (efetiva), não a meta. A meta só aparece no ponto de dez/2026.
+- **O título contrasta com os dados de juros:** a Selic de 2009 (9,9%) foi mais baixa que a de 2026 (14,2%). Em 2008 foi 12,5%. O título pedido ("Juros altos, economia fraca e BNDES em expansão: a combinação de 2009 está de volta") foi mantido; o Leonardo decide se troca.
+
+---
 ## 2026-12-16 (8) · "Por que agora" (linha do tempo 2002–2026), "Como o BNDES decide hoje × critério proposto", sexta diretriz
 **Data:** 2026-12-16
 **IDs das tarefas:** T-14/T-15 (deck, relatório e site)

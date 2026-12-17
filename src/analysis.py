@@ -247,7 +247,7 @@ def figura_evento(es: pd.DataFrame) -> None:
         ax.set_xticks([2010, 2014, 2018, 2022])
     axes[0].set_ylabel("Diferença em relação a 2017 (%)\npor +10 p.p. de dependência de TJLP")
     fig.suptitle("Estudo de evento: troca da TJLP pela TLP (2018)", x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.99)
-    fig.text(0.01, 0.905, "CAUSAL apenas sob tendências paralelas (ver teste em cada painel). Linha = coeficiente; faixa = intervalo de 95% "
+    fig.text(0.01, 0.905, "Leitura causal só sob tendências paralelas (ver teste em cada painel). Linha = coeficiente; faixa = intervalo de 95% "
              "(erros agrupados por UF). Tracejado = troca em 2018; cinza = quebra da RAIS.", fontsize=8.5, color=TINTA2)
     fig.text(0.01, 0.01, "Fonte: painel UF × ano (BNDES, RAIS, IBGE). Dependência de TJLP = % do contratado em 2015–2017 com custo TJLP.",
              fontsize=7.5, color=TINTA2)

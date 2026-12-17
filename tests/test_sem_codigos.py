@@ -30,3 +30,13 @@ def test_nenhum_codigo_interno_no_que_e_publico():
 def test_percurso_explica_o_registro():
     txt = (SITE / "percurso.qmd").read_text(encoding="utf-8")
     assert "registro interno numerado" in txt and "DECISIONS.md" in txt
+
+
+def test_rotulos_de_analise_sem_caixa_alta():
+    """'Análise descritiva', não 'DESCRITIVO': o rótulo em maiúsculas parecia um grito no site e no deck."""
+    caixa_alta = re.compile(r"\b(DESCRITIV[OA]S?|PREDITIV[OA]S?|PRESCRITIV[OA]S?|ASSOCIAÇÃO|CAUSAL)\b")
+    achados = [f"{a.relative_to(ROOT)}:{n}" for a in _publicos() + [SITE / "percurso.qmd"]
+               for n, linha in enumerate(a.read_text(encoding="utf-8").splitlines(), 1) if caixa_alta.search(linha)]
+    assert not achados, achados[:20]
+    css = (SITE / "tema" / "tema.scss").read_text(encoding="utf-8") + (SITE / "tema" / "site.scss").read_text(encoding="utf-8")
+    assert "uppercase" not in css

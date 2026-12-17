@@ -1,4 +1,4 @@
-"""T-36: fronteira de eficiência por UF (Opção B). DESCRITIVO.
+"""T-36: fronteira de eficiência por UF (Opção B). Análise descritiva.
 
 Pergunta: em cada estado, quanto o subsídio custou por R$ 1 mil emprestado e quanto a economia
 do estado cresceu em 2011–2023? Pôr as duas coisas no mesmo gráfico mostra quem foi "caro e
@@ -209,7 +209,7 @@ def figura(d: pd.DataFrame, r: dict):
               if ambos else "Nenhum estado foi caro e cresceu pouco no emprego e no PIB ao mesmo tempo")
     registra_texto("fronteira", titulo,
                    f"Subsídio por R$ 1 mil emprestado (DPMFi) e crescimento médio anual, {PERIODO[0]}–{PERIODO[1]}. Linhas tracejadas: mediana "
-                   f"das 27 UFs. DESCRITIVO, não causa: custo e crescimento não andam juntos (correlação de postos {br(r['rho_emprego'], 2)} "
+                   f"das 27 UFs. Análise descritiva, não causa: custo e crescimento não andam juntos (correlação de postos {br(r['rho_emprego'], 2)} "
                    f"no emprego, {br(r['rho_pib'], 2)} no PIB).",
                    "BNDES (operações e desembolsos), Tesouro (DPMFi), RAIS/MTE, IBGE (PIB, IPCA). Cálculo do projeto.")
     return salva(fig, OUT / "slide_fronteira.png")

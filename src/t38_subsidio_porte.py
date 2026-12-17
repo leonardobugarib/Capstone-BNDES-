@@ -1,4 +1,4 @@
-"""T-38: para quem foi o subsídio? Por porte da empresa e por forma de apoio. DESCRITIVO.
+"""T-38: para quem foi o subsídio? Por porte da empresa e por forma de apoio. Análise descritiva.
 
 Por que existe: a literatura acha efeito do BNDES em micro, pequenas e médias empresas (MPME)
 atendidas pelos bancos repassadores (operação indireta) e efeito nulo em grandes empresas,
@@ -288,7 +288,7 @@ def figura(t: pd.DataFrame, r: dict):
                    "onde a literatura não acha efeito",
                    f"Parte de cada grupo no crédito e no subsídio estimado (cenário DPMFi, empresas), 2011–2017. As MPME atendidas por bancos, onde a "
                    f"literatura acha efeito, ficaram com {br(pos['subsidio_pct'], 0)}% do subsídio. Desde 2018 todos os grupos pagam acima do custo do "
-                   "Tesouro. DESCRITIVO; a leitura da literatura resume outros estudos.",
+                   "Tesouro. Análise descritiva; a leitura da literatura resume outros estudos.",
                    "BNDES (operações não automáticas e indiretas automáticas), Tesouro (DPMFi), IPCA. Cálculo do projeto, contrato a contrato.")
     return salva(fig, OUT / "slide_subsidio_porte.png")
 

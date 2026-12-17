@@ -25,22 +25,22 @@ python -m src.rates                # tabela mensal de juros
 python -m src.merge_bases
 python -m src.build_panel
 python -m src.descriptive_figures
-# 4. Modelos (ASSOCIAÇÃO)
+# 4. Modelos (associação)
 python -m src.analysis             # emprego formal e PIB real, estudo de evento
 python -m src.timeline             # eras da linha do tempo
 python -m src.hypotheses           # hipóteses alternativas, salário e PSI, Holm com 18 testes
 python -m src.t25_figures
 python -m src.rais_municipio       # RAIS por município (~25 min)
 python -m src.robustness           # robustez (~20 min)
-# 5. Custo fiscal (DESCRITIVO)
+# 5. Custo fiscal (análise descritiva)
 python -m src.fiscal_cost --refazer  # subsídio contrato a contrato + calibração
 python -m src.t12_figures
 python -m src.mapa_uf              # mapas por estado
-# 6. Previsão (PREDITIVO)
+# 6. Previsão (análise preditiva)
 python -m src.t32_predicao         # o BNDES melhora a previsão?
 # 7. Painel, site e apresentação
 python -m src.t33_painel           # site/painel.html
-python -m src.prescritivo          # alocação de menor custo (PRESCRITIVO)
+python -m src.prescritivo          # alocação de menor custo (análise prescritiva)
 python -m src.t36_fronteira        # fronteira de eficiência por estado
 python -m src.t37_anticiclico      # o BNDES reage à economia do estado?
 python -m src.t38_subsidio_porte --refazer  # subsídio por porte e forma de apoio

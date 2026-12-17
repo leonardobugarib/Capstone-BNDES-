@@ -296,7 +296,7 @@ def figura(uf: pd.DataFrame, reg: pd.DataFrame, resumo: pd.DataFrame) -> Path:
     ax2.spines["left"].set_visible(False)
     registra_texto("prescritivo", f"Garantir um piso de crédito por habitante a todo estado custaria R$ {br(eco)} bi a menos em subsídio",
                    f"Fatia de cada região no crédito do BNDES, {PERIODO[0]}–{PERIODO[1]}: hoje, se seguisse a população e na alocação de menor "
-                   f"custo fiscal com piso de {ALFA:.0%} da média por habitante. PRESCRITIVO; taxas de subsídio fixas, absorção ±{DELTA:.0%}.",
+                   f"custo fiscal com piso de {ALFA:.0%} da média por habitante. Análise prescritiva; taxas de subsídio fixas, absorção ±{DELTA:.0%}.",
                    "BNDES (desembolsos por UF), IBGE (população), cálculo do projeto. Programação linear (scipy/HiGHS).")
     return salva(fig, FIG / "slide_prescritivo.png")
 

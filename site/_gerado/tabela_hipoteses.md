@@ -11,4 +11,4 @@
 | Anos de crise | Emprego no ano de crise (a mais) | −0,46% | −1,15% a +0,22% | 0,165 | 1,000 |
 | Fim do PSI | Emprego após o fim do PSI, pela exposição à taxa fixa (proxy) | +0,45% | −0,36% a +1,26% | 0,245 | 1,000 |
 
-: Efeito acumulado = variação no mesmo ano e nos quatro seguintes para um desembolso de 1% do PIB do estado num ano (PSI: por +10 p.p. de exposição à taxa fixa). Um intervalo que inclui o zero quer dizer que o resultado não se distingue de zero, e não que o efeito seja zero. Todos são ASSOCIAÇÃO. {.striped}
+: Efeito acumulado = variação no mesmo ano e nos quatro seguintes para um desembolso de 1% do PIB do estado num ano (PSI: por +10 p.p. de exposição à taxa fixa). Um intervalo que inclui o zero quer dizer que o resultado não se distingue de zero, e não que o efeito seja zero. Todos são associação, não causa. {.striped}
