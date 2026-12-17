@@ -19,6 +19,9 @@ Cada termo tem uma explicação curta e, quando ajuda, um exemplo. Os termos est
 **CNAE (Classificação Nacional de Atividades Econômicas)**
 : Código que diz o setor de cada empresa (indústria, agropecuária, serviços...). Serve para ligar o crédito do BNDES ao emprego do mesmo setor.
 
+**Copom (Comitê de Política Monetária)**
+: Grupo do Banco Central que define a Selic a cada 45 dias. Em 9/12/2026, manteve a Selic em 13,75% ao ano.
+
 **Dados abertos do BNDES**
 : Portal público com cada contrato do banco: valor, taxa, prazo, indexador, porte da empresa, estado e município. Base do custo fiscal e da distribuição.
 
@@ -42,11 +45,32 @@ Cada termo tem uma explicação curta e, quando ajuda, um exemplo. Os termos est
 
 ## Juros e política de crédito
 
+**Adicionalidade**
+: O crédito público é "adicional" quando a empresa não o teria conseguido de outra forma, ou só em condições piores. Se uma grande empresa listada em bolsa toma dinheiro do BNDES que conseguiria no mercado, o subsídio não muda o investimento; só transfere renda. É a primeira das quatro condições do critério proposto para o subsídio.
+
 **DPMFi (Dívida Pública Mobiliária Federal interna)**
 : A dívida do governo em títulos vendidos no Brasil. O **custo médio de emissão da DPMFi** é a régua principal do custo fiscal: quanto o Tesouro paga para captar o dinheiro que empresta ao BNDES.
 
+**FGE (Fundo de Garantia à Exportação)**
+: Fundo da União que cobre o calote em financiamentos à exportação, como os de serviços de engenharia. Quando um país não paga, o FGE indeniza o BNDES, e a perda fica com o Tesouro.
+
 **IPCA (Índice Nacional de Preços ao Consumidor Amplo)**
 : A inflação oficial. Todos os valores do projeto são corrigidos pelo IPCA para reais de 2024, para que R$ 1 de 2005 e R$ 1 de 2023 valham a mesma coisa.
+
+**LCD (Letra de Crédito do Desenvolvimento)**
+: Título criado pela Lei 14.937/2024 que bancos de desenvolvimento, como o BNDES, vendem a investidores para captar dinheiro. É uma fonte nova, ao lado do FAT e do Tesouro.
+
+**NIB (Nova Indústria Brasil)**
+: Política industrial lançada em 2024. Previa cerca de R$ 300 bi do BNDES até 2026; a meta foi atingida em dezembro de 2025 e ampliada em R$ 70 bi. Tem linhas abaixo do mercado. Fica fora do período dos dados (2002–2023).
+
+**Plano Brasil Soberano**
+: Linhas de crédito criadas a partir de meados de 2025 para empresas afetadas pelas tarifas dos Estados Unidos. A terceira etapa (setembro de 2026) tem R$ 22,6 bi, com juros abaixo do mercado. Fica fora do período dos dados.
+
+**Política de Dinamização Regional**
+: Regra do BNDES que dá condições melhores (por exemplo, uma participação maior do banco no projeto) a investimentos no Norte e no Nordeste. Mostra que o banco tem incentivo regional, mas não uma regra de quanto vai para cada região.
+
+**Políticas Operacionais**
+: O regulamento interno do BNDES que diz o que pode e o que não pode ser financiado, para que porte de empresa e em que condições (prazo, spread, participação). É o segundo dos três filtros que decidem para onde vai o crédito.
 
 **NTN-B (Nota do Tesouro Nacional, série B)**
 : Título público que paga inflação mais uma taxa fixa. A NTN-B de 5 anos é um dos três cenários de custo de captação.

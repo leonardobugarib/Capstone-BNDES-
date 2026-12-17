@@ -397,6 +397,8 @@ def main() -> int:
     v["ciclo"] = ciclo_vars()
     v["prev"] = previsao_vars()
     v["porte"] = porte_vars()
+    from src.slide_contexto import valores as contexto_vars
+    v["contexto"] = contexto_vars()  # 2024–2026, fora dos dados: research/contexto_2024_2026.csv
     v["fig"] = figuras_textos()
     cab = ["# Gerado por src/site_numeros.py. Não edite à mão: rode o script de novo.", ""]
     (SITE / "_variables.yml").write_text("\n".join(cab + para_yaml(v)) + "\n", encoding="utf-8")

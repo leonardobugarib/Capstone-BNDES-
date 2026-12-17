@@ -2,6 +2,48 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-16 (8) · "Por que agora" (linha do tempo 2002–2026), "Como o BNDES decide hoje × critério proposto", sexta diretriz
+**Data:** 2026-12-16
+**IDs das tarefas:** T-14/T-15 (deck, relatório e site)
+**Insumos:** `research/criterios_e_contexto.md` e `research/contexto_macro.md` (eras aprovadas na D-022)
+**Pedido ao revisor:** (1) conferir os números de 2024–2026 na fonte primária (Relatório Anual 2025 do BNDES, Copom, Agência Gov), porque vários vêm de imprensa; (2) ver se a frase do TCU e o resumo do estudo da RCF (2026) estão fiéis às fontes; (3) ver se o critério proposto diz mais do que a evidência sustenta.
+
+**O que foi feito**
+1. **Dados da linha do tempo, com fonte em cada linha:** `research/contexto_2002_2023.csv` (10 marcos dentro do período dos dados) e `research/contexto_2024_2026.csv` (8 marcos fora dele: NIB, recorde de 2025, Plano Brasil Soberano e a 3ª etapa, Selic de dez/2026, PIB do 3º tri/2026, LCD). Os rótulos usam `{v1}`/`{v2}`: todo número sai das colunas `valor`/`unidade`. Colunas de desenho (`tipo`, `linha`, `alinha`, `figura`) explicadas no docstring.
+2. **`src/slide_contexto.py`** → `site/figuras/slide_contexto.png`: três faixas (economia; política e programas; o BNDES), as sete eras de `timeline.py` ao fundo, anos de recessão (CODACE) e de queda do PIB (IBGE) também de `timeline.py`, e 2024–2026 num painel à direita, em outra cor, marcado "fora dos dados". Título, legenda e fonte vão para `figuras_textos.json` (estilo da casa: título fora da imagem). `valores()` alimenta o bloco `contexto` do `_variables.yml` (via `site_numeros.py`).
+3. **Deck:** slide "Por que agora" logo depois do slide da pergunta (bloco 1), com o título pedido; slide "Como o BNDES decide hoje × critério proposto" no bloco 6, depois do painel e antes das diretrizes (três filtros, frase do TCU 494/2019 e os 44% do bloco porte, à esquerda; as três faixas, à direita); uma frase por era nas notas do slide das eras; **sexta diretriz também no deck** (título passou a "seis diretrizes"), para o deck e o relatório dizerem a mesma coisa. CSS novo `.decide` em `site/tema/tema.scss`.
+4. **Relatório:** capítulo "Contexto: 2002 a 2026" depois de "A pergunta" (figura, tabela das eras com links, 2024–2026 com links); seção "Como o crédito é alocado hoje e um critério proposto" antes das diretrizes (tabela dos filtros, TCU, estudo da RCF, tabela das três faixas com a evidência do projeto, limites); sexta diretriz; "cinco" → "seis" no resumo e na abertura das diretrizes.
+5. **Glossário:** Adicionalidade, Copom, FGE, LCD, NIB, Plano Brasil Soberano, Política de Dinamização Regional, Políticas Operacionais.
+6. Script registrado em `src/README.md`, no notebook de reprodução e na página "Dados e código". Deck autônomo refeito.
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| Códigos internos no site (D-0xx, T-xx, R-xx, H1–H8) | grep nos `.qmd`, `_variables.yml`, `_gerado`, painel e `figuras_textos.json`: nenhum fora da página do percurso; `test_sem_codigos.py` passa |
+| Eleição ou governo no slide "Por que agora" | teste novo (`test_slide_contexto.py`) procura eleição, governo, presidente, posse no título, nos rótulos e no slide: nada |
+| Números antigos mudaram? | Não: o `_variables.yml` só ganhou o bloco `contexto` e o texto da figura nova |
+| Slides novos cabem na tela | prints no Edge sem interface a 1280 × 720 dos slides 3 (por que agora), 20 (decide hoje × proposto) e 21 (seis diretrizes): nada cortado |
+| `quarto render site` | sem avisos; publicado no `gh-pages` |
+| Testes | 71 passam (novo: `test_slide_contexto.py`, 4 testes) |
+
+**Premissas adotadas**
+- Eixo anual: cada ano ocupa de ano − 0,5 a ano + 0,5, como nas outras figuras; um marco mensal cai na fração do ano.
+- Plano Brasil Soberano: a fonte diz "meados de 2025"; a figura usa ago/2025 (marcado como aproximado no CSV). FGI PEAC: posição anual (2020–2022).
+- Os valores de 2024–2026 estão em R$ correntes e não se comparam com a série do projeto (R$ de 2024, só crédito elegível); isso está na legenda, nas notas e no relatório.
+- O critério proposto não traz parâmetros numéricos (teto por R$ 1 mil, gatilho, prazo da faixa de crise), como pede a pergunta 3 de `criterios_e_contexto.md`.
+- O deck diz "programas do governo" no filtro 1 (texto pedido); a regra "nada sobre eleição ou governo" foi aplicada ao slide "Por que agora".
+
+**Falhas / o que não foi feito**
+- Nenhum número de 2024–2026 foi conferido na fonte primária nesta sessão: eles vêm da pesquisa de 16/12 (`criterios_e_contexto.md`), que tem fontes de imprensa.
+- A figura mostra a Selic só em 2026. O título compara com 2009, mas a figura não mostra a Selic de 2008–2009; a semelhança com 2009 aparece pela crise, pela queda do PIB, pelos empréstimos do Tesouro e pelo PSI.
+- A letra da figura nova fica pequena no slide (cerca de 11 px a 1280 × 720), como nas outras figuras de slide.
+
+**Perguntas para o Leonardo**
+1. O critério proposto (três faixas e quatro condições) vira uma decisão registrada, ou fica só como proposta no relatório e no deck?
+2. Quer a Selic anual de 2002–2026 na faixa de economia, para o "juros altos" do título aparecer também em 2009? (A série está em `data/processed/taxas_mensais.csv`.)
+3. A sexta diretriz entrou também no deck. Mantém, ou prefere o deck com cinco?
+
+---
 ## 2026-12-16 (5) · D-031 registrada e rodapé do deck removido
 
 **O que foi feito**

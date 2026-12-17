@@ -19,7 +19,7 @@ Os desembolsos do BNDES estão associados a mais emprego formal e mais PIB nos e
 - **Para quem.** Em 2011–2017, {{< var porte.gd_sub_pct >}} do subsídio foi para grandes empresas em operações diretas, o grupo em que a literatura não acha efeito; {{< var porte.pos_sub_pct >}} foi para micro, pequenas e médias atendidas por bancos, onde ela acha.
 - **Prescrição.** Com o mesmo volume de crédito, um piso por habitante para todo estado custaria {{< var presc.piso_hab.economia >}} a menos em subsídio do que a distribuição atual.
 
-Os resultados sobre emprego e PIB são associação. O BNDES empresta mais onde já há projetos, e nenhum modelo de painel elimina esse viés. Tentamos dois desenhos mais próximos de causa, e nenhum passou no teste mínimo (@sec-causal). As cinco diretrizes que saem do trabalho estão na @sec-diretrizes.
+Os resultados sobre emprego e PIB são associação. O BNDES empresta mais onde já há projetos, e nenhum modelo de painel elimina esse viés. Tentamos dois desenhos mais próximos de causa, e nenhum passou no teste mínimo (@sec-causal). As seis diretrizes que saem do trabalho estão na @sec-diretrizes.
 
 # A pergunta
 
@@ -33,6 +33,40 @@ O projeto testa essa justificativa com dados públicos e responde a quatro pergu
 4. **Como distribuir o mesmo crédito com menos custo fiscal?** Prescritivo.
 
 Não calculamos "custo por emprego gerado". Com efeito estimado em zero, a razão não tem sentido, e as duas medidas vêm de bases diferentes: o efeito usa o desembolso por estado, e o custo usa cada contrato.
+
+# Contexto: 2002 a 2026 {#sec-contexto}
+
+Os dados deste trabalho vão de 2002 a 2023. Para ler os números, ajuda saber o que acontecia na economia, nas políticas de crédito e no próprio BNDES. A linha do tempo é descritiva: coincidência de datas não prova que um marco causou uma mudança no crédito.
+
+![{{< var fig.contexto.titulo >}}](figuras/slide_contexto.png){fig-alt="Linha do tempo de 2002 a 2026 em três faixas: economia, política e programas, e o BNDES, com as sete eras ao fundo e 2024–2026 marcado como fora dos dados."}
+
+## As sete eras do período dos dados
+
+Os cortes são anuais: um marco no meio do ano põe o ano inteiro numa era. A recessão vem da datação do CODACE/FGV ([cronologia](https://portalibre.fgv.br/codace-cronologia)), e a queda do PIB anual, do IBGE.
+
+| Anos | Era | O que marca | Fontes |
+|---|---|---|---|
+| 2002–2007 | Antes da crise global | Infraestrutura e exportações; a partir de 2007, aportes em grandes grupos, a política de campeões nacionais (2007–2013) | [BNDES](https://web.bndes.gov.br/bib/jspui/bitstream/1408/1785/1/BNDES_um_banco_de_historia_e_do_futuro_A_P_BD.pdf.txt); [FASE](https://fase.org.br/wp-content/uploads/2017/03/brazil-case-study-PT.pdf) |
+| 2008–2010 | Crise e PSI inicial | Crise global; o Tesouro empresta ao BNDES e o PSI começa em 2009, com juros fixos abaixo do mercado | [Lei 11.805/2008](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11805.htm); [Lei 12.096/2009](https://www.planalto.gov.br/ccivil_03/_Ato2007-2010/2009/Lei/L12096compilado.htm) |
+| 2011–2014 | Continuidade e mudanças do PSI | PSI prorrogado; pico do desembolso em 2013; financiamento à exportação de serviços de engenharia, com países e condições definidos fora do banco | [BNDES](https://web.bndes.gov.br/bib/jspui/bitstream/1408/6942/2/RB%2044%20Os%20efeitos%20do%20BNDES%20PSI_P.pdf); [Aos Fatos](https://www.aosfatos.org/noticias/explicamos-financiamento-bndes-obras-paises-estrangeiros/) |
+| 2015–2017 | Recessão e reorientação | Recessão; fim do PSI em 31/12/2015; devoluções ao Tesouro a partir de 2016; lei da TLP em 2017 | [TCU](https://portal.tcu.gov.br/imprensa/noticias/tcu-aprovou-a-devolucao-de-r-100-bilhoes-do-bndes-ao-tesouro-nacional); [Lei 13.483/2017](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13483.htm) |
+| 2018–2019 | TLP e parceria privada | A TLP passa a valer nos contratos novos e acompanha o custo de mercado do Tesouro; as devoluções continuam | [Lei 13.483/2017](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13483.htm); [BNDES](https://www.bndes.gov.br/SiteBNDES/bndes/bndes_pt/Hotsites/Relatorio_Anual_2019/pdfs/BNDES_RI2019_FINAL_WEB_EN.pdf) |
+| 2020–2022 | Pandemia e garantias | Pandemia; suspensão de pagamentos e garantias (FGI PEAC) no lugar de parte do crédito direto | [BNDES](https://www.bndes.gov.br/wps/portal/site/home/financiamento/garantias/PEAC) |
+| 2023 | Nova estratégia | Nova gestão do banco; prioridades em indústria, infraestrutura e economia verde | [BNDES](https://www.bndes.gov.br/hotsites/Relatorio_Anual_2023/BNDES_RA2023.pdf) |
+
+: As eras da linha do tempo do projeto. DESCRITIVO. {.striped}
+
+## 2024 a 2026: fora dos dados
+
+Estes fatos ficam fora do período dos dados e não entram em nenhum modelo. Os valores estão em reais correntes e vêm de fontes oficiais e de imprensa; eles devem ser conferidos no Relatório Anual 2025 do BNDES quando ele sair. Não se comparam com a nossa série, que está em R$ de 2024 e só inclui o crédito elegível.
+
+- **Política industrial.** A Nova Indústria Brasil previa cerca de R$ 300 bi do BNDES até 2026. A meta de {{< var contexto.nib_meta >}} foi atingida em dezembro de 2025 e ampliada em {{< var contexto.nib_reforco >}} ([Agência Gov](https://agenciagov.ebc.com.br/noticias/202602/nova-industria-brasil-ganha-reforco-de-r-70-bilhoes-para-impulsionar-a-economia); [BNDES](https://www.bndes.gov.br/wps/portal/site/home/imprensa/noticias/conteudo/bndes-integra-plano-de-rs-300-bilhoes-do-governo-federal-para-neoindustrializacao)). Há linhas abaixo do mercado, como o Mais Inovação, a TR + 2%.
+- **Recorde de 2025.** O BNDES desembolsou {{< var contexto.recorde_2025 >}} em 2025 ({{< var contexto.recorde_alta >}} sobre 2024) ([Diário do Comércio](https://diariodocomercio.com.br/?p=566296)).
+- **Novas fontes de dinheiro.** A Letra de Crédito do Desenvolvimento (LCD, Lei 14.937/2024) dá ao banco uma nova forma de captar ([IBRE/FGV](https://periodicos.fgv.br/rce/article/view/94127)).
+- **Tarifas dos Estados Unidos.** O Plano Brasil Soberano começou em meados de 2025. A terceira etapa, de setembro de 2026, tem {{< var contexto.soberano >}}, com {{< var contexto.soberano_tesouro >}} do Tesouro e juros abaixo do mercado ([Brasil em Folhas](https://www.brasilemfolhas.com.br/2026/09/bndes-abre-credito-para-empresas-afetadas-por-tarifas-dos-eua-95cf8/); [Brasil 247](https://www.brasil247.com/economia/bndes-abre-credito-de-r-226-bilhoes-para-exportadores-afetados-por-tarifaco-dos-eua/)).
+- **Ciclo econômico.** Em 9/12/2026, o Copom manteve a Selic em {{< var contexto.selic >}} ([DCI](https://www.dci.com.br/economia/copom-mantem-selic-em-1375-ao-ano-na-ultima-reuniao-de-2026/)). O PIB variou {{< var contexto.pib_3t >}} no 3º trimestre ([Brazil Economy](https://brazileconomy.com.br/economia/2026/12/banco-central-mantem-selic-em-1375-e-brasil-deve-entrar-em-2027-com-credito-caro/)).
+
+**Por que isso importa para o trabalho.** Juros altos, economia fraca e um BNDES em expansão, com linhas novas abaixo do mercado: essa combinação já apareceu em 2008–2009. As perguntas deste trabalho (o que o crédito entrega, quanto custa e para onde vai) chegam no momento em que a decisão está sendo tomada de novo. O critério proposto na @sec-criterio vale para qualquer gestão.
 
 # O que a literatura já sabia {#sec-literatura}
 
@@ -253,15 +287,52 @@ Isso não prova que o crédito não tenha efeito. Mostra que, se o efeito existe
 
 Para quem desenha a política, a pergunta que fica é qual a justificativa do subsídio se o benefício em emprego não aparece nos dados, e se ele está indo para onde se quer.
 
+# Como o crédito é alocado hoje e um critério proposto {#sec-criterio}
+
+## Hoje: três filtros, um depois do outro
+
+Existe critério de **quem pode** pedir e **em que condições**. Não existe regra de **quanto** vai para cada lugar, nem de alocar pelo resultado esperado. A distribuição resulta de três filtros em sequência:
+
+| Filtro | Quem decide | O que define |
+|---|---|---|
+| 1. Programas do governo | Ministérios, leis e medidas provisórias | Que programas existem e com que dinheiro: PSI (2009–2015), Nova Indústria Brasil (2024–2026), Plano Brasil Soberano (2025–2026). Na exportação de serviços de engenharia, países, prazos, taxas e garantias são definidos fora do banco ([Aos Fatos](https://www.aosfatos.org/noticias/explicamos-financiamento-bndes-obras-paises-estrangeiros/)) |
+| 2. Regras de enquadramento | O BNDES, nas Políticas Operacionais e em circulares | O que pode e o que não pode ser financiado, o porte do cliente e as condições (prazo, spread, participação), que variam por prioridade, porte e região. A Política de Dinamização Regional dá participação maior a projetos no Norte e no Nordeste ([Políticas Operacionais](https://www.bndes.gov.br/SiteBNDES/bndes/bndes_pt/Hotsites/Relatorio_Anual_2015/perfil.html); [atuação regional](https://www.bndes.gov.br/SiteBNDES/bndes/bndes_pt/Hotsites/Relatorio_Anual_2011/Capitulos/politicas_transversais/atuacao_regional/)) |
+| 3. Demanda e risco | A empresa que pede; o BNDES (operação direta) ou o banco repassador (indireta, que assume o risco) | Quem tem projeto e garantia e passa na análise de risco ([BNDES, 2025](https://web.bndes.gov.br/bib/jspui/bitstream/1408/29727/1/PRFol_217124_Desempenho%20operacional%20do%20BNDES%202025%20.pdf)) |
+
+: Como o crédito do BNDES é alocado. DESCRITIVO. {.striped}
+
+**O que o TCU encontrou.** No Acórdão 494/2019, o tribunal auditou R$ 1,3 tri desembolsados em 2009–2016. Não encontrou orientação de Estado de longo prazo para os objetivos do BNDES. Achou ações executadas a partir de programas criados fora do banco, sem objetivos nem indicadores, o que impede avaliar resultado e custo-benefício, "o que é crucial quando há subsídios". Efeito no emprego: positivo para micro e pequenas, inconclusivo para médias e grandes; na produtividade, nenhuma evidência de efeito ([TCU](https://portal.tcu.gov.br/data/files/17/F7/5A/2B/42FD18102DFE0FF7F18818A8/Efetividade%20das%20Acoes%20do%20BNDES.pdf)).
+
+**Quem consegue o crédito.** Um estudo com 2.515 empresas em 2002–2019 mostra que têm mais chance de receber crédito do BNDES as empresas mais antigas, com mais ativo fixo, listadas em bolsa ou ligadas a grupos. Empresas do Nordeste e de utilidade pública também têm mais chance. A rentabilidade nunca pesou. O estudo mede a chance de acesso, não o valor ([Revista Contabilidade & Finanças, 2026](https://scielo.br/j/rcf/a/kSQ4RmtmSRK7rF9kFy8QHBh/?ilang=es)).
+
+**Leitura.** A distribuição que encontramos é o que se espera de uma alocação por demanda e risco: o crédito segue quem tem projeto, garantia e banco repassador, e não a renda do estado nem o efeito esperado. Acesso não é volume: mais empresas do Nordeste conseguem algum crédito, mas o volume vai para onde estão os projetos grandes. E a consequência aparece no subsídio. Ninguém decidiu a divisão, mas em 2011–2017 {{< var porte.gd_sub_pct >}} do subsídio ({{< var porte.gd_sub_bi >}}) foi para grandes empresas em operação direta, onde a literatura e o TCU não acham efeito, e {{< var porte.pos_sub_pct >}} ({{< var porte.pos_sub_bi >}}) para MPME via bancos, onde acham (@sec-porte).
+
+## Critério proposto: separar crédito de subsídio
+
+O crédito a preço de mercado pode continuar por demanda e risco, porque o custo fiscal é perto de zero. A regra vale para o **subsídio**, ou seja, para toda taxa abaixo do custo do Tesouro. São três faixas:
+
+| Faixa | O que é | Regra proposta | Evidência deste trabalho |
+|---|---|---|---|
+| 1. Crédito a preço de mercado | Taxa igual ou acima do custo do Tesouro (TLP, LCD) | Demanda e risco, como hoje | Desde 2018 os contratos cobram acima do custo do Tesouro: {{< var custo.desde2018 >}} de subsídio em 2018–2023 (@sec-custo) |
+| 2. Crédito com subsídio | Qualquer taxa abaixo do custo do Tesouro | Só sai com quatro condições: (a) **adicionalidade**: MPME, crédito indireto ou falha de mercado documentada; (b) **custo por contrato** calculado, publicado e com teto por R$ 1 mil emprestado; (c) **meta de resultado e avaliação desenhadas antes**, com sorteio ou corte entre elegíveis; (d) **piso por habitante** por estado, com apoio à preparação de projetos onde falta demanda | {{< var porte.nulo_sub_pct >}} do subsídio de 2011–2017 foi para onde a literatura não acha efeito; o piso por habitante custaria {{< var presc.piso_hab.economia >}} a menos (@sec-prescritivo); o Nordeste não tem projetos para absorver a sua fatia |
+| 3. Crédito de crise | Linha emergencial com taxa abaixo do mercado | Gatilho objetivo para abrir e data para acabar, fixada no ato, com o custo orçado | Em 2009 o desembolso subiu {{< var ciclo.a2009.desembolso >}}; o subsídio de {{< var custo.ate2017 >}} veio de manter o PSI até 2015 (@sec-ciclo) |
+
+: Critério proposto para o subsídio do BNDES. PRESCRITIVO (proposta de regra, não resultado de modelo). {.striped}
+
+Uma analogia: um plano de saúde cobre por regra (quem tem direito, o que cobre, por quanto tempo), e não por quem chega primeiro ao balcão. Hoje o subsídio do BNDES funciona como balcão.
+
+**Limites.** As quatro condições usam o que o trabalho e a literatura mostram. Os parâmetros exatos (o teto por R$ 1 mil, o gatilho e o prazo da faixa de crise) são escolhas de política a calibrar, e não resultados do modelo. O piso por habitante só funciona junto com apoio à preparação de projetos no Norte e no Nordeste, porque o gargalo lá é a demanda.
+
 # Diretrizes para o BNDES {#sec-diretrizes}
 
-Cinco diretrizes saem do trabalho, cada uma com a evidência que a sustenta:
+Seis diretrizes saem do trabalho, cada uma com a evidência que a sustenta:
 
 1. **Concentrar o subsídio onde a literatura acha efeito.** Em 2011–2017, {{< var porte.gd_sub_pct >}} do subsídio foi para grandes empresas em operações diretas, onde os estudos acham efeito nulo, e {{< var porte.pos_sub_pct >}} para MPME atendidas por bancos, onde acham efeito positivo (@sec-porte).
 2. **Crédito de crise com data para acabar.** Em 2009 o desembolso subiu {{< var ciclo.a2009.desembolso >}}, por escolha de governo; em 2015–2016 caiu junto com o PIB. O subsídio de {{< var custo.ate2017 >}} veio dos anos seguintes à crise, com o PSI mantido até 2015 (@sec-ciclo, @sec-custo).
 3. **Avaliação desenhada antes de emprestar.** Nenhum dos 48 estudos revisados fecha a conta de custo-benefício, e os nossos dois desenhos causais ficaram sem primeiro estágio. Sorteio ou critério de corte entre projetos elegíveis permitiria medir o efeito (@sec-causal).
 4. **Publicar o custo por contrato como indicador.** A conta deste trabalho usa só dados abertos do BNDES e do Tesouro; o [painel](painel.html) é o protótipo de um indicador que o banco poderia publicar todo ano.
 5. **Piso por habitante, se o objetivo for regional.** Com o mesmo volume de crédito, um piso por habitante custaria {{< var presc.piso_hab.economia >}} a menos de subsídio que a alocação de 2011–2023 (@sec-prescritivo).
+6. **Separar crédito de subsídio: o subsídio segue regra (as quatro condições); o crédito a preço de mercado segue demanda.** A faixa de mercado já cobra acima do custo do Tesouro desde 2018; as quatro condições estão na @sec-criterio.
 
 Desde a TLP, os contratos cobram acima do custo do Tesouro. Reabrir o subsídio é uma decisão a justificar com metas e com estas diretrizes.
 

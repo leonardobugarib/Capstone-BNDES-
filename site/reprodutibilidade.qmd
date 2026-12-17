@@ -45,6 +45,7 @@ python -m src.t36_fronteira        # fronteira de eficiência por estado
 python -m src.t37_anticiclico      # o BNDES reage à economia do estado?
 python -m src.t38_subsidio_porte --refazer  # subsídio por porte e forma de apoio
 python -m src.slides_figuras       # figuras do deck e do relatório
+python -m src.slide_contexto       # linha do tempo 2002–2026 (por que agora)
 python -m src.site_numeros         # números, tabelas e figuras do site
 python -m src.site_percurso        # tabelas de fontes e decisões
 python -m src.numeros_finais       # números da apresentação, com a origem

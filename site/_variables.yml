@@ -235,6 +235,15 @@ porte:
   nulo_sub_bi: "R$ 58 bi"
   grandes_sub_pct: "74%"
   grandes_cred_pct: "70%"
+contexto:
+  selic: "13,75%"
+  pib_3t: "−0,4%"
+  recorde_2025: "R$ 169,7 bi"
+  recorde_alta: "+27%"
+  nib_meta: "R$ 300 bi"
+  nib_reforco: "R$ 70 bi"
+  soberano: "R$ 22,6 bi"
+  soberano_tesouro: "R$ 13,5 bi"
 fig:
   anticiclico:
     fonte: "BNDES (desembolsos por UF, base mensal), IBGE (PIB em volume, IPCA), RAIS/MTE. Cálculo do projeto."
@@ -244,6 +253,10 @@ fig:
     fonte: "Painel UF × ano 2002–2023 (BNDES, RAIS, IBGE, CEMPRE); efeitos fixos de UF e ano; hipóteses registradas antes de rodar."
     legenda: "Efeito acumulado com intervalo de 95% (erro agrupado por UF, valor crítico t). Um intervalo que cruza o zero não prova efeito zero: mostra até onde o efeito ainda caberia. Régua: correção de Holm para 18 testes; PIB em volume tem sinal fraco que não passa nela. ASSOCIAÇÃO, não causa."
     titulo: "Nenhuma das 9 medidas passa na régua: o crédito não aparece associado a emprego, PIB ou salário"
+  contexto:
+    fonte: "Linha do tempo do projeto (BNDES, TCU, leis federais, CODACE/FGV, IBGE); 2024–2026: Agência Gov, BNDES, Copom/BCB e imprensa. A fonte de cada marco está em research/contexto_2002_2023.csv e research/contexto_2024_2026.csv."
+    legenda: "Linha do tempo em três faixas. Fundo cinza: as sete eras do período dos dados (2002–2023). À direita, 2024–2026, fora do período dos dados: serve de contexto e não entra nos modelos. Valores de 2024–2026 em R$ correntes, de fontes oficiais e de imprensa, a conferir no Relatório Anual 2025 do BNDES. Recessão no ano: algum trimestre em recessão (CODACE/FGV). DESCRITIVO: coincidência de datas não é causa."
+    titulo: "Juros altos, economia fraca e BNDES em expansão: a combinação de 2009 está de volta"
   custo_fases:
     fonte: "BNDES (operações contratadas), Tesouro (DPMFi), BCB (TJLP, TLP, Focus); cálculo contrato a contrato."
     legenda: "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida). Spread = margem pelo risco e pelo trabalho do banco. DESCRITIVO."

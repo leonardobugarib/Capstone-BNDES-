@@ -62,6 +62,21 @@ Abrir com a pergunta. "O BNDES empresta mais barato que o custo do Tesouro. A ju
 O usuário da análise é quem formula a política: Tesouro, BNDES, Ministério do Planejamento. O subsídio é custo fiscal; a justificativa usual é emprego e PIB.
 :::
 
+## {{< var fig.contexto.titulo >}} {.figura}
+
+[1 · Pergunta e objetivos]{.bloco}
+
+![](figuras/slide_contexto.png){fig-alt="Linha do tempo de 2002 a 2026 em três faixas: economia, política e programas, e o BNDES. As sete eras do período dos dados ficam ao fundo; à direita, 2024–2026, fora dos dados, com a Nova Indústria Brasil, o recorde de desembolso de 2025, o Plano Brasil Soberano e a Selic de 13,75%."}
+
+[{{< var fig.contexto.legenda >}} Fonte: {{< var fig.contexto.fonte >}}]{.legenda}
+
+::: notes
+Por que a pergunta importa agora. Em 2008–2009: crise global, PIB em queda, o Tesouro passa a emprestar ao BNDES e começa o PSI, com juros fixos abaixo do mercado.
+Em 2024–2026: a Nova Indústria Brasil atingiu {{< var contexto.nib_meta >}} em dezembro de 2025 e ganhou mais {{< var contexto.nib_reforco >}}; o BNDES bateu recorde em 2025, com {{< var contexto.recorde_2025 >}} desembolsados ({{< var contexto.recorde_alta >}}); o Plano Brasil Soberano, criado como resposta às tarifas dos Estados Unidos, abriu {{< var contexto.soberano >}} abaixo do mercado em setembro de 2026. Ao mesmo tempo, a Selic está em {{< var contexto.selic >}} e o PIB caiu {{< var contexto.pib_3t >}} no 3º trimestre.
+Cuidado ao falar: 2024–2026 está fora dos dados e não entra em nenhum modelo. Os valores são em reais correntes, de fontes oficiais e de imprensa, e não se comparam com a nossa série (R$ de 2024, só crédito elegível).
+Frase: "o que os dados de 2002 a 2023 mostram serve para a decisão que está sendo tomada de novo".
+:::
+
 ## Quatro perguntas, cada uma com o seu tipo de resposta
 
 [1 · Pergunta e objetivos]{.bloco}
@@ -189,6 +204,14 @@ Dois cuidados: o desembolso é registrado no estado da operação, que pode ser 
 
 ::: notes
 O crédito subiu com a crise de 2008 e o PSI, chegou ao pico em 2013 e voltou ao nível do início dos anos 2000. Essa variação no tempo e entre estados é o que os modelos usam.
+Uma frase por era:
+- 2002–2007: foco em infraestrutura e exportações; a partir de 2007, aportes em grandes grupos, a política de campeões nacionais (2007–2013).
+- 2008–2010: crise global; o Tesouro empresta ao BNDES e o PSI começa em 2009, com juros fixos abaixo do mercado.
+- 2011–2014: o PSI é prorrogado, o desembolso chega ao pico em 2013 e o banco financia a exportação de serviços de engenharia, com países e condições definidos fora do banco.
+- 2015–2017: recessão; o PSI acaba em 31/12/2015, o banco devolve recursos ao Tesouro a partir de 2016 e a lei da TLP sai em 2017.
+- 2018–2019: a TLP passa a valer nos contratos novos e acompanha o custo de mercado do Tesouro; as devoluções continuam.
+- 2020–2022: pandemia; suspensão de pagamentos e garantias (FGI PEAC) no lugar de parte do crédito direto.
+- 2023: nova gestão do banco; prioridades em indústria, infraestrutura e economia verde.
 :::
 
 ## {{< var fig.regioes.titulo >}} {.figura}
@@ -342,7 +365,49 @@ O painel soma só contratos com estado definido, por isso mostra um total um pou
 Sem internet: abrir painel.html direto no navegador.
 :::
 
-## O que isso muda na decisão: cinco diretrizes ao BNDES {.diretrizes}
+## Como o BNDES decide hoje × critério proposto {.decide}
+
+[6 · Prescritivo]{.bloco}
+
+:::: duas
+::: coluna
+[Hoje: três filtros, um depois do outro]{.sub}
+
+1. **Programas do governo.** Que linhas existem e com quanto dinheiro (PSI, Nova Indústria Brasil, Brasil Soberano).
+2. **Regras de enquadramento.** O BNDES define o que pode ser financiado, para que porte e em que condições.
+3. **Demanda e risco.** Leva quem tem projeto e garantia e passa na análise do BNDES ou do banco repassador.
+
+[TCU, Acórdão 494/2019: programas criados fora do banco, sem objetivos nem indicadores, impedem avaliar resultado e custo-benefício, "o que é crucial quando há subsídios".]{.cita}
+
+[Ninguém decidiu essa divisão, mas {{< var porte.gd_sub_pct >}} do subsídio de 2011–2017 foi para grandes empresas em operação direta.]{.res}
+:::
+::: {.coluna .proposta}
+[Proposto: separar crédito de subsídio]{.sub}
+
+::: faixa
+**1 · Crédito a preço de mercado**
+[Taxa igual ou acima do custo do Tesouro (TLP, LCD). Segue a demanda e o risco, como hoje.]{.d}
+:::
+::: faixa
+**2 · Crédito com subsídio, só com quatro condições**
+[(a) adicionalidade: MPME, crédito indireto ou falha de mercado documentada; (b) custo por contrato publicado, com teto; (c) meta e avaliação desenhadas antes de emprestar; (d) piso por habitante, com apoio à preparação de projetos onde falta demanda.]{.d}
+:::
+::: faixa
+**3 · Crédito de crise**
+[Abre por um gatilho objetivo e tem data para acabar, fixada no ato, com o custo orçado.]{.d}
+:::
+:::
+::::
+
+::: notes
+Esquerda: como o crédito é alocado hoje. Existe regra de quem pode pedir e em que condições; não existe regra de quanto vai para cada lugar nem de alocar pelo resultado esperado. A distribuição sai da soma dos três filtros. O TCU auditou R$ 1,3 tri desembolsados em 2009–2016 e chegou a essa frase.
+Direita: a proposta. O crédito a preço de mercado pode continuar por demanda, porque o custo fiscal é perto de zero: desde 2018 os contratos cobram acima do custo do Tesouro ({{< var custo.desde2018 >}} de subsídio em 2018–2023). A regra vale para o subsídio.
+Adicionalidade quer dizer: o crédito só conta se a empresa não o teria conseguido de outra forma. É onde a literatura acha efeito (MPME via bancos, {{< var porte.pos_sub_pct >}} do subsídio de 2011–2017).
+Analogia: um plano de saúde cobre por regra (quem tem direito, o que cobre, por quanto tempo), não por quem chega primeiro ao balcão. Hoje o subsídio funciona como balcão.
+Limite: o teto por R$ 1 mil e o gatilho e o prazo da faixa de crise são parâmetros de política, a calibrar; não são resultado do modelo.
+:::
+
+## O que isso muda na decisão: seis diretrizes ao BNDES {.diretrizes}
 
 [7 · Conclusão]{.bloco}
 
@@ -351,12 +416,13 @@ Sem internet: abrir painel.html direto no navegador.
 3. **Avaliação desenhada antes de emprestar.** [Nenhum dos 48 estudos revisados fecha a conta de custo-benefício; os nossos dois desenhos causais ficaram sem primeiro estágio.]{.ev}
 4. **Publicar o custo por contrato como indicador.** [Dá para fazer com os dados abertos do BNDES: o painel deste trabalho é o protótipo.]{.ev}
 5. **Piso por habitante, se o objetivo for regional.** [Custaria {{< var presc.piso_hab.economia >}} a menos de subsídio que a alocação de 2011–2023.]{.ev}
+6. **Separar crédito de subsídio.** [O subsídio segue regra (as quatro condições); o crédito a preço de mercado segue a demanda. Desde 2018 os contratos cobram acima do custo do Tesouro.]{.ev}
 
 [Limites: associação, não causa; 27 estados; o estado do contrato pode ser o da sede do cliente; só emprego formal, com quebra da RAIS em 2022–2023; o custo é uma estimativa com premissas registradas e cobre 94% do valor.]{.fonte}
 
 ::: notes
 Sobre o plano inicial: prometemos "empregos por R$ 1 milhão" e um simulador de empregos. Com efeito estimado em zero, essas métricas perderiam o sentido. O produto passou a ser custo fiscal auditável, distribuição, previsão e uma regra de alocação.
-Sobre as diretrizes: (1) vem da tabela de porte e forma de apoio e da literatura; (2) da reação ao ciclo: em 2009 o BNDES amorteceu a crise por decisão de governo, em 2015–16 não amorteceu; o custo veio de manter juros subsidiados por anos depois da crise; (3) é o pedido de Barboza et al. (2023); (4) o painel mostra que é viável; (5) é o resultado do modelo prescritivo. Desde a TLP os contratos cobram acima do custo do Tesouro: reabrir o subsídio é decisão a justificar com metas.
+Sobre as diretrizes: (1) vem da tabela de porte e forma de apoio e da literatura; (2) da reação ao ciclo: em 2009 o BNDES amorteceu a crise por decisão de governo, em 2015–16 não amorteceu; o custo veio de manter juros subsidiados por anos depois da crise; (3) é o pedido de Barboza et al. (2023); (4) o painel mostra que é viável; (5) é o resultado do modelo prescritivo; (6) junta as cinco numa regra, como no slide anterior. Desde a TLP os contratos cobram acima do custo do Tesouro: reabrir o subsídio é decisão a justificar com metas.
 :::
 
 ## Encerramento {.capa background-color="#F3F5F7"}
