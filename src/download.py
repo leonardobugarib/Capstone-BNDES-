@@ -174,6 +174,12 @@ SOURCES: list[Source] = [
         [f"{SIDRA}/t/5938/n6/all/v/37/p/{a}?formato=json" for a in range(2002, 2024)],
         "json", 30, "SIDRA 5938, v37: PIB a preços correntes (R$ mil), por município, 2002-2023 (S-004)",
     ),
+    # T-39 (2026-12-17): população estimada por município em 2006, para separar municípios pequenos e grandes.
+    Source(
+        "ibge_pop_municipios_2006",
+        f"{SIDRA}/t/6579/n6/all/v/9324/p/2006?formato=json",
+        "json", 1, "SIDRA 6579, v9324: população residente estimada (pessoas), por município, 2006",
+    ),
     # T-29 / D-027 (2026-12-12): salário da H5 pelo CEMPRE do IBGE (S-014). Duas tabelas porque a
     # série muda de metodologia em 2022: 1685 (2006-2021, encerrada) e 9509 (2022 em diante).
     # v708 assalariados em 31/12; v5944 assalariado médio; v662 salários (R$ mil); v10143 salário médio mensal (R$).
