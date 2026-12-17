@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4ce2cc2f6b3cbb3b2ececcf4df998014.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7ddce7efd91195801658195e7bf2056c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -185,7 +185,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#sec-porte" id="toc-sec-porte" class="nav-link" data-scroll-target="#sec-porte"><span class="header-section-number">9.2</span> Para quem foi o subsídio</a></li>
   <li><a href="#onde-o-subsídio-foi-caro-e-a-economia-cresceu-pouco" id="toc-onde-o-subsídio-foi-caro-e-a-economia-cresceu-pouco" class="nav-link" data-scroll-target="#onde-o-subsídio-foi-caro-e-a-economia-cresceu-pouco"><span class="header-section-number">9.3</span> Onde o subsídio foi caro e a economia cresceu pouco</a></li>
   </ul></li>
-  <li><a href="#sec-preditivo" id="toc-sec-preditivo" class="nav-link" data-scroll-target="#sec-preditivo"><span class="header-section-number">10</span> O BNDES melhora a previsão?</a></li>
+  <li><a href="#sec-preditivo" id="toc-sec-preditivo" class="nav-link" data-scroll-target="#sec-preditivo"><span class="header-section-number">10</span> O BNDES melhora a previsão?</a>
+  <ul class="collapse">
+  <li><a href="#como-foi-feito" id="toc-como-foi-feito" class="nav-link" data-scroll-target="#como-foi-feito"><span class="header-section-number">10.1</span> Como foi feito</a></li>
+  <li><a href="#resultado" id="toc-resultado" class="nav-link" data-scroll-target="#resultado"><span class="header-section-number">10.2</span> Resultado</a></li>
+  </ul></li>
   <li><a href="#sec-prescritivo" id="toc-sec-prescritivo" class="nav-link" data-scroll-target="#sec-prescritivo"><span class="header-section-number">11</span> Para onde o crédito deveria ir?</a></li>
   <li><a href="#limitações" id="toc-limitações" class="nav-link" data-scroll-target="#limitações"><span class="header-section-number">12</span> Limitações</a></li>
   <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">13</span> Conclusão</a></li>
@@ -1089,20 +1093,83 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="sec-preditivo" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> O BNDES melhora a previsão?</h1>
-<p>O edital pede o desempenho do modelo. Como o efeito estimado não se distingue de zero, a pergunta útil é se saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele. Treinamos quatro modelos com os anos de 2006 a 2016 e testamos em 2017–2023: a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.</p>
+<p>Saber quanto o BNDES emprestou a um estado quase não ajuda a prever quanto o emprego e o PIB dele vão crescer. Esta seção não testa eventos nem testa o modelo por si: ela testa <strong>uma informação</strong>. Se o crédito carregasse informação sobre emprego e PIB, um modelo que o conhece deveria errar menos do que um modelo que não o conhece.</p>
+<p>Analogia: para saber se um termômetro ajuda a prever a chuva, faça a previsão com e sem ele. Se tirar o termômetro não piora a previsão, ele não estava ajudando. Aqui, o termômetro é o crédito do BNDES.</p>
+<section id="como-foi-feito" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="como-foi-feito"><span class="header-section-number">10.1</span> Como foi feito</h2>
+<ol type="1">
+<li><strong>Estudar com as provas antigas.</strong> Os modelos aprendem com os anos de 2006 a 2016.</li>
+<li><strong>Fazer a prova nova.</strong> Eles preveem o crescimento de cada estado de 2017 a 2023, anos que nunca viram. Isso se chama validação fora do tempo e impede que o modelo “cole” do futuro.</li>
+<li><strong>Comparar quatro concorrentes:</strong> a média histórica de cada estado (o mais simples possível); um modelo linear <strong>sem</strong> o crédito do BNDES; o mesmo modelo <strong>com</strong> o crédito; e um LightGBM com o crédito, um modelo de aprendizado de máquina feito de muitas árvores de decisão.</li>
+<li><strong>Medir o erro:</strong> em média, quantos pontos percentuais cada modelo erra o crescimento de um estado num ano.</li>
+</ol>
+<p>A comparação que responde à pergunta é a do modelo linear com e sem o BNDES: os dois são iguais em tudo, menos nessa informação.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="figuras/slide_desempenho.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)"><img src="figuras/slide_desempenho.png" class="img-fluid figure-img" alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume."></a></p>
 <figcaption>Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)</figcaption>
 </figure>
 </div>
+</section>
+<section id="resultado" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="resultado"><span class="header-section-number">10.2</span> Resultado</h2>
+<table class="caption-top table">
+<caption>Diferença de erro médio entre o modelo linear com e sem o BNDES, teste em 2017–2023. Número negativo = o BNDES reduz o erro. Análise preditiva, não causal.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Crescimento de</th>
+<th>Quanto o crédito do BNDES reduz o erro</th>
+<th>Faixa provável (95%)</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Emprego formal</td>
+<td>−0,10 p.p. (3%)</td>
+<td><p>−0,24 a +0,07</p></td>
+<td>A faixa inclui zero: o crédito não ajuda a prever o emprego</td>
+</tr>
+<tr class="even">
+<td>PIB real</td>
+<td>−0,23 p.p. (5%)</td>
+<td><p>−0,36 a −0,12</p></td>
+<td>Ajuda um pouco, mas a média histórica do estado prevê melhor que todos os modelos</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>Dois exercícios.</strong> A versão principal usa o desembolso do próprio ano que se quer prever, um número que só se conhece no fim do ano. Ela mede quanto o crédito ajuda a estimar o ano corrente. A previsão antecipada usa só os desembolsos dos quatro anos anteriores; nela, a diferença de erro no emprego com e sem o BNDES é −0,08 p.p. (intervalo de −0,23 a +0,13) e no PIB real, −0,21 p.p. (−0,37 a −0,07).</li>
-<li><strong>Emprego.</strong> Pelo erro típico (MAE), incluir o BNDES muda o erro em −0,10 p.p., com intervalo de −0,24 a +0,07, que passa por zero. Pelo RMSE, que pesa mais os erros grandes, a mudança é −0,25 p.p. (−0,37 a −0,09). O BNDES ajuda a evitar alguns erros grandes, mas não melhora o erro típico.</li>
-<li><strong>PIB.</strong> O erro típico cai 5% (−0,23 p.p.), mas a média histórica do estado prevê o PIB melhor que todos os modelos. O intervalo acima sorteia estados; sorteando os anos do teste, que capta choques comuns a todos os estados, ele vai de −0,57 a +0,05 e passa por zero.</li>
-<li>O LightGBM erra mais no teste que o linear sem o BNDES, o que é compatível com sobreajuste num treino tão pequeno.</li>
-<li>Tudo vale para uma janela só (teste em 2017–2023). Não testamos outras origens de previsão, e o resultado não garante desempenho em outros períodos. Tudo aqui é preditivo e não diz nada sobre causa. Detalhe em <code>outputs/tables/t32_desempenho.md</code>.</li>
+<li><strong>O modelo mais sofisticado não ganhou.</strong> O LightGBM erra mais no teste que o linear sem o BNDES, e é o pior no PIB. Com 27 estados e 11 anos de treino, ele decora o passado e erra o futuro.</li>
+<li><strong>A leitura é a mesma do painel:</strong> o crédito não carrega informação sobre o emprego dos estados. Dois métodos diferentes, a mesma resposta.</li>
 </ul>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Detalhes para quem quer conferir
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Duas versões da previsão.</strong> A versão principal usa o crédito do próprio ano que se quer prever, que só se conhece no fim do ano; ela mede se o crédito ajuda a estimar o ano corrente. A versão antecipada usa só os quatro anos anteriores, como numa previsão de verdade: diferença no emprego de −0,08 p.p. (−0,23 a +0,13) e no PIB real de −0,21 p.p. (−0,37 a −0,07). A conclusão não muda.</li>
+<li><strong>Erro típico e erros grandes.</strong> A tabela usa o erro médio absoluto (MAE). Pelo RMSE, que pesa mais os erros grandes, o crédito reduz o erro do emprego em −0,25 p.p. (−0,37 a −0,09): ajuda a evitar alguns erros grandes, mas não o erro típico.</li>
+<li><strong>Duas formas de medir a incerteza.</strong> A faixa da tabela sorteia estados. Sorteando os anos do teste, que capta choques comuns a todos, a faixa do PIB vai de −0,57 a +0,05 e passa por zero.</li>
+<li><strong>Uma janela só.</strong> O teste cobre 2017–2023; não garante o mesmo resultado em outros períodos. Detalhe em <code>outputs/tables/t32_desempenho.md</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="sec-prescritivo" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Para onde o crédito deveria ir?</h1>
@@ -1194,7 +1261,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <ul>
-<li>Hoje, o estado que mais recebe por habitante recebe 11 vezes o que recebe o que menos recebe. O subsídio dos contratos com estado definido é R$ 65 bi; a diferença para o total de R$ 70 bi são os contratos sem estado.</li>
+<li>Hoje, o crédito por habitante do estado mais atendido é 11 vezes o do estado menos atendido. O subsídio dos contratos com estado definido é R$ 65 bi; a diferença para o total de R$ 70 bi são os contratos sem estado.</li>
 <li>Um piso por habitante para todo estado custa R$ 6 bi a menos (R$ 59 bi), e a razão entre o maior e o menor cai para 6. O Nordeste sobe de 15% para 19% do crédito.</li>
 <li>Fazer cada região receber a sua fatia da população (o Nordeste com 27%) é inviável dentro da banda de absorção, porque o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. Só fecha se a demanda por projetos lá dobrar; nesse caso custaria R$ 58 bi, R$ 7 bi a menos que hoje.</li>
 <li>As taxas de subsídio fixas são uma simplificação, porque a mistura de contratos mudaria com a realocação, e o período já passou: o exercício é um “e se”, e não uma previsão. Sensibilidade em <code>outputs/tables/t35_sensibilidade.csv</code>.</li>
@@ -1391,7 +1458,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/leonardobugarib\.github\.io\/Capstone-BNDES-\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
