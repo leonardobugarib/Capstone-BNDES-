@@ -2,7 +2,7 @@
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **sexta, 18/12**.
 
-**16/12 (7) (Claude no VS Code):** site sem o menu lateral, que repetia os links da barra do topo. A barra ficou com Início, Apresentação, Relatório, Painel interativo e um menu "Bastidores" (Como chegamos aqui, Dados e código, Glossário). Os nomes não quebram mais de linha e o título aparece inteiro em telas largas.
+**16/12 (7) (Claude no VS Code):** site sem o menu lateral, que repetia os links da barra do topo. A barra ficou com o título curto "Capstone BNDES" à esquerda (o título longo segue na aba do navegador e na busca) e, à direita, Início, Apresentação, Relatório, Painel interativo e um menu "Bastidores" (Como chegamos aqui, Dados e código, Glossário). Os nomes não quebram mais de linha e o título aparece inteiro em telas largas.
 
 **16/12 (6) (Claude no VS Code):** o Leonardo manteve "misto" para grandes em indireta automática e a T-38 virou a **D-031** (aprovada; regra de porte, forma de apoio e leitura da literatura). Removido o rodapé "Capstone PADS · Insper · 2026" do deck: ele se sobrepunha ao conteúdo, sobretudo no slide do painel. A capa já identifica o trabalho. Nenhum número mudou.
 

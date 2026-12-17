@@ -21,9 +21,10 @@ website:
   title: "BNDES: crédito, emprego e custo fiscal"
   description: "Capstone PADS Insper. O crédito do BNDES gera emprego? Quanto custa? Para onde vai?"
   navbar:
+    title: "Capstone BNDES"   # curto: a pergunta inteira já está no topo da página inicial; o título longo fica na aba e na busca
     background: "#FFFFFF"
     foreground: "#18222F"
-    left:
+    right:
       - href: index.qmd
         text: Início
       - href: apresentacao.qmd
@@ -40,7 +41,6 @@ website:
             text: Dados e código
           - href: glossario.qmd
             text: Glossário
-    right:
       - icon: github
         href: https://github.com/leonardobugarib/Capstone-BNDES-
         aria-label: Repositório no GitHub

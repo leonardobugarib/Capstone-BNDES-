@@ -43,7 +43,18 @@ h1, h2, h3, .title { text-wrap: balance; letter-spacing: -0.01em; }
 // Barra superior: branca, com uma linha fina, sem faixa de cor
 .navbar { border-bottom: 1px solid $linha; box-shadow: none; }
 .navbar-brand, .navbar-title { font-weight: 600; letter-spacing: -0.01em; color: $tinta !important; }
+.navbar { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+.navbar .navbar-title { font-size: 1.05rem; }
+.navbar .navbar-brand-container { margin-top: -4px; }
 .navbar .nav-link { color: $texto2 !important; font-size: 0.92rem; white-space: nowrap; }
+// Links à direita, com o mesmo respiro entre todos e alinhados ao meio da barra
+@media (min-width: 992px) {
+  .navbar .navbar-nav { align-items: center; }
+  .navbar .navbar-nav .nav-link { padding-left: 0.85rem !important; padding-right: 0.85rem !important; }
+  .navbar .quarto-navbar-tools { margin-left: 0.6rem; }
+  .navbar .navbar-container { align-items: center; }
+  .navbar #quarto-search { display: flex; align-items: center; margin-top: -6px; }
+}
 .navbar .nav-link:hover, .navbar .nav-link.active { color: $acento !important; }
 
 // Cabeçalho da página
