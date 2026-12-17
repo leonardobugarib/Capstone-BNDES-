@@ -32,38 +32,19 @@ website:
         text: Relatório
       - href: painel.html
         text: Painel interativo
-      - href: percurso.qmd
-        text: Como chegamos aqui
-      - href: reprodutibilidade.qmd
-        text: Dados e código
-      - href: glossario.qmd
-        text: Glossário
+      - text: Bastidores
+        menu:
+          - href: percurso.qmd
+            text: Como chegamos aqui
+          - href: reprodutibilidade.qmd
+            text: Dados e código
+          - href: glossario.qmd
+            text: Glossário
     right:
       - icon: github
         href: https://github.com/leonardobugarib/Capstone-BNDES-
-        text: Repositório
-  sidebar:
-    style: docked
-    collapse-level: 1
-    contents:
-      - section: "Sumário"
-        contents:
-          - text: "Início"
-            href: index.qmd
-          - text: "Apresentação"
-            href: apresentacao.qmd
-          - text: "Relatório"
-            href: relatorio.qmd
-          - text: "Painel interativo"
-            href: painel.html
-      - section: "Bastidores"
-        contents:
-          - text: "Como chegamos aqui"
-            href: percurso.qmd
-          - text: "Dados e código"
-            href: reprodutibilidade.qmd
-          - text: "Glossário"
-            href: glossario.qmd
+        aria-label: Repositório no GitHub
+  # Sem menu lateral: a barra do topo já leva a todas as páginas (o menu lateral repetia os mesmos links).
   page-footer:
     left: "Capstone · PADS Insper · Leonardo Bugarib · orientação Prof. Michel Fornaciali"
     center: "Dados do BNDES, MTE (RAIS), IBGE, BCB e Tesouro Nacional · números gerados por src/site_numeros.py"

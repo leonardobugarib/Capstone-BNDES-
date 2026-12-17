@@ -43,7 +43,7 @@ h1, h2, h3, .title { text-wrap: balance; letter-spacing: -0.01em; }
 // Barra superior: branca, com uma linha fina, sem faixa de cor
 .navbar { border-bottom: 1px solid $linha; box-shadow: none; }
 .navbar-brand, .navbar-title { font-weight: 600; letter-spacing: -0.01em; color: $tinta !important; }
-.navbar .nav-link { color: $texto2 !important; font-size: 0.92rem; }
+.navbar .nav-link { color: $texto2 !important; font-size: 0.92rem; white-space: nowrap; }
 .navbar .nav-link:hover, .navbar .nav-link.active { color: $acento !important; }
 
 // Cabeçalho da página
