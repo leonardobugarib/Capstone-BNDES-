@@ -245,7 +245,7 @@ def escreve_md(uf: pd.DataFrame, resumo: pd.DataFrame, sens: pd.DataFrame, reg: 
                       f"{_br(r['subsidio_bi'], 1) if pd.notna(r['subsidio_bi']) else '—'} | "
                       f"{_br(r['economia_bi'], 1) if pd.notna(r['economia_bi']) else '—'} |")
     linhas += ["", "## Como ler", "",
-               f"- Hoje o estado que mais recebe por habitante recebe {_br(hoje['razao_max_min'], 0)} vezes o que recebe o que menos recebe.",
+               f"- Hoje, o crédito por habitante do estado mais atendido é {_br(hoje['razao_max_min'], 0)} vezes o do estado menos atendido.",
                f"- **Por que R$ {_br(hoje['subsidio_bi'], 1)} bi e não a manchete da T-12?** {conciliacao_t12(hoje['subsidio_bi'])}",
                "- O piso por região (cada região com pelo menos a sua fatia da população) é **inviável** com a banda de ±50%: "
                "o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. A restrição não é dinheiro, é demanda "

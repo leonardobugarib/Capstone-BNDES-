@@ -245,15 +245,41 @@ Para cada estado, comparamos o subsídio por R$ 1 mil emprestado em 2011–2023 
 
 # O BNDES melhora a previsão? {#sec-preditivo}
 
-O edital pede o desempenho do modelo. Como o efeito estimado não se distingue de zero, a pergunta útil é se saber quanto o BNDES emprestou a um estado ajuda a prever o crescimento dele. Treinamos quatro modelos com os anos de 2006 a 2016 e testamos em 2017–2023: a média histórica do estado, um painel linear sem as variáveis do BNDES, o mesmo painel com elas e um LightGBM com elas.
+Saber quanto o BNDES emprestou a um estado quase não ajuda a prever quanto o emprego e o PIB dele vão crescer. Esta seção não testa eventos nem testa o modelo por si: ela testa **uma informação**. Se o crédito carregasse informação sobre emprego e PIB, um modelo que o conhece deveria errar menos do que um modelo que não o conhece.
+
+Analogia: para saber se um termômetro ajuda a prever a chuva, faça a previsão com e sem ele. Se tirar o termômetro não piora a previsão, ele não estava ajudando. Aqui, o termômetro é o crédito do BNDES.
+
+## Como foi feito
+
+1. **Estudar com as provas antigas.** Os modelos aprendem com os anos de 2006 a 2016.
+2. **Fazer a prova nova.** Eles preveem o crescimento de cada estado de 2017 a 2023, anos que nunca viram. Isso se chama validação fora do tempo e impede que o modelo "cole" do futuro.
+3. **Comparar quatro concorrentes:** a média histórica de cada estado (o mais simples possível); um modelo linear **sem** o crédito do BNDES; o mesmo modelo **com** o crédito; e um LightGBM com o crédito, um modelo de aprendizado de máquina feito de muitas árvores de decisão.
+4. **Medir o erro:** em média, quantos pontos percentuais cada modelo erra o crescimento de um estado num ano.
+
+A comparação que responde à pergunta é a do modelo linear com e sem o BNDES: os dois são iguais em tudo, menos nessa informação.
 
 ![{{< var fig.desempenho.titulo >}}](figuras/slide_desempenho.png){fig-alt="Erro médio absoluto, em pontos percentuais, de quatro modelos para emprego, PIB real e PIB em volume."}
 
-- **Dois exercícios.** A versão principal usa o desembolso do próprio ano que se quer prever, um número que só se conhece no fim do ano. Ela mede quanto o crédito ajuda a estimar o ano corrente. A previsão antecipada usa só os desembolsos dos quatro anos anteriores; nela, a diferença de erro no emprego com e sem o BNDES é {{< var prev.emp_exante >}} (intervalo de {{< var prev.emp_exante_ic >}}) e no PIB real, {{< var prev.pib_exante >}} ({{< var prev.pib_exante_ic >}}).
-- **Emprego.** Pelo erro típico (MAE), incluir o BNDES muda o erro em {{< var prev.emp_mae >}}, com intervalo de {{< var prev.emp_mae_ic >}}, que passa por zero. Pelo RMSE, que pesa mais os erros grandes, a mudança é {{< var prev.emp_rmse >}} ({{< var prev.emp_rmse_ic >}}). O BNDES ajuda a evitar alguns erros grandes, mas não melhora o erro típico.
-- **PIB.** O erro típico cai {{< var prev.pib_mae_pct >}} ({{< var prev.pib_mae >}}), mas a média histórica do estado prevê o PIB melhor que todos os modelos. O intervalo acima sorteia estados; sorteando os anos do teste, que capta choques comuns a todos os estados, ele vai de {{< var prev.pib_mae_ic_anos >}} e passa por zero.
-- O LightGBM erra mais no teste que o linear sem o BNDES, o que é compatível com sobreajuste num treino tão pequeno.
-- Tudo vale para uma janela só (teste em 2017–2023). Não testamos outras origens de previsão, e o resultado não garante desempenho em outros períodos. Tudo aqui é preditivo e não diz nada sobre causa. Detalhe em `outputs/tables/t32_desempenho.md`.
+## Resultado
+
+| Crescimento de | Quanto o crédito do BNDES reduz o erro | Faixa provável (95%) | Leitura |
+|---|---|---|---|
+| Emprego formal | {{< var prev.emp_mae >}} ({{< var prev.emp_mae_pct >}}) | {{< var prev.emp_mae_ic >}} | A faixa inclui zero: o crédito não ajuda a prever o emprego |
+| PIB real | {{< var prev.pib_mae >}} ({{< var prev.pib_mae_pct >}}) | {{< var prev.pib_mae_ic >}} | Ajuda um pouco, mas a média histórica do estado prevê melhor que todos os modelos |
+
+: Diferença de erro médio entre o modelo linear com e sem o BNDES, teste em 2017–2023. Número negativo = o BNDES reduz o erro. Análise preditiva, não causal.
+
+- **O modelo mais sofisticado não ganhou.** O LightGBM erra mais no teste que o linear sem o BNDES, e é o pior no PIB. Com 27 estados e 11 anos de treino, ele decora o passado e erra o futuro.
+- **A leitura é a mesma do painel:** o crédito não carrega informação sobre o emprego dos estados. Dois métodos diferentes, a mesma resposta.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Detalhes para quem quer conferir
+
+- **Duas versões da previsão.** A versão principal usa o crédito do próprio ano que se quer prever, que só se conhece no fim do ano; ela mede se o crédito ajuda a estimar o ano corrente. A versão antecipada usa só os quatro anos anteriores, como numa previsão de verdade: diferença no emprego de {{< var prev.emp_exante >}} ({{< var prev.emp_exante_ic >}}) e no PIB real de {{< var prev.pib_exante >}} ({{< var prev.pib_exante_ic >}}). A conclusão não muda.
+- **Erro típico e erros grandes.** A tabela usa o erro médio absoluto (MAE). Pelo RMSE, que pesa mais os erros grandes, o crédito reduz o erro do emprego em {{< var prev.emp_rmse >}} ({{< var prev.emp_rmse_ic >}}): ajuda a evitar alguns erros grandes, mas não o erro típico.
+- **Duas formas de medir a incerteza.** A faixa da tabela sorteia estados. Sorteando os anos do teste, que capta choques comuns a todos, a faixa do PIB vai de {{< var prev.pib_mae_ic_anos >}} e passa por zero.
+- **Uma janela só.** O teste cobre 2017–2023; não garante o mesmo resultado em outros períodos. Detalhe em `outputs/tables/t32_desempenho.md`.
+:::
 
 # Para onde o crédito deveria ir? {#sec-prescritivo}
 
@@ -265,7 +291,7 @@ O modelo (programação linear, `src/prescritivo.py`) redistribui o mesmo volume
 
 {{< include _gerado/tabela_prescritivo.md >}}
 
-- Hoje, o estado que mais recebe por habitante recebe {{< var presc.hoje.razao >}} vezes o que recebe o que menos recebe. O subsídio dos contratos com estado definido é {{< var presc.hoje.subsidio >}}; a diferença para o total de {{< var custo.total >}} são os contratos sem estado.
+- Hoje, o crédito por habitante do estado mais atendido é {{< var presc.hoje.razao >}} vezes o do estado menos atendido. O subsídio dos contratos com estado definido é {{< var presc.hoje.subsidio >}}; a diferença para o total de {{< var custo.total >}} são os contratos sem estado.
 - Um piso por habitante para todo estado custa {{< var presc.piso_hab.economia >}} a menos ({{< var presc.piso_hab.subsidio >}}), e a razão entre o maior e o menor cai para {{< var presc.piso_hab.razao >}}. O Nordeste sobe de {{< var presc.hoje.nordeste >}} para {{< var presc.piso_hab.nordeste >}} do crédito.
 - Fazer cada região receber a sua fatia da população (o Nordeste com {{< var presc.pop.nordeste >}}) é inviável dentro da banda de absorção, porque o Nordeste teria de tomar cerca de 80% mais crédito do que tomou. Só fecha se a demanda por projetos lá dobrar; nesse caso custaria {{< var presc.piso_reg.subsidio >}}, {{< var presc.piso_reg.economia >}} a menos que hoje.
 - As taxas de subsídio fixas são uma simplificação, porque a mistura de contratos mudaria com a realocação, e o período já passou: o exercício é um "e se", e não uma previsão. Sensibilidade em `outputs/tables/t35_sensibilidade.csv`.
