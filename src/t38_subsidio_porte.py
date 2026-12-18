@@ -268,8 +268,7 @@ def figura(t: pd.DataFrame, r: dict):
     fig, ax = plt.subplots(figsize=TAM)
     fig.subplots_adjust(left=0.30, right=0.78, top=0.88, bottom=0.1)
     halteres(ax, ordem, [(g["credito_pct"], "% do crédito", COR["neutro"]), (g["subsidio_pct"].clip(lower=0), "% do subsídio", COR["destaque"])],
-             traco=(TRACO_NEG, COR["acento_claro"]))
-    ax.set_xlim(-3, 50)
+             traco=(TRACO_NEG, COR["acento_claro"]), xlim=(-3, 50))
     ax.tick_params(axis="y", labelsize=11.5)
     y = np.arange(len(ordem))[::-1]
     for yy, rot in zip(y, ordem):

@@ -164,6 +164,53 @@ def escreve_md(d: pd.DataFrame, r: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def rotula_sem_sobrepor(ax, xs, ys, nomes, estilos: dict, evitar_x: float, evitar_y: float, fixos=()) -> None:
+    """Põe a sigla de cada ponto numa das oito posições em volta dele, sem encostar em outra sigla, em outro ponto,
+    nas linhas tracejadas da mediana, nos textos fixos dos cantos nem fora do painel.
+
+    Determinístico: os pontos destacados escolhem primeiro; empate fica com a posição de menor sobreposição.
+    """
+    import numpy as np
+    from matplotlib.transforms import Bbox
+    fig = ax.figure
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    caixa_ax = ax.get_window_extent(rend)
+    pts = ax.transData.transform(np.c_[xs, ys])
+    raio = 4.5 * fig.dpi / 72
+    ocupado = [Bbox.from_extents(px - raio, py - raio, px + raio, py + raio) for px, py in pts]
+    ocupado += [t.get_window_extent(rend) for t in fixos]
+    lx, ly = ax.transData.transform((evitar_x, evitar_y))
+    cands = [(6, 3, "left", "bottom"), (6, -3, "left", "top"), (-6, 3, "right", "bottom"), (-6, -3, "right", "top"),
+             (0, 7, "center", "bottom"), (0, -7, "center", "top"), (9, 0, "left", "center"), (-9, 0, "right", "center")]
+    ordem = sorted(range(len(nomes)), key=lambda i: (not estilos[i]["destaque"], i))
+    for i in ordem:
+        melhor, nota_min = None, None
+        for dx, dy, ha, va in cands:
+            t = ax.annotate(nomes[i], (xs[i], ys[i]), xytext=(dx, dy), textcoords="offset points", ha=ha, va=va,
+                            fontsize=estilos[i]["tamanho"], fontweight=estilos[i]["peso"], color=estilos[i]["cor"], zorder=5)
+            b = t.get_window_extent(rend).expanded(1.08, 1.15)
+            nota = 0.0
+            for j, o in enumerate(ocupado):
+                if j == i:  # o próprio ponto
+                    continue
+                if b.overlaps(o):
+                    nota += 10
+            if b.x0 < lx < b.x1 or b.y0 < ly < b.y1:
+                nota += 3  # cruza a linha tracejada
+            if b.x0 < caixa_ax.x0 or b.x1 > caixa_ax.x1 or b.y0 < caixa_ax.y0 or b.y1 > caixa_ax.y1:
+                nota += 20
+            if nota_min is None or nota < nota_min:
+                if melhor is not None:
+                    melhor.remove()
+                melhor, nota_min = t, nota
+            else:
+                t.remove()
+            if nota == 0:
+                break
+        ocupado.append(melhor.get_window_extent(rend))
+
+
 def figura(d: pd.DataFrame, r: dict):
     """Dois painéis (emprego e PIB): subsídio por R$ 1 mil no eixo x, crescimento no y, quadrantes pela mediana."""
     import matplotlib
@@ -187,18 +234,18 @@ def figura(d: pd.DataFrame, r: dict):
         alvo = d[f"quad_{chave}"] == "caro e cresce pouco"
         ax.scatter(d.loc[~alvo, "sub_mil"], y[~alvo], s=38, color=COR["neutro"], edgecolor="white", lw=0.8, zorder=3)
         ax.scatter(d.loc[alvo, "sub_mil"], y[alvo], s=48, color=COR["destaque"], edgecolor="white", lw=0.8, zorder=4)
-        for uf, x in d.iterrows():
-            dx, dy, ha = DESLOCA[chave].get(uf, (5, 4, "left"))
-            ax.annotate(uf, (x["sub_mil"], x[f"cresc_{chave}"]), xytext=(dx, dy), textcoords="offset points", ha=ha,
-                        fontsize=9.5 if alvo[uf] else 8.5, fontweight="semibold" if alvo[uf] else "normal",
-                        color=COR["tinta"] if alvo[uf] else COR["mudo"], zorder=5)
-        ax.text(xmax - 1, ymin + 0.08, "caro e cresce pouco", ha="right", va="bottom", fontsize=10, color=COR["destaque"], fontweight="semibold")
+        fixos = [ax.text(xmax - 1, ymin + 0.08, "caro e cresce pouco", ha="right", va="bottom", fontsize=10, color=COR["destaque"],
+                         fontweight="semibold")]
         for tx, xx, yy, ha, va in (("caro e cresce muito", xmax - 1, ymax - 0.08, "right", "top"),
                                    ("barato e cresce pouco", xmin + 1, ymin + 0.08, "left", "bottom"),
                                    ("barato e cresce muito", xmin + 1, ymax - 0.08, "left", "top")):
-            ax.text(xx, yy, tx, ha=ha, va=va, fontsize=9.5, color=COR["mudo"])
+            fixos.append(ax.text(xx, yy, tx, ha=ha, va=va, fontsize=9.5, color=COR["mudo"]))
         ax.set_xlim(xmin, xmax)
         ax.set_ylim(ymin, ymax)
+        ax.set_title(nome)
+        estilos = [{"destaque": bool(alvo[uf]), "tamanho": 9.5 if alvo[uf] else 8.5, "peso": "semibold" if alvo[uf] else "normal",
+                    "cor": COR["tinta"] if alvo[uf] else COR["mudo"]} for uf in d.index]
+        rotula_sem_sobrepor(ax, d["sub_mil"].to_numpy(), y.to_numpy(), list(d.index), estilos, mx, my, fixos)
         ax.set_title(nome)
         ax.set_xlabel("Subsídio por R\\$ 1 mil emprestado (R\\$)")
         ax.set_ylabel("Crescimento médio anual (%)" if chave == "emprego" else "")

@@ -274,8 +274,8 @@ def figura(uf: pd.DataFrame, reg: pd.DataFrame, resumo: pd.DataFrame) -> Path:
     ordem = (reg[hoje] - reg["share_pop"]).sort_values(ascending=False).index.tolist()
     ax = fig.add_axes([0.13, 0.1, 0.44, 0.76])
     halteres(ax, ordem, [(reg["share_pop"], "População", COR["neutro"]), (reg[hoje], "Crédito hoje", COR["acento"]),
-                         (reg[piso], "Crédito com piso", COR["destaque"])], ref=1, alvo=2, rotulos=())
-    ax.set_xlim(0, 50)
+                         (reg[piso], "Crédito com piso", COR["destaque"])], ref=1, alvo=2, rotulos=(),
+             xlim=(0, 50))
     ax.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), markerscale=0.8, handletextpad=0.2, columnspacing=1.0)
     y = np.arange(len(ordem))[::-1]
     for x, col, nome, cor in ((1.05, "share_pop", "Pop.", COR["texto2"]), (1.17, hoje, "Hoje", COR["acento"]),

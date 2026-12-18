@@ -278,13 +278,16 @@ TRACO_NEG = "#E8B48A"  # laranja claro do traço quando o alvo fica abaixo da re
 
 
 def halteres(ax, ordem: list[str], pontos: list[tuple[pd.Series, str, str]], ref: int = 0, alvo: int = 1,
-             rotulos: tuple[int, ...] = (0, 1), traco: tuple[str, str] | None = None) -> None:
+             rotulos: tuple[int, ...] = (0, 1), traco: tuple[str, str] | None = None,
+             xlim: tuple[float, float] | None = None) -> None:
     """Gráfico de halteres: um ponto por série em cada linha, ligados por um traço.
 
     O traço vai da série `ref` à série `alvo`: verde se o alvo está acima da referência, laranja se abaixo
     (`traco` troca as duas cores quando "acima" é o lado ruim).
     O comprimento do traço é a diferença que o título afirma, sem o leitor precisar fazer a conta.
     """
+    if xlim is not None:  # antes dos rótulos: a regra de posição dos rótulos depende do eixo
+        ax.set_xlim(*xlim)
     y = np.arange(len(ordem))[::-1]
     sobe, desce = traco or (COR["acento_claro"], TRACO_NEG)
     for yy, r in zip(y, ordem):
@@ -296,7 +299,10 @@ def halteres(ax, ordem: list[str], pontos: list[tuple[pd.Series, str, str]], ref
     for yy, r in zip(y, ordem):
         vals = [(pontos[k][0][r], pontos[k][2], k) for k in rotulos]
         vals.sort()
-        juntos = len(vals) > 1 and vals[-1][0] - vals[0][0] < 2.5  # pontos colados: os dois rótulos à direita
+        # Rótulo do menor à esquerda e do maior à direita. Só quando o menor está colado ao início do eixo
+        # (não cabe rótulo à esquerda sem invadir os nomes das linhas) os dois vão para a direita, lado a lado.
+        x0, x1 = ax.get_xlim()
+        juntos = len(vals) > 1 and vals[0][0] - x0 < 0.1 * (x1 - x0)
         for j, (v, cor, k) in enumerate(vals):
             if juntos:
                 xy, dx, lado = (vals[-1][0], yy), 14 + 40 * j, 1
@@ -344,8 +350,8 @@ def fig_regioes(p: pd.DataFrame | None = None) -> None:
     mais, menos = ordem[0], ordem[-1]
     fig, ax = plt.subplots(figsize=TAM)
     fig.subplots_adjust(left=0.14, right=0.84, top=0.86, bottom=0.1)
-    halteres(ax, ordem, [(r["fatia_pop"], "Fatia da população", COR["neutro"]), (r["fatia_cred"], "Fatia do crédito", COR["acento"])])
-    ax.set_xlim(0, 47)
+    halteres(ax, ordem, [(r["fatia_pop"], "Fatia da população", COR["neutro"]), (r["fatia_cred"], "Fatia do crédito", COR["acento"])],
+             xlim=(0, 47))
     yy = np.arange(len(ordem))[::-1]
     for y, reg in zip(yy, ordem):
         d = r.loc[reg, "fatia_cred"] - r.loc[reg, "fatia_pop"]
