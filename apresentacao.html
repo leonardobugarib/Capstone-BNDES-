@@ -219,7 +219,7 @@
 <p><span class="tag">Análise preditiva</span> <strong>Saber o crédito melhora a previsão do crescimento?</strong> <span class="d">Modelos treinados até 2016 e testados em 2017–2023.</span></p>
 </div>
 <div class="cartao custo">
-<p><span class="tag">Análise prescritiva</span> <strong>Como distribuir o mesmo crédito com menos custo?</strong> <span class="d">Programação linear com piso de crédito por habitante.</span></p>
+<p><span class="tag">Análise prescritiva</span> <strong>Onde o subsídio rende mais, e como dividi-lo com menos custo?</strong> <span class="d">Divisão testada em 500 cenários (SAA e CVaR) e programação linear com piso por habitante.</span></p>
 </div>
 </div>
 <p><span class="fonte">Cada número desta apresentação traz um desses rótulos. Nenhum resultado sobre emprego ou PIB é lido como causa.</span></p>
@@ -270,12 +270,12 @@
 <p><strong>Para quem vai, por habitante</strong> <span class="d">Crédito e subsídio por habitante em cada estado, e o subsídio por porte da empresa e forma de apoio.</span></p>
 </div>
 <div class="cartao custo">
-<p><strong>Análise prescritiva sem efeito inventado</strong> <span class="d">Uma regra de alocação que reduz o custo sem supor que o crédito gere emprego, porque esse efeito não apareceu.</span></p>
+<p><strong>Análise prescritiva em duas camadas</strong> <span class="d">Onde o subsídio anda junto com mais PIB, testado em 500 cenários; e uma regra que reduz o custo sem supor efeito nenhum.</span></p>
 </div>
 </div>
 <p><span class="fonte">A literatura mede a firma e o município, e quase nunca o custo. Aqui estão o estado, o custo e uma regra de decisão.</span></p>
 <aside class="notes">
-<p>Quatro contribuições. (1) A escala: todos os estados, 22 anos, com regras registradas antes de rodar. (2) O custo calculado contrato a contrato com os dados abertos do BNDES, e comparado com o do Tesouro: medem elos diferentes, mas a ordem de grandeza e o desenho no tempo batem. (3) A distribuição: quanto cada estado e cada tipo de empresa recebe. (4) Um modelo prescritivo que não depende de um efeito que não encontramos.</p>
+<p>Quatro contribuições. (1) A escala: todos os estados, 22 anos, com regras registradas antes de rodar. (2) O custo calculado contrato a contrato com os dados abertos do BNDES, e comparado com o do Tesouro: medem elos diferentes, mas a ordem de grandeza e o desenho no tempo batem. (3) A distribuição: quanto cada estado e cada tipo de empresa recebe. (4) Uma análise prescritiva em duas camadas: onde o subsídio rende mais, com a incerteza explícita, e uma regra de menor custo que não depende de efeito nenhum.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -477,7 +477,21 @@
 <td>Análise descritiva</td>
 </tr>
 <tr class="odd">
-<td>Programação linear (HiGHS)</td>
+<td>Crédito direto × indireto, 5.570 municípios</td>
+<td>Qual crédito anda junto com emprego e PIB?</td>
+<td>Separa o crédito em duas torneiras e compara as duas na mesma regressão</td>
+<td>PIB: indireto +0,14%, direto +0,03%; no emprego, nenhum passa na régua</td>
+<td>Associação</td>
+</tr>
+<tr class="even">
+<td>Divisão sob incerteza (SAA e CVaR)</td>
+<td>Onde cada real de subsídio rende mais?</td>
+<td>Testa a mesma divisão em 500 futuros possíveis e escolhe a que vai melhor nos piores</td>
+<td>Ganha da divisão atual em mais de 99% dos cenários</td>
+<td>Análise prescritiva</td>
+</tr>
+<tr class="odd">
+<td>Menor custo com piso (programação linear)</td>
 <td>Como distribuir o mesmo crédito com menos custo?</td>
 <td>Escolhe quanto cada estado recebe para gastar o mínimo de subsídio, com piso por habitante</td>
 <td>R$ 6 bi a menos de subsídio</td>
@@ -613,8 +627,8 @@
           display:block!important;
       }</style></aside>
 </section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206669672e7265746f726e6f2e746974756c6f203e7d7d" class="slide level2 figura">
-<h2>R$ 1 de subsídio no indireto anda junto com R$ 1,40 de PIB, contra R$ 0,25 no direto; a divisão que protege os piores cenários ganha da atual em mais de 99% deles</h2>
+<section id="r-1-de-subsídio-no-indireto-anda-junto-com-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172207265746f726e6f2e696e64697265746f2e706962203e7d7d-de-pib-no-direto-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172207265746f726e6f2e64697265746f2e706962203e7d7d" class="slide level2 figura">
+<h2>R$ 1 de subsídio no indireto anda junto com R$ 1,40 de PIB; no direto, R$ 0,25</h2>
 <p><span class="bloco">6 · Análise prescritiva</span></p>
 
 <img data-src="figuras/slide_retorno.png" alt="À esquerda, PIB associado por R$ 1 de subsídio no crédito direto e no indireto automático, com intervalo de 95%. À direita, o crédito de 2011–2017 por região e tipo, hoje e na divisão que protege os 10% piores cenários." class="r-stretch"><p><span class="legenda">Esquerda: PIB anual associado (depois de 5 anos) por R$ 1 de subsídio, por tipo de crédito, com a faixa de 95% (erro agrupado por município). Direita: crédito de 2011–2017 com município, por região e tipo, hoje e na divisão que maximiza a média dos 10% piores cenários (CVaR), com o mesmo crédito total e sem aumentar o subsídio; probabilidade de ganho em 10.000 cenários novos. Prescritivo sobre coeficientes de associação, não causa. Fonte: BNDES (desembolsos por produto e município; subsídio calculado contrato a contrato), RAIS, IBGE (PIB dos Municípios), IPCA. Cálculo do projeto.</span></p>
@@ -928,7 +942,7 @@
 
 <img data-src="figuras/slide_setor_preditivo.png" alt="Diferença de erro médio de previsão do emprego por setor e estado entre modelos com e sem o crédito do BNDES ao setor, com intervalos de 95%, e a mesma diferença em cada setor." class="r-stretch"><p><span class="legenda">Diferença de erro médio absoluto (MAE) no teste de 2017–2023 entre modelos com e sem o crédito do BNDES ao setor, por estado e setor (treino em 2006–2016). Esquerda: intervalo de 95% sorteando estados. Direita: em cinza, LightGBM com o crédito menos o linear sem ele (muda o modelo e o crédito); em laranja, o mesmo LightGBM com e sem o crédito (só o crédito), com o intervalo; sem correção para comparações múltiplas; valores cortados em ±3 p.p. Análise preditiva, não causal. Fonte: BNDES (desembolsos por subsetor e UF), RAIS (emprego por CNAE e UF), IBGE (PIB dos estados). Cálculo do projeto.</span></p>
 <aside class="notes">
-<p>Mesma lógica da previsão por estado, agora por setor em cada estado: treino 2006–2016, teste 2017–2023. Regra escrita antes: o crédito ajuda se o modelo com ele errar menos que o linear sem ele, com a faixa abaixo de zero. Linear: o crédito muda o erro em +0,01 p.p.. LightGBM com o crédito menos linear sem: −0,31 p.p. (−0,60 a −0,01 p.p.), o que passa na regra. Mas sem o crédito o LightGBM erra o mesmo (+0,03 p.p.): o ganho é do modelo. A média do setor no estado erra menos que todos (8,88 p.p.). Por setor, exploratório e sem Holm: o crédito reduz o erro dentro do LightGBM em 4 de 18 setores, com a construção à frente. Construção conferida em outra janela (2013–2016), com regra escrita antes: confirma (−1,31 p.p., −1,88 a −0,78 p.p.). Mas nessa janela o crédito ajuda também os outros setores (−0,40 p.p.): a construção é o setor em que o ganho aparece nas duas janelas, e a média do setor ainda prevê melhor.</p>
+<p>Mesma lógica da previsão por estado, agora por setor em cada estado: treino 2006–2016, teste 2017–2023. Regra escrita antes: o crédito ajuda se o modelo com ele errar menos que o linear sem ele, com a faixa abaixo de zero. Linear: o crédito muda o erro em +0,01 p.p.. LightGBM com o crédito menos linear sem: −0,31 p.p. (−0,60 a −0,01 p.p.), o que passa na regra. Mas sem o crédito o LightGBM erra o mesmo (+0,03 p.p.): o ganho é do modelo. A média do setor no estado erra menos que todos (8,88 p.p.). Por setor, exploratório e sem Holm: o crédito reduz o erro dentro do LightGBM em 4 de 18 setores, com a construção à frente.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

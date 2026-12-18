@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4ce2cc2f6b3cbb3b2ececcf4df998014.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7ddce7efd91195801658195e7bf2056c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -246,7 +246,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>O simulador de empregos virou simulador de custo e distribuição.</strong> O painel responde quanto custou e para onde foi o crédito.</li>
 <li><strong>O modelo prescritivo tem como objetivo a cobertura regional contra o custo fiscal, decidido antes de rodar o modelo.</strong> Ele não estima efeito em emprego, porque não há um efeito estimado para usar.</li>
 </ol>
-<p>Depois da revisão independente da Perplexity, corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo passou a ser atribuída à decisão registrada, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em <code>research/respostas_perplexity/</code>.</p>
+<p>Depois de uma revisão independente dos resultados, corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo passou a ser atribuída à decisão registrada, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em <code>research/</code>.</p>
 </section>
 <section id="regras-que-valeram-do-início-ao-fim" class="level2">
 <h2 class="anchored" data-anchor-id="regras-que-valeram-do-início-ao-fim">Regras que valeram do início ao fim</h2>
@@ -414,7 +414,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="decisões">Decisões</h2>
 <p>O projeto mantém um registro interno numerado de decisões e hipóteses: cada escolha de método ganha um número, a alternativa descartada e a data de aprovação, em <a href="https://github.com/leonardobugarib/Capstone-BNDES-/blob/main/DECISIONS.md"><code>DECISIONS.md</code></a>. No resto do site falamos das escolhas pelo nome; os números aparecem só aqui e no repositório.</p>
 <table class="table-striped caption-top table">
-<caption>28 decisões registradas em <code>DECISIONS.md</code>. Nenhuma análise rodou sem a decisão que a sustenta.</caption>
+<caption>27 decisões registradas em <code>DECISIONS.md</code>. Nenhuma análise rodou sem a decisão que a sustenta.</caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -561,11 +561,6 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>D-033 - Onde cada real de subsídio rende mais (T-40)</td>
 <td>com o mesmo crédito e sem mais subsídio, dividir o crédito entre tipo e região protegendo os piores cenários; pela regra fixada antes de rodar, mover crédito para o indireto automático passa, como associação.</td>
-<td>APROVADA</td>
-</tr>
-<tr class="even">
-<td>D-034 - Previsão do emprego por setor e estado (T-41)</td>
-<td>saber o crédito do BNDES ao setor não melhora a previsão do emprego do setor; o LightGBM passa na regra, mas o ganho é do modelo, e não do crédito.</td>
 <td>APROVADA</td>
 </tr>
 </tbody>
