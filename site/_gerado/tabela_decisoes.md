@@ -25,5 +25,6 @@
 | D-029 - Modelo prescritivo de alocação (T-35) | o prescritivo otimiza cobertura regional contra custo fiscal, não emprego, porque o painel não encontrou efeito em emprego ou PIB. | APROVADA |
 | D-030 - Identidade visual única e nova ordem da apresentação | uma paleta, uma fonte e uma ordem de apresentação que vai da pergunta à prescrição, com o deck também num arquivo que abre sem internet. | APROVADA |
 | D-031 - Subsídio por porte e forma de apoio (T-38) | quanto do subsídio foi para cada tipo de empresa e de operação, lado a lado com o que a literatura acha de efeito em cada grupo. | APROVADA |
+| D-032 - Crédito direto × indireto automático por município (T-39) | a regra e o de-para do teste "qual crédito anda junto com emprego" foram fixados antes de rodar; pela regra, não há direção. | APROVADA |
 
-: 25 decisões registradas em `DECISIONS.md`. Nenhuma análise rodou sem a decisão que a sustenta. {.striped}
+: 26 decisões registradas em `DECISIONS.md`. Nenhuma análise rodou sem a decisão que a sustenta. {.striped}

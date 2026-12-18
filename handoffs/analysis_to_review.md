@@ -5,7 +5,7 @@
 ## 2026-12-17 (2) · T-39: qual crédito, e onde, anda junto com emprego (direto × indireto automático por município)
 **Data:** 2026-12-17
 **IDs das tarefas:** T-39 (pedida pelo Leonardo no chat), T-14/T-15 (relatório e deck)
-**Decisões usadas:** D-002 (município como robustez), D-004/D-011 (crédito elegível da base mensal), D-007 (IPCA), D-013 (RAIS 2022–2023), D-031 (leitura da literatura por forma de apoio)
+**Decisões usadas:** D-032 (registro desta tarefa), D-002 (município como robustez), D-004/D-011 (crédito elegível da base mensal), D-007 (IPCA), D-013 (RAIS 2022–2023), D-031 (leitura da literatura por forma de apoio)
 **Commit / branch:** main (`0985794` registro prévio; commit seguinte com os resultados e a integração)
 **Pedido ao revisor:** (1) a regra foi aplicada como escrita? (2) o de-para por produto (FINEM indireta no direto; FINAME direta no indireto) é defensável? (3) algum texto do site sugere causa ou direção que a regra não autoriza?
 
@@ -45,7 +45,7 @@
 - Sul (3 UFs), Sudeste e Centro-Oeste (4) quase não conseguem passar em Holm com bootstrap por UF (limite registrado antes).
 
 **Perguntas para o Leonardo**
-1. A T-39 vira decisão registrada (D-032), como a D-031? Recomendo registrar o de-para e a regra, para a banca ver que foram fixados antes.
+1. ~~A T-39 vira decisão registrada (D-032)?~~ **Respondida em 17/12:** sim, registrada e aprovada como D-032.
 2. Quer uma frase na conclusão do deck sobre o achado do PIB nos municípios grandes, ou fica só no slide e na subseção (minha recomendação: só no slide, porque não muda nenhuma diretriz)?
 
 ---
