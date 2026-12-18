@@ -1,6 +1,6 @@
 """Tabela de conciliação do BNDES (resposta à revisão de 2026-11-12).
 
-Por que existe: a revisão do Perplexity pediu, antes de qualquer modelo, uma
+Por que existe: a revisão externa de método pediu, antes de qualquer modelo, uma
 tabela que mostre, ano a ano, quanto do dinheiro do BNDES entra no escopo da
 D-004 e quanto fica fora (exportação, não reembolsável, Mercado de Capitais),
 e quanto do valor contratado não tem UF atribuível ("IE"). Nada aqui mede
@@ -90,7 +90,7 @@ def main() -> None:
 
     L = ["# Conciliação do BNDES: o que entra e o que fica fora (D-004)", "",
          "> Gerado por `src/reconcile.py`. **DESCRITIVO.** Valores nominais em R$ bilhões. "
-         "Responde à revisão do Perplexity de 2026-11-12.", "",
+         "Responde à revisão externa de método de 2026-11-12.", "",
          "## 1. Desembolsos mensais, por categoria da D-004", "",
          "Desembolso é o dinheiro que efetivamente saiu. A base mensal não tem natureza do cliente, "
          "então o setor público **não** pode ser separado aqui; a separação é só por produto.", "",

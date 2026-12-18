@@ -14,7 +14,7 @@ Scripts do pipeline, rodados nesta ordem (cada passo só usa o que os anteriores
    - `descriptive_figures.py` – T-09: 3 gráficos descritivos em Seaborn -> `outputs/figures/t09_*.png` (`python -m src.descriptive_figures`)
 4. **Modelos (ASSOCIAÇÃO)**
    - `analysis.py` – T-10: painel com efeitos fixos e defasagens 0 a 4 + estudo de evento TJLP→TLP (D-005) -> `outputs/tables/t10_modelos.md`, `t10_coeficientes.csv`, `outputs/figures/t10_estudo_evento.png` (`python -m src.analysis`; ~3 min com 9.999 repetições do bootstrap)
-   - `timeline.py` – T-24/D-019: eras do BNDES 2002-2023 (transcritas da pesquisa do Perplexity) -> `data/processed/linha_do_tempo.csv` (`python -m src.timeline`)
+   - `timeline.py` – T-24/D-019: eras do BNDES 2002-2023 (transcritas da pesquisa de contexto) -> `data/processed/linha_do_tempo.csv` (`python -m src.timeline`)
    - `hypotheses.py` – T-25/T-29: H4 setor, H5 produtividade e salário (CEMPRE, D-027), H6 focalização (D-016) e estudo de evento do PSI (D-017), com Holm -> `outputs/tables/t25_hipoteses.md`, `t25_coeficientes.csv` (`python -m src.hypotheses`; ~3 min com 9.999 repetições, inclui H7 e H8; roda depois de `analysis.py`, pois lê `t10_coeficientes.csv`)
    - `hypotheses_fase2.py` – T-26: H7 porte (base mensal por porte; robustez com a base de operações sem setor público) e H8 crise (D-025); chamado por `hypotheses.py`, que junta tudo na família de Holm (18 testes, com a H5 salário)
    - `t25_figures.py` – gráficos em Seaborn com as eras ao fundo -> `outputs/figures/t25_*.png` (`python -m src.t25_figures`)

@@ -1,69 +1,59 @@
-# Capstone BNDES - Custo Fiscal, Emprego Formal e PIB
+# O crédito do BNDES, o emprego e o custo fiscal
 
-Capstone da pós-graduação em Data Science e Decisão do Insper. Equipe: **Leonardo** (decide), **Perplexity** (pesquisa + revisão), **Claude** (código + análise).
+Capstone da Pós-Graduação em Data Science e Decisão do Insper · Leonardo Bugarib · orientação: Prof. Michel Fornaciali · dezembro de 2026
 
-## Onde estou? (leia isto no início de toda sessão)
-0. **`STATUS.md`** tem a visão de uma página: o que foi feito, o que falta e o que está esperando decisão.
-1. Abra o `TASKS.md` → veja **AGORA** (no máximo 3 itens).
-2. Confira o `DECISIONS.md` → há algo **ABERTO** bloqueando você?
-3. Faça a tarefa. Salve o resultado na pasta certa (mapa abaixo).
-4. Atualize o status no `TASKS.md` e registre em `handoffs/` se for passar o trabalho para outro agente.
+**Site do projeto (relatório, apresentação e painel interativo):** https://leonardobugarib.github.io/capstone-bndes-/
 
-## Mapa de pastas
-| Pasta / arquivo | O que vai lá | Responsável |
+## A pergunta
+
+O BNDES empresta abaixo do custo de captação do Tesouro, e a justificativa é gerar emprego e crescimento. O projeto pergunta: o crédito do BNDES anda junto com mais emprego, PIB e salário nos estados e municípios? Quanto ele custou? Para onde foi? E como alocar melhor o subsídio?
+
+## O que encontramos
+
+| Pergunta | Resposta | Tipo de análise |
 |---|---|---|
-| `PROJECT_BRIEF.md` | Pergunta, hipóteses, escopo, prazos | Leonardo |
-| `DECISIONS.md` | Toda escolha metodológica aprovada | Leonardo |
-| `STATUS.md` | Visão de uma página: semáforo, decisões pendentes, onde encontrar | Claude |
-| `TASKS.md` | Kanban: AGORA / PRÓXIMAS / DEPOIS / FEITAS | Leonardo |
-| `CLAUDE.md` | Regras que o Claude deve seguir | Leonardo |
-| `PERPLEXITY.md` | Regras que o Perplexity deve seguir | Leonardo |
-| `research/` | Fontes, literatura, críticas de método | Perplexity |
-| `data/raw/` | Downloads originais, nunca editados | Claude |
-| `data/processed/` | Dados limpos gerados por `src/` | Claude |
-| `src/` | Scripts Python (pipeline) | Claude |
-| `notebooks/` | Só exploração no Colab, não a lógica final | Claude / Leonardo |
-| `tests/` | Checagens de dados (merges, unidades, totais) | Claude |
-| `outputs/` | Tabelas e figuras geradas pelo código | Claude |
-| `handoffs/` | Mensagens entre agentes | quem passa o trabalho |
+| O crédito anda junto com emprego e PIB nos estados? | Não. Nenhuma das 9 medidas passa na correção para 18 testes; 14 testes de robustez, inclusive com 5.570 municípios, não mudam a conclusão | Associação |
+| Saber o crédito ajuda a prever o crescimento? | Quase nada: no máximo 5% menos erro no PIB e nada no emprego | Preditiva |
+| Quanto custou? | Subsídio estimado de R$ 113 bi em 2011–2017 (R$ de 2024); depois da TLP, os contratos passaram a cobrar mais que o custo do Tesouro | Descritiva |
+| Para quem foi? | 44% do subsídio de 2011–2017 foi para grandes empresas em operação direta; o crédito por habitante segue a região (Sul e Centro-Oeste), não a renda | Descritiva |
+| Qual crédito rende mais? | Por R$ 1 de subsídio, o crédito indireto automático anda junto com R$ 1,40 de PIB municipal; o direto, com R$ 0,25 | Associação |
+| Como alocar? | Uma divisão entre crédito direto e indireto escolhida sob incerteza ganha da atual em mais de 99% dos cenários; um piso de crédito por habitante custaria R$ 6 bi a menos em subsídio | Prescritiva |
 
-## Agentes
-| Agente | Papel | Instruções | Onde roda |
-|---|---|---|---|
-| Perplexity | Pesquisa + revisão | `PERPLEXITY.md` | Space do Perplexity "BNDES Capstone - Pesquisa" (cole as instruções e anexe brief, decisões e tarefas) |
-| Claude | Código + análise + reprodutibilidade | `CLAUDE.md` | Claude Code no VS Code sobre um clone deste repositório (lê o `CLAUDE.md` automaticamente) e o Project "Capstone Project Insper (Final)" no claude.ai |
+Nenhum resultado sobre emprego ou PIB é lido como causa. Os detalhes, as limitações e as fontes estão no [relatório](https://leonardobugarib.github.io/capstone-bndes-/relatorio.html).
 
-Os agentes se comunicam só pelos arquivos em `handoffs/`. O Leonardo leva os handoffs entre eles e aprova as decisões.
+## Dados
 
-## Divisão de trabalho entre os agentes
-| Etapa | Perplexity (pesquisa e crítica) | Claude (execução e reprodutibilidade) |
-|---|---|---|
-| Desenho da pesquisa | Encontra a literatura relevante e questiona a estratégia de identificação | Transforma o desenho aprovado num plano de análise executável |
-| Dados | Localiza as bases originais, a documentação, as definições e os limites de cobertura | Baixa os dados, perfila as colunas, limpa os registros e monta a base analítica |
-| Economia | Investiga as convenções de custo fiscal, premissas alternativas e objeções de método | Implementa as fórmulas aprovadas e os cenários de sensibilidade |
-| Análise | Revisa se as interpretações batem com as evidências e com a literatura citada | Roda a análise descritiva, os modelos econométricos, os diagnósticos e os testes de robustez |
-| Redação | Verifica afirmações factuais e referências | Redige métodos, resultados, tabelas e apêndice técnico |
-| Controle de qualidade | Critica os resultados de forma independente | Reproduz os cálculos e corrige os problemas documentados |
+Todos públicos: BNDES (dados abertos de desembolsos e operações contratadas), Ministério do Trabalho (RAIS), IBGE (PIB estadual e municipal, população, CEMPRE, IPCA), Banco Central (Selic, TJLP, TLP) e Tesouro Nacional (custo de emissão da dívida, Boletim de Subsídios). Registro completo, com links e datas de download, em `research/source_register.csv` e `outputs/tables/download_manifest.csv`.
 
-O Leonardo decide em todas as etapas. Nenhum agente aprova o próprio trabalho.
+## Estrutura
 
-## O ciclo
 ```
-Leonardo aprova → Perplexity pesquisa → handoffs/research_to_analysis.md
-→ Claude implementa → handoffs/analysis_to_review.md → Perplexity revisa
-→ Leonardo aprova as correções → Claude corrige (no máximo 2 rodadas; depois o Leonardo decide)
+├── PROJECT_BRIEF.md     pergunta, hipóteses e escopo
+├── DECISIONS.md         todas as escolhas de método, registradas antes de rodar
+├── STATUS.md, TASKS.md  andamento
+├── src/                 todo o código, um script por etapa (ordem em src/README.md)
+├── tests/               testes automáticos (pytest)
+├── notebooks/           00_reproduzir_tudo.ipynb: roda tudo no Google Colab
+├── outputs/             tabelas e figuras geradas pelo código
+├── research/            literatura, contexto, registro de fontes, revisões externas
+├── site/                site em Quarto (relatório, apresentação, painel, glossário)
+├── handoffs/, docs/     registro do fluxo de trabalho
+└── data/                raw (intocado), interim, processed (fora do Git)
 ```
 
-## Regras de ouro
-- Nenhuma decisão vive só num chat. Se importa, vai para o `DECISIONS.md`.
-- Dados brutos são somente leitura.
-- Números do relatório vêm de `outputs/`, nunca digitados à mão.
-- Descritivo não é causal. Rotule cada resultado.
-- Tudo em português (D-009); nomes no código podem ficar em inglês.
+## Como reproduzir
 
-## Como rodar (Google Colab + Drive)
-```python
-from google.colab import drive; drive.mount('/content/drive')
-%cd /content/drive/MyDrive/bndes-capstone
-!pip install -r requirements.txt
-```
+1. Abra `notebooks/00_reproduzir_tudo.ipynb` no Google Colab, ou, num computador com Python 3.11+:
+   ```
+   pip install -r requirements.txt
+   python -m src.download        # baixa as bases públicas para data/raw/
+   ```
+   e siga a ordem de `src/README.md`.
+2. Testes: `python -m pytest -q tests`.
+3. Site: instale o [Quarto](https://quarto.org) e rode `quarto render site`.
+
+Os números do site são lidos de `site/_variables.yml`, gerado por `python -m src.site_numeros`: nenhum número é digitado à mão.
+
+## Ferramentas
+
+Python (pandas, statsmodels, linearmodels, LightGBM, SciPy/HiGHS), Quarto e HoloViz/Panel. Assistentes de IA foram usados para escrever código, pesquisar fontes e revisar o texto; as perguntas, as decisões de método e a validação dos resultados são do autor e estão registradas em `DECISIONS.md`.

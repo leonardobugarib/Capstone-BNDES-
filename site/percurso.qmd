@@ -23,7 +23,7 @@ Três mudanças de rumo vieram dos próprios resultados:
 2. **O simulador de empregos virou simulador de custo e distribuição.** O painel responde quanto custou e para onde foi o crédito.
 3. **O modelo prescritivo tem como objetivo a cobertura regional contra o custo fiscal, decidido antes de rodar o modelo.** Ele não estima efeito em emprego, porque não há um efeito estimado para usar.
 
-Depois da revisão independente da Perplexity, corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo passou a ser atribuída à decisão registrada, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em `research/respostas_perplexity/`.
+Depois de uma revisão independente dos resultados, corrigimos a leitura de quatro pontos: o cenário de saldo cheio deixou de ser chamado de teto, a manchete do custo passou a ser apresentada como estimativa, a escolha do objetivo do prescritivo passou a ser atribuída à decisão registrada, e o teste preditivo passou a separar a estimativa do ano corrente da previsão antecipada. A revisão completa está em `research/`.
 
 ## Regras que valeram do início ao fim
 

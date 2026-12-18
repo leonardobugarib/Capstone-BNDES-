@@ -100,8 +100,8 @@ Frase: "o que os dados de 2002 a 2023 mostram serve para a decisão que está se
 :::
 ::: {.cartao .custo}
 [Análise prescritiva]{.tag}
-**Como distribuir o mesmo crédito com menos custo?**
-[Programação linear com piso de crédito por habitante.]{.d}
+**Onde o subsídio rende mais, e como dividi-lo com menos custo?**
+[Divisão testada em 500 cenários (SAA e CVaR) e programação linear com piso por habitante.]{.d}
 :::
 :::
 
@@ -154,15 +154,15 @@ Se perguntarem "mas há estudos que acham efeito": há, em empresas pequenas. As
 [Crédito e subsídio por habitante em cada estado, e o subsídio por porte da empresa e forma de apoio.]{.d}
 :::
 ::: {.cartao .custo}
-**Análise prescritiva sem efeito inventado**
-[Uma regra de alocação que reduz o custo sem supor que o crédito gere emprego, porque esse efeito não apareceu.]{.d}
+**Análise prescritiva em duas camadas**
+[Onde o subsídio anda junto com mais PIB, testado em 500 cenários; e uma regra que reduz o custo sem supor efeito nenhum.]{.d}
 :::
 :::
 
 [A literatura mede a firma e o município, e quase nunca o custo. Aqui estão o estado, o custo e uma regra de decisão.]{.fonte}
 
 ::: notes
-Quatro contribuições. (1) A escala: todos os estados, 22 anos, com regras registradas antes de rodar. (2) O custo calculado contrato a contrato com os dados abertos do BNDES, e comparado com o do Tesouro: medem elos diferentes, mas a ordem de grandeza e o desenho no tempo batem. (3) A distribuição: quanto cada estado e cada tipo de empresa recebe. (4) Um modelo prescritivo que não depende de um efeito que não encontramos.
+Quatro contribuições. (1) A escala: todos os estados, 22 anos, com regras registradas antes de rodar. (2) O custo calculado contrato a contrato com os dados abertos do BNDES, e comparado com o do Tesouro: medem elos diferentes, mas a ordem de grandeza e o desenho no tempo batem. (3) A distribuição: quanto cada estado e cada tipo de empresa recebe. (4) Uma análise prescritiva em duas camadas: onde o subsídio rende mais, com a incerteza explícita, e uma regra de menor custo que não depende de efeito nenhum.
 :::
 
 ## Quatro bases públicas, cruzadas por estado e ano
@@ -264,7 +264,9 @@ Frase: "ser anticíclico foi uma escolha de política em 2009, não uma regra". 
 | Estudo de evento: TJLP → TLP (2018) e fim do PSI (2015) | Uma mudança de regra mexeu no crédito dos estados mais expostos? | Compara estados mais e menos expostos, antes e depois da mudança | Sem primeiro estágio: TLP {{< var tlp.primeiro_estagio >}} (p {{< var tlp.p >}}); PSI no sentido contrário | Tentativa causal, sem leitura causal |
 | Previsão fora do tempo: média do estado, linear sem e com BNDES, LightGBM | Saber o crédito melhora a previsão do crescimento? | Treina até 2016 e mede o erro em 2017–2023; o LightGBM é gradient boosting, da mesma família do XGBoost | Emprego: nada ({{< var prev.emp_mae >}}); PIB: {{< var prev.pib_mae_pct >}} menos erro, e a média do estado ainda ganha | Análise preditiva |
 | Custo contrato a contrato, em três cenários de juros | Quanto o Tesouro deixou de ganhar? | Para cada contrato, (custo do Tesouro − taxa cobrada) × saldo devedor, mês a mês, a valor presente | {{< var custo.total >}} em 2011–2023 (DPMFi), {{< var custo.ate2017 >}} só até 2017 | Análise descritiva |
-| Programação linear (HiGHS) | Como distribuir o mesmo crédito com menos custo? | Escolhe quanto cada estado recebe para gastar o mínimo de subsídio, com piso por habitante | {{< var presc.piso_hab.economia >}} a menos de subsídio | Análise prescritiva |
+| Crédito direto × indireto, 5.570 municípios | Qual crédito anda junto com emprego e PIB? | Separa o crédito em duas torneiras e compara as duas na mesma regressão | PIB: indireto {{< var dirind.pib_indireto.efeito >}}, direto {{< var dirind.pib_direto.efeito >}}; no emprego, nenhum passa na régua | Associação |
+| Divisão sob incerteza (SAA e CVaR) | Onde cada real de subsídio rende mais? | Testa a mesma divisão em {{< var retorno.cenarios >}} futuros possíveis e escolhe a que vai melhor nos piores | Ganha da divisão atual em {{< var retorno.pib.p_ganho >}} dos cenários | Análise prescritiva |
+| Menor custo com piso (programação linear) | Como distribuir o mesmo crédito com menos custo? | Escolhe quanto cada estado recebe para gastar o mínimo de subsídio, com piso por habitante | {{< var presc.piso_hab.economia >}} a menos de subsídio | Análise prescritiva |
 
 ::: notes
 Uma linha por modelo, do mais simples ao mais aplicado.
@@ -356,7 +358,7 @@ Este modelo usa o desembolso do próprio ano, então estima o ano corrente. Usan
 O LightGBM erra mais no teste, o que é compatível com sobreajuste. A média histórica do estado prevê o PIB melhor que todos. Vale para uma janela só (teste em 2017–2023); sorteando os anos do teste, o ganho no PIB passa por zero ({{< var prev.pib_mae_ic_anos >}}).
 :::
 
-## {{< var fig.retorno.titulo >}} {.figura}
+## R$ 1 de subsídio no indireto anda junto com {{< var retorno.indireto.pib >}} de PIB; no direto, {{< var retorno.direto.pib >}} {.figura}
 
 [6 · Análise prescritiva]{.bloco}
 

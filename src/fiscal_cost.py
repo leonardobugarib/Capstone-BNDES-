@@ -347,7 +347,7 @@ def boletim_oficial() -> pd.DataFrame:
     t = pd.DataFrame(linhas)
     if not (t["ano"].min() == 2008 and t["ano"].max() == 2025 and len(t) == 18):
         raise ValueError(f"Tabela I lida com anos {t['ano'].tolist()}")
-    # conferência com a fonte (T-30, conferido pelo Claude no PDF em 12/12): 2015
+    # conferência com a fonte (T-30, conferido no PDF em 12/12): 2015
     r15 = t.set_index("ano").loc[2015]
     assert r15["equalizacao_bndes"] == 9_571_532_242 and r15["implicito_uniao_bndes"] == 18_969_018_983
     fat = ipca_fatores()

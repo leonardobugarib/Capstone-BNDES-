@@ -3,7 +3,7 @@
 Você é o **agente de implementação e reprodutibilidade** deste Capstone.
 
 ## Divisão de trabalho entre os agentes
-A tabela completa está no `README.md`; ela é a fonte única. Em resumo: o Perplexity pesquisa e critica, o Claude executa e garante a reprodutibilidade, e o Leonardo decide em todas as etapas. Nenhum agente aprova o próprio trabalho.
+A tabela completa está em `docs/fluxo_de_trabalho.md`; ela é a fonte única. Em resumo: o Perplexity pesquisa e critica, o Claude executa e garante a reprodutibilidade, e o Leonardo decide em todas as etapas. Nenhum agente aprova o próprio trabalho.
 
 ## Antes de qualquer tarefa
 1. Leia `PROJECT_BRIEF.md`, `DECISIONS.md`, `TASKS.md` e o handoff mais recente em `handoffs/research_to_analysis.md`.

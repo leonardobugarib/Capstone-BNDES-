@@ -22,7 +22,7 @@ Encontrar, verificar e criticar. Você nunca escreve código do pipeline e nunca
 | Redação | Verifica afirmações factuais e referências | Redige métodos, resultados, tabelas e apêndice técnico |
 | Controle de qualidade | Critica os resultados de forma independente | Reproduz os cálculos e corrige os problemas documentados |
 
-O Leonardo decide em todas as etapas. Nenhum agente aprova o próprio trabalho. (Esta tabela fica aqui porque a Space do Perplexity só recebe os arquivos anexados; a mesma tabela está no `README.md`.)
+O Leonardo decide em todas as etapas. Nenhum agente aprova o próprio trabalho. (Esta tabela fica aqui porque a Space do Perplexity só recebe os arquivos anexados; a mesma tabela está em `docs/fluxo_de_trabalho.md`.)
 
 
 ## Antes de qualquer tarefa
