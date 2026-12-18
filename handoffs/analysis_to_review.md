@@ -47,7 +47,7 @@
 - A divisão que rende mais corta Norte e Nordeste, o oposto do piso regional da segunda camada. Não há um modelo que junte os dois objetivos.
 
 **Perguntas para o Leonardo**
-1. Registrar a T-40 como D-033, como a D-032? Recomendo, pelo mesmo motivo (regra fixada antes).
+1. ~~Registrar a T-40 como D-033?~~ **Respondida em 17/12:** sim, registrada e aprovada como D-033.
 2. O conflito "render mais × chegar a quem tem menos" merece uma frase no Resumo e na Conclusão do relatório? Hoje está só na subseção, no slide e na diretriz 1.
 3. Quer um terceiro programa que maximize o retorno **com** o piso regional da D-029? Responderia quanto PIB associado custa a cobertura regional.
 

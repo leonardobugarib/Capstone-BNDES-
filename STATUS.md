@@ -2,6 +2,8 @@
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **sexta, 18/12**.
 
+**17/12 (5) (Claude no VS Code):** o Leonardo aprovou registrar a T-40 como **D-033**; `main` enviada ao GitHub.
+
 **17/12 (4) (Claude no VS Code):** **T-40, onde cada real de subsídio rende mais (prescritivo sob incerteza, sobre associação).** Registro prévio commitado antes de rodar. Cada R$ 1 de subsídio no indireto automático anda junto com R$ 1,40 de PIB por ano, contra R$ 0,25 no direto. Com o mesmo crédito e sem mais subsídio, a divisão que protege os 10% piores cenários (CVaR) move R$ 56,8 bi do direto para o indireto, ganha da divisão atual em mais de 99% dos cenários (+R$ 28,2 bi de PIB por ano) e passa na regra no PIB e no emprego. Ela tira crédito do Norte (−50%) e do Nordeste (−17%): render mais e chegar a quem tem menos puxam para lados opostos. O "mais de 99%" supõe que a associação é efeito. Relatório (nova primeira camada do prescritivo), deck, diretriz 1 e glossário atualizados; site republicado.
 
 **17/12 (3) (Claude no VS Code):** o Leonardo aprovou registrar a T-39 como **D-032** (de-para por produto, desenho e regra fixados antes de rodar; resultado: sem direção). A página "Como chegamos aqui" foi refeita com a decisão nova; site republicado e `main` enviada ao GitHub. Nenhum número mudou.
