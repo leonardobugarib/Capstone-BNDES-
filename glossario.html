@@ -346,6 +346,10 @@ Técnica para medir a incerteza reembaralhando os próprios dados milhares de ve
 <dd>
 Quando se fazem muitos testes, algum “dá certo” por acaso. Holm aperta a régua de cada teste conforme o número de testes, como quem desconfia de quem ganhou uma rifa depois de comprar muitos bilhetes. Aqui são 18 testes.
 </dd>
+<dt><strong>CVaR (valor em risco condicional)</strong></dt>
+<dd>
+A média dos piores cenários, por exemplo dos 10% piores. Maximizar o CVaR é escolher a divisão do crédito que se sai melhor quando os efeitos vêm abaixo do esperado. Como num seguro: aceita-se ganhar um pouco menos na média para não perder muito no ano ruim.
+</dd>
 <dt><strong>Defasagem (lag)</strong></dt>
 <dd>
 O efeito pode demorar. Testamos o crédito de 0 a 4 anos antes do resultado.
@@ -402,6 +406,10 @@ Descritiva: o que aconteceu. Preditiva: o que o modelo consegue prever. Prescrit
 <dd>
 Refazer a análise mudando uma escolha de cada vez (município em vez de estado, sem São Paulo, só até 2021…) para ver se a conclusão muda.
 </dd>
+<dt><strong>SAA (aproximação por média amostral)</strong></dt>
+<dd>
+Em vez de usar um único valor para cada efeito incerto, sorteiam-se muitos cenários possíveis (aqui, 500) e o programa linear escolhe olhando todos eles. É como planejar o estoque de uma loja testando 500 meses de vendas possíveis, e não só o mês médio.
+</dd>
 <dt><strong>SHAP</strong></dt>
 <dd>
 Técnica que explica quais variáveis mais pesaram na previsão de um modelo de aprendizado de máquina.
@@ -409,6 +417,10 @@ Técnica que explica quais variáveis mais pesaram na previsão de um modelo de 
 <dt><strong>Variação em log</strong></dt>
 <dd>
 Diferença dos logaritmos de um ano para o outro. Para variações pequenas é quase a taxa de crescimento: 0,03 ≈ +3%.
+</dd>
+<dt><strong>VSS (valor da solução estocástica)</strong></dt>
+<dd>
+Quanto se ganha por levar a incerteza em conta: o resultado da divisão escolhida com os cenários menos o da divisão escolhida só com a média, os dois medidos nos mesmos cenários novos. É o valor de olhar a previsão do tempo inteira, e não só a temperatura média, antes de sair de casa.
 </dd>
 </dl>
 
