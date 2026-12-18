@@ -1272,6 +1272,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
+<p><strong>E por setor?</strong> Repetimos o teste no nível de cada setor em cada estado (8.625 linhas, 18 setores, mesmo treino e mesmo teste). A pergunta: saber quanto o BNDES emprestou à construção de um estado ajuda a prever o emprego da construção desse estado? No modelo linear, não: o crédito muda o erro médio em +0,01 p.p. (faixa de 0,00 a +0,02 p.p.). O LightGBM com o crédito erra menos que o linear sem ele (−0,31 p.p., faixa de −0,60 a −0,01 p.p.), e pela regra escrita antes isso conta como ajuda. Mas o mesmo LightGBM sem o crédito erra o mesmo (9,41 p.p. contra 9,44 p.p.): o ganho vem do modelo, e não do crédito. A média do próprio setor no estado (8,88 p.p.) erra menos que todos. Nas células com 1.000 empregos ou mais, o crédito muda o erro do LightGBM em −0,05 p.p. (faixa de −0,09 a 0,00 p.p.), quase nada. Olhando setor por setor, o crédito reduz o erro dentro do LightGBM em 4 de 18 setores (construção, informação e comunicação, comércio, imobiliário / profissionais / administrativas), com a construção à frente. É uma leitura exploratória, sem correção para comparações múltiplas, e ela também mostra setores em que o crédito piora a previsão. Análise preditiva, não causal; detalhe em <code>outputs/tables/t41_setor_preditivo.md</code>.</p>
 </section>
 </section>
 <section id="sec-prescritivo" class="level1" data-number="11">

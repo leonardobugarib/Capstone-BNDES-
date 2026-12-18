@@ -923,6 +923,24 @@
 </tbody>
 </table>
 </section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206669672e7365746f725f707265762e746974756c6f203e7d7d" class="slide level2 figura" data-visibility="uncounted">
+<h2>Pela regra, o LightGBM com o crédito ao setor erra menos que o linear sem ele (−0,31 p.p.), mas o ganho é do modelo: sem o crédito, ele erra o mesmo</h2>
+
+<img data-src="figuras/slide_setor_preditivo.png" alt="Diferença de erro médio de previsão do emprego por setor e estado entre modelos com e sem o crédito do BNDES ao setor, com intervalos de 95%, e a mesma diferença em cada setor." class="r-stretch"><p><span class="legenda">Diferença de erro médio absoluto (MAE) no teste de 2017–2023 entre modelos com e sem o crédito do BNDES ao setor, por estado e setor (treino em 2006–2016). Esquerda: intervalo de 95% sorteando estados. Direita: em cinza, LightGBM com o crédito menos o linear sem ele (muda o modelo e o crédito); em laranja, o mesmo LightGBM com e sem o crédito (só o crédito), com o intervalo; sem correção para comparações múltiplas; valores cortados em ±3 p.p. Análise preditiva, não causal. Fonte: BNDES (desembolsos por subsetor e UF), RAIS (emprego por CNAE e UF), IBGE (PIB dos estados). Cálculo do projeto.</span></p>
+<aside class="notes">
+<p>Mesma lógica da previsão por estado, agora por setor em cada estado: treino 2006–2016, teste 2017–2023. Regra escrita antes: o crédito ajuda se o modelo com ele errar menos que o linear sem ele, com a faixa abaixo de zero. Linear: o crédito muda o erro em +0,01 p.p.. LightGBM com o crédito menos linear sem: −0,31 p.p. (−0,60 a −0,01 p.p.), o que passa na regra. Mas sem o crédito o LightGBM erra o mesmo (+0,03 p.p.): o ganho é do modelo. A média do setor no estado erra menos que todos (8,88 p.p.). Por setor, exploratório e sem Holm: o crédito reduz o erro dentro do LightGBM em 4 de 18 setores, com a construção à frente.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="tentativa-causal-troca-da-tjlp-pela-tlp-2018" class="slide level2 figura" data-visibility="uncounted">
 <h2>Tentativa causal: troca da TJLP pela TLP (2018)</h2>
 
