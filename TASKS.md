@@ -1,7 +1,7 @@
 # Tarefas
 > Regra: no máximo **3 itens em AGORA**. Termine antes de puxar mais.
 > Responsável: L = Leonardo, P = Perplexity, C = Claude.
-> Visão de uma página: `STATUS.md`.
+> Tarefas concluídas, com data: `STATUS.md`.
 
 ## AGORA: reta final até 15/12 (plano de 12/12, D-026)
 | ID | Tarefa | Resp. | Pronta quando | Prazo | Status |
@@ -79,5 +79,5 @@
 
 ## Bloqueios
 - D-001a: a série da DPMFi só começa em dez/2010; pela D-014 (aprovada), contratos de 2002 a 2010 ficam só nos cenários Selic e NTN-B. O site do Tesouro Transparente está fora desde 12/11 ("Falha na integração THOT/3PRO" e 503); a edição set/2026 do anexo não foi baixada, usamos a de dez/2025 (cópia arquivada do arquivo oficial). Quando o site voltar, trocar pela edição mais recente.
-- Monday: o conector não está autorizado para o Claude; as linhas de 15/11 e de 22/11 precisam ser registradas à mão (texto em `STATUS.md`).
+- Monday: o conector não está autorizado para o Claude; as linhas de 15/11 e de 22/11 precisam ser registradas à mão.
 - `data/processed/` está no .gitignore: a tabela de juros e a RAIS agregada (4 MB) não vão para o GitHub. Leonardo decide se passam a ser versionadas.

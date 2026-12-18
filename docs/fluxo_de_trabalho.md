@@ -3,7 +3,7 @@
 Capstone da pós-graduação em Data Science e Decisão do Insper. Equipe: **Leonardo** (decide), **Perplexity** (pesquisa + revisão), **Claude** (código + análise).
 
 ## Onde estou? (leia isto no início de toda sessão)
-0. **`STATUS.md`** tem a visão de uma página: o que foi feito, o que falta e o que está esperando decisão.
+0. **`STATUS.md`** registra as tarefas concluídas, com data.
 1. Abra o `TASKS.md` → veja **AGORA** (no máximo 3 itens).
 2. Confira o `DECISIONS.md` → há algo **ABERTO** bloqueando você?
 3. Faça a tarefa. Salve o resultado na pasta certa (mapa abaixo).
@@ -14,7 +14,7 @@ Capstone da pós-graduação em Data Science e Decisão do Insper. Equipe: **Leo
 |---|---|---|
 | `PROJECT_BRIEF.md` | Pergunta, hipóteses, escopo, prazos | Leonardo |
 | `DECISIONS.md` | Toda escolha metodológica aprovada | Leonardo |
-| `STATUS.md` | Visão de uma página: semáforo, decisões pendentes, onde encontrar | Claude |
+| `STATUS.md` | Tarefas concluídas, com data | Claude |
 | `TASKS.md` | Kanban: AGORA / PRÓXIMAS / DEPOIS / FEITAS | Leonardo |
 | `CLAUDE.md` | Regras que o Claude deve seguir | Leonardo |
 | `PERPLEXITY.md` | Regras que o Perplexity deve seguir | Leonardo |
