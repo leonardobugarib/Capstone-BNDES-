@@ -1194,6 +1194,32 @@
         ]
       });
     </script>
+    <!-- Botão fixo para voltar ao site, e a tecla Q com a mesma função (aparece na ajuda do deck, tecla ?). -->
+    <a class="voltar-site" href="index.html" title="Voltar ao site (tecla Q)">← Voltar ao site</a>
+    <style>
+      .voltar-site {
+        position: fixed; top: 14px; right: 18px; z-index: 40;
+        font-family: "Public Sans", system-ui, sans-serif; font-size: 13px; font-weight: 600;
+        color: #0E6E6B; background: rgba(255, 255, 255, 0.92);
+        border: 1px solid #cfe3e1; border-radius: 6px; padding: 5px 11px;
+        text-decoration: none; opacity: 0.75; transition: opacity .15s;
+      }
+      .voltar-site:hover, .voltar-site:focus { opacity: 1; text-decoration: none; }
+      @media print { .voltar-site { display: none; } }
+    </style>
+    <script>
+      (function () {
+        function liga() {
+          Reveal.addKeyBinding({ keyCode: 81, key: "Q", description: "Voltar ao site" },
+                               function () { window.location.href = "index.html"; });
+        }
+        function espera() {
+          if (!window.Reveal) { return setTimeout(espera, 100); }
+          if (Reveal.isReady && Reveal.isReady()) { liga(); } else { Reveal.on("ready", liga); }
+        }
+        espera();
+      })();
+    </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
