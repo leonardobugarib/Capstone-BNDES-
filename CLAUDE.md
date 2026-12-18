@@ -7,7 +7,7 @@ A tabela completa está em `docs/fluxo_de_trabalho.md`; ela é a fonte única. E
 
 ## Antes de qualquer tarefa
 1. Leia `PROJECT_BRIEF.md`, `DECISIONS.md`, `TASKS.md` e o handoff mais recente em `handoffs/research_to_analysis.md`.
-2. Trabalhe só nas tarefas atribuídas a você (Responsável = C).
+2. Trabalhe só nas tarefas que o Leonardo pedir.
 
 ## Regras
 - Nunca modifique `data/raw/`. Salve arquivos brutos com a data de download no nome.
@@ -20,7 +20,7 @@ A tabela completa está em `docs/fluxo_de_trabalho.md`; ela é a fonte única. E
 - O código precisa rodar no Google Colab a partir da raiz do repositório com `requirements.txt`.
 
 ## Ao terminar uma tarefa
-1. Atualize o status no `TASKS.md`.
+1. Acrescente a tarefa concluída, com data, ao `TASKS.md` e ao `STATUS.md`, sem nome de assistente.
 2. Escreva em `handoffs/analysis_to_review.md` (use o modelo).
 3. Liste explicitamente premissas, falhas e perguntas em aberto.
 

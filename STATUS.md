@@ -6,15 +6,15 @@ Tarefas concluídas, em ordem de data. O detalhe de cada resultado está nos arq
 |---|---|---|
 | 06/11/2026 | Repositório e estrutura de pastas | Estrutura criada; primeiras decisões de método registradas |
 | 07/11/2026 | Escolha da definição de custo fiscal e das ferramentas de gráfico | Decisões registradas em `DECISIONS.md` |
-| 12/11/2026 | Mapa de fontes de dados | 13 fontes em `source_register.csv`, 9 conferidas na origem |
+| 12/11/2026 | Mapa de fontes de dados | 13 fontes em `research/source_register.csv`, 9 conferidas na origem |
 | 12/11/2026 | Convenções de custo fiscal | Quatro métodos comparados em `research/methodology_review.md` |
 | 12/11/2026 | Dados brutos baixados e perfilados (BNDES, BCB, IBGE, NTN-B, TLP) | `outputs/tables/data_profile.md` |
-| 12/11/2026 | Tabela mensal de juros | Selic, TJLP, TLP, IPCA e NTN-B em `data/processed/taxas_mensais.csv` |
+| 12/11/2026 | Tabela mensal de juros | Selic, TJLP, TLP, IPCA e NTN-B, mês a mês |
 | 13/11/2026 | RAIS 2002–2023 agregada por estado, setor e natureza | 65.860 linhas; cobertura em `outputs/tables/rais_cobertura.md` |
 | 15/11/2026 | Custo médio de emissão da dívida (DPMFi) | Série de dez/2010 a dez/2025 na tabela de juros |
 | 15/11/2026 | Checagem do salto da RAIS em 2023 | Versão Legado adotada; 2022–2023 tratados como quebra de série |
 | 22/11/2026 | Cruzamento BNDES × RAIS × IBGE por estado e ano | 594 de 594 chaves casadas; CNAE 1.0 convertida para 2.0 |
-| 22/11/2026 | Painel estado × ano 2002–2023 e dicionário de dados | `data/processed/painel_uf_ano.csv`; população pelas Projeções do IBGE |
+| 22/11/2026 | Painel estado × ano 2002–2023 e dicionário de dados | 594 linhas; população pelas Projeções do IBGE |
 | 22/11/2026 | Três gráficos descritivos | `outputs/figures/t09_*.png` |
 | 22/11/2026 | Painel com efeitos fixos e estudo de evento TJLP → TLP | Sem associação robusta com emprego; sem primeiro estágio |
 | 30/11/2026 | Linha do tempo 2002–2023 | Sete eras de política, com fonte primária |
