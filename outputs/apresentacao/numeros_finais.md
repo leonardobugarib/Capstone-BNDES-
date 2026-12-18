@@ -143,6 +143,17 @@
 | Todos os municípios · PIB municipal real · Indireto automático: efeito acumulado (1% do PIB) | +0,14% (p 0,044; Holm 1,000) | ASSOCIAÇÃO | `outputs/tables/t39_direto_indireto.csv` |
 | Testes que passam em Holm (de 32) | Municípios grandes · PIB municipal real · Indireto automático (+0,30%, Holm 0,045) | ASSOCIAÇÃO | `outputs/tables/t39_direto_indireto.csv` |
 
+## Onde cada real de subsídio rende mais (T-40, slide_retorno; crédito de 2011–2017 com município, R$ de 2024)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Direto: PIB por R$ 1 de subsídio (faixa 95%); empregos por R$ 1 milhão de subsídio (faixa); custo por emprego | R$ 0,25 (−R$ 0,05 a R$ 0,56); −0,4 (−1,1 a 0,4); de R$ 2,8 milhões a sem limite | PRESCRITIVO sobre ASSOCIAÇÃO | `outputs/tables/t40_retorno.md` |
+| Indireto automático: PIB por R$ 1 de subsídio (faixa 95%); empregos por R$ 1 milhão de subsídio (faixa); custo por emprego | R$ 1,40 (R$ 0,20 a R$ 2,59); 3,9 (−0,3 a 8,1); de R$ 124 mil a sem limite | PRESCRITIVO sobre ASSOCIAÇÃO | `outputs/tables/t40_retorno.md` |
+| Objetivo PIB, divisão CVaR 10%: ganho esperado; P(ganho > 0); CVaR 10%; VSS; passa na regra | R$ 28,2 bi; mais de 99%; R$ 15,3 bi; R$ 10,1 bi; sim | PRESCRITIVO sobre ASSOCIAÇÃO | `outputs/tables/t40_retorno.md` |
+| Objetivo PIB: ponto de equilíbrio do direto (estimado; chance de render tanto quanto o indireto) | 0,179% (+0,032%; menos de 1%) | PRESCRITIVO sobre ASSOCIAÇÃO | `outputs/tables/t40_retorno.md` |
+| Objetivo Emprego, divisão CVaR 10%: ganho esperado; P(ganho > 0); CVaR 10%; VSS; passa na regra | 79,4 mil; mais de 99%; 26,0 mil; 59,6 mil; sim | PRESCRITIVO sobre ASSOCIAÇÃO | `outputs/tables/t40_retorno.md` |
+| Objetivo Emprego: ponto de equilíbrio do direto (estimado; chance de render tanto quanto o indireto) | 0,102% (−0,010%; menos de 1%) | PRESCRITIVO sobre ASSOCIAÇÃO | `outputs/tables/t40_retorno.md` |
+
 ## Para onde o crédito deveria ir? (T-35, slide_prescritivo; 2011–2023, DPMFi)
 
 | Número | Valor | Rótulo | Origem |
@@ -154,4 +165,4 @@
 
 ## Figuras de slide (D-028)
 
-Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`). Painel: `site/painel.html` (`src/t33_painel.py`).
+Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`), `slide_retorno.png` (`src/t40_retorno.py`). Painel: `site/painel.html` (`src/t33_painel.py`).

@@ -2,6 +2,8 @@
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **sexta, 18/12**.
 
+**17/12 (4) (Claude no VS Code):** **T-40, onde cada real de subsídio rende mais (prescritivo sob incerteza, sobre associação).** Registro prévio commitado antes de rodar. Cada R$ 1 de subsídio no indireto automático anda junto com R$ 1,40 de PIB por ano, contra R$ 0,25 no direto. Com o mesmo crédito e sem mais subsídio, a divisão que protege os 10% piores cenários (CVaR) move R$ 56,8 bi do direto para o indireto, ganha da divisão atual em mais de 99% dos cenários (+R$ 28,2 bi de PIB por ano) e passa na regra no PIB e no emprego. Ela tira crédito do Norte (−50%) e do Nordeste (−17%): render mais e chegar a quem tem menos puxam para lados opostos. O "mais de 99%" supõe que a associação é efeito. Relatório (nova primeira camada do prescritivo), deck, diretriz 1 e glossário atualizados; site republicado.
+
 **17/12 (3) (Claude no VS Code):** o Leonardo aprovou registrar a T-39 como **D-032** (de-para por produto, desenho e regra fixados antes de rodar; resultado: sem direção). A página "Como chegamos aqui" foi refeita com a decisão nova; site republicado e `main` enviada ao GitHub. Nenhum número mudou.
 
 **17/12 (2) (Claude no VS Code):** **T-39, qual crédito anda junto com emprego (associação, exploratório).** Separamos o crédito de cada município em **direto** (FINEM e demais diretas) e **indireto automático** (FINAME, BNDES Automático, Cartão e afins) e pusemos os dois na mesma regressão (efeitos fixos de município e de UF × ano), com porte do município e região, Holm entre 32 testes. A regra ("há direção se o indireto passar em Holm e o direto não") foi commitada antes de rodar. **No emprego, nenhum tipo passa em nenhum grupo.** No PIB, só o indireto nos municípios **grandes** passa (+0,30% por 1% do PIB, Holm 0,045). Pela regra, **não há direção**, e a diretriz 1 ficou como estava. Contra Ehrl, Pereira e Zanchi (2022): mesma direção dos números no PIB, mas não sobrevive à correção e aparece nos grandes, não nos pequenos. Cuidado: 45% do crédito direto não tem município na base. Subseção no relatório, slide depois dos coeficientes, 78 testes, site republicado.
@@ -62,6 +64,7 @@
 | Fronteira (T-36) e função de reação (T-37) | 🟢 feitas em 16/12: DESCRITIVO; integradas ao relatório e ao deck | Claude |
 | Subsídio por porte e forma de apoio (T-38) | 🟢 feito em 16/12: DESCRITIVO; 44% do subsídio de 2011–2017 foi para grandes em operações diretas | Claude |
 | Direto × indireto por município (T-39) | 🟢 feito em 17/12: ASSOCIAÇÃO, exploratório; sem direção pela regra registrada; no emprego nada passa; no PIB só o indireto nos municípios grandes | Claude |
+| Retorno por real de subsídio (T-40) | 🟢 feito em 17/12: PRESCRITIVO sobre ASSOCIAÇÃO; a divisão CVaR passa na regra (PIB e emprego), tirando crédito do Norte e do Nordeste | Claude |
 | Site sem códigos internos | 🟢 feito em 16/12: só a página do percurso mostra os números das decisões; teste automático | Claude |
 | Revisão independente (T-13) | 🟡 rodada 1 feita em 16/12: 3 A e 4 M corrigidos (R-05, R-06, R-10, R-13); 8 M abertos (`research/methodology_review.md`) | Perplexity → Claude |
 | Identidade visual e deck (D-030) | ✅ D-030 aprovada em 16/12 | Claude |

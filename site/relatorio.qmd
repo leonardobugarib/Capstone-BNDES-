@@ -172,7 +172,7 @@ Fizemos {{< var holm.testes >}} testes principais. Quanto mais testes, maior a c
 
 {{< var fig.coeficientes.legenda >}}
 
-### Qual crédito anda junto com emprego
+### Qual crédito anda junto com emprego {#sec-dirind}
 
 O estudo mais próximo do nosso (Ehrl, Pereira e Zanchi, 2022) acha efeito no PIB dos municípios do crédito que o BNDES repassa pelos bancos, e nada no crédito que ele empresta diretamente. Testamos essa separação nos nossos dados. Dividimos o crédito de cada município em dois:
 
@@ -303,7 +303,36 @@ A comparação que responde à pergunta é a do modelo linear com e sem o BNDES:
 
 # Para onde o crédito deveria ir? {#sec-prescritivo}
 
-O objetivo do modelo prescritivo foi decidido antes de rodá-lo: cumprir uma meta de cobertura regional ao menor custo fiscal. O modelo não estima efeitos em emprego ou PIB e não supõe que eles sejam zero. Ele responde quanto custa cada regra de distribuição.
+A resposta tem duas camadas. A primeira usa os efeitos associados a cada tipo de crédito em cada região, com a incerteza deles, e pergunta onde cada real de subsídio rende mais. A segunda não usa efeito nenhum: pergunta quanto custa cumprir uma meta de cobertura regional, para o caso de não sabermos o retorno.
+
+## Onde cada real de subsídio rende mais {#sec-retorno}
+
+Com o mesmo crédito e sem aumentar o subsídio, como dividir o crédito de 2011–2017 entre direto e indireto automático e entre as cinco regiões para que ele ande junto com mais PIB e mais emprego? Juntamos três peças: quanto o PIB e o emprego andam junto com cada tipo de crédito em cada região (@sec-dirind), quanto subsídio custa cada real emprestado de cada tipo (@sec-porte) e quanto crédito cada região tomou. O desenho e a regra de leitura foram escritos antes de rodar.
+
+**Quanto rende cada real de subsídio.** Cada R$ 1 de subsídio no crédito indireto automático anda junto com {{< var retorno.indireto.pib >}} de PIB a mais por ano, depois de cinco anos (faixa de 95%: {{< var retorno.indireto.pib_faixa >}}). No direto, são {{< var retorno.direto.pib >}} ({{< var retorno.direto.pib_faixa >}}). O indireto rende mais por dois motivos: o PIB anda mais junto com ele, e cada real emprestado custa menos subsídio ({{< var retorno.indireto.subsidio >}}, contra {{< var retorno.direto.subsidio >}} no direto). Para o direto render tanto quanto o indireto, o efeito dele teria de ser {{< var retorno.pib.eq_alvo >}} por desembolso de 1% do PIB. O estimado é {{< var retorno.pib.eq_direto >}}, e a chance de chegar lá é de {{< var retorno.pib.eq_chance >}}. No emprego, a faixa passa por zero nos dois tipos, então o custo por emprego não tem teto: {{< var retorno.indireto.custo_emprego >}} de subsídio por emprego no indireto e {{< var retorno.direto.custo_emprego >}} no direto.
+
+**Três maneiras de decidir sem saber o efeito exato.** Resolvemos o mesmo problema (programação linear) de três jeitos:
+
+- **Pela média:** usa só o efeito médio de cada região e tipo. É como planejar a viagem olhando só a temperatura média.
+- **SAA (média de muitos cenários):** sorteia 500 cenários dos efeitos, cada um dentro da sua incerteza, e escolhe a divisão com o melhor resultado médio. É como testar o estoque de uma loja em 500 meses de vendas possíveis. Como a conta é linear, chega na mesma divisão que a média.
+- **CVaR 10% (proteger os piores cenários):** escolhe a divisão que se sai melhor na média dos 10% piores cenários. Funciona como um seguro: aceita-se ganhar um pouco menos na média para não perder no ano ruim.
+
+O **VSS** mede quanto vale levar a incerteza em conta: é o quanto a divisão CVaR se sai melhor que a divisão pela média nos piores cenários. É o valor de olhar a previsão do tempo inteira, e não só a média. Todas as divisões são avaliadas em {{< var retorno.cenarios_novos >}} cenários novos, que nenhuma delas viu ao ser escolhida.
+
+![{{< var fig.retorno.titulo >}}](figuras/slide_retorno.png){fig-alt="À esquerda, PIB associado por R$ 1 de subsídio no crédito direto e no indireto automático, com intervalo de 95%. À direita, o crédito de 2011–2017 por região e tipo, hoje e na divisão que protege os 10% piores cenários."}
+
+{{< include _gerado/tabela_retorno.md >}}
+
+- **PIB.** A divisão que protege os piores cenários move {{< var retorno.pib.mov_indireto >}} do crédito direto para o indireto automático e tira crédito das regiões onde o efeito associado é perto de zero: Norte {{< var retorno.pib.norte >}}, Nordeste {{< var retorno.pib.nordeste >}}, Sul {{< var retorno.pib.sul >}}. O Centro-Oeste ({{< var retorno.pib.centro_oeste >}}) e o Sudeste ({{< var retorno.pib.sudeste >}}) recebem mais. Ela ganha da divisão atual em {{< var retorno.pib.p_ganho >}} dos cenários, com {{< var retorno.pib.ganho >}} de PIB por ano na média e {{< var retorno.pib.cvar >}} na média dos 10% piores. A divisão pela média ganha um pouco mais na média ({{< var retorno.pib.det_ganho >}}), mas só {{< var retorno.pib.det_cvar >}} nos piores cenários: o VSS é {{< var retorno.pib.vss >}}.
+- **Emprego.** A divisão CVaR ganha da atual em {{< var retorno.emp.p_ganho >}} dos cenários, com {{< var retorno.emp.ganho >}} empregos formais na média e {{< var retorno.emp.cvar >}} nos 10% piores. A divisão pela média chega a {{< var retorno.emp.det_ganho >}} na média, mas perde empregos nos piores cenários ({{< var retorno.emp.det_cvar >}}).
+- **Regra de leitura, escrita antes de rodar.** A divisão CVaR vira recomendação só se ganhar da atual em pelo menos 90% dos cenários novos sem perder na média dos 10% piores. Passa no PIB e no emprego. Repetindo tudo em 20 lotes de 500 cenários, o resultado quase não muda (diferença de {{< var retorno.pib.gap_cvar >}} no PIB), então 500 cenários bastam. Com a incerteza medida por estado, mais larga, a conclusão também se mantém.
+- **O que essa divisão tira de quem.** A divisão que rende mais por real de subsídio reduz o crédito do Norte e do Nordeste. Render mais e chegar a quem tem menos puxam para lados opostos; escolher entre os dois é uma decisão de política, e a camada seguinte mostra o custo de uma meta regional.
+- **Cuidado com o "mais de 99%".** A conta supõe que os efeitos estimados são efeitos do crédito e só leva em conta a incerteza estatística deles. Ela não inclui a dúvida maior, que é se a associação é causa. Também não inclui o fato de que, sozinhos, os efeitos por região não passam na correção de Holm (@sec-dirind). Por isso a recomendação vale como direção, e não como ganho garantido.
+- **Limites.** É associação, não causa. 45% do crédito direto não tem município e fica fora, então o efeito do direto pode estar subestimado. As taxas de subsídio são fixas por tipo. As regiões com poucos estados (Sul, Sudeste e Centro-Oeste) têm efeitos muito incertos, e é isso que o CVaR penaliza. O período (2011–2017) já passou: é um "e se", e não uma previsão. Detalhe em `outputs/tables/t40_retorno.md`.
+
+## E se não soubermos o retorno: o modelo de menor custo
+
+Esta camada não usa os efeitos estimados. O objetivo do modelo prescritivo foi decidido antes de rodá-lo: cumprir uma meta de cobertura regional ao menor custo fiscal. O modelo não estima efeitos em emprego ou PIB e não supõe que eles sejam zero. Ele responde quanto custa cada regra de distribuição.
 
 O modelo (programação linear, `src/prescritivo.py`) redistribui o mesmo volume de crédito de 2011–2023 entre os estados com três regras. A taxa de subsídio de cada estado fica fixa, porque reflete a mistura histórica de contratos dele. Nenhum estado recebe mais que 150% nem menos que 50% do que tomou, por capacidade de absorção. E todo estado recebe pelo menos 70% da média nacional por habitante; quando esse piso passa do teto da banda, o piso vence, o que acontece em {{< var presc.n_vence >}} estados ({{< var presc.vence >}}). A tabela mostra a banda e o piso de cada política, e a alocação estado a estado está em `outputs/tables/t35_prescritivo.md`.
 
@@ -373,7 +402,7 @@ Uma analogia: um plano de saúde cobre por regra (quem tem direito, o que cobre,
 
 Seis diretrizes saem do trabalho, cada uma com a evidência que a sustenta:
 
-1. **Concentrar o subsídio onde a literatura acha efeito.** Em 2011–2017, {{< var porte.gd_sub_pct >}} do subsídio foi para grandes empresas em operações diretas, onde os estudos acham efeito nulo, e {{< var porte.pos_sub_pct >}} para MPME atendidas por bancos, onde acham efeito positivo (@sec-porte).
+1. **Concentrar o subsídio onde a literatura acha efeito.** Em 2011–2017, {{< var porte.gd_sub_pct >}} do subsídio foi para grandes empresas em operações diretas, onde os estudos acham efeito nulo, e {{< var porte.pos_sub_pct >}} para MPME atendidas por bancos, onde acham efeito positivo (@sec-porte) Nos nossos dados, mover {{< var retorno.pib.mov_indireto >}} do crédito direto para o indireto automático, na divisão que protege os piores cenários, anda junto com {{< var retorno.pib.ganho >}} de PIB por ano e ganha da divisão atual em {{< var retorno.pib.p_ganho >}} dos cenários. É associação, não causa, e a divisão tira crédito do Norte e do Nordeste (@sec-retorno).
 2. **Crédito de crise com data para acabar.** Em 2009 o desembolso subiu {{< var ciclo.a2009.desembolso >}}, por escolha de governo; em 2015–2016 caiu junto com o PIB. O subsídio de {{< var custo.ate2017 >}} veio dos anos seguintes à crise, com o PSI mantido até 2015 (@sec-ciclo, @sec-custo).
 3. **Avaliação desenhada antes de emprestar.** Nenhum dos 48 estudos revisados fecha a conta de custo-benefício, e os nossos dois desenhos causais ficaram sem primeiro estágio. Sorteio ou critério de corte entre projetos elegíveis permitiria medir o efeito (@sec-causal).
 4. **Publicar o custo por contrato como indicador.** A conta deste trabalho usa só dados abertos do BNDES e do Tesouro; o [painel](painel.html) é o protótipo de um indicador que o banco poderia publicar todo ano.

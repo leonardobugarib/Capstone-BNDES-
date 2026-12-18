@@ -11,7 +11,7 @@ refazer uma análise. Este script lê as tabelas geradas pelo pipeline e escreve
 
 Rode de novo sempre que um resultado mudar. Depois: `quarto render site`.
 
-Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37, t38, t39) e `data/processed/painel_uf_ano.csv`.
+Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37, t38, t39, t40) e `data/processed/painel_uf_ano.csv`.
 Uso: python -m src.site_numeros
 """
 
@@ -270,6 +270,18 @@ def tabela_direto_indireto() -> str:
     return tabela_site(pd.read_csv(OUT_CSV))
 
 
+def retorno_vars() -> dict:
+    """T-40 (PRESCRITIVO sob incerteza, sobre ASSOCIAÇÃO): retorno por R$ 1 de subsídio e divisão CVaR (gerado por `src/t40_retorno.py`)."""
+    import json
+    return json.loads((ROOT / "outputs" / "apresentacao" / "t40_resumo.json").read_text(encoding="utf-8"))
+
+
+def tabela_retorno() -> str:
+    from src.t40_retorno import F_AVAL, tabela_site
+    a = pd.read_csv(F_AVAL)
+    return tabela_site({"aval": a[a["erro"] == "vm"]})
+
+
 def mil(x: float) -> str:
     """−161 -> '−R$ 161' (sinal antes do R$)."""
     return ("−" if round(x) < 0 else "") + "R$ " + _br(abs(x), 0)
@@ -409,6 +421,7 @@ def main() -> int:
     v["prev"] = previsao_vars()
     v["porte"] = porte_vars()
     v["dirind"] = dirind_vars()
+    v["retorno"] = retorno_vars()
     from src.slide_contexto import valores as contexto_vars
     v["contexto"] = contexto_vars()  # 2024–2026, fora dos dados: research/contexto_2024_2026.csv
     v["fig"] = figuras_textos()
@@ -418,7 +431,8 @@ def main() -> int:
                       ("tabela_custo.md", tabela_custo()), ("tabela_regioes.md", tabela_regioes()),
                       ("tabela_prescritivo.md", tabela_prescritivo()), ("tabela_fronteira.md", tabela_fronteira()),
                       ("tabela_anticiclico.md", tabela_anticiclico()), ("tabela_porte.md", tabela_porte()),
-                      ("tabela_direto_indireto.md", tabela_direto_indireto())):
+                      ("tabela_direto_indireto.md", tabela_direto_indireto()),
+                      ("tabela_retorno.md", tabela_retorno())):
         (GER / nome).write_text(txt, encoding="utf-8")
     for fig in FIGS_SITE:
         shutil.copy2(FIG / fig, SITE / "figuras" / fig)

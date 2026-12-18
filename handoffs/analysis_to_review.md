@@ -2,6 +2,55 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-17 (3) · T-40: onde cada real de subsídio rende mais (prescritivo sob incerteza sobre a T-39)
+**Data:** 2026-12-17
+**IDs das tarefas:** T-40 (pedida pelo Leonardo no chat), T-14/T-15 (relatório e deck)
+**Decisões usadas:** D-032 (de-para e regressões da T-39), D-031 e D-023 (subsídio por forma, DPMFi), D-029 (modelo de menor custo, que vira a segunda camada), D-007 (IPCA)
+**Commit / branch:** main (`da33403` registro prévio; commit seguinte com os resultados e a integração)
+**Pedido ao revisor:** (1) a regra foi aplicada como escrita? (2) medir o CVaR sobre o **ganho** frente à divisão atual (e não sobre o nível) é defensável? (3) o texto do site deixa claro que o "mais de 99%" supõe que a associação é efeito?
+
+**O que foi feito**
+1. **Registro antes de rodar:** regra ("A divisão CVaR vira recomendação só se, em 10.000 cenários novos, ganhar da divisão atual em pelo menos 90% deles e o CVaR 10% do ganho não for negativo"), desenho, unidades, restrições, sementes e limites, no topo de `outputs/tables/t40_retorno.md`, commitados em `da33403`. O script confere que o bloco não mudou (teste).
+2. **Covariâncias:** as 12 regressões da T-39 (amostra completa e 5 regiões, PIB e emprego) rodadas de novo só para guardar a covariância 2 × 2 (direto, indireto), com erro por município e por UF (`outputs/tables/t40_coeficientes_vcov.csv`). Coeficientes e EP batem com a T-39 (diferença ~1e-18). Não foi preciso supor independência entre direto e indireto.
+3. **Insumos:** crédito com município de 2011–2017 por região × tipo em R$ de 2024 (`t40_celulas.csv`: direto R$ 388,4 bi, indireto R$ 816,6 bi); κ = empregos por R$ de PIB ponderado pelo crédito; subsídio por R$ (T-38): direta R$ 0,128, indireta automática R$ 0,100.
+4. **Programas lineares** (`src/t40_retorno.py`, scipy/HiGHS): (a) média, (b) SAA com 500 cenários, (c) CVaR 10% de Rockafellar–Uryasev, para o PIB e para o emprego; avaliação em 10.000 cenários novos; VSS; gap em 20 lotes; robustez com o erro por UF.
+5. **Integração:** subseção "Onde cada real de subsídio rende mais" no início de "Para onde o crédito deveria ir?" (o modelo de menor custo virou "E se não soubermos o retorno"); slide antes do prescritivo; número na diretriz 1 (relatório e deck); SAA, CVaR e VSS no glossário; bloco `retorno` e `_gerado/tabela_retorno.md`; `numeros_finais.md`.
+
+**Checagens**
+| Checagem | Resultado |
+|---|---|
+| Coeficientes = T-39 | diferença máxima ~1e-18 (teste) |
+| Soma das regiões = total | diferença R$ 0 |
+| Soluções respeitam as restrições | crédito total, banda 50–150%, indireto ≥ atual, subsídio ≤ atual (teste em todas as 16 soluções) |
+| CVaR com cenários iguais = média; CVaR evita célula arriscada | testes com dado simulado |
+| Registro prévio intacto | igual ao do commit `da33403` (teste) |
+| Gap da SAA | PIB CVaR +R$ 0,5 bi; emprego CVaR +1,3 mil: 500 cenários bastam |
+| Testes | todos passam (`python -m pytest tests`) |
+
+**Principais resultados (PRESCRITIVO sobre ASSOCIAÇÃO)**
+- Por R$ 1 de subsídio: indireto R$ 1,40 de PIB por ano (R$ 0,20 a R$ 2,59); direto R$ 0,25 (−R$ 0,05 a R$ 0,56). Emprego: faixa cruza zero; custo por emprego de R$ 124 mil a sem limite (indireto), de R$ 2,8 milhões a sem limite (direto).
+- Equilíbrio: o direto precisaria de 0,179% (estimado +0,032%; chance menos de 1%).
+- PIB, divisão CVaR: move R$ 56,8 bi para o indireto; ganho +R$ 28,2 bi/ano; P(ganho > 0) mais de 99%; CVaR +R$ 15,3 bi; pela média +R$ 29,2 bi com CVaR +R$ 5,2 bi; VSS +R$ 10,1 bi. Regiões: Norte −50%, Nordeste −17%, Sudeste +9%, Sul −4%, Centro-Oeste +22%.
+- Emprego, divisão CVaR: +79,4 mil; P mais de 99%; CVaR +26,0 mil; pela média, CVaR −33,5 mil; VSS +59,6 mil.
+- **Pela regra, passa no PIB e no emprego.** Robustez com erro por UF: P(ganho > 0) 100% (PIB) e 100% (emprego).
+
+**Premissas adotadas**
+- Coeficientes de associação tratados como efeito dentro do modelo (é o que "prescritivo sobre associação" quer dizer); a incerteza sorteada é só a estatística (normal multivariada).
+- CVaR medido sobre o ganho frente à divisão atual (registrado antes): a divisão atual vale zero em todo cenário.
+- Subsídio por R$ da forma direta (0,128) para todo o direto, como pedido; o FINEM repassado por banco tem 0,095.
+- κ ponderado pelo crédito de cada célula; PIB e emprego sorteados de forma independente; regiões independentes.
+- "PIB a mais por ano" = soma, sobre os anos de crédito, do aumento do PIB anual associado a cada ano de crédito depois de 5 anos.
+
+**Falhas / o que não foi feito**
+- A probabilidade alta não inclui a dúvida causal nem o fato de os coeficientes regionais não passarem em Holm na T-39; o texto diz isso, mas a banca pode ler "mais de 99%" como garantia.
+- (a) e (b) dão a mesma divisão por construção (objetivo linear); está explicado no texto.
+- A divisão que rende mais corta Norte e Nordeste, o oposto do piso regional da segunda camada. Não há um modelo que junte os dois objetivos.
+
+**Perguntas para o Leonardo**
+1. Registrar a T-40 como D-033, como a D-032? Recomendo, pelo mesmo motivo (regra fixada antes).
+2. O conflito "render mais × chegar a quem tem menos" merece uma frase no Resumo e na Conclusão do relatório? Hoje está só na subseção, no slide e na diretriz 1.
+3. Quer um terceiro programa que maximize o retorno **com** o piso regional da D-029? Responderia quanto PIB associado custa a cobertura regional.
+
 ## 2026-12-17 (2) · T-39: qual crédito, e onde, anda junto com emprego (direto × indireto automático por município)
 **Data:** 2026-12-17
 **IDs das tarefas:** T-39 (pedida pelo Leonardo no chat), T-14/T-15 (relatório e deck)

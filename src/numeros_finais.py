@@ -225,6 +225,24 @@ def bloco_dirind(L: Lista) -> None:
           or "nenhum", "ASSOCIAÇÃO", "outputs/tables/t39_direto_indireto.csv")
 
 
+def bloco_retorno(L: Lista) -> None:
+    """T-40: PRESCRITIVO sob incerteza, sobre coeficientes de ASSOCIAÇÃO (T-39)."""
+    from src.site_numeros import retorno_vars
+    v = retorno_vars()
+    s = "Onde cada real de subsídio rende mais (T-40, slide_retorno; crédito de 2011–2017 com município, R$ de 2024)"
+    f = "outputs/tables/t40_retorno.md"
+    for t, nome in (("direto", "Direto"), ("indireto", "Indireto automático")):
+        x = v[t]
+        L.add(s, f"{nome}: PIB por R$ 1 de subsídio (faixa 95%); empregos por R$ 1 milhão de subsídio (faixa); custo por emprego",
+              f"{x['pib']} ({x['pib_faixa']}); {x['emp']} ({x['emp_faixa']}); {x['custo_emprego']}", "PRESCRITIVO sobre ASSOCIAÇÃO", f)
+    for ky, nome in (("pib", "PIB"), ("emp", "Emprego")):
+        x = v[ky]
+        L.add(s, f"Objetivo {nome}, divisão CVaR 10%: ganho esperado; P(ganho > 0); CVaR 10%; VSS; passa na regra",
+              f"{x['ganho']}; {x['p_ganho']}; {x['cvar']}; {x['vss']}; {x['passa']}", "PRESCRITIVO sobre ASSOCIAÇÃO", f)
+        L.add(s, f"Objetivo {nome}: ponto de equilíbrio do direto (estimado; chance de render tanto quanto o indireto)",
+              f"{x['eq_alvo']} ({x['eq_direto']}; {x['eq_chance']})", "PRESCRITIVO sobre ASSOCIAÇÃO", f)
+
+
 def bloco_prescritivo(L: Lista) -> None:
     """T-35 (D-029), PRESCRITIVO."""
     from src.site_numeros import prescritivo_vars
@@ -241,7 +259,7 @@ def bloco_prescritivo(L: Lista) -> None:
 def main() -> int:
     L = Lista()
     for f in (bloco_dados, bloco_hipoteses, bloco_robustez, bloco_custo, bloco_previsao, bloco_distribuicao, bloco_ciclo,
-              bloco_porte, bloco_dirind, bloco_prescritivo):
+              bloco_porte, bloco_dirind, bloco_retorno, bloco_prescritivo):
         f(L)
     hoje = dt.date.today().strftime("%d/%m/%Y")
     T = ["# Números finais da apresentação", "",
@@ -256,7 +274,7 @@ def main() -> int:
         T.append(f"| {nome} | {valor} | {rot} | `{origem}` |" if "`" not in origem else f"| {nome} | {valor} | {rot} | {origem} |")
     T += ["", "## Figuras de slide (D-028)", "", "Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, "
           "`slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` "
-          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
+          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`), `slide_retorno.png` (`src/t40_retorno.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(T), encoding="utf-8")
     print(f"ok: {OUT.name} ({len(L.linhas)} números)")

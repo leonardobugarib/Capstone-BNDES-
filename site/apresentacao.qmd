@@ -356,6 +356,22 @@ Este modelo usa o desembolso do próprio ano, então estima o ano corrente. Usan
 O LightGBM erra mais no teste, o que é compatível com sobreajuste. A média histórica do estado prevê o PIB melhor que todos. Vale para uma janela só (teste em 2017–2023); sorteando os anos do teste, o ganho no PIB passa por zero ({{< var prev.pib_mae_ic_anos >}}).
 :::
 
+## {{< var fig.retorno.titulo >}} {.figura}
+
+[6 · Análise prescritiva]{.bloco}
+
+![](figuras/slide_retorno.png){fig-alt="À esquerda, PIB associado por R$ 1 de subsídio no crédito direto e no indireto automático, com intervalo de 95%. À direita, o crédito de 2011–2017 por região e tipo, hoje e na divisão que protege os 10% piores cenários."}
+
+[{{< var fig.retorno.legenda >}} Fonte: {{< var fig.retorno.fonte >}}]{.legenda}
+
+::: notes
+Primeira camada da prescrição: onde cada real de subsídio rende mais. Mesmo crédito, subsídio igual ou menor, cada região e tipo entre 50% e 150% do que tomou, indireto no mínimo o atual (o mínimo para as MPME). Regra escrita antes de rodar: vira recomendação se ganhar da atual em 90% dos cenários sem perder nos 10% piores.
+Por R$ 1 de subsídio: indireto {{< var retorno.indireto.pib >}} de PIB ({{< var retorno.indireto.pib_faixa >}}), direto {{< var retorno.direto.pib >}}. No emprego, a faixa passa por zero: custo por emprego {{< var retorno.indireto.custo_emprego >}} no indireto.
+Três jeitos de decidir: pela média; SAA, a média de 500 cenários (testar o estoque em 500 meses possíveis); CVaR, a média dos 10% piores (um seguro). VSS, o valor de olhar a incerteza: {{< var retorno.pib.vss >}} nos piores cenários do PIB.
+A divisão CVaR move {{< var retorno.pib.mov_indireto >}} para o indireto, ganha da atual em {{< var retorno.pib.p_ganho >}} dos cenários ({{< var retorno.pib.ganho >}} de PIB por ano) e tira crédito do Norte ({{< var retorno.pib.norte >}}) e do Nordeste ({{< var retorno.pib.nordeste >}}). Render mais e chegar a quem tem menos puxam para lados opostos.
+Cuidado: o "mais de 99%" supõe que a associação é efeito. É direção, não ganho garantido. 45% do direto não tem município.
+:::
+
 ## {{< var fig.prescritivo.titulo >}} {.figura}
 
 [6 · Análise prescritiva]{.bloco}
@@ -427,7 +443,7 @@ Limite: o teto por R$ 1 mil e o gatilho e o prazo da faixa de crise são parâme
 
 [7 · Conclusão]{.bloco}
 
-1. **Concentrar o subsídio onde a literatura acha efeito.** [{{< var porte.gd_sub_pct >}} do subsídio de 2011–2017 foi para grandes em operações diretas; {{< var porte.pos_sub_pct >}}, para MPME via bancos.]{.ev}
+1. **Concentrar o subsídio onde a literatura acha efeito.** [{{< var porte.gd_sub_pct >}} do subsídio de 2011–2017 foi para grandes em operações diretas; {{< var porte.pos_sub_pct >}}, para MPME via bancos. Mover {{< var retorno.pib.mov_indireto >}} para o indireto anda junto com {{< var retorno.pib.ganho >}} de PIB por ano (associação).]{.ev}
 2. **Crédito de crise com data para acabar.** [Em 2009 o desembolso subiu {{< var ciclo.a2009.desembolso >}} por escolha de governo; o subsídio de {{< var custo.ate2017 >}} veio depois, com o PSI mantido até 2015.]{.ev}
 3. **Avaliação desenhada antes de emprestar.** [Nenhum dos 48 estudos revisados fecha a conta de custo-benefício; os nossos dois desenhos causais ficaram sem primeiro estágio.]{.ev}
 4. **Publicar o custo por contrato como indicador.** [Dá para fazer com os dados abertos do BNDES: o painel deste trabalho é o protótipo.]{.ev}
@@ -437,8 +453,8 @@ Limite: o teto por R$ 1 mil e o gatilho e o prazo da faixa de crise são parâme
 [Limites: associação, não causa; 27 estados; o estado do contrato pode ser o da sede do cliente; só emprego formal, com quebra da RAIS em 2022–2023; o custo é uma estimativa com premissas registradas e cobre 94% do valor.]{.fonte}
 
 ::: notes
-Sobre o plano inicial: prometemos "empregos por R$ 1 milhão" e um simulador de empregos. Com efeito estimado em zero, essas métricas perderiam o sentido. O produto passou a ser custo fiscal auditável, distribuição, previsão e uma regra de alocação.
-Sobre as diretrizes: (1) vem da tabela de porte e forma de apoio e da literatura; (2) da reação ao ciclo: em 2009 o BNDES amorteceu a crise por decisão de governo, em 2015–16 não amorteceu; o custo veio de manter juros subsidiados por anos depois da crise; (3) é o pedido de Barboza et al. (2023); (4) o painel mostra que é viável; (5) é o resultado do modelo prescritivo; (6) junta as cinco numa regra, como no slide anterior. Desde a TLP os contratos cobram acima do custo do Tesouro: reabrir o subsídio é decisão a justificar com metas.
+Sobre o plano inicial: prometemos "empregos por R$ 1 milhão" e um simulador de empregos. Calculamos por tipo de crédito, mas a faixa passa por zero e o custo por emprego fica sem teto ({{< var retorno.indireto.custo_emprego >}} no indireto); por isso não é a manchete. O produto passou a ser custo fiscal auditável, distribuição, previsão e uma regra de alocação.
+Sobre as diretrizes: (1) vem da tabela de porte e forma de apoio, da literatura e da divisão que protege os piores cenários; (2) da reação ao ciclo: em 2009 o BNDES amorteceu a crise por decisão de governo, em 2015–16 não amorteceu; o custo veio de manter juros subsidiados por anos depois da crise; (3) é o pedido de Barboza et al. (2023); (4) o painel mostra que é viável; (5) é o resultado do modelo prescritivo; (6) junta as cinco numa regra, como no slide anterior. Desde a TLP os contratos cobram acima do custo do Tesouro: reabrir o subsídio é decisão a justificar com metas.
 :::
 
 ## Encerramento {.capa background-color="#F3F5F7"}
