@@ -407,18 +407,24 @@ def comparacao_ehrl(t: pd.DataFrame) -> list[str]:
 
 
 # ----------------------------------------------------------------------------- 6. figura
-def figura(t: pd.DataFrame, info: dict):
-    """16:9: efeito acumulado do direto e do indireto, com IC 95%, por grupo; um painel por desfecho."""
+def figura(t: pd.DataFrame, info: dict | None, grupos: list[str] | None = None, nome: str = "slide_direto_indireto.png",
+           chave: str = "dirind", pct_sem_mun: str | None = None):
+    """Efeito acumulado do direto e do indireto, com IC 95%, por grupo; um painel por desfecho.
+
+    O slide principal mostra só todos, pequenos e grandes (`grupos`); a versão com as regiões vai para o apêndice.
+    `pct_sem_mun` substitui `info` quando o painel municipal não está na máquina (o número vem de `t39_resumo.json`).
+    """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from src.estilo import COR, aplica, br, registra_texto, salva
     from src.slides_figuras import OUT
     aplica()
-    grupos = list(ONDE)
+    grupos = grupos or list(ONDE)
+    curto = len(grupos) <= 3
     cor = {DIRETO: COR["destaque"], INDIRETO: COR["acento"]}
-    fig, axs = plt.subplots(1, 2, figsize=(10.5, 10.5 * 9 / 16), sharey=True)
-    fig.subplots_adjust(left=0.17, right=0.98, top=0.88, bottom=0.12, wspace=0.08)
+    fig, axs = plt.subplots(1, 2, figsize=(10.5, 4.55) if curto else (10.5, 10.5 * 9 / 16), sharey=True)
+    fig.subplots_adjust(left=0.17, right=0.98, top=0.82 if curto else 0.88, bottom=0.16 if curto else 0.12, wspace=0.08)
     y0 = np.arange(len(grupos))[::-1].astype(float)
     y0[3:] -= 0.5  # espaço entre porte e região
     y0[1:] -= 0.5  # espaço entre a amostra completa e o porte
@@ -429,20 +435,23 @@ def figura(t: pd.DataFrame, info: dict):
         for k, tp in enumerate(TIPOS):
             yy = y0 + (0.17 if tp == DIRETO else -0.17)
             r = d.xs(tp, level="tipo").reindex(grupos)
-            ax.hlines(yy, 100 * r["ic_lo"], 100 * r["ic_hi"], color=cor[tp], lw=1.6)
+            lw, s0 = (2.6, 70) if curto else (1.6, 34)
+            ax.hlines(yy, 100 * r["ic_lo"], 100 * r["ic_hi"], color=cor[tp], lw=lw)
             ok = r.apply(passa, axis=1).to_numpy()
-            ax.scatter(100 * r["b"][~ok], yy[~ok], s=34, facecolor=COR["fundo"], edgecolor=cor[tp], lw=1.6, zorder=3)
+            ax.scatter(100 * r["b"][~ok], yy[~ok], s=s0, facecolor=COR["fundo"], edgecolor=cor[tp], lw=lw, zorder=3)
             if ok.any():
-                ax.scatter(100 * r["b"][ok], yy[ok], s=46, color=cor[tp], zorder=4)
+                ax.scatter(100 * r["b"][ok], yy[ok], s=s0 * 1.4, color=cor[tp], zorder=4)
                 for xb, yb in zip(100 * r["b"][ok], yy[ok]):
-                    ax.annotate("passa em Holm", (xb, yb), xytext=(0, -11), textcoords="offset points", ha="center", va="top",
+                    ax.annotate("passa em Holm", (xb, yb), xytext=(0, 9), textcoords="offset points", ha="center", va="bottom",
                                 fontsize=9, color=cor[tp], fontweight="semibold")
         ax.set_title(NOME_Y[y])
         ax.grid(axis="x")
         ax.set_axisbelow(True)
         ax.tick_params(axis="y", length=0)
+        ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.1 if curto else 0.2))
         ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v, 1) + "%"))
-    axs[0].set_yticks(y0, grupos)
+        ax.set_ylim(y0.min() - 0.6, y0.max() + 0.6)
+    axs[0].set_yticks(y0, grupos, fontsize=12 if curto else 10.5)
     fig.supxlabel("efeito acumulado (no ano e nos quatro seguintes) por desembolso de 1% do PIB do município", x=0.575, y=0.02,
                   fontsize=10.5, color=COR["texto2"])
     from matplotlib.lines import Line2D
@@ -451,14 +460,17 @@ def figura(t: pd.DataFrame, info: dict):
     alca.append(Line2D([0], [0], color=COR["texto2"], lw=0, marker="o", markersize=7))
     fig.legend(alca, [NOME_TIPO[tp] for tp in TIPOS] + ["ponto cheio = passa na correção de Holm"], loc="upper left",
                bbox_to_anchor=(0.17, 0.995), ncol=3, fontsize=10, handletextpad=0.4, columnspacing=1.6)
-    registra_texto("dirind", titulo(t),
+    if pct_sem_mun is None:
+        pct_sem_mun = _br(100 * info["fora_por_tipo"][DIRETO] / info["total_por_tipo"][DIRETO], 0) + "%"
+    recorte = ("Todos os municípios e por porte; as regiões estão no apêndice. " if curto else "")
+    registra_texto(chave, titulo(t),
                    "Efeito acumulado (no ano e nos quatro seguintes) do crédito direto e do indireto automático, juntos na mesma regressão, "
                    "por município, 2006–2023; linhas = intervalo de 95% com o erro agrupado por município. Ponto cheio = passa na correção de Holm "
-                   f"entre os {len(t)} testes (p de bootstrap por estado). "
-                   f"{_br(100 * info['fora_por_tipo'][DIRETO] / info['total_por_tipo'][DIRETO], 0)}% do crédito direto não tem município e fica fora. "
+                   f"entre os {len(t)} testes (p de bootstrap por estado). " + recorte +
+                   f"{pct_sem_mun} do crédito direto não tem município e fica fora. "
                    "Análise de associação, não causa.",
                    "BNDES (desembolsos mensais por produto e município), RAIS, IBGE (PIB dos Municípios, população 2006), IPCA. Cálculo do projeto.")
-    return salva(fig, OUT / "slide_direto_indireto.png")
+    return salva(fig, OUT / nome)
 
 
 def resumo(t: pd.DataFrame, info: dict) -> dict:
@@ -521,7 +533,8 @@ def main(argv: list[str] | None = None) -> int:
     OUT_MD.write_text(relatorio(t, dp, info, a.reps), encoding="utf-8")
     (ROOT / "outputs" / "apresentacao" / "t39_resumo.json").write_text(json.dumps(resumo(t, info), ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"ok: {OUT_MD.relative_to(ROOT)}, {OUT_CSV.relative_to(ROOT)}")
-    print("figura:", figura(t, info))
+    print("figura:", figura(t, info, grupos=list(ONDE)[:3]))
+    print("figura:", figura(t, info, nome="slide_direto_indireto_regioes.png", chave="dirind_reg"))
     print("título:", titulo(t))
     return 0
 

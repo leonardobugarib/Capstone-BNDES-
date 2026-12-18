@@ -443,9 +443,13 @@ fig:
     titulo: "Subsídio estimado de R$ 113 bi em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro"
   desempenho:
     fonte: "Painel UF × ano (BNDES, RAIS, IBGE). Modelos: média do estado; linear sem e com BNDES; LightGBM com BNDES."
-    legenda: "Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. Análise preditiva, não causal."
+    legenda: "Mudança no erro médio absoluto da previsão do crescimento anual por estado, em pontos percentuais, com intervalo de 95% por bootstrap. Verde: acrescentar o crédito do BNDES ao modelo linear. Laranja: trocar o linear sem BNDES pelo LightGBM com BNDES. Treino 2006–2016, teste 2017–2023. No PIB, a média histórica do estado erra menos que todos. Análise preditiva, não causal."
     titulo: "Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo 5% menos erro)"
   dirind:
+    fonte: "BNDES (desembolsos mensais por produto e município), RAIS, IBGE (PIB dos Municípios, população 2006), IPCA. Cálculo do projeto."
+    legenda: "Efeito acumulado (no ano e nos quatro seguintes) do crédito direto e do indireto automático, juntos na mesma regressão, por município, 2006–2023; linhas = intervalo de 95% com o erro agrupado por município. Ponto cheio = passa na correção de Holm entre os 32 testes (p de bootstrap por estado). Todos os municípios e por porte; as regiões estão no apêndice. 45% do crédito direto não tem município e fica fora. Análise de associação, não causa."
+    titulo: "Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes"
+  dirind_reg:
     fonte: "BNDES (desembolsos mensais por produto e município), RAIS, IBGE (PIB dos Municípios, população 2006), IPCA. Cálculo do projeto."
     legenda: "Efeito acumulado (no ano e nos quatro seguintes) do crédito direto e do indireto automático, juntos na mesma regressão, por município, 2006–2023; linhas = intervalo de 95% com o erro agrupado por município. Ponto cheio = passa na correção de Holm entre os 32 testes (p de bootstrap por estado). 45% do crédito direto não tem município e fica fora. Análise de associação, não causa."
     titulo: "Nenhum dos dois tipos de crédito anda junto com o emprego depois da correção; no PIB, só passa o indireto automático nos municípios grandes"

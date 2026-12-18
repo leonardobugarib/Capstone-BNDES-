@@ -40,3 +40,4 @@ Tarefas concluídas, em ordem de data. O detalhe de cada resultado está nos arq
 | 17/12/2026 | Retorno por real de subsídio, sob incerteza (SAA e CVaR) | Indireto R$ 1,40 de PIB por R$ 1; a divisão CVaR ganha da atual em mais de 99% dos cenários |
 | 17/12/2026 | Previsão do emprego por setor e estado | O ganho é do modelo, não do crédito |
 | 17/12/2026 | Revisão final do site, do deck e do repositório | Textos e figuras conferidos; site republicado |
+| 17/12/2026 | Mensagens principais na abertura e gráficos redesenhados | Ponte no custo; halteres em regiões, porte e prescritivo; diferenças com intervalo na previsão; barra divergente no retorno; direto × indireto só com porte (regiões no apêndice) |

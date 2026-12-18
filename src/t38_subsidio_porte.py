@@ -250,36 +250,35 @@ def escreve_md(t: pd.DataFrame, r: dict, dif: dict, cob: pd.Series) -> str:
 
 # ----------------------------------------------------------------------------- figura
 def figura(t: pd.DataFrame, r: dict):
-    """16:9: para cada grupo, % do crédito e % do subsídio em 2011–2017, com o que a literatura acha."""
+    """Halteres: para cada grupo, a fatia do crédito (cinza) e a do subsídio (laranja) em 2011–2017, com o que a literatura acha.
+
+    O traço é laranja quando o grupo leva mais subsídio que crédito (cada real emprestado a ele custou mais).
+    """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
-    from src.estilo import COR, aplica, br, registra_texto, salva
-    from src.slides_figuras import OUT
+    from src.estilo import COR, TAM, aplica, br, registra_texto, salva
+    from src.slides_figuras import OUT, TRACO_NEG, halteres
     aplica()
-    g = t[(t["periodo"] == "2011-2017") & (t["nivel"] == "grupo")].sort_values("subsidio_pct")
-    fig, ax = plt.subplots(figsize=(8.4, 8.4 * 9 / 16))
-    fig.subplots_adjust(left=0.30, right=0.80, top=0.90, bottom=0.10)
-    y = np.arange(len(g))
-    h = 0.36
-    ax.barh(y + h / 2, g["credito_pct"], h, color=COR["neutro"], label="% do crédito")
-    ax.barh(y - h / 2, g["subsidio_pct"], h, color=COR["destaque"], label="% do subsídio")
-    for i, (_, z) in enumerate(g.iterrows()):
-        ax.text(z["credito_pct"] + 0.6, i + h / 2, br(z["credito_pct"], 0) + "%", va="center", fontsize=9.5, color=COR["texto2"])
-        ax.text(max(z["subsidio_pct"], 0) + 0.6, i - h / 2, br(z["subsidio_pct"], 0) + "%", va="center", fontsize=9.5,
-                color=COR["destaque"], fontweight="semibold")
-        cor = {"positivo": COR["acento"], "nulo": COR["destaque"], "misto": COR["mudo"]}[z["literatura"]]
-        ax.text(1.02, i, {"positivo": "efeito positivo", "nulo": "efeito nulo", "misto": "misto ou sem estudo"}[z["literatura"]],
-                transform=ax.get_yaxis_transform(), va="center", fontsize=10, color=cor, fontweight="semibold")
-    ax.text(1.02, len(g) - 0.35, "A literatura acha", transform=ax.get_yaxis_transform(), va="bottom", fontsize=9.5, color=COR["texto2"])
-    ax.set_yticks(y, [f"{NOME_PORTE[p]}\n{NOME_FORMA[f]}" for p, f in zip(g["porte"], g["forma"])], fontsize=10)
-    ax.set_xlim(0, max(g["credito_pct"].max(), g["subsidio_pct"].max()) * 1.15)
-    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v) + "%"))
-    ax.tick_params(length=0)
-    ax.grid(axis="x")
-    ax.set_axisbelow(True)
-    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, handlelength=1.2, borderaxespad=0.2)
+    g = t[(t["periodo"] == "2011-2017") & (t["nivel"] == "grupo")].copy()
+    g["rot"] = [f"{NOME_PORTE[p]} · {NOME_FORMA[f]}" for p, f in zip(g["porte"], g["forma"])]
+    g = g.set_index("rot").sort_values("subsidio_pct", ascending=False)
+    ordem = g.index.tolist()
+    fig, ax = plt.subplots(figsize=TAM)
+    fig.subplots_adjust(left=0.30, right=0.78, top=0.88, bottom=0.1)
+    halteres(ax, ordem, [(g["credito_pct"], "% do crédito", COR["neutro"]), (g["subsidio_pct"].clip(lower=0), "% do subsídio", COR["destaque"])],
+             traco=(TRACO_NEG, COR["acento_claro"]))
+    ax.set_xlim(-3, 50)
+    ax.tick_params(axis="y", labelsize=11.5)
+    y = np.arange(len(ordem))[::-1]
+    for yy, rot in zip(y, ordem):
+        lit = g.loc[rot, "literatura"]
+        cor = {"positivo": COR["acento"], "nulo": COR["destaque"], "misto": COR["mudo"]}[lit]
+        ax.text(1.03, yy, {"positivo": "efeito positivo", "nulo": "efeito nulo", "misto": "misto ou sem estudo"}[lit],
+                transform=ax.get_yaxis_transform(), va="center", fontsize=11, color=cor, fontweight="semibold")
+    ax.text(1.03, len(ordem) - 0.45, "A literatura acha", transform=ax.get_yaxis_transform(), va="bottom", fontsize=10, color=COR["texto2"])
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, markerscale=0.8)
     p1 = r["2011-2017"]
     gd = p1["grupos"].loc[("grande", "direta")]
     pos = p1["classe"].loc["positivo"]

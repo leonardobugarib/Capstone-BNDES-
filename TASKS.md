@@ -41,3 +41,4 @@ Cada tarefa com a data de conclusão e o arquivo onde está o resultado. Os dado
 | 17/12/2026 | Medir o retorno por real de subsídio, sob incerteza | `outputs/tables/t40_retorno.md` |
 | 17/12/2026 | Testar a previsão do emprego por setor e estado | `outputs/tables/t41_setor_preditivo.md` |
 | 17/12/2026 | Revisar o site, o deck e o repositório | `site/`, `README.md` |
+| 17/12/2026 | Abrir o deck com as mensagens principais e redesenhar sete gráficos | `site/apresentacao.qmd`, `site/figuras/` |

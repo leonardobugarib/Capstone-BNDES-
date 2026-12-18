@@ -9,7 +9,7 @@ Figuras (em `site/figuras/`):
 - `slide_eras.png`: desembolso do BNDES por ano, com as eras da T-24 (DESCRITIVO);
 - `slide_coeficientes.png`: as hipóteses sobre emprego, PIB e salário num eixo só (ASSOCIAÇÃO);
 - `slide_custo_fases.png`: ponte do subsídio, 2011–2017 menos 2018–2023 = líquido (DESCRITIVO);
-- `slide_desempenho.png`: erro de previsão com e sem o BNDES (T-32, PREDITIVO);
+- `slide_desempenho.png`: mudança no erro de previsão ao acrescentar o BNDES e ao trocar para o LightGBM (T-32, PREDITIVO);
 - `slide_regioes.png`: halteres, fatia da população × fatia do crédito por região (DESCRITIVO).
 
 Insumos: `data/processed/painel_uf_ano.csv`, `outputs/tables/t25_coeficientes.csv`, `t12_custo_fiscal.csv`,
@@ -223,27 +223,51 @@ def fig_custo_fases() -> None:
 
 # ----------------------------------------------------------------------------- 5. desempenho (T-32)
 def fig_desempenho() -> None:
+    """Pontos com intervalo: quanto o erro muda ao acrescentar o BNDES (linear) e ao trocar para o LightGBM.
+
+    A pergunta do slide é "o BNDES ajuda a prever?"; a resposta é a diferença de erro, não a altura de cada barra.
+    Intervalo de 95% por bootstrap (versão principal, erro médio absoluto, teste 2017–2023).
+    """
     t = pd.read_csv(TAB / "t32_desempenho.csv")
     e = t[(t["tabela"] == "erro") & (t["versao"] == "principal")].pivot(index="alvo", columns="modelo", values="mae")
+    bt = t[(t["tabela"] == "bootstrap") & (t["versao"] == "principal") & (t["metrica"] == "mae")].set_index(["alvo", "comparacao"])
     alvos = [("dlog_emprego", "Emprego formal"), ("dlog_pib_real", "PIB real (IPCA)"), ("dlog_pib_volume", "PIB em volume")]
+    comps = [("c − b", "Linear: com BNDES − sem BNDES", COR["acento"]), ("d − b", "LightGBM − linear sem BNDES", COR["destaque"])]
     ganho = max(100 * (e.loc[a, "b"] - e.loc[a, "c"]) / e.loc[a, "b"] for a, _ in alvos)
     fig, ax = plt.subplots(figsize=TAM)
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.86, bottom=0.11)
-    modelos = [("a", "Média histórica do estado", COR["neutro"]), ("b", "Linear sem BNDES", COR["acento_claro"]),
-               ("c", "Linear com BNDES", COR["acento"]), ("d", "LightGBM com BNDES", COR["destaque"])]
-    x = np.arange(len(alvos))
-    for j, (k, nome, cor) in enumerate(modelos):
-        v = [e.loc[a, k] for a, _ in alvos]
-        bars = ax.bar(x + (j - 1.5) * 0.19, v, 0.17, color=cor, label=nome)
-        for bb, vv in zip(bars, v):
-            ax.text(bb.get_x() + bb.get_width() / 2, vv + 0.06, br(vv, 1), ha="center", va="bottom", fontsize=10, color=COR["texto2"])
-    ax.set_xticks(x, [n for _, n in alvos], fontsize=12)
-    ax.set_ylabel("Erro médio absoluto (p.p.)")
-    ax.set_ylim(0, e.to_numpy().max() * 1.18)
-    eixo_limpo(ax)
-    ax.legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.02))
+    fig.subplots_adjust(left=0.2, right=0.97, top=0.86, bottom=0.14)
+    y, rot, pos = 0.0, [], []
+    for a, nome in alvos[::-1]:
+        for j, (c, _, cor) in enumerate(comps[::-1]):
+            r = bt.loc[(a, c)]
+            ax.plot([r["ic_baixo"], r["ic_alto"]], [y, y], color=cor, lw=3, solid_capstyle="round", alpha=0.55)
+            ax.plot(r["dif"], y, "o", color=cor, markersize=9, markeredgecolor="white", markeredgewidth=1.3, zorder=3)
+            ax.annotate(f"{'+' if r['dif'] > 0 else '−'}{br(abs(r['dif']), 2)}", (r["ic_alto"], y), xytext=(8, 0),
+                        textcoords="offset points", va="center", fontsize=10.5, color=cor, fontweight="semibold")
+            pos.append(y)
+            y += 0.55
+        rot.append((y - 0.55 * 1.5, nome))
+        y += 0.7
+    ax.axvline(0, color=COR["tinta"], lw=1)
+    ax.set_yticks([p for p, _ in rot], [n for _, n in rot], fontsize=12.5)
+    ax.tick_params(axis="y", labelcolor=COR["tinta"], length=0)
+    ax.set_ylim(-0.5, y - 0.4)
+    lim = 0.9
+    ax.set_xlim(-0.75, lim)
+    ax.axvspan(-0.75, 0, color=COR["plano"], zorder=0, lw=0)
+    ax.text(-0.73, y - 0.55, "‹ erra menos", fontsize=10.5, color=COR["acento"], va="center")
+    ax.text(lim - 0.02, y - 0.55, "erra mais ›", fontsize=10.5, color=COR["destaque"], va="center", ha="right")
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v, 1)))
+    ax.set_xlabel("Mudança no erro médio da previsão, em pontos percentuais (intervalo de 95%)")
+    ax.spines["left"].set_visible(False)
+    eixo_limpo(ax, "x")
+    from matplotlib.lines import Line2D
+    ax.legend([Line2D([], [], marker="o", ls="", color=c, markersize=8) for _, _, c in comps], [n for _, n, _ in comps],
+              ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0))
     registra_texto("desempenho", f"Saber quanto o BNDES emprestou quase não melhora a previsão do crescimento (no máximo {br(max(ganho, 0))}% menos erro)",
-                   "Erro médio da estimativa do crescimento anual por estado, em pontos percentuais. Treino 2006–2016, teste 2017–2023. "
+                   "Mudança no erro médio absoluto da previsão do crescimento anual por estado, em pontos percentuais, com intervalo de 95% "
+                   "por bootstrap. Verde: acrescentar o crédito do BNDES ao modelo linear. Laranja: trocar o linear sem BNDES pelo LightGBM "
+                   "com BNDES. Treino 2006–2016, teste 2017–2023. No PIB, a média histórica do estado erra menos que todos. "
                    "Análise preditiva, não causal.",
                    "Painel UF × ano (BNDES, RAIS, IBGE). Modelos: média do estado; linear sem e com BNDES; LightGBM com BNDES.")
     salva(fig, "slide_desempenho.png")
@@ -254,25 +278,32 @@ TRACO_NEG = "#E8B48A"  # laranja claro do traço quando o alvo fica abaixo da re
 
 
 def halteres(ax, ordem: list[str], pontos: list[tuple[pd.Series, str, str]], ref: int = 0, alvo: int = 1,
-             rotulos: tuple[int, ...] = (0, 1)) -> None:
+             rotulos: tuple[int, ...] = (0, 1), traco: tuple[str, str] | None = None) -> None:
     """Gráfico de halteres: um ponto por série em cada linha, ligados por um traço.
 
-    O traço vai da série `ref` à série `alvo`: verde se o alvo está acima da referência, laranja se abaixo.
+    O traço vai da série `ref` à série `alvo`: verde se o alvo está acima da referência, laranja se abaixo
+    (`traco` troca as duas cores quando "acima" é o lado ruim).
     O comprimento do traço é a diferença que o título afirma, sem o leitor precisar fazer a conta.
     """
     y = np.arange(len(ordem))[::-1]
+    sobe, desce = traco or (COR["acento_claro"], TRACO_NEG)
     for yy, r in zip(y, ordem):
         x0, x1 = pontos[ref][0][r], pontos[alvo][0][r]
-        ax.plot([x0, x1], [yy, yy], color=COR["acento_claro"] if x1 >= x0 else TRACO_NEG, lw=7,
+        ax.plot([x0, x1], [yy, yy], color=sobe if x1 >= x0 else desce, lw=7,
                 solid_capstyle="round", zorder=1)
     for k, (serie, nome, cor) in enumerate(pontos):
         ax.scatter([serie[r] for r in ordem], y, s=150, color=cor, edgecolor="white", linewidth=1.5, zorder=3, label=nome)
     for yy, r in zip(y, ordem):
         vals = [(pontos[k][0][r], pontos[k][2], k) for k in rotulos]
         vals.sort()
+        juntos = len(vals) > 1 and vals[-1][0] - vals[0][0] < 2.5  # pontos colados: os dois rótulos à direita
         for j, (v, cor, k) in enumerate(vals):
-            lado = -1 if j == 0 and len(vals) > 1 else 1
-            ax.annotate(f"{br(v)}%", (v, yy), xytext=(12 * lado, 0), textcoords="offset points", va="center",
+            if juntos:
+                xy, dx, lado = (vals[-1][0], yy), 14 + 40 * j, 1
+            else:
+                lado = -1 if j == 0 and len(vals) > 1 else 1
+                xy, dx = (v, yy), 12 * lado
+            ax.annotate(f"{br(v)}%", xy, xytext=(dx, 0), textcoords="offset points", va="center",
                         ha="right" if lado < 0 else "left", fontsize=11.5, color=cor if k else COR["texto2"],
                         fontweight="semibold" if k else "normal")
     ax.set_yticks(y, ordem, fontsize=13)
