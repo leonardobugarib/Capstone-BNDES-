@@ -37,6 +37,39 @@ Leonardo Bugarib · orientação: Prof. Michel Fornaciali
 Abrir com a pergunta. "O BNDES empresta mais barato que o custo do Tesouro. A justificativa é gerar emprego e crescimento. Fui verificar nos dados públicos."
 :::
 
+## Mensagens principais
+
+[A resposta, antes da prova]{.bloco}
+
+::: cartoes
+::: cartao
+[Associação]{.tag}
+**O crédito não aparece no emprego nem no PIB dos estados**
+[Emprego {{< var h1.efeito >}} (de {{< var h1.ic >}}). Nenhuma das 9 medidas passa na régua, nem com {{< var rob.municipios >}} municípios.]{.d}
+:::
+::: {.cartao .custo}
+[Análise descritiva]{.tag}
+**O subsídio foi para onde a literatura não acha efeito**
+[{{< var custo.ate2017 >}} em 2011–2017; {{< var porte.gd_sub_pct >}} foi para grandes empresas em operação direta.]{.d}
+:::
+::: cartao
+[Análise prescritiva]{.tag}
+**No crédito indireto, o subsídio rende mais**
+[R$ 1 de subsídio anda junto com {{< var retorno.indireto.pib >}} de PIB, contra {{< var retorno.direto.pib >}} no direto. Mas tirar do direto tira do Norte e do Nordeste.]{.d}
+:::
+::: cartao
+[Decisão]{.tag}
+**Separar crédito de subsídio**
+[Crédito a preço de mercado segue a demanda; subsídio só com regra, meta e custo publicado. Um piso por habitante custaria {{< var presc.piso_hab.economia >}} a menos.]{.d}
+:::
+:::
+
+[Associação não é causa. Cada número traz o seu rótulo e a sua fonte nos slides seguintes.]{.fonte}
+
+::: notes
+Dizer em 40 segundos, sem detalhar: "Antes de mostrar como cheguei lá, a resposta. Primeiro: o crédito do BNDES não aparece associado ao emprego nem ao PIB dos estados. Segundo: o subsídio foi caro, R$ 113 bilhões até 2017, e quase metade foi para grandes empresas, onde a literatura não acha efeito. Terceiro: onde ele rende mais é no crédito que os bancos repassam às empresas menores. Quarto: a proposta é separar crédito de subsídio. O resto da apresentação é a prova."
+:::
+
 ## O BNDES empresta abaixo do custo do Tesouro. O que esse crédito entrega?
 
 [1 · Pergunta e objetivos]{.bloco}

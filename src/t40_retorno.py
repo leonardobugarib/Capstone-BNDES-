@@ -527,7 +527,7 @@ def relatorio(c: pd.DataFrame, cel: pd.DataFrame, s: dict, ret: pd.DataFrame, eq
 
 # ----------------------------------------------------------------------------- 7. figura e números do site
 def figura(ret: pd.DataFrame, res: dict):
-    """16:9. Esquerda: PIB por R$ 1 de subsídio, direto × indireto, com faixa. Direita: atual × CVaR por região e tipo."""
+    """16:9. Esquerda: PIB por R$ 1 de subsídio, direto × indireto, com faixa. Direita: variação do crédito por região na divisão CVaR."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -535,8 +535,8 @@ def figura(ret: pd.DataFrame, res: dict):
     from src.slides_figuras import OUT
     aplica()
     cor = {DIRETO: COR["destaque"], INDIRETO: COR["acento"]}
-    fig = plt.figure(figsize=(10.5, 10.5 * 9 / 16))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.45], left=0.11, right=0.98, top=0.88, bottom=0.12, wspace=0.42)
+    fig = plt.figure(figsize=(10.5, 4.9))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.05], left=0.11, right=0.98, top=0.9, bottom=0.3, wspace=0.42)
     ax = fig.add_subplot(gs[0])
     r = ret[(ret.y == "pib") & (ret.erro == "municipio")].set_index("tipo")
     for i, t in enumerate(TIPOS):
@@ -554,35 +554,36 @@ def figura(ret: pd.DataFrame, res: dict):
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: "R\\$ " + br(v, 1)))
     ax.set_title("PIB associado por R$ 1 de subsídio", loc="left")
     ax.set_xlabel("faixa de 95%, todos os municípios", color=COR["texto2"])
-    # direita
+    # direita: variação do crédito de cada região na divisão CVaR (barra divergente a partir do zero)
     ax2 = fig.add_subplot(gs[1])
     a = res["aval"]
     at = a[(a.objetivo == "pib") & (a.solucao == "atual")].iloc[0]
     cv = a[(a.objetivo == "pib") & (a.solucao == "cvar")].iloc[0]
-    y0 = np.arange(len(CELULAS))[::-1].astype(float)
-    rot = []
-    for j, (rg, t) in enumerate(CELULAS):
-        yy = y0[j]
-        ax2.barh(yy + 0.2, at[f"x_{rg}_{t}"], height=0.38, color=COR["neutro"])
-        ax2.barh(yy - 0.2, cv[f"x_{rg}_{t}"], height=0.38, color=cor[t])
-        rot.append(f"{rg} · {'direto' if t == DIRETO else 'indireto'}")
-    ax2.set_yticks(y0, rot)
-    ax2.tick_params(axis="y", length=0)
-    ax2.grid(axis="x")
-    ax2.set_axisbelow(True)
-    ax2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v, 0)))
-    ax2.set_xlabel("crédito de 2011–2017, R\\$ bi de 2024", color=COR["texto2"])
-    ax2.set_title("Crédito: hoje × divisão que protege os piores cenários", loc="left")
-    from matplotlib.patches import Patch
-    ax2.legend([Patch(color=COR["neutro"]), Patch(color=cor[DIRETO]), Patch(color=cor[INDIRETO])],
-               ["atual", "CVaR: direto", "CVaR: indireto"], loc="lower right", fontsize=9.5, frameon=False)
-    txt = (f"P(ganho de PIB > 0): {_pc(cv['pib_p_ganho'])}\n"
-           f"PIB a mais esperado: R\\$ {br(cv['pib_media'], 1)} bi por ano")
-    ax2.text(0.98, 0.97, txt, transform=ax2.transAxes, ha="right", va="top", fontsize=10.5, color=COR["tinta"],
-             bbox=dict(boxstyle="round,pad=0.4", fc=COR["plano"], ec="none"))
+    hoje, nova = por_regiao(a, "pib", "atual"), por_regiao(a, "pib", "cvar")
+    var = pd.Series({rg: 100 * (nova[rg] / hoje[rg] - 1) for rg in REGIOES}).sort_values()
+    yy = np.arange(len(var))
+    cores = [COR["destaque"] if v < 0 else COR["acento"] for v in var]
+    ax2.barh(yy, var.values, height=0.56, color=cores, zorder=2)
+    for y, (rg, v) in zip(yy, var.items()):
+        ax2.text(v + (2 if v >= 0 else -2), y, f"{'+' if v >= 0 else '−'}{br(abs(v), 0)}%", va="center",
+                 ha="left" if v >= 0 else "right", fontsize=12, fontweight="semibold", color=COR["tinta"])
+    ax2.axvline(0, color=COR["tinta"], lw=1)
+    ax2.set_yticks(yy, var.index, fontsize=12)
+    ax2.tick_params(axis="y", length=0, labelcolor=COR["tinta"])
+    lim = max(abs(var.min()), abs(var.max())) * 1.45
+    ax2.set_xlim(-lim, lim)
+    ax2.xaxis.set_visible(False)
+    for sp in ("left", "bottom"):
+        ax2.spines[sp].set_visible(False)
+    ax2.set_title("Variação do crédito por região (divisão CVaR)", loc="left")
+    dir_mov = at["direto_bi"] - cv["direto_bi"]
+    txt = (f"Mesmo crédito total: R\\$ {br(dir_mov, 1)} bi saem do direto e vão para o indireto.\n"
+           f"Ganha da divisão atual em {_pc(cv['pib_p_ganho'])} dos cenários (R\\$ {br(cv['pib_media'], 1)} bi de PIB por ano).")
+    fig.text(0.55, 0.02, txt, ha="center", va="bottom", fontsize=10.5, color=COR["tinta"],
+             bbox=dict(boxstyle="round,pad=0.45", fc=COR["plano"], ec="none"))
     registra_texto("retorno", titulo(ret, res),
                    "Esquerda: PIB anual associado (depois de 5 anos) por R$ 1 de subsídio, por tipo de crédito, com a faixa de 95% "
-                   "(erro agrupado por município). Direita: crédito de 2011–2017 com município, por região e tipo, hoje e na divisão que "
+                   "(erro agrupado por município). Direita: variação do crédito de 2011–2017 com município, por região, na divisão que "
                    "maximiza a média dos 10% piores cenários (CVaR), com o mesmo crédito total e sem aumentar o subsídio; probabilidade "
                    f"de ganho em {_br(S_NOVA, 0)} cenários novos. " +
                    "Prescritivo sobre coeficientes de associação, não causa.",

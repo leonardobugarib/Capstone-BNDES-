@@ -8,9 +8,9 @@ Figuras (em `site/figuras/`):
 - `slide_mapa.png`: crédito por habitante por UF, 2011–2023 (DESCRITIVO);
 - `slide_eras.png`: desembolso do BNDES por ano, com as eras da T-24 (DESCRITIVO);
 - `slide_coeficientes.png`: as hipóteses sobre emprego, PIB e salário num eixo só (ASSOCIAÇÃO);
-- `slide_custo_fases.png`: subsídio em 2011–2017 × 2018–2023, com e sem spread (DESCRITIVO);
+- `slide_custo_fases.png`: ponte do subsídio, 2011–2017 menos 2018–2023 = líquido (DESCRITIVO);
 - `slide_desempenho.png`: erro de previsão com e sem o BNDES (T-32, PREDITIVO);
-- `slide_regioes.png`: fatia da população × fatia do crédito por região (DESCRITIVO).
+- `slide_regioes.png`: halteres, fatia da população × fatia do crédito por região (DESCRITIVO).
 
 Insumos: `data/processed/painel_uf_ano.csv`, `outputs/tables/t25_coeficientes.csv`, `t12_custo_fiscal.csv`,
 `t32_desempenho.csv`, malha do IBGE. Uso: python -m src.slides_figuras
@@ -179,33 +179,44 @@ def fig_coeficientes() -> None:
 
 # ----------------------------------------------------------------------------- 4. custo por fase
 def fig_custo_fases() -> None:
+    """Ponte (waterfall): subsídio de 2011–2017, menos o de 2018–2023, dá o líquido de 2011–2023.
+
+    É o desenho clássico para mostrar como um total se forma. A versão sem spread (robustez) vai para a legenda.
+    """
     t = pd.read_csv(TAB / "t12_custo_fiscal.csv")
     per = t[t["tabela"] == "manchete_periodos"].set_index("grupo")
-    fases = ["2011-2017", "2018-2023"]
-    com = [per.loc[f, "subs_dpmfi_bi"] for f in fases]
-    sem = [per.loc[f, "semspread_dpmfi_bi"] for f in fases]
+    a, b = per.loc["2011-2017", "subs_dpmfi_bi"], per.loc["2018-2023", "subs_dpmfi_bi"]
+    total = per.loc["2011-2023", "subs_dpmfi_bi"]
+    assert abs(a + b - total) < 0.5, "as duas fases não somam o total"
+    sem = per.loc["2011-2023", "semspread_dpmfi_bi"]
     fig, ax = plt.subplots(figsize=TAM)
-    fig.subplots_adjust(left=0.08, right=0.97, top=0.9, bottom=0.14)
-    x = np.arange(2)
-    cor = lambda v: COR["destaque"] if v >= 0 else COR["acento"]  # noqa: E731
-    b1 = ax.bar(x - 0.14, com, 0.26, color=[cor(v) for v in com], label="Com o spread do contrato (principal)")
-    b2 = ax.bar(x + 0.14, sem, 0.26, color="white", edgecolor=[cor(v) for v in sem], hatch="///", linewidth=1.4,
-                label="Sem o spread (só o indexador)")
-    for bars, vals in ((b1, com), (b2, sem)):
-        for bb, v in zip(bars, vals):
-            ax.text(bb.get_x() + bb.get_width() / 2, v + (3 if v >= 0 else -3), bi(v), ha="center", va="bottom" if v >= 0 else "top",
-                    fontsize=12, fontweight="semibold", color=COR["tinta"])
+    fig.subplots_adjust(left=0.08, right=0.97, top=0.93, bottom=0.14)
+    passos = [("2011–2017\nPSI e TJLP", 0, a, COR["destaque"]),
+              ("2018–2023\nTLP", a, a + b, COR["acento"]),
+              ("Líquido\n2011–2023", 0, total, COR["tinta"])]
+    w = 0.5
+    for i, (rot, de, ate, cor) in enumerate(passos):
+        base, alt = min(de, ate), abs(ate - de)
+        ax.bar(i, alt, w, bottom=base, color=cor, zorder=2)
+        v = ate - de
+        txt = ("+" if v > 0 and i < 2 else "") + bi(v).replace("R$ -", "−R$ ").replace("-R$", "−R$")
+        ax.text(i, max(de, ate) + 3, txt, ha="center", va="bottom", fontsize=14, fontweight="semibold", color=COR["tinta"])
+        if i < 2:  # linha de ligação até o próximo degrau
+            ax.plot([i + w / 2, i + 1 - w / 2], [ate, ate], color=COR["mudo"], lw=1, ls=(0, (3, 2)), zorder=1)
+    ax.text(0, a / 2, "subsídio:\ncontratos abaixo\ndo custo do Tesouro", ha="center", va="center", fontsize=10.5, color="white")
+    ax.text(1, a + b + (-b) / 2, "contratos acima\ndo custo", ha="center", va="center", fontsize=10, color="white")
+    ax.text(2, total / 2, f"{br(per.loc['2011-2023', 'taxa_subs_dpmfi_pct'], 1)}% do\nque foi emprestado",
+            ha="center", va="center", fontsize=10.5, color="white")
     ax.axhline(0, color=COR["tinta"], lw=1)
-    ax.set_xticks(x, ["2011–2017 · PSI e TJLP", "2018–2023 · TLP"], fontsize=12)
-    lo, hi = min(com + sem), max(com + sem)
-    ax.set_ylim(lo * 1.45 if lo < 0 else 0, hi * 1.2)
+    ax.set_xticks(range(3), [p[0] for p in passos], fontsize=12)
+    ax.set_xlim(-0.6, 2.6)
+    ax.set_ylim(0, a * 1.15)
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v)))
     ax.set_ylabel("R\\$ bi de 2024")
     eixo_limpo(ax)
-    ax.legend(loc="upper right")
-    registra_texto("custo_fases", f"Subsídio estimado de {bi(com[0])} em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro",
-                   "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida). "
-                   "Spread = margem pelo risco e pelo trabalho do banco. Análise descritiva.",
+    registra_texto("custo_fases", f"Subsídio estimado de {bi(a)} em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro",
+                   "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida), "
+                   f"com o spread do contrato. Sem o spread (só o indexador), o líquido de 2011–2023 seria {bi(sem)}. Análise descritiva.",
                    "BNDES (operações contratadas), Tesouro (DPMFi), BCB (TJLP, TLP, Focus); cálculo contrato a contrato.")
     salva(fig, "slide_custo_fases.png")
 
@@ -239,32 +250,84 @@ def fig_desempenho() -> None:
 
 
 # ----------------------------------------------------------------------------- 6. regiões
-def fig_regioes(p: pd.DataFrame) -> None:
-    _, r = credito_por_habitante(p)
-    r = r.reindex(list(REGIOES))
-    mais = (r["fatia_cred"] - r["fatia_pop"]).idxmax()
-    menos = (r["fatia_cred"] - r["fatia_pop"]).idxmin()
+TRACO_NEG = "#E8B48A"  # laranja claro do traço quando o alvo fica abaixo da referência
+
+
+def halteres(ax, ordem: list[str], pontos: list[tuple[pd.Series, str, str]], ref: int = 0, alvo: int = 1,
+             rotulos: tuple[int, ...] = (0, 1)) -> None:
+    """Gráfico de halteres: um ponto por série em cada linha, ligados por um traço.
+
+    O traço vai da série `ref` à série `alvo`: verde se o alvo está acima da referência, laranja se abaixo.
+    O comprimento do traço é a diferença que o título afirma, sem o leitor precisar fazer a conta.
+    """
+    y = np.arange(len(ordem))[::-1]
+    for yy, r in zip(y, ordem):
+        x0, x1 = pontos[ref][0][r], pontos[alvo][0][r]
+        ax.plot([x0, x1], [yy, yy], color=COR["acento_claro"] if x1 >= x0 else TRACO_NEG, lw=7,
+                solid_capstyle="round", zorder=1)
+    for k, (serie, nome, cor) in enumerate(pontos):
+        ax.scatter([serie[r] for r in ordem], y, s=150, color=cor, edgecolor="white", linewidth=1.5, zorder=3, label=nome)
+    for yy, r in zip(y, ordem):
+        vals = [(pontos[k][0][r], pontos[k][2], k) for k in rotulos]
+        vals.sort()
+        for j, (v, cor, k) in enumerate(vals):
+            lado = -1 if j == 0 and len(vals) > 1 else 1
+            ax.annotate(f"{br(v)}%", (v, yy), xytext=(12 * lado, 0), textcoords="offset points", va="center",
+                        ha="right" if lado < 0 else "left", fontsize=11.5, color=cor if k else COR["texto2"],
+                        fontweight="semibold" if k else "normal")
+    ax.set_yticks(y, ordem, fontsize=13)
+    ax.tick_params(axis="y", labelcolor=COR["tinta"], length=0)
+    ax.set_ylim(-0.6, len(ordem) - 0.4)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{br(v)}%"))
+    ax.grid(axis="x", color=COR["linha"])
+    ax.set_axisbelow(True)
+    for sp in ("left",):
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(axis="x", length=0)
+
+
+def fatias_regiao() -> pd.DataFrame:
+    """Fatia de cada região no crédito e na população, 2011–2023.
+
+    Lê `outputs/tables/t33_painel_dados.csv`, a exportação do painel UF × ano (crédito real e população por UF e ano)
+    usada pelo painel interativo e pelo prescritivo. As fatias são as mesmas do painel; assim o slide de regiões e o do
+    prescritivo partem da mesma tabela.
+    """
+    t = pd.read_csv(TAB / "t33_painel_dados.csv")
+    t = t[(t["cenario"] == "dpmfi") & t["ano"].between(*PERIODO)]
+    r = pd.DataFrame({"cred": t.groupby("regiao")["credito_real"].sum(),
+                      "pop": t.groupby(["regiao", "ano"])["populacao"].sum().groupby("regiao").mean()})
+    r["fatia_cred"] = 100 * r["cred"] / r["cred"].sum()
+    r["fatia_pop"] = 100 * r["pop"] / r["pop"].sum()
+    return r
+
+
+def ordem_regioes(r: pd.DataFrame) -> list[str]:
+    """Regiões da que mais recebe acima da sua população à que mais recebe abaixo (mesma ordem nos dois slides)."""
+    return (r["fatia_cred"] - r["fatia_pop"]).sort_values(ascending=False).index.tolist()
+
+
+def fig_regioes(p: pd.DataFrame | None = None) -> None:
+    r = fatias_regiao()
+    ordem = ordem_regioes(r)
+    mais, menos = ordem[0], ordem[-1]
     fig, ax = plt.subplots(figsize=TAM)
-    fig.subplots_adjust(left=0.13, right=0.97, top=0.88, bottom=0.05)
-    y = np.arange(len(r))[::-1]
-    ax.barh(y + 0.18, r["fatia_pop"], 0.32, color=COR["neutro"], label="Fatia da população")
-    ax.barh(y - 0.18, r["fatia_cred"], 0.32, color=COR["acento"], label="Fatia do crédito")
-    for yy, (n, x) in zip(y, r.iterrows()):
-        ax.text(x["fatia_pop"] + 0.4, yy + 0.18, f"{br(x['fatia_pop'])}%", va="center", fontsize=10.5, color=COR["texto2"])
-        ax.text(x["fatia_cred"] + 0.4, yy - 0.18, f"{br(x['fatia_cred'])}%", va="center", fontsize=11.5, fontweight="semibold",
-                color=COR["tinta"])
-    ax.set_yticks(y, r.index, fontsize=12.5)
-    ax.tick_params(axis="y", labelcolor=COR["tinta"])
-    ax.set_xlim(0, max(r["fatia_pop"].max(), r["fatia_cred"].max()) * 1.12)
-    ax.xaxis.set_visible(False)
-    for s in ("bottom", "left"):
-        ax.spines[s].set_visible(False)
-    ax.tick_params(length=0)
-    ax.legend(ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0))
+    fig.subplots_adjust(left=0.14, right=0.84, top=0.86, bottom=0.1)
+    halteres(ax, ordem, [(r["fatia_pop"], "Fatia da população", COR["neutro"]), (r["fatia_cred"], "Fatia do crédito", COR["acento"])])
+    ax.set_xlim(0, 47)
+    yy = np.arange(len(ordem))[::-1]
+    for y, reg in zip(yy, ordem):
+        d = r.loc[reg, "fatia_cred"] - r.loc[reg, "fatia_pop"]
+        ax.text(1.02, y, f"{'+' if d >= 0 else '−'}{br(abs(d))} p.p.", transform=ax.get_yaxis_transform(), va="center",
+                fontsize=12.5, fontweight="semibold", color=COR["acento"] if d >= 0 else COR["destaque"])
+    ax.text(1.02, len(ordem) - 0.35, "crédito −\npopulação", transform=ax.get_yaxis_transform(), va="bottom", fontsize=9.5,
+            color=COR["texto2"])
+    ax.legend(ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), markerscale=0.8)
     registra_texto("regioes", f"O {mais} tem {br(r.loc[mais, 'fatia_pop'])}% da população e recebe {br(r.loc[mais, 'fatia_cred'])}% do crédito; "
                    f"o {menos}, {br(r.loc[menos, 'fatia_pop'])}% e {br(r.loc[menos, 'fatia_cred'])}%",
-                   f"Fatia de cada região na população e no crédito do BNDES, {PERIODO[0]}–{PERIODO[1]}. A região é a única variável que passa "
-                   "na correção de Holm no teste de para onde vai o dinheiro. Análise descritiva.",
+                   f"Fatia de cada região na população (ponto cinza) e no crédito do BNDES (ponto verde), {PERIODO[0]}–{PERIODO[1]}. "
+                   "O traço é a distância entre as duas: verde, a região recebe mais que o seu tamanho; laranja, menos. "
+                   "A região é a única variável que passa na correção de Holm no teste de para onde vai o dinheiro. Análise descritiva.",
                    "BNDES (desembolsos por UF, base mensal); IBGE (Projeções da População 2024).")
     salva(fig, "slide_regioes.png")
 

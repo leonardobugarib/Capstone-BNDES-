@@ -415,6 +415,10 @@ def tabela_regioes() -> str:
 def main() -> int:
     import sys
     GER.mkdir(parents=True, exist_ok=True)
+    if "--so-figuras" in sys.argv:  # só títulos, legendas e fontes das figuras (máquina sem data/processed)
+        atualiza_bloco_yaml("fig", figuras_textos())
+        print("ok: bloco fig")
+        return 0
     if "--so-prescritivo" in sys.argv:
         atualiza_bloco_yaml("presc", prescritivo_vars())
         (GER / "tabela_prescritivo.md").write_text(tabela_prescritivo(), encoding="utf-8")

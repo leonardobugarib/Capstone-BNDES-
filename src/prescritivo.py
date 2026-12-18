@@ -258,35 +258,37 @@ def escreve_md(uf: pd.DataFrame, resumo: pd.DataFrame, sens: pd.DataFrame, reg: 
 
 
 def figura(uf: pd.DataFrame, reg: pd.DataFrame, resumo: pd.DataFrame) -> Path:
-    """Fatia de cada região: população × hoje × menor custo com piso por habitante; ao lado, o subsídio de cada política."""
+    """Halteres por região: população, crédito hoje e crédito na regra de menor custo com piso; ao lado, o subsídio de cada política.
+
+    Mesma gramática e mesma ordem do slide de regiões: o traço vai do crédito de hoje ao crédito com piso.
+    """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from src.estilo import COR, TAM, aplica, br, registra_texto, rs, salva
+    from src.slides_figuras import halteres
     aplica()
     fig = plt.figure(figsize=TAM)
     eco = resumo.set_index("politica").loc["Menor custo, piso por habitante", "economia_bi"]
-    ax = fig.add_axes([0.12, 0.06, 0.52, 0.8])
-    y = np.arange(len(ORDEM_REG))
-    h = 0.25
-    series = [("share_pop", "Fatia da população", COR["neutro"], h), ("share::Hoje (observado)", "Crédito hoje", COR["acento"], 0),
-              ("share::Menor custo, piso por habitante", "Menor custo, piso por habitante", COR["destaque"], -h)]
-    for col, nome, cor, off in series:
-        ax.barh(y - off, reg[col], h * 0.92, color=cor, label=nome)
-        for i, r in enumerate(ORDEM_REG):
-            ax.text(reg.loc[r, col] + 0.6, i - off, f"{reg.loc[r, col]:.0f}%", va="center", fontsize=10, color=COR["texto2"])
-    ax.set_yticks(y, ORDEM_REG, fontsize=12)
-    ax.tick_params(axis="y", labelcolor=COR["tinta"], length=0)
-    ax.invert_yaxis()
+    hoje, piso = "share::Hoje (observado)", "share::Menor custo, piso por habitante"
+    ordem = (reg[hoje] - reg["share_pop"]).sort_values(ascending=False).index.tolist()
+    ax = fig.add_axes([0.13, 0.1, 0.44, 0.76])
+    halteres(ax, ordem, [(reg["share_pop"], "População", COR["neutro"]), (reg[hoje], "Crédito hoje", COR["acento"]),
+                         (reg[piso], "Crédito com piso", COR["destaque"])], ref=1, alvo=2, rotulos=())
     ax.set_xlim(0, 50)
-    ax.xaxis.set_visible(False)
-    for s in ("bottom", "left"):
-        ax.spines[s].set_visible(False)
-    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3)
-    ax2 = fig.add_axes([0.73, 0.12, 0.25, 0.68])
-    nomes = ["Hoje", "Siga a\npopulação", "Menor custo,\npiso por hab."]
+    ax.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), markerscale=0.8, handletextpad=0.2, columnspacing=1.0)
+    y = np.arange(len(ordem))[::-1]
+    for x, col, nome, cor in ((1.05, "share_pop", "Pop.", COR["texto2"]), (1.17, hoje, "Hoje", COR["acento"]),
+                              (1.31, piso, "Com piso", COR["destaque"])):
+        ax.text(x, len(ordem) - 0.45, nome, transform=ax.get_yaxis_transform(), ha="center", va="bottom", fontsize=10,
+                color=COR["texto2"])
+        for yy, r in zip(y, ordem):
+            ax.text(x, yy, f"{reg.loc[r, col]:.0f}%", transform=ax.get_yaxis_transform(), ha="center", va="center",
+                    fontsize=12, color=cor, fontweight="normal" if col == "share_pop" else "semibold")
+    ax2 = fig.add_axes([0.77, 0.12, 0.21, 0.68])
+    nomes = ["Hoje", "Siga a\npopulação", "Com piso"]
     vals = resumo["subsidio_bi"].to_numpy()[[0, 1, 2]]
-    ax2.bar(nomes, vals, color=[COR["acento"], COR["neutro"], COR["destaque"]], width=0.6)
+    ax2.bar(nomes, vals, color=[COR["acento"], COR["neutro"], COR["destaque"]], width=0.62)
     for i, v in enumerate(vals):
         ax2.text(i, v + 1, rs(v, 0, "bi"), ha="center", fontsize=11, color=COR["tinta"], fontweight="semibold")
     ax2.set_title("Subsídio total, 2011–2023", fontsize=11.5, color=COR["texto2"], fontweight="normal")
@@ -295,8 +297,9 @@ def figura(uf: pd.DataFrame, reg: pd.DataFrame, resumo: pd.DataFrame) -> Path:
     ax2.set_yticks([])
     ax2.spines["left"].set_visible(False)
     registra_texto("prescritivo", f"Garantir um piso de crédito por habitante a todo estado custaria R$ {br(eco)} bi a menos em subsídio",
-                   f"Fatia de cada região no crédito do BNDES, {PERIODO[0]}–{PERIODO[1]}: hoje, se seguisse a população e na alocação de menor "
-                   f"custo fiscal com piso de {ALFA:.0%} da média por habitante. Análise prescritiva; taxas de subsídio fixas, absorção ±{DELTA:.0%}.",
+                   f"Fatia de cada região no crédito do BNDES, {PERIODO[0]}–{PERIODO[1]}: população (cinza), crédito hoje (verde) e crédito na "
+                   f"alocação de menor custo fiscal com piso de {ALFA:.0%} da média por habitante (laranja); o traço vai de hoje à regra. "
+                   f"Análise prescritiva; taxas de subsídio fixas, absorção ±{DELTA:.0%}.",
                    "BNDES (desembolsos por UF), IBGE (população), cálculo do projeto. Programação linear (scipy/HiGHS).")
     return salva(fig, FIG / "slide_prescritivo.png")
 

@@ -16,7 +16,7 @@
  },
  "custo_fases": {
   "fonte": "BNDES (operações contratadas), Tesouro (DPMFi), BCB (TJLP, TLP, Focus); cálculo contrato a contrato.",
-  "legenda": "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida). Spread = margem pelo risco e pelo trabalho do banco. Análise descritiva.",
+  "legenda": "Estimativa do subsídio implícito dos contratos com empresas, R$ bi de 2024, cenário DPMFi (custo de emissão da dívida), com o spread do contrato. Sem o spread (só o indexador), o líquido de 2011–2023 seria R$ 165 bi. Análise descritiva.",
   "titulo": "Subsídio estimado de R$ 113 bi em 2011–2017; com a TLP, os contratos passaram a cobrar mais que o custo do Tesouro"
  },
  "desempenho": {
@@ -46,17 +46,17 @@
  },
  "prescritivo": {
   "fonte": "BNDES (desembolsos por UF), IBGE (população), cálculo do projeto. Programação linear (scipy/HiGHS).",
-  "legenda": "Fatia de cada região no crédito do BNDES, 2011–2023: hoje, se seguisse a população e na alocação de menor custo fiscal com piso de 70% da média por habitante. Análise prescritiva; taxas de subsídio fixas, absorção ±50%.",
+  "legenda": "Fatia de cada região no crédito do BNDES, 2011–2023: população (cinza), crédito hoje (verde) e crédito na alocação de menor custo fiscal com piso de 70% da média por habitante (laranja); o traço vai de hoje à regra. Análise prescritiva; taxas de subsídio fixas, absorção ±50%.",
   "titulo": "Garantir um piso de crédito por habitante a todo estado custaria R$ 6 bi a menos em subsídio"
  },
  "regioes": {
   "fonte": "BNDES (desembolsos por UF, base mensal); IBGE (Projeções da População 2024).",
-  "legenda": "Fatia de cada região na população e no crédito do BNDES, 2011–2023. A região é a única variável que passa na correção de Holm no teste de para onde vai o dinheiro. Análise descritiva.",
+  "legenda": "Fatia de cada região na população (ponto cinza) e no crédito do BNDES (ponto verde), 2011–2023. O traço é a distância entre as duas: verde, a região recebe mais que o seu tamanho; laranja, menos. A região é a única variável que passa na correção de Holm no teste de para onde vai o dinheiro. Análise descritiva.",
   "titulo": "O Sul tem 14% da população e recebe 24% do crédito; o Nordeste, 27% e 15%"
  },
  "retorno": {
   "fonte": "BNDES (desembolsos por produto e município; subsídio calculado contrato a contrato), RAIS, IBGE (PIB dos Municípios), IPCA. Cálculo do projeto.",
-  "legenda": "Esquerda: PIB anual associado (depois de 5 anos) por R$ 1 de subsídio, por tipo de crédito, com a faixa de 95% (erro agrupado por município). Direita: crédito de 2011–2017 com município, por região e tipo, hoje e na divisão que maximiza a média dos 10% piores cenários (CVaR), com o mesmo crédito total e sem aumentar o subsídio; probabilidade de ganho em 10.000 cenários novos. Prescritivo sobre coeficientes de associação, não causa.",
+  "legenda": "Esquerda: PIB anual associado (depois de 5 anos) por R$ 1 de subsídio, por tipo de crédito, com a faixa de 95% (erro agrupado por município). Direita: variação do crédito de 2011–2017 com município, por região, na divisão que maximiza a média dos 10% piores cenários (CVaR), com o mesmo crédito total e sem aumentar o subsídio; probabilidade de ganho em 10.000 cenários novos. Prescritivo sobre coeficientes de associação, não causa.",
   "titulo": "R$ 1 de subsídio no indireto anda junto com R$ 1,40 de PIB, contra R$ 0,25 no direto; a divisão que protege os piores cenários ganha da atual em mais de 99% deles"
  },
  "setor_prev": {
