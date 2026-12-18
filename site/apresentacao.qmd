@@ -484,6 +484,18 @@ Relatório, painel interativo, dados e código no site do projeto e no repositó
 
 {{< include _gerado/tabela_hipoteses.md >}}
 
+## {{< var fig.setor_prev.titulo >}} {visibility="uncounted" .figura}
+
+![](figuras/slide_setor_preditivo.png){fig-alt="Diferença de erro médio de previsão do emprego por setor e estado entre modelos com e sem o crédito do BNDES ao setor, com intervalos de 95%, e a mesma diferença em cada setor."}
+
+[{{< var fig.setor_prev.legenda >}} Fonte: {{< var fig.setor_prev.fonte >}}]{.legenda}
+
+::: notes
+Mesma lógica da previsão por estado, agora por setor em cada estado: treino 2006–2016, teste 2017–2023. Regra escrita antes: o crédito ajuda se o modelo com ele errar menos que o linear sem ele, com a faixa abaixo de zero.
+Linear: o crédito muda o erro em {{< var setor_prev.todas.cb >}}. LightGBM com o crédito menos linear sem: {{< var setor_prev.todas.db >}} ({{< var setor_prev.todas.db_ic >}}), o que passa na regra. Mas sem o crédito o LightGBM erra o mesmo ({{< var setor_prev.todas.dd0 >}}): o ganho é do modelo. A média do setor no estado erra menos que todos ({{< var setor_prev.todas.mae_a >}}).
+Por setor, exploratório e sem Holm: o crédito reduz o erro dentro do LightGBM em {{< var setor_prev.n_setores_credito >}} de {{< var setor_prev.setores >}} setores, com a construção à frente.
+:::
+
 ## Tentativa causal: troca da TJLP pela TLP (2018) {visibility="uncounted" .figura}
 
 ![](figuras/t10_estudo_evento.png)

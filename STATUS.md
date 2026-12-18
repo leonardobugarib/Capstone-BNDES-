@@ -2,6 +2,8 @@
 
 > Uma página só. Leia isto antes de qualquer coisa. Detalhes: `TASKS.md` (tarefas), `DECISIONS.md` (decisões), `outputs/README.md` (onde está cada resultado). Apresentação: **sexta, 18/12**.
 
+**17/12 (6) (Claude no VS Code):** **T-41, previsão do emprego por setor e estado (preditivo, exploratório).** Registro prévio commitado antes de rodar. No linear, o crédito ao setor não muda o erro (+0,01 p.p.). O LightGBM com o crédito erra menos que o linear sem ele (−0,31 p.p.) e passa pela regra, mas sem o crédito ele erra o mesmo (+0,03 p.p.): o ganho é do modelo. A média do setor no estado prevê melhor que todos. Parágrafo no relatório e slide no apêndice; site republicado.
+
 **17/12 (5) (Claude no VS Code):** o Leonardo aprovou registrar a T-40 como **D-033**; `main` enviada ao GitHub.
 
 **17/12 (4) (Claude no VS Code):** **T-40, onde cada real de subsídio rende mais (prescritivo sob incerteza, sobre associação).** Registro prévio commitado antes de rodar. Cada R$ 1 de subsídio no indireto automático anda junto com R$ 1,40 de PIB por ano, contra R$ 0,25 no direto. Com o mesmo crédito e sem mais subsídio, a divisão que protege os 10% piores cenários (CVaR) move R$ 56,8 bi do direto para o indireto, ganha da divisão atual em mais de 99% dos cenários (+R$ 28,2 bi de PIB por ano) e passa na regra no PIB e no emprego. Ela tira crédito do Norte (−50%) e do Nordeste (−17%): render mais e chegar a quem tem menos puxam para lados opostos. O "mais de 99%" supõe que a associação é efeito. Relatório (nova primeira camada do prescritivo), deck, diretriz 1 e glossário atualizados; site republicado.
@@ -67,6 +69,7 @@
 | Subsídio por porte e forma de apoio (T-38) | 🟢 feito em 16/12: DESCRITIVO; 44% do subsídio de 2011–2017 foi para grandes em operações diretas | Claude |
 | Direto × indireto por município (T-39) | 🟢 feito em 17/12: ASSOCIAÇÃO, exploratório; sem direção pela regra registrada; no emprego nada passa; no PIB só o indireto nos municípios grandes | Claude |
 | Retorno por real de subsídio (T-40) | 🟢 feito em 17/12: PRESCRITIVO sobre ASSOCIAÇÃO; a divisão CVaR passa na regra (PIB e emprego), tirando crédito do Norte e do Nordeste | Claude |
+| Previsão por setor (T-41) | 🟢 feito em 17/12: PREDITIVO, exploratório; passa pela regra só pelo LightGBM, e o ganho é do modelo, não do crédito | Claude |
 | Site sem códigos internos | 🟢 feito em 16/12: só a página do percurso mostra os números das decisões; teste automático | Claude |
 | Revisão independente (T-13) | 🟡 rodada 1 feita em 16/12: 3 A e 4 M corrigidos (R-05, R-06, R-10, R-13); 8 M abertos (`research/methodology_review.md`) | Perplexity → Claude |
 | Identidade visual e deck (D-030) | ✅ D-030 aprovada em 16/12 | Claude |

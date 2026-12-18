@@ -2,6 +2,41 @@
 > Handoff mais recente no topo. Envie as evidências, não só um resumo.
 
 ---
+## 2026-12-17 (4) · T-41: o crédito ao setor ajuda a prever o emprego do setor? (preditivo, exploratório)
+**Data:** 2026-12-17
+**IDs das tarefas:** T-41 (pedida pelo Leonardo no chat), T-14/T-15
+**Decisões usadas:** D-026 (preditivo exploratório, como a T-32), D-013 (RAIS 2022–2023), D-016 (painel de setor da H4)
+**Commit / branch:** main (`2d2762e` registro prévio; commit seguinte com os resultados)
+**Pedido ao revisor:** (1) a regra foi aplicada como escrita? (2) a leitura "passa, mas o ganho é do modelo" está bem sustentada pelo (d₀), que foi registrado antes como descritivo? (3) o texto do site deixa claro que a tabela por setor é exploratória?
+
+**O que foi feito**
+1. Registro antes de rodar: regra ("O crédito ajuda a prever se (c) ou (d) errar menos que (b) com intervalo que não cruza zero"), aplicada ao MAE com todas as células; RMSE e células com 1.000+ empregos como conferência; (d₀) LightGBM sem o BNDES registrado como descritivo, para separar modelo de crédito; parâmetros do LightGBM fixados (os da T-32, com 50 linhas por folha).
+2. `src/t41_setor_preditivo.py`: painel de `hypotheses.painel_setor` (8.625 linhas com alvo, 18 setores); treino 5.285 linhas, teste 3.328; 12 linhas sem variável; nenhuma célula do teste sem treino.
+3. Bootstrap por UF (4.999), SHAP do (d) e erro por setor com intervalo, sem Holm.
+4. Parágrafo "E por setor?" no fim de "O BNDES melhora a previsão?"; slide no apêndice do deck; bloco `setor_prev`; `numeros_finais.md`.
+
+**Principais resultados (PREDITIVO)**
+- MAE: (a) 8,88 p.p., (b) 9,75 p.p., (c) 9,76 p.p., (d) 9,44 p.p., (d₀) 9,41 p.p..
+- (c) − (b) +0,01 p.p. [0,00 a +0,02 p.p.]: não passa. (d) − (b) −0,31 p.p. [−0,60 a −0,01 p.p.]: **passa**. (d) − (d₀) +0,03 p.p. [−0,03 a +0,09 p.p.]: o crédito não reduz o erro dentro do LightGBM.
+- Células com 1.000+ empregos: (d) − (b) −0,60 p.p. [−0,80 a −0,40 p.p.]; (d) − (d₀) −0,05 p.p. [−0,09 a 0,00 p.p.].
+- RMSE com todas as células: (d) − (b) −0,33 p.p. [−1,66 a +0,83 p.p.], não passa.
+- SHAP: as variáveis do BNDES somam 12% do total; a que mais pesa é emprego do estado no ano anterior.
+- Por setor (sem Holm): o crédito reduz o erro do LightGBM em 4 de 18 setores (construção, informação e comunicação, comércio, imobiliário / profissionais / administrativas); piora em alguns (alojamento, artes, organismos internacionais).
+
+**Premissas adotadas**
+- Variáveis conhecidas em t−1: crescimento do emprego do setor no estado, do emprego e do PIB do estado (a T-32 usava as duas do estado).
+- Efeito fixo de UF × setor no linear; média da célula, setor e região no LightGBM.
+- O mesmo modelo treinado é avaliado nas células com 1.000+ empregos (não foi retreinado nelas).
+
+**Falhas / o que não foi feito**
+- A regra, como escrita, dá "ajuda" por causa do LightGBM; a leitura com o (d₀) mostra que o ganho é do modelo. O título e o texto dizem isso, mas é uma leitura em duas camadas.
+- A RAIS muda de fonte em 2022–2023, dentro do teste; não rodei "até 2021".
+- O setor "organismos internacionais" é minúsculo e tem erro enorme; ficou na tabela.
+
+**Perguntas para o Leonardo**
+1. Registrar a T-41 como D-034?
+2. A construção se destaca por setor. Vale um teste confirmatório só da construção, com regra escrita antes, ou fica como exploratório?
+
 ## 2026-12-17 (3) · T-40: onde cada real de subsídio rende mais (prescritivo sob incerteza sobre a T-39)
 **Data:** 2026-12-17
 **IDs das tarefas:** T-40 (pedida pelo Leonardo no chat), T-14/T-15 (relatório e deck)

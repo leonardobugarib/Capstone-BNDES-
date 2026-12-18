@@ -243,6 +243,20 @@ def bloco_retorno(L: Lista) -> None:
               f"{x['eq_alvo']} ({x['eq_direto']}; {x['eq_chance']})", "PRESCRITIVO sobre ASSOCIAÇÃO", f)
 
 
+def bloco_setor_prev(L: Lista) -> None:
+    """T-41: PREDITIVO, exploratório, UF × setor × ano."""
+    from src.site_numeros import setor_prev_vars
+    v = setor_prev_vars()
+    s = "O crédito ao setor ajuda a prever o emprego do setor? (T-41, slide_setor_preditivo; teste 2017–2023)"
+    f = "outputs/tables/t41_setor_preditivo.md"
+    for k, nome in (("todas", "Todas as células"), ("grandes", f"Células com {v['minimo']}+ empregos em 2005")):
+        x = v[k]
+        L.add(s, f"{nome}: MAE (b); (c) − (b) [IC]; (d) − (b) [IC]; (d) − (d₀) [IC]",
+              f"{x['mae_b']}; {x['cb']} [{x['cb_ic']}]; {x['db']} [{x['db_ic']}]; {x['dd0']} [{x['dd0_ic']}]", "PREDITIVO", f)
+    L.add(s, "Setores em que o crédito reduz o erro dentro do LightGBM (exploratório, sem Holm)",
+          f"{v['n_setores_credito']} de {v['setores']}: {v['setores_credito']}", "PREDITIVO", f)
+
+
 def bloco_prescritivo(L: Lista) -> None:
     """T-35 (D-029), PRESCRITIVO."""
     from src.site_numeros import prescritivo_vars
@@ -259,7 +273,7 @@ def bloco_prescritivo(L: Lista) -> None:
 def main() -> int:
     L = Lista()
     for f in (bloco_dados, bloco_hipoteses, bloco_robustez, bloco_custo, bloco_previsao, bloco_distribuicao, bloco_ciclo,
-              bloco_porte, bloco_dirind, bloco_retorno, bloco_prescritivo):
+              bloco_porte, bloco_dirind, bloco_retorno, bloco_prescritivo, bloco_setor_prev):
         f(L)
     hoje = dt.date.today().strftime("%d/%m/%Y")
     T = ["# Números finais da apresentação", "",
@@ -274,7 +288,7 @@ def main() -> int:
         T.append(f"| {nome} | {valor} | {rot} | `{origem}` |" if "`" not in origem else f"| {nome} | {valor} | {rot} | {origem} |")
     T += ["", "## Figuras de slide (D-028)", "", "Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, "
           "`slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` "
-          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`), `slide_retorno.png` (`src/t40_retorno.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
+          "(`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`), `slide_retorno.png` (`src/t40_retorno.py`), `slide_setor_preditivo.png` (`src/t41_setor_preditivo.py`). Painel: `site/painel.html` (`src/t33_painel.py`).", ""]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(T), encoding="utf-8")
     print(f"ok: {OUT.name} ({len(L.linhas)} números)")

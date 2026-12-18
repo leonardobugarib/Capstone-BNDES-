@@ -11,7 +11,7 @@ refazer uma análise. Este script lê as tabelas geradas pelo pipeline e escreve
 
 Rode de novo sempre que um resultado mudar. Depois: `quarto render site`.
 
-Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37, t38, t39, t40) e `data/processed/painel_uf_ano.csv`.
+Insumos: `outputs/tables/` (t10, t11, t12, t25, t31, t32, t35, t36, t37, t38, t39, t40, t41) e `data/processed/painel_uf_ano.csv`.
 Uso: python -m src.site_numeros
 """
 
@@ -282,6 +282,12 @@ def tabela_retorno() -> str:
     return tabela_site({"aval": a[a["erro"] == "vm"]})
 
 
+def setor_prev_vars() -> dict:
+    """T-41 (PREDITIVO, exploratório): o crédito ao setor na previsão do emprego do setor (gerado por `src/t41_setor_preditivo.py`)."""
+    import json
+    return json.loads((ROOT / "outputs" / "apresentacao" / "t41_resumo.json").read_text(encoding="utf-8"))
+
+
 def mil(x: float) -> str:
     """−161 -> '−R$ 161' (sinal antes do R$)."""
     return ("−" if round(x) < 0 else "") + "R$ " + _br(abs(x), 0)
@@ -422,6 +428,7 @@ def main() -> int:
     v["porte"] = porte_vars()
     v["dirind"] = dirind_vars()
     v["retorno"] = retorno_vars()
+    v["setor_prev"] = setor_prev_vars()
     from src.slide_contexto import valores as contexto_vars
     v["contexto"] = contexto_vars()  # 2024–2026, fora dos dados: research/contexto_2024_2026.csv
     v["fig"] = figuras_textos()

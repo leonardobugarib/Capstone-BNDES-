@@ -163,6 +163,14 @@
 | Menor custo, piso por habitante: subsídio; economia vs. hoje; máx ÷ mín por habitante; fatia do Nordeste | R$ 59 bi; R$ 6 bi; 6; 19% | PRESCRITIVO | `outputs/tables/t35_prescritivo.csv` |
 | Menor custo, piso por região (absorção ±100%): subsídio; economia vs. hoje; máx ÷ mín por habitante; fatia do Nordeste | R$ 58 bi; R$ 7 bi; 3; 27% | PRESCRITIVO | `outputs/tables/t35_prescritivo.csv` |
 
+## O crédito ao setor ajuda a prever o emprego do setor? (T-41, slide_setor_preditivo; teste 2017–2023)
+
+| Número | Valor | Rótulo | Origem |
+|---|---|---|---|
+| Todas as células: MAE (b); (c) − (b) [IC]; (d) − (b) [IC]; (d) − (d₀) [IC] | 9,75 p.p.; +0,01 p.p. [0,00 a +0,02 p.p.]; −0,31 p.p. [−0,60 a −0,01 p.p.]; +0,03 p.p. [−0,03 a +0,09 p.p.] | PREDITIVO | `outputs/tables/t41_setor_preditivo.md` |
+| Células com 1.000+ empregos em 2005: MAE (b); (c) − (b) [IC]; (d) − (b) [IC]; (d) − (d₀) [IC] | 7,82 p.p.; +0,01 p.p. [0,00 a +0,02 p.p.]; −0,60 p.p. [−0,80 a −0,40 p.p.]; −0,05 p.p. [−0,09 a 0,00 p.p.] | PREDITIVO | `outputs/tables/t41_setor_preditivo.md` |
+| Setores em que o crédito reduz o erro dentro do LightGBM (exploratório, sem Holm) | 4 de 18: construção, informação e comunicação, comércio, imobiliário / profissionais / administrativas | PREDITIVO | `outputs/tables/t41_setor_preditivo.md` |
+
 ## Figuras de slide (D-028)
 
-Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`), `slide_retorno.png` (`src/t40_retorno.py`). Painel: `site/painel.html` (`src/t33_painel.py`).
+Em `site/figuras/`, geradas por `src/slides_figuras.py`: `slide_mapa.png`, `slide_eras.png`, `slide_coeficientes.png`, `slide_custo_fases.png`, `slide_desempenho.png`, `slide_regioes.png`; `slide_prescritivo.png` (`src/prescritivo.py`), `slide_fronteira.png` (`src/t36_fronteira.py`), `slide_anticiclico.png` (`src/t37_anticiclico.py`), `slide_subsidio_porte.png` (`src/t38_subsidio_porte.py`), `slide_direto_indireto.png` (`src/t39_direto_indireto.py`), `slide_retorno.png` (`src/t40_retorno.py`), `slide_setor_preditivo.png` (`src/t41_setor_preditivo.py`). Painel: `site/painel.html` (`src/t33_painel.py`).
